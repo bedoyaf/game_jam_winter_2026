@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cpk0d7c8gnh66"]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="1"]
+
+[node name="Game" type="Node2D" unique_id=1496294717]
+
+[node name="Placeholder" type="Label" parent="." unique_id=792693715]
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 440.0
+offset_bottom = 70.0
+text = "Game goes here - press Esc to pause"
+
+[node name="PauseMenu" parent="." unique_id=2025027679 instance=ExtResource("1")]

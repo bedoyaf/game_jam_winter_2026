@@ -1,0 +1,238 @@
+# Builds the game and publishes it to GitHub Releases and itch.io.
+#
+# HOW TO RUN
+#   - Push/merge to main      -> builds, deploys to itch only if DEPLOY_ITCH_ON_PUSH is "true"
+#   - Push a tag like v0.1.0  -> builds, deploys to itch if DEPLOY_ITCH, GitHub Release if GITHUB_RELEASE
+#   - Actions tab -> "Build & Release" -> "Run workflow" -> tick the checkboxes you want
+#
+# ONE-TIME SETUP (repo Settings -> Secrets and variables -> Actions)
+#   Secret    BUTLER_API_KEY   itch.io API key (itch.io -> Settings -> API keys)
+#   Variable  ITCH_USER        your itch.io username       (e.g. bedoyaf)
+#   Variable  ITCH_GAME        the game's itch.io url slug (e.g. clickbait-battle)
+
+name: Build & Release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      build_web:      { description: "Build Web",                    type: boolean, default: true }
+      build_windows:  { description: "Build Windows",                type: boolean, default: true }
+      build_linux:    { description: "Build Linux",                  type: boolean, default: true }
+      deploy_itch:    { description: "Deploy to itch.io",            type: boolean, default: false }
+      github_release: { description: "Create GitHub Release (dev-<sha>)", type: boolean, default: false }
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # ============ CONFIG (used for pushes to main and tags) ============
+  BUILD_WEB: "true"
+  BUILD_WINDOWS: "true"
+  BUILD_LINUX: "true"
+  DEPLOY_ITCH: "true"           # on tags
+  GITHUB_RELEASE: "true"        # on tags
+  DEPLOY_ITCH_ON_PUSH: "false"  # on every push to main
+  # ==================================================================
+  GODOT_VERSION: "4.6.1"   # must match the editor the team uses
+  GODOT_STATUS: "stable"
+  GAME_SLUG: "ClickbaitBattle"
+  # Preset names must match export_presets.cfg
+  WEB_PRESET: "Web"
+  WINDOWS_PRESET: "Windows Desktop"
+  LINUX_PRESET: "Linux"
+
+jobs:
+  config:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.cfg.outputs.matrix }}
+      any: ${{ steps.cfg.outputs.any }}
+      deploy_itch: ${{ steps.cfg.outputs.deploy_itch }}
+      github_release: ${{ steps.cfg.outputs.github_release }}
+      version: ${{ steps.cfg.outputs.version }}
+    steps:
+      - id: cfg
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            WEB="${{ inputs.build_web }}"; WIN="${{ inputs.build_windows }}"; LIN="${{ inputs.build_linux }}"
+            ITCH="${{ inputs.deploy_itch }}"; REL="${{ inputs.github_release }}"
+            VERSION="dev-${GITHUB_SHA::7}"
+          elif [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            WEB="$BUILD_WEB"; WIN="$BUILD_WINDOWS"; LIN="$BUILD_LINUX"
+            ITCH="$DEPLOY_ITCH"; REL="$GITHUB_RELEASE"
+            VERSION="$GITHUB_REF_NAME"
+          else  # push to main
+            WEB="$BUILD_WEB"; WIN="$BUILD_WINDOWS"; LIN="$BUILD_LINUX"
+            ITCH="$DEPLOY_ITCH_ON_PUSH"; REL="false"
+            VERSION="dev-${GITHUB_SHA::7}"
+          fi
+
+          M='[]'
+          [[ "$WEB" == "true" ]] && M=$(jq -c --arg p "$WEB_PRESET" '. + [{platform:"web", preset:$p, file:"index.html", channel:"html5"}]' <<<"$M")
+          [[ "$WIN" == "true" ]] && M=$(jq -c --arg p "$WINDOWS_PRESET" --arg f "$GAME_SLUG.exe" '. + [{platform:"windows", preset:$p, file:$f, channel:"windows"}]' <<<"$M")
+          [[ "$LIN" == "true" ]] && M=$(jq -c --arg p "$LINUX_PRESET" --arg f "$GAME_SLUG.x86_64" '. + [{platform:"linux", preset:$p, file:$f, channel:"linux"}]' <<<"$M")
+
+          ANY=$([[ "$M" == "[]" ]] && echo false || echo true)
+          {
+            echo "matrix={\"include\":$M}"
+            echo "any=$ANY"
+            echo "deploy_itch=$ITCH"
+            echo "github_release=$REL"
+            echo "version=$VERSION"
+          } >> "$GITHUB_OUTPUT"
+
+          {
+            echo "### Build plan ($VERSION)"
+            echo "| Web | Windows | Linux | itch.io | GitHub Release |"
+            echo "|---|---|---|---|---|"
+            echo "| $WEB | $WIN | $LIN | $ITCH | $REL |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  build:
+    needs: config
+    if: needs.config.outputs.any == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.config.outputs.matrix) }}
+    env:
+      VERSION: ${{ needs.config.outputs.version }}
+      OUT_DIR: build/${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # ---------- Godot editor ----------
+      - name: Cache Godot
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_VERSION }}-${{ env.GODOT_STATUS }}-linux
+
+      - name: Download Godot
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot
+          curl -fsSL -o /tmp/godot.zip \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-${GODOT_STATUS}/Godot_v${GODOT_VERSION}-${GODOT_STATUS}_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/godot
+          mv ~/godot/Godot_v*_linux.x86_64 ~/godot/godot
+          chmod +x ~/godot/godot
+
+      - name: Add Godot to PATH
+        run: |
+          echo "$HOME/godot" >> "$GITHUB_PATH"
+          ~/godot/godot --version
+
+      # ---------- Official export templates (only the ones we need) ----------
+      - name: Cache export templates
+        id: cache-templates
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/godot/export_templates
+          key: godot-templates-${{ env.GODOT_VERSION }}-${{ env.GODOT_STATUS }}-web-win-linux
+
+      - name: Download export templates
+        if: steps.cache-templates.outputs.cache-hit != 'true'
+        run: |
+          DEST="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.${GODOT_STATUS}"
+          mkdir -p "$DEST"
+          curl -fsSL -o /tmp/templates.tpz \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-${GODOT_STATUS}/Godot_v${GODOT_VERSION}-${GODOT_STATUS}_export_templates.tpz"
+          # The full archive is ~1 GB; only extract web/windows/linux templates.
+          unzip -j -o /tmp/templates.tpz \
+            'templates/version.txt' \
+            'templates/web_*.zip' \
+            'templates/windows_*_x86_64*.exe' \
+            'templates/linux_*.x86_64' \
+            -d "$DEST"
+          rm /tmp/templates.tpz
+          ls -la "$DEST"
+
+      # ---------- Import + export ----------
+      # .godot/ is gitignored, so assets must be imported first. GDExtensions
+      # (e.g. Photon Fusion) only get registered during an import, so check that.
+      - name: Import project
+        run: |
+          godot --headless --path . --import
+          if find . -path ./.godot -prune -o -name '*.gdextension' -print | grep -q .; then
+            if ! [[ -s .godot/extension_list.cfg ]]; then
+              echo "GDExtension not registered yet, importing again..."
+              godot --headless --path . --import
+            fi
+            [[ -s .godot/extension_list.cfg ]] \
+              || { echo "::error::GDExtension(s) found but not registered after import"; exit 1; }
+            cat .godot/extension_list.cfg
+          fi
+
+      - name: Export ${{ matrix.platform }}
+        run: |
+          rm -rf "$OUT_DIR" && mkdir -p "$OUT_DIR"
+          godot --headless --path . --export-release "${{ matrix.preset }}" "$OUT_DIR/${{ matrix.file }}"
+          [[ -f "$OUT_DIR/${{ matrix.file }}" ]] || { echo "::error::Export produced no ${{ matrix.file }}"; exit 1; }
+          ls -la "$OUT_DIR"
+          du -sh "$OUT_DIR"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.GAME_SLUG }}-${{ matrix.platform }}-${{ env.VERSION }}
+          path: ${{ env.OUT_DIR }}
+          retention-days: 14
+
+      # ---------- itch.io ----------
+      - name: Push to itch.io (${{ matrix.channel }})
+        if: needs.config.outputs.deploy_itch == 'true'
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+          ITCH_USER: ${{ vars.ITCH_USER }}
+          ITCH_GAME: ${{ vars.ITCH_GAME }}
+        run: |
+          if [[ -z "$BUTLER_API_KEY" || -z "$ITCH_USER" || -z "$ITCH_GAME" ]]; then
+            echo "::warning::BUTLER_API_KEY / ITCH_USER / ITCH_GAME not set, skipping itch.io push"
+            exit 0
+          fi
+          curl -fsSL -o /tmp/butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q /tmp/butler.zip -d ~/butler
+          chmod +x ~/butler/butler
+          ~/butler/butler -V
+          ~/butler/butler push "$OUT_DIR" "${ITCH_USER}/${ITCH_GAME}:${{ matrix.channel }}" --userversion "$VERSION"
+
+  github-release:
+    needs: [config, build]
+    if: needs.config.outputs.github_release == 'true' && needs.config.outputs.any == 'true'
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ needs.config.outputs.version }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+
+      - name: Zip builds
+        run: |
+          mkdir -p release
+          for d in dist/*/; do
+            name=$(basename "$d")
+            (cd "$d" && zip -qr "../../release/$name.zip" .)   # files at zip root (itch-friendly)
+          done
+          ls -la release
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.VERSION }}
+          target_commitish: ${{ github.sha }}
+          name: ${{ env.VERSION }}
+          files: release/*.zip
+          generate_release_notes: true
+          # manual runs and tags like v0.2.0-rc1 are marked as prerelease
+          prerelease: ${{ github.event_name == 'workflow_dispatch' || contains(github.ref_name, '-') }}
