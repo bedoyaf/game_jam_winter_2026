@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git fetch:*)",
+      "Bash(git branch --show-current)",
+      "Bash(git rev-parse:*)"
+    ],
+    "ask": [
+      "Edit(doc/**)",
+      "Write(doc/**)",
+      "Edit(project.godot)",
+      "Write(project.godot)",
+      "Edit(export_presets.cfg)",
+      "Write(export_presets.cfg)",
+      "Edit(.github/**)",
+      "Write(.github/**)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git pull:*)",
+      "Bash(git merge:*)",
+      "Bash(git rebase:*)",
+      "Bash(git checkout:*)",
+      "Bash(git switch:*)",
+      "Bash(git stash:*)"
+    ],
+    "deny": [
+      "Read(.godot/**)",
+      "Edit(.godot/**)",
+      "Write(.godot/**)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git push --force-with-lease:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean:*)"
+    ]
+  }
+}
