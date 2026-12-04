@@ -40,7 +40,7 @@ env:
   GITHUB_RELEASE: "true"        # on tags
   DEPLOY_ITCH_ON_PUSH: "false"  # on every push to main
   # ==================================================================
-  GODOT_VERSION: "4.6.1"   # must match the editor the team uses
+  GODOT_VERSION: "4.7.2"   # must match the editor the team uses
   GODOT_STATUS: "stable"
   GAME_SLUG: "ClickbaitBattle"
   # Preset names must match export_presets.cfg
