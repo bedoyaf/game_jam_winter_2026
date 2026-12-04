@@ -4,8 +4,10 @@ extends Node3D
 ## The whole cellar is built in code in _ready() from the @export values below,
 ## so cellar_demo.tscn is just this script. Tweak the exports in the Inspector,
 ## then press F6 (changes apply on the next run, not live in the editor).
-## All visible geometry is placeholder primitives, to be swapped for hand-made
-## models later.
+## Floor, walls, ceiling, stair treads, landing, door and the broken planks use
+## `plank_model`, stretched to fit. Everything else is still placeholder
+## primitives. All wood uses wood.gdshader; switch `wood_style` live from the
+## Remote inspector while running, or press T in game to cycle the styles.
 ## Flow: spawn behind the door -> walk down the stairs -> approach the pit ->
 ## light dies, eyes + tentacles -> dialog -> "Sacrifice item" -> light returns,
 ## tentacles recede -> walk back up -> [E] at the door -> exit_scene.
@@ -18,9 +20,58 @@ signal sacrificed(item: String)
 signal exited
 
 enum State { EXPLORE, REVEAL, DIALOG, CHOICE, CALMING, CALM, LEAVING }
+enum WoodStyle { OLD_OAK, FRESH_PINE, DARK_WALNUT, WEATHERED_GREY, DAMP_ROT }
 
 const WALL := 0.3  # wall thickness
-const SEGMENTS := 32  # spheres per tentacle
+const BOARD := 0.05  # plank thickness
+const WOOD_SHADER := preload("res://sandbox/martin/cellar_demo/wood.gdshader")
+## Shader uniforms per style (see wood.gdshader). "name" is only for the on-screen label.
+const WOOD_STYLES := {
+	WoodStyle.OLD_OAK: {
+		"name": "Old oak", "light_color": Color(0.55, 0.38, 0.22), "dark_color": Color(0.3, 0.19, 0.1),
+		"ring_frequency": 9.0, "ring_distortion": 0.6, "grain_strength": 0.35, "plank_variation": 0.3,
+		"rot_amount": 0.0, "roughness_value": 0.85,
+	},
+	WoodStyle.FRESH_PINE: {
+		"name": "Fresh pine", "light_color": Color(0.86, 0.66, 0.4), "dark_color": Color(0.62, 0.4, 0.2),
+		"ring_frequency": 5.0, "ring_distortion": 0.8, "grain_strength": 0.2, "plank_variation": 0.2,
+		"rot_amount": 0.0, "roughness_value": 0.7,
+	},
+	WoodStyle.DARK_WALNUT: {
+		"name": "Dark walnut", "light_color": Color(0.33, 0.2, 0.12), "dark_color": Color(0.13, 0.07, 0.04),
+		"ring_frequency": 7.0, "ring_distortion": 0.5, "grain_strength": 0.3, "plank_variation": 0.25,
+		"rot_amount": 0.0, "roughness_value": 0.6,
+	},
+	WoodStyle.WEATHERED_GREY: {
+		"name": "Weathered grey", "light_color": Color(0.56, 0.53, 0.48), "dark_color": Color(0.26, 0.24, 0.22),
+		"ring_frequency": 6.0, "ring_distortion": 0.9, "grain_strength": 0.6, "plank_variation": 0.35,
+		"rot_amount": 0.0, "roughness_value": 0.95,
+	},
+	WoodStyle.DAMP_ROT: {
+		"name": "Damp rot", "light_color": Color(0.34, 0.28, 0.18), "dark_color": Color(0.12, 0.1, 0.06),
+		"ring_frequency": 8.0, "ring_distortion": 0.7, "grain_strength": 0.4, "plank_variation": 0.4,
+		"rot_amount": 0.8, "roughness_value": 0.55,
+	},
+}
+
+@export_group("Look")
+## Can be changed while the game runs (Remote inspector, or T in game).
+@export var wood_style := WoodStyle.OLD_OAK:
+	set(value):
+		wood_style = value
+		if is_node_ready():
+			_apply_wood_style()
+## 0 = plank lit with the model's own normals, 1 = lit as if flat (no stripes
+## from the dents). Can be changed while the game runs (Remote inspector).
+@export_range(0.0, 1.0, 0.05) var normal_flatten := 1.0:
+	set(value):
+		normal_flatten = value
+		for mat in _wood_mats:
+			mat.set_shader_parameter("normal_flatten", value)
+## Any scene with a MeshInstance3D; its mesh is normalised to a unit plank
+## (longest side = length, shortest = thickness) and stretched to fit.
+## Leave empty to use plain boxes.
+@export var plank_model: PackedScene = preload("res://content/models/cellar/plank.glb")
 
 @export_group("Room")
 @export_range(4.0, 30.0, 0.5, "suffix:m") var room_width := 10.0  # along X
@@ -57,6 +108,23 @@ const SEGMENTS := 32  # spheres per tentacle
 @export_range(0, 20) var pit_tentacle_count := 7
 @export_range(0.5, 5.0, 0.1, "suffix:m") var floor_tentacle_length := 2.1
 @export_range(0.5, 6.0, 0.1, "suffix:m") var pit_tentacle_length := 3.2
+
+@export_group("Tentacle motion")
+## Rigged tentacle: one bone chain, straight along +Y, base at the origin.
+@export var tentacle_model: PackedScene = preload("res://content/models/cellar/tentacle.glb")
+# Everything below is read every frame, so it can be tuned live (Remote inspector).
+@export_range(0.2, 3.0, 0.05) var tentacle_thickness := 1.0  # x the model's radius
+@export_range(0.0, 720.0, 5.0, "suffix:°") var curl := 300.0  # total bend, mostly near the tip
+@export_range(0.5, 6.0, 0.1) var curl_focus := 2.5  # higher = curl only at the very tip
+@export_range(0.0, 1.0, 0.05) var curl_breathing := 0.35  # slow curling/uncurling
+@export_range(0.0, 4.0, 0.05) var curl_spiral := 1.2  # how much the curl twists into 3D
+@export_range(0.0, 180.0, 1.0, "suffix:°") var wave := 70.0  # side-to-side motion along the length
+@export_range(0.0, 4.0, 0.05) var wave_speed := 0.8
+@export_range(0.2, 4.0, 0.1) var waves_along := 1.3  # wave count along one tentacle
+@export_range(0.0, 2.0, 0.05) var twist_speed := 0.2  # how fast the curl direction rotates
+@export_range(0.0, 80.0, 1.0, "suffix:°") var lean := 25.0  # tilt away from straight up
+@export_range(0.0, 1.0, 0.05) var reach := 0.3  # bend toward the player
+@export_range(0.0, 1.0, 0.05) var variance := 0.5  # how differently each tentacle moves
 
 @export_group("Atmosphere")
 @export_range(0.0, 1.0, 0.01) var ambient_lit := 0.22  # ambient light while the chandelier burns
@@ -108,12 +176,22 @@ var _flames: Array[MeshInstance3D] = []
 var _eyes: Array[Dictionary] = []
 var _tentacles: Array[Dictionary] = []
 
-var _wood_floor: StandardMaterial3D
-var _wood_wall: StandardMaterial3D
-var _wood_dark: StandardMaterial3D
+var _wood_mats: Array[ShaderMaterial] = []
+var _wood_floor: ShaderMaterial
+var _wood_wall: ShaderMaterial
+var _wood_ceiling: ShaderMaterial
+var _wood_dark: ShaderMaterial
+var _wood_door: ShaderMaterial
+var _wood_crate: ShaderMaterial
+var _unit_box: BoxMesh
+var _plank_mesh: Mesh
 var _black: StandardMaterial3D
 var _eye_mat: StandardMaterial3D
 var _tent_mat: StandardMaterial3D
+var _tentacle_len := 2.0  # model size, measured in _build_tentacles()
+var _tentacle_radius := 0.12
+var _curl_w := PackedFloat32Array()  # per-bone share of the curl (sums to 1)
+var _wave_w := PackedFloat32Array()  # per-bone share of the waves (sums to 1)
 var _sphere: SphereMesh
 
 var _panel: PanelContainer
@@ -143,8 +221,9 @@ func _ready() -> void:
 	_build_tentacles()
 	_build_player()
 	_build_ui()
+	_apply_wood_style()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	_show_prompt("WASD to move, mouse to look", 5.0)
+	_show_prompt("WASD to move, mouse to look, T to change the wood", 5.0)
 
 
 func _process(delta: float) -> void:
@@ -188,6 +267,9 @@ func _physics_process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	var click := event as InputEventMouseButton
 	var is_click := click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT
+	if event.is_action_pressed("cycle_wood"):
+		wood_style = ((wood_style + 1) % WoodStyle.size()) as WoodStyle
+		return
 	if _state == State.DIALOG:
 		if is_click or event.is_action_pressed("ui_accept") or event.is_action_pressed("interact"):
 			_advance_dialog()
@@ -322,36 +404,89 @@ func _update_lights() -> void:
 	_pit_light.light_energy = 0.9 * maxf(_eye_amt, _tent_amt) * (1.0 - 0.7 * _light)
 
 
+## Poses every tentacle's bone chain. Each bone gets a share of: the curl
+## (weighted toward the tip), two travelling waves, and a slowly rotating bend
+## direction that turns the curl into a 3D spiral. The first bone also leans
+## and reaches toward the player. Growing = rising out of the floor + uncurling.
 func _update_tentacles() -> void:
+	if _tentacles.is_empty():
+		return
 	var cam_pos := _cam.global_position
-	var eye_seg := int(SEGMENTS * 0.8)
+	var curl_rad := deg_to_rad(curl)
+	var wave_rad := deg_to_rad(wave)
+	_update_bone_weights((_tentacles[0].bones as Array).size())
 	for tent in _tentacles:
 		var g := smoothstep(0.0, 1.0, clampf((_tent_amt - tent.delay) / 0.5, 0.0, 1.0))
 		tent.grow = g
-		var mmi: MultiMeshInstance3D = tent.mmi
-		mmi.visible = g > 0.001
+		var root: Node3D = tent.root
+		root.visible = g > 0.001
 		if tent.hole:
-			(tent.hole as MeshInstance3D).visible = mmi.visible
-		if not mmi.visible:
+			(tent.hole as MeshInstance3D).visible = root.visible
+		if not root.visible:
 			continue
-		var mm: MultiMesh = tent.mm
-		var base: Vector3 = tent.base
-		var lean: Vector3 = tent.lean
-		var side: Vector3 = tent.side
-		var length: float = tent.length * g
-		var r0: float = tent.radius
+		var skel: Skeleton3D = tent.skel
+		var bones: Array[int] = tent.bones
+		var rests: PackedFloat32Array = tent.rests
+		var r: Vector3 = tent.rand  # per-tentacle random numbers in -1..1
 		var ph: float = tent.phase
-		for i in SEGMENTS:
-			var u := float(i) / (SEGMENTS - 1)
-			var t := 1.0 - pow(1.0 - u, 1.8)  # segments bunch up towards the thin tip
-			var pos := (base + Vector3.UP * (t * length)
-				+ lean * (t * t * length * 0.5 + sin(_time * 1.1 + ph * 1.7 + t * 3.0) * 0.25 * t * g)
-				+ side * (sin(_time * 1.6 + ph + t * 5.0) * 0.4 * t * g))
-			var r := lerpf(r0, r0 * 0.18, t) * (0.3 + 0.7 * g)
-			mm.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ONE * r), pos))
-			if i == eye_seg:
-				tent.eye_pos = pos + (cam_pos - pos).normalized() * r * 0.7
-				tent.eye_size = r * 1.1
+		var thick: float = tent.thick * tentacle_thickness
+		var length: float = tent.length
+		var speed := 1.0 + r.x * variance * 0.6
+		var curl_k := (1.0 + r.y * variance * 0.5) * (1.0 + (1.0 - g) * 1.5)  # curled up while emerging
+		var wave_k := 1.0 + r.z * variance * 0.6
+		var t_now := _time * speed
+
+		# Size: uniform scale for thickness, bone spacing for length.
+		var base: Vector3 = tent.base
+		root.transform = Transform3D(Basis.from_scale(Vector3.ONE * thick), base + Vector3.UP * (-(1.0 - g) * length * 1.05))
+		var stretch := length / (_tentacle_len * thick)
+
+		# Lean (fixed per tentacle) blended toward the player.
+		var up: Vector3 = (Vector3.UP.slerp(tent.lean_dir, deg_to_rad(lean * tent.lean_k) / (PI / 2))).normalized()
+		var to_cam := (cam_pos - base).normalized()
+		up = up.slerp(to_cam, reach * g * 0.6).normalized()
+		var lean_q := Quaternion(Vector3.UP, up) if not up.is_equal_approx(Vector3.UP) else Quaternion.IDENTITY
+
+		var breathe := 1.0 + curl_breathing * sin(t_now * 0.5 + ph * 2.0)
+		var n := bones.size()
+		for i in n:
+			var t := float(i) / maxf(1.0, n - 1)
+			var a := ph + t_now * twist_speed + t * curl_spiral * PI
+			var axis1 := Vector3(cos(a), 0.0, sin(a))
+			var axis2 := Vector3(-sin(a), 0.0, cos(a))
+			var bend: float = curl_rad * curl_k * breathe * _curl_w[i]
+			bend += wave_rad * wave_k * _wave_w[i] * sin(t_now * wave_speed * TAU * 0.35 - t * waves_along * TAU + ph)
+			var bend2: float = wave_rad * 0.6 * wave_k * _wave_w[i] * sin(t_now * wave_speed * TAU * 0.25 - t * waves_along * TAU * 0.8 + ph * 1.9)
+			var q := Quaternion(axis1, bend) * Quaternion(axis2, bend2)
+			if i == 0:
+				q = lean_q * q
+			else:
+				skel.set_bone_pose_position(bones[i], Vector3(0.0, rests[i] * stretch, 0.0))
+			skel.set_bone_pose_rotation(bones[i], q)
+
+		var eb: int = bones[int(n * 0.72)]
+		var eye_t := 0.72
+		var radius := _tentacle_radius * thick * (1.0 - 0.8 * eye_t)
+		var p := skel.global_transform * skel.get_bone_global_pose(eb).origin
+		tent.eye_pos = p + (cam_pos - p).normalized() * radius * 0.8
+		tent.eye_size = radius * 1.2
+
+
+## Per-bone shares of the curl (pushed toward the tip by curl_focus) and of the waves.
+func _update_bone_weights(n: int) -> void:
+	_curl_w.resize(n)
+	_wave_w.resize(n)
+	var curl_sum := 0.0
+	var wave_sum := 0.0
+	for i in n:
+		var t := float(i) / maxf(1.0, n - 1)
+		_curl_w[i] = pow(t, curl_focus)
+		_wave_w[i] = 0.4 + t
+		curl_sum += _curl_w[i]
+		wave_sum += _wave_w[i]
+	for i in n:
+		_curl_w[i] /= maxf(curl_sum, 0.0001)
+		_wave_w[i] /= wave_sum
 
 
 func _update_eyes() -> void:
@@ -388,6 +523,7 @@ func _ensure_actions() -> void:
 		"move_left": [KEY_A, KEY_LEFT],
 		"move_right": [KEY_D, KEY_RIGHT],
 		"interact": [KEY_E],
+		"cycle_wood": [KEY_T],
 	}
 	for action: String in keys:
 		if InputMap.has_action(action):
@@ -399,28 +535,119 @@ func _ensure_actions() -> void:
 			InputMap.action_add_event(action, ev)
 
 
-func _wood(color: Color, grain: Vector3, use_vertex_color := false) -> StandardMaterial3D:
-	var noise := FastNoiseLite.new()
-	noise.seed = _rng.randi()
-	noise.frequency = 0.03
-	noise.fractal_octaves = 4
-	var ramp := Gradient.new()
-	ramp.set_color(0, Color(0.45, 0.45, 0.45))
-	ramp.set_color(1, Color.WHITE)
-	var tex := NoiseTexture2D.new()
-	tex.width = 256
-	tex.height = 256
-	tex.seamless = true
-	tex.noise = noise
-	tex.color_ramp = ramp
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = color
-	mat.albedo_texture = tex
-	mat.roughness = 0.9
-	mat.uv1_triplanar = true
-	mat.uv1_scale = grain  # stretch the noise along one axis -> wood grain
-	mat.vertex_color_use_as_albedo = use_vertex_color
+## A wood material; `tint` darkens/brightens one kind of surface, the style sets the rest.
+func _wood(tint: float) -> ShaderMaterial:
+	var mat := ShaderMaterial.new()
+	mat.shader = WOOD_SHADER
+	mat.set_shader_parameter("tint", tint)
+	mat.set_shader_parameter("normal_flatten", normal_flatten)
+	_wood_mats.append(mat)
 	return mat
+
+
+func _apply_wood_style() -> void:
+	var style: Dictionary = WOOD_STYLES[wood_style]
+	for mat in _wood_mats:
+		for key: String in style:
+			if key != "name":
+				mat.set_shader_parameter(key, style[key])
+	if _prompt:
+		_show_prompt("Wood: %s   [T] next" % style.name, 2.5)
+
+
+## Turns the plank model into a unit-sized mesh: centred, longest side along X,
+## thinnest along Y, each side 1 m. Scaling an instance then gives exact sizes.
+func _make_plank_mesh() -> Mesh:
+	if plank_model == null:
+		return _unit_box
+	var root := plank_model.instantiate()
+	var mi := _find_mesh_instance(root)
+	if mi == null:
+		push_warning("plank_model has no MeshInstance3D, using boxes")
+		root.free()
+		return _unit_box
+	var to_root := Transform3D.IDENTITY  # the mesh's transform relative to the model root
+	var n: Node = mi
+	while n != root:
+		to_root = (n as Node3D).transform * to_root
+		n = n.get_parent()
+	var box := to_root * mi.mesh.get_aabb()
+	# Sort the axes: long -> X, thin -> Y, middle -> Z.
+	var order := [0, 1, 2]
+	order.sort_custom(func(a: int, b: int) -> bool: return box.size[a] > box.size[b])
+	var perm := Basis(Vector3.ZERO, Vector3.ZERO, Vector3.ZERO)
+	perm[order[0]] = Vector3.RIGHT
+	perm[order[2]] = Vector3.UP
+	perm[order[1]] = Vector3.BACK
+	if perm.determinant() < 0.0:
+		perm[order[1]] = Vector3.FORWARD  # keep it a rotation, not a mirror
+	var unit := Vector3(1.0 / box.size[order[0]], 1.0 / box.size[order[2]], 1.0 / box.size[order[1]])
+	var norm := Transform3D(Basis.from_scale(unit) * perm, Vector3.ZERO) \
+		* Transform3D(Basis.IDENTITY, -box.get_center()) * to_root
+	var normal_basis := norm.basis.inverse().transposed()
+
+	var out := ArrayMesh.new()
+	for s in mi.mesh.get_surface_count():
+		var arrays := mi.mesh.surface_get_arrays(s)
+		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		for i in verts.size():
+			verts[i] = norm * verts[i]
+		arrays[Mesh.ARRAY_VERTEX] = verts
+		if arrays[Mesh.ARRAY_NORMAL] != null:
+			var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+			for i in normals.size():
+				normals[i] = (normal_basis * normals[i]).normalized()
+			arrays[Mesh.ARRAY_NORMAL] = normals
+		arrays[Mesh.ARRAY_TANGENT] = null  # the wood shader doesn't use normal maps
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	root.free()
+	return out
+
+
+func _find_mesh_instance(node: Node) -> MeshInstance3D:
+	if node is MeshInstance3D and (node as MeshInstance3D).mesh:
+		return node
+	for child in node.get_children():
+		var found := _find_mesh_instance(child)
+		if found:
+			return found
+	return null
+
+
+## Transform that stretches the unit plank to `length` x `thick` x `width`,
+## with its length along `length_axis` and its thickness along `thick_axis`.
+func _plank(center: Vector3, length_axis: Vector3, thick_axis: Vector3, length: float, thick: float, width: float) -> Transform3D:
+	var x := length_axis.normalized() * length
+	var y := thick_axis.normalized() * thick
+	var z := length_axis.cross(thick_axis).normalized() * width
+	return Transform3D(Basis(x, y, z), center)
+
+
+func _add_planks(xforms: Array[Transform3D], mat: Material) -> void:
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = _plank_mesh
+	mm.instance_count = xforms.size()
+	for i in xforms.size():
+		mm.set_instance_transform(i, xforms[i])
+	var mmi := MultiMeshInstance3D.new()
+	mmi.multimesh = mm
+	mmi.material_override = mat
+	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF  # dents shadowing each other = stripes
+	add_child(mmi)
+
+
+## Vertical boards along the floor line a -> b, on the wall face whose normal is `inward`.
+func _board_wall(a: Vector3, b: Vector3, y0: float, height: float, inward: Vector3, out: Array[Transform3D]) -> void:
+	var length := a.distance_to(b)
+	if length <= 0.01 or height <= 0.01:
+		return
+	var dir := (b - a) / length
+	var n := maxi(1, roundi(length / plank_width))
+	var w := length / n
+	for i in n:
+		var center := a + dir * ((i + 0.5) * w) + Vector3(0, y0 + height / 2, 0) + inward * (BOARD / 2)
+		out.append(_plank(center, Vector3.UP, inward, height, BOARD, w - 0.012))
 
 
 func _mesh(mesh: Mesh, pos: Vector3, mat: Material, parent: Node3D = null, rot := Basis.IDENTITY) -> MeshInstance3D:
@@ -432,12 +659,11 @@ func _mesh(mesh: Mesh, pos: Vector3, mat: Material, parent: Node3D = null, rot :
 	return mi
 
 
+## A unit box scaled to `size` (scaled, not sized, so the wood grain follows the long side).
 func _box(size: Vector3, pos: Vector3, mat: Material, collide := false, rot := Basis.IDENTITY) -> MeshInstance3D:
-	var mesh := BoxMesh.new()
-	mesh.size = size
 	if collide:
 		_collider(size, Transform3D(rot, pos))
-	return _mesh(mesh, pos, mat, null, rot)
+	return _mesh(_unit_box, pos, mat, null, rot * Basis.from_scale(size))
 
 
 func _collider(size: Vector3, xform: Transform3D) -> void:
@@ -480,9 +706,14 @@ func _build_environment() -> void:
 	_static = StaticBody3D.new()
 	add_child(_static)
 
-	_wood_floor = _wood(Color(0.62, 0.43, 0.26), Vector3(0.4, 1.0, 3.0), true)
-	_wood_wall = _wood(Color(0.42, 0.3, 0.2), Vector3(2.0, 0.3, 2.0))
-	_wood_dark = _wood(Color(0.26, 0.18, 0.12), Vector3(0.5, 0.5, 0.5))
+	_wood_floor = _wood(1.0)
+	_wood_wall = _wood(0.8)
+	_wood_ceiling = _wood(0.6)
+	_wood_dark = _wood(0.5)  # beams, joists, posts, stair bodies, backing walls
+	_wood_door = _wood(0.75)
+	_wood_crate = _wood(0.9)
+	_unit_box = BoxMesh.new()
+	_plank_mesh = _make_plank_mesh()
 	_black = StandardMaterial3D.new()
 	_black.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_black.albedo_color = Color.BLACK
@@ -498,24 +729,40 @@ func _build_room() -> void:
 	var sw := stair_width / 2.0
 	var outer_w := room_width + WALL * 2.0
 	var outer_d := room_depth + WALL * 2.0
-	_box(Vector3(outer_w, h, WALL), Vector3(0, h / 2, _hd + WALL / 2), _wood_wall, true)
-	_box(Vector3(WALL, h, outer_d), Vector3(_hw + WALL / 2, h / 2, 0), _wood_wall, true)
-	_box(Vector3(WALL, h, outer_d), Vector3(-_hw - WALL / 2, h / 2, 0), _wood_wall, true)
+	# Solid backing walls (collision; dark wood shows through the board gaps).
+	_box(Vector3(outer_w, h, WALL), Vector3(0, h / 2, _hd + WALL / 2), _wood_dark, true)
+	_box(Vector3(WALL, h, outer_d), Vector3(_hw + WALL / 2, h / 2, 0), _wood_dark, true)
+	_box(Vector3(WALL, h, outer_d), Vector3(-_hw - WALL / 2, h / 2, 0), _wood_dark, true)
 	var side := _hw - sw + WALL  # north wall, either side of the stair opening
 	for s: float in [-1.0, 1.0]:
-		_box(Vector3(side, h, WALL), Vector3(s * (sw + side / 2), h / 2, -_hd - WALL / 2), _wood_wall, true)
+		_box(Vector3(side, h, WALL), Vector3(s * (sw + side / 2), h / 2, -_hd - WALL / 2), _wood_dark, true)
 	_box(Vector3(outer_w, 0.2, outer_d), Vector3(0, h + 0.1, 0), _wood_dark)
 	_collider(Vector3(room_width, 0.2, room_depth), Transform3D(Basis.IDENTITY, Vector3(0, -0.1, 0)))
 
+	# Plank boards on the walls and ceiling.
+	var walls: Array[Transform3D] = []
+	_board_wall(Vector3(-_hw, 0, _hd), Vector3(_hw, 0, _hd), 0.0, h, Vector3.FORWARD, walls)
+	_board_wall(Vector3(_hw, 0, -_hd), Vector3(_hw, 0, _hd), 0.0, h, Vector3.LEFT, walls)
+	_board_wall(Vector3(-_hw, 0, -_hd), Vector3(-_hw, 0, _hd), 0.0, h, Vector3.RIGHT, walls)
+	_board_wall(Vector3(-_hw, 0, -_hd), Vector3(-sw, 0, -_hd), 0.0, h, Vector3.BACK, walls)
+	_board_wall(Vector3(sw, 0, -_hd), Vector3(_hw, 0, -_hd), 0.0, h, Vector3.BACK, walls)
+	_add_planks(walls, _wood_wall)
+	var ceiling: Array[Transform3D] = []
+	for row in roundi(room_depth / plank_width):
+		var w := room_depth / roundi(room_depth / plank_width)
+		ceiling.append(_plank(Vector3(0, h - BOARD / 2, -_hd + (row + 0.5) * w), Vector3.RIGHT, Vector3.DOWN, room_width, BOARD, w - 0.012))
+	_add_planks(ceiling, _wood_ceiling)
+
 	for z in _spread(_hd, 2.5):  # ceiling beams
 		_box(Vector3(room_width, 0.22, 0.2), Vector3(0, h - 0.11, z), _wood_dark)
-	for x in _spread(_hw, 1.0):  # vertical battens on the walls
-		_box(Vector3(0.1, h, 0.05), Vector3(x, h / 2, _hd - 0.025), _wood_dark)
+	var b := BOARD + 0.03  # battens sit on top of the wall boards
+	for x in _spread(_hw, 2.0):  # vertical battens on the walls
+		_box(Vector3(0.1, h, 0.06), Vector3(x, h / 2, _hd - b), _wood_dark)
 		if absf(x) > sw + 0.1:
-			_box(Vector3(0.1, h, 0.05), Vector3(x, h / 2, -_hd + 0.025), _wood_dark)
-	for z in _spread(_hd, 1.0):
-		_box(Vector3(0.05, h, 0.1), Vector3(_hw - 0.025, h / 2, z), _wood_dark)
-		_box(Vector3(0.05, h, 0.1), Vector3(-_hw + 0.025, h / 2, z), _wood_dark)
+			_box(Vector3(0.1, h, 0.06), Vector3(x, h / 2, -_hd + b), _wood_dark)
+	for z in _spread(_hd, 2.0):
+		_box(Vector3(0.06, h, 0.1), Vector3(_hw - b, h / 2, z), _wood_dark)
+		_box(Vector3(0.06, h, 0.1), Vector3(-_hw + b, h / 2, z), _wood_dark)
 	for x: float in [-1.0, 1.0]:  # corner posts
 		for z: float in [-1.0, 1.0]:
 			_box(Vector3(0.22, h, 0.22), Vector3(x * (_hw - 0.11), h / 2, z * (_hd - 0.11)), _wood_dark)
@@ -523,7 +770,6 @@ func _build_room() -> void:
 
 func _build_floor() -> void:
 	var xforms: Array[Transform3D] = []
-	var colors: Array[Color] = []
 	for row in int(room_depth / plank_width):
 		var z := -_hd + (row + 0.5) * plank_width
 		var pieces: Array[Vector2] = []  # (x0, x1)
@@ -539,24 +785,9 @@ func _build_floor() -> void:
 			var length := piece.y - piece.x
 			if length <= 0.0:
 				continue
-			xforms.append(Transform3D(Basis.from_scale(Vector3(length, 1, 1)), Vector3((piece.x + piece.y) / 2, -0.025, z)))
-			var v := _rng.randf_range(0.75, 1.1)
-			colors.append(Color(v, v * _rng.randf_range(0.93, 1.0), v * 0.95))
-
-	var plank := BoxMesh.new()
-	plank.size = Vector3(1, 0.05, plank_width - 0.012)
-	var mm := MultiMesh.new()
-	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.use_colors = true
-	mm.mesh = plank
-	mm.instance_count = xforms.size()
-	for i in xforms.size():
-		mm.set_instance_transform(i, xforms[i])
-		mm.set_instance_color(i, colors[i])
-	var mmi := MultiMeshInstance3D.new()
-	mmi.multimesh = mm
-	mmi.material_override = _wood_floor
-	add_child(mmi)
+			var center := Vector3((piece.x + piece.y) / 2, -BOARD / 2, z)
+			xforms.append(_plank(center, Vector3.RIGHT, Vector3.UP, length, BOARD, plank_width - 0.012))
+	_add_planks(xforms, _wood_floor)
 
 	# Joists under the floor; the ones crossing the pit are snapped.
 	var r := pit_radius + 0.15
@@ -574,7 +805,9 @@ func _build_floor() -> void:
 		var radial := Vector3(cos(a), 0, sin(a))
 		var rot := Basis(Vector3.UP, -a) * Basis(Vector3.BACK, _rng.randf_range(0.35, 0.9))
 		var outer := radial * pit_radius + Vector3(0, -0.03, 0)
-		_box(Vector3(0.7, 0.05, plank_width - 0.03), outer - rot.x * 0.35, _wood_floor, false, rot)
+		var broken := _mesh(_plank_mesh, outer - rot.x * 0.35, _wood_floor)
+		broken.basis = rot * Basis.from_scale(Vector3(0.7, BOARD, plank_width - 0.03))
+		broken.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 func _build_stairs() -> void:
@@ -584,18 +817,38 @@ func _build_stairs() -> void:
 	var h := maxf(_top_y + 2.3, room_height)  # corridor ceiling
 	var outer_w := stair_width + WALL * 2
 	for s: float in [-1.0, 1.0]:
-		_box(Vector3(WALL, h, corridor_len), Vector3(s * (sw + WALL / 2), h / 2, cz), _wood_wall, true)
-	_box(Vector3(outer_w, h, WALL), Vector3(0, h / 2, _door_z - WALL / 2), _wood_wall, true)
+		_box(Vector3(WALL, h, corridor_len), Vector3(s * (sw + WALL / 2), h / 2, cz), _wood_dark, true)
+	_box(Vector3(outer_w, h, WALL), Vector3(0, h / 2, _door_z - WALL / 2), _wood_dark, true)
 	_box(Vector3(outer_w, 0.2, corridor_len), Vector3(0, h + 0.1, cz), _wood_dark)
 	if h > room_height:
-		_box(Vector3(stair_width, h - room_height, WALL), Vector3(0, room_height + (h - room_height) / 2, -_hd - WALL / 2), _wood_wall)
+		_box(Vector3(stair_width, h - room_height, WALL), Vector3(0, room_height + (h - room_height) / 2, -_hd - WALL / 2), _wood_dark)
 
+	var walls: Array[Transform3D] = []
+	_board_wall(Vector3(-sw, 0, _door_z), Vector3(-sw, 0, -_hd), 0.0, h, Vector3.RIGHT, walls)
+	_board_wall(Vector3(sw, 0, _door_z), Vector3(sw, 0, -_hd), 0.0, h, Vector3.LEFT, walls)
+	_board_wall(Vector3(-sw, 0, _door_z), Vector3(sw, 0, _door_z), _top_y, h - _top_y, Vector3.BACK, walls)
+	_board_wall(Vector3(-sw, 0, -_hd), Vector3(sw, 0, -_hd), room_height, h - room_height, Vector3.FORWARD, walls)
+	_add_planks(walls, _wood_wall)
+	var ceiling: Array[Transform3D] = []
+	var rows := maxi(1, roundi(corridor_len / plank_width))
+	for row in rows:
+		var w := corridor_len / rows
+		ceiling.append(_plank(Vector3(0, h - BOARD / 2, _door_z + (row + 0.5) * w), Vector3.RIGHT, Vector3.DOWN, stair_width, BOARD, w - 0.012))
+	_add_planks(ceiling, _wood_ceiling)
+
+	var treads: Array[Transform3D] = []
 	for i in step_count:
 		var top := (i + 1) * step_rise
 		var z := -_hd - (i + 0.5) * step_run
-		_box(Vector3(stair_width, top - 0.04, step_run), Vector3(0, (top - 0.04) / 2, z), _wood_dark)
-		_box(Vector3(stair_width, 0.04, step_run + 0.03), Vector3(0, top - 0.02, z + 0.015), _wood_floor)
-	_box(Vector3(stair_width, _top_y, landing_depth), Vector3(0, _top_y / 2, _door_z + landing_depth / 2), _wood_dark, true)
+		_box(Vector3(stair_width, top - BOARD, step_run), Vector3(0, (top - BOARD) / 2, z), _wood_dark)
+		treads.append(_plank(Vector3(0, top - BOARD / 2, z + 0.015), Vector3.RIGHT, Vector3.UP, stair_width, BOARD, step_run + 0.02))
+	_box(Vector3(stair_width, _top_y - BOARD, landing_depth), Vector3(0, (_top_y - BOARD) / 2, _door_z + landing_depth / 2), _wood_dark)
+	_collider(Vector3(stair_width, _top_y, landing_depth), Transform3D(Basis.IDENTITY, Vector3(0, _top_y / 2, _door_z + landing_depth / 2)))
+	rows = maxi(1, roundi(landing_depth / plank_width))
+	for row in rows:
+		var w := landing_depth / rows
+		treads.append(_plank(Vector3(0, _top_y - BOARD / 2, _door_z + (row + 0.5) * w), Vector3.RIGHT, Vector3.UP, stair_width, BOARD, w - 0.012))
+	_add_planks(treads, _wood_floor)
 
 	# Invisible ramp through the step nosings, so the CharacterBody3D can walk the stairs.
 	var bottom := Vector3(0, 0, -_hd + step_run)
@@ -604,9 +857,15 @@ func _build_stairs() -> void:
 	_collider(Vector3(stair_width, 0.2, bottom.distance_to(top_edge)), Transform3D(rot, (bottom + top_edge) / 2 - rot.y * 0.1))
 
 	# The door you came through, and a weak lamp beside it.
-	var door := _wood(Color(0.3, 0.17, 0.09), Vector3(0.3, 2.0, 0.3))
-	_box(Vector3(minf(0.9, stair_width - 0.1), 2.0, 0.06), Vector3(0, _top_y + 1.0, _door_z + 0.03), door)
-	_box(Vector3(0.05, 0.05, 0.08), Vector3(minf(0.33, sw - 0.15), _top_y + 1.0, _door_z + 0.1), _black)
+	var door_w := minf(0.9, stair_width - 0.1)
+	var door: Array[Transform3D] = []
+	for i in 4:
+		var x := -door_w / 2 + (i + 0.5) * door_w / 4
+		door.append(_plank(Vector3(x, _top_y + 1.0, _door_z + BOARD + 0.03), Vector3.UP, Vector3.BACK, 2.0, 0.06, door_w / 4 - 0.008))
+	_add_planks(door, _wood_door)
+	_box(Vector3(door_w, 0.12, 0.04), Vector3(0, _top_y + 1.55, _door_z + BOARD + 0.08), _wood_dark)  # cross braces
+	_box(Vector3(door_w, 0.12, 0.04), Vector3(0, _top_y + 0.45, _door_z + BOARD + 0.08), _wood_dark)
+	_box(Vector3(0.05, 0.05, 0.08), Vector3(minf(0.33, sw - 0.15), _top_y + 1.0, _door_z + BOARD + 0.12), _black)
 	var bulb_mat := StandardMaterial3D.new()
 	bulb_mat.emission_enabled = true
 	bulb_mat.emission = Color(1.0, 0.7, 0.35)
@@ -622,19 +881,19 @@ func _build_stairs() -> void:
 
 func _build_props() -> void:
 	# Corner clutter, placed relative to the south corners so it follows the room size.
-	var crate := _wood(Color(0.5, 0.36, 0.22), Vector3(1, 1, 1))
+	var crate := _wood_crate
 	var sx := -_hw
 	var sz := _hd
 	for c: Vector4 in [Vector4(0.7, 0, -0.7, 0.7), Vector4(1.55, 0, -0.6, 0.6), Vector4(0.7, 0.7, -0.7, 0.5)]:
 		_box(Vector3.ONE * c.w, Vector3(sx + c.x, c.y + c.w / 2, sz + c.z), crate, true)
 	_box(Vector3.ONE * 0.65, Vector3(_hw - 0.7, 0.325, -_hd + 0.8), crate, true)
-	var barrel := CylinderMesh.new()
-	barrel.top_radius = 0.32
-	barrel.bottom_radius = 0.32
-	barrel.height = 0.9
+	var barrel := CylinderMesh.new()  # unit size, scaled so the grain runs vertically
+	barrel.top_radius = 0.5
+	barrel.bottom_radius = 0.5
+	barrel.height = 1.0
 	for p: Vector2 in [Vector2(-0.7, -0.7), Vector2(-0.65, -1.45), Vector2(-1.45, -0.65)]:
 		var pos := Vector3(_hw + p.x, 0.45, _hd + p.y)
-		_mesh(barrel, pos, _wood_wall)
+		_mesh(barrel, pos, _wood_crate, null, Basis.from_scale(Vector3(0.64, 0.9, 0.64)))
 		_collider(Vector3(0.64, 0.9, 0.64), Transform3D(Basis.IDENTITY, pos))
 
 
@@ -733,6 +992,13 @@ func _add_eye(pos: Vector3, size: float, delay: float, tentacle: int) -> void:
 
 
 func _build_tentacles() -> void:
+	# Measure the model once; per-bone weights depend only on the bone count.
+	var probe := tentacle_model.instantiate()
+	var aabb := _find_mesh_instance(probe).mesh.get_aabb()
+	_tentacle_len = aabb.size.y
+	_tentacle_radius = maxf(aabb.size.x, aabb.size.z) / 2.0
+	probe.free()
+
 	_tent_mat = StandardMaterial3D.new()
 	_tent_mat.albedo_color = Color(0.07, 0.09, 0.06)
 	_tent_mat.roughness = 0.3
@@ -758,45 +1024,72 @@ func _build_tentacles() -> void:
 				crowded = true
 		if crowded:
 			continue
-		var lean := (Vector3(-p.x, 0, -p.y).normalized() * 0.5 + Vector3(_rng.randf_range(-1, 1), 0, _rng.randf_range(-1, 1))).normalized()
+		var lean_dir := (Vector3(-p.x, 0, -p.y).normalized() * 0.5 + Vector3(_rng.randf_range(-1, 1), 0, _rng.randf_range(-1, 1))).normalized()
 		var length := floor_tentacle_length * _rng.randf_range(0.75, 1.25)
-		_add_tentacle(Vector3(p.x, 0, p.y), lean, length, _rng.randf_range(0.09, 0.14), true)
+		_add_tentacle(Vector3(p.x, 0, p.y), lean_dir, 1.0, length, _rng.randf_range(0.75, 1.15), true)
 		floor_count += 1
 
-	for i in pit_tentacle_count:  # big ones rising out of the pit, curling over the floor
+	for i in pit_tentacle_count:  # big ones rising out of the pit, leaning out over the floor
 		var a := TAU * i / pit_tentacle_count + _rng.randf_range(-0.3, 0.3)
 		var dir := Vector3(cos(a), 0, sin(a))
 		var length := pit_tentacle_length * _rng.randf_range(0.85, 1.15)
-		_add_tentacle(dir * pit_radius * 0.75 + Vector3(0, -pit_depth * 0.8, 0), dir, length, _rng.randf_range(0.15, 0.22), false)
+		_add_tentacle(dir * pit_radius * 0.75 + Vector3(0, -pit_depth * 0.8, 0), dir, 1.4, length, _rng.randf_range(1.3, 1.8), false)
 
 
-func _add_tentacle(base: Vector3, lean: Vector3, length: float, radius: float, on_floor: bool) -> void:
-	var mm := MultiMesh.new()
-	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.mesh = _sphere
-	mm.instance_count = SEGMENTS
-	var mmi := MultiMeshInstance3D.new()
-	mmi.multimesh = mm
-	mmi.material_override = _tent_mat
-	mmi.visible = false
-	add_child(mmi)
+func _add_tentacle(base: Vector3, lean_dir: Vector3, lean_k: float, length: float, thick: float, on_floor: bool) -> void:
+	var root: Node3D = tentacle_model.instantiate()
+	root.visible = false
+	add_child(root)
+	_find_mesh_instance(root).material_override = _tent_mat
+	var skel := _find_skeleton(root)
+	var bones := _bone_chain(skel)
+	var rests := PackedFloat32Array()
+	for b in bones:
+		rests.append(skel.get_bone_rest(b).origin.length())
 	var hole: MeshInstance3D = null
 	if on_floor:  # black splintered hole where it burst through the planks
 		var disc := CylinderMesh.new()
-		disc.top_radius = radius * 2.4
-		disc.bottom_radius = radius * 2.4
+		disc.top_radius = _tentacle_radius * thick * 2.2
+		disc.bottom_radius = disc.top_radius
 		disc.height = 0.01
 		hole = _mesh(disc, base + Vector3(0, 0.006, 0), _black)
 		hole.visible = false
 	var idx := _tentacles.size()
 	_tentacles.append({
-		"mm": mm, "mmi": mmi, "hole": hole, "base": base, "lean": lean,
-		"side": Vector3.UP.cross(lean).normalized(), "length": length, "radius": radius,
+		"root": root, "skel": skel, "bones": bones, "rests": rests, "hole": hole,
+		"base": base, "lean_dir": lean_dir, "lean_k": lean_k, "length": length, "thick": thick,
 		"phase": _rng.randf_range(0.0, TAU), "delay": _rng.randf_range(0.0, 0.5),
+		"rand": Vector3(_rng.randf_range(-1, 1), _rng.randf_range(-1, 1), _rng.randf_range(-1, 1)),
 		"grow": 0.0, "eye_pos": base, "eye_size": 0.0,
 	})
 	if idx % 2 == 0:
 		_add_eye(base, 0.0, 0.0, idx)
+
+
+func _find_skeleton(node: Node) -> Skeleton3D:
+	if node is Skeleton3D:
+		return node
+	for child in node.get_children():
+		var found := _find_skeleton(child)
+		if found:
+			return found
+	return null
+
+
+## Bone indices from the root bone to the tip (follows the first child each step).
+func _bone_chain(skel: Skeleton3D) -> Array[int]:
+	var chain: Array[int] = []
+	var roots := skel.get_parentless_bones()
+	if roots.is_empty():
+		return chain
+	var b := roots[0]
+	while true:
+		chain.append(b)
+		var children := skel.get_bone_children(b)
+		if children.is_empty():
+			break
+		b = children[0]
+	return chain
 
 
 func _rand_in_disk(radius: float) -> Vector2:

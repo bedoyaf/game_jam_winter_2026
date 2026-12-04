@@ -4,7 +4,10 @@
 
 [node name="CellarDemo" type="Node3D" unique_id=2053038147]
 script = ExtResource("1_cellar")
-room_width = 15.0
 room_depth = 15.0
 room_height = 6.0
 step_count = 15
+chandelier_drop = 2.5
+light_energy = 4.0
+light_range = 16.0
+ambient_lit = 0.3
