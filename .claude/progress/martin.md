@@ -14,6 +14,9 @@ Branch: martin
 ## Done
 - Created branch `martin` from dev, merged main into it (dev was missing the .claude/ setup commits)
 
+- cellar_demo: room / stairs / pit / chandelier / shoggoth / atmosphere are @export params
+- Waiting on: Martin's hand-made plank + chandelier models to replace the placeholder primitives
+
 ## Requests to teammates
 - Someone: merge `main` into `dev` — dev is missing the "Prepare repo for Claude" commits.
 

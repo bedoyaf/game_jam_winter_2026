@@ -1,6 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b25osleo5qqwo"]
 
-[ext_resource type="Script" path="res://sandbox/martin/cellar_demo/cellar_demo.gd" id="1_cellar"]
+[ext_resource type="Script" uid="uid://dt8yw8fimcjbo" path="res://sandbox/martin/cellar_demo/cellar_demo.gd" id="1_cellar"]
 
-[node name="CellarDemo" type="Node3D"]
+[node name="CellarDemo" type="Node3D" unique_id=2053038147]
 script = ExtResource("1_cellar")
+room_width = 15.0
+room_depth = 15.0
+room_height = 6.0
+step_count = 15

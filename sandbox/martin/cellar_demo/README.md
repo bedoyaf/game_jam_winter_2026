@@ -9,6 +9,18 @@
 
 **Controls:** WASD/arrows to move, mouse to look, Esc to free the mouse (click to capture it again), E to interact, click or Space to advance the dialog. The input actions are added at runtime when they're missing, so `project.godot` is not changed.
 
-**Exports:** `exit_scene`, `item_name`, `trigger_radius`, `pit_radius`, `walk_speed`, `mouse_sensitivity`, `lines` (the dialog).
+**Layout:** the room is centred on the origin with the floor at y = 0. The stairs leave through the middle of the north wall (−Z) and climb toward −Z up to the door. The exports are read once in `_ready()`, so change them in the Inspector and press F6 again.
+
+**Exports (grouped in the Inspector):**
+- **Room:** `room_width`, `room_depth`, `room_height`, `plank_width`
+- **Stairs:** `step_count`, `step_rise`, `step_run`, `stair_width`, `landing_depth`
+- **Pit:** `pit_radius`, `pit_raggedness`, `pit_depth`, `broken_plank_count`, `trigger_radius` (keep it below half of `room_depth`, or the scare starts while you're still on the stairs)
+- **Chandelier:** `chandelier_drop`, `chandelier_radius`, `candle_count`, `light_color`, `light_energy`, `light_range`
+- **Shoggoth:** `eye_color`, `pit_eye_count`, `floor_tentacle_count`, `pit_tentacle_count`, `floor_tentacle_length`, `pit_tentacle_length`
+- **Atmosphere:** `ambient_lit`, `ambient_dark`, `fog_density`
+- **Player:** `walk_speed`, `eye_height`, `mouse_sensitivity`
+- **Story:** `exit_scene`, `item_name`, `lines` (the dialog)
+
+**Placeholder visuals:** all visible geometry is made of code-built primitives (boxes, spheres, a torus). Hand-made models (planks, chandelier and so on) will replace them later.
 **Signals:** `revealed`, `sacrificed(item: String)`, `exited`.
 **Depends on:** `SceneManager`.
