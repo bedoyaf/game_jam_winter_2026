@@ -1,0 +1,156 @@
+[gd_scene format=4 uid="uid://2ecy01ntyjjm"]
+
+[ext_resource type="PackedScene" uid="uid://maxfp3guegwf" path="res://scenes/outside/player.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://cp4ga5k4cerwk" path="res://scenes/outside/objects/house.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/outside/objects/street_lamp.tscn" id="4"]
+[ext_resource type="Shader" uid="uid://go62g1g0n18j" path="res://content/shaders/outside_lighting.gdshader" id="5"]
+[ext_resource type="Script" uid="uid://e4bkgprr5e5b" path="res://scripts/outside/outside_lighting.gd" id="6"]
+[ext_resource type="Script" uid="uid://bp4lde1ocqimy" path="res://scripts/outside/light_source.gd" id="7"]
+[ext_resource type="Script" uid="uid://bonrw8omy46wj" path="res://scripts/outside/unlit.gd" id="8"]
+[ext_resource type="Script" uid="uid://cx41adyk00prn" path="res://scripts/outside/snow.gd" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/outside/npcs/old_man.tscn" id="10"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(64000, 3200)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lighting"]
+shader = ExtResource("5")
+shader_parameter/ambient = 0.14
+shader_parameter/sky_top = 0.01
+shader_parameter/sky_horizon = 0.06
+shader_parameter/exposure = 1.4
+shader_parameter/ground_depth_falloff = 448.0
+shader_parameter/light_count = 4
+shader_parameter/light_a = PackedVector4Array(0.77723575, 0.48272026, 0, 1, 0.32971606, 0.48272026, 0, 1, 0.44204894, 0.69981056, 0, 1, 0.6209662, 0.57646376, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_b = PackedVector4Array(1, 4800, 1120, 7, 1, 4800, 1120, 7, 1.3236398, 4160, 560, 7, 0.8, 1760, 400, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_c = PackedVector4Array(0.9659258, 0.70710677, 0.04, 0.1, 0.9659258, 0.70710677, 0.04, 0.1, -2, -3, 1, 0.05, -2, -3, 1, 0.03, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_d = PackedVector4Array(0.05, 48, 0.1, 240, 0.05, 48, 0.1, 240, 0.3, 96, 0.15, 640, 0, 128, 0.05, 480, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_e = PackedVector4Array(1, 1, 1, 0, 1, 1, 1, 0, 1, 0.55, 0.25, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/ground_uv_y = 0.7195460626718143
+shader_parameter/px_per_unit = 0.095347054
+
+[node name="Outside" type="Node2D" unique_id=1503759442]
+
+[node name="Sky" type="ColorRect" parent="." unique_id=1452586948]
+z_index = -100
+offset_left = -80000.0
+offset_top = -48000.0
+offset_right = 80000.0
+offset_bottom = 160.0
+mouse_filter = 2
+color = Color(0, 0, 0.003921569, 1)
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=660072044]
+position = Vector2(0, 1600)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1954398846]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="ColorRect" type="ColorRect" parent="Ground" unique_id=1208041869]
+offset_left = -32000.0
+offset_top = -1600.0
+offset_right = 32000.0
+offset_bottom = 1600.0
+mouse_filter = 2
+color = Color(0.35, 0.5, 0.3, 1)
+
+[node name="Houses" type="Node2D" parent="." unique_id=1503166507]
+
+[node name="House1" parent="Houses" unique_id=1921577055 instance=ExtResource("3")]
+position = Vector2(-4000, 0)
+
+[node name="House2" parent="Houses" unique_id=321450947 instance=ExtResource("3")]
+position = Vector2(4800, 0)
+
+[node name="House3" parent="Houses" unique_id=2123813714 instance=ExtResource("3")]
+position = Vector2(11200, 0)
+
+[node name="Lamps" type="Node2D" parent="." unique_id=1772299286]
+
+[node name="StreetLamp1" parent="Lamps" unique_id=149963210 instance=ExtResource("4")]
+position = Vector2(8320, -1920)
+
+[node name="StreetLamp2" parent="Lamps" unique_id=1614685819 instance=ExtResource("4")]
+position = Vector2(416, -1920)
+
+[node name="OtherLights" type="Node2D" parent="." unique_id=744049150]
+
+[node name="Campfire" type="Node2D" parent="OtherLights" unique_id=717152507]
+position = Vector2(2400, -160)
+script = ExtResource("7")
+color = Color(1, 0.55, 0.25, 1)
+energy = 1.5
+light_range = 4160.0
+falloff_radius = 560.0
+fog = 0.05
+glow = 0.3
+glow_size = 96.0
+halo = 0.15
+halo_size = 640.0
+flicker = 0.35
+flicker_speed = 10.0
+
+[node name="Logs" type="ColorRect" parent="OtherLights/Campfire" unique_id=1040090981]
+offset_left = -224.0
+offset_top = 96.0
+offset_right = 224.0
+offset_bottom = 160.0
+mouse_filter = 2
+color = Color(0.3, 0.25, 0.2, 1)
+
+[node name="Unlit" type="Node2D" parent="OtherLights/Campfire" unique_id=1276184258]
+z_index = 101
+z_as_relative = false
+script = ExtResource("8")
+
+[node name="Flame" type="Polygon2D" parent="OtherLights/Campfire/Unlit" unique_id=2123390946]
+color = Color(0.9, 0.9, 0.9, 1)
+polygon = PackedVector2Array(-128, 96, 0, -192, 128, 96)
+
+[node name="LitWindow" type="Node2D" parent="OtherLights" unique_id=11692787]
+position = Vector2(5560, -1160)
+script = ExtResource("7")
+energy = 0.8
+light_range = 1760.0
+falloff_radius = 400.0
+casts_shadows = false
+fog = 0.03
+glow = 0.0
+halo = 0.05
+halo_size = 480.0
+
+[node name="Unlit" type="Node2D" parent="OtherLights/LitWindow" unique_id=2052899952]
+z_index = 101
+z_as_relative = false
+script = ExtResource("8")
+
+[node name="Glass" type="ColorRect" parent="OtherLights/LitWindow/Unlit" unique_id=1913961941]
+offset_left = -200.0
+offset_top = -200.0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+color = Color(0.85, 0.85, 0.85, 1)
+
+[node name="NPCs" type="Node2D" parent="." unique_id=981509284]
+
+[node name="OldMan" parent="NPCs" unique_id=1823312423 instance=ExtResource("10")]
+position = Vector2(1300, 0)
+
+[node name="Player" parent="." unique_id=1277088271 instance=ExtResource("1")]
+
+[node name="Snow" type="Node2D" parent="." unique_id=1280837980]
+z_index = 99
+z_as_relative = false
+position = Vector2(3423.52, -6153.522)
+script = ExtResource("9")
+speed_variation = 0.38
+
+[node name="Lighting" type="Node2D" parent="." unique_id=793081774]
+z_index = 100
+material = SubResource("ShaderMaterial_lighting")
+script = ExtResource("6")
+
+[node name="PauseMenu" parent="." unique_id=2096728761 instance=ExtResource("2")]
+visible = false
