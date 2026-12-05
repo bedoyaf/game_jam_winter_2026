@@ -22,7 +22,7 @@ Instance it as a child of the player, at the point the tentacle should come out 
 
 **Signals:** `used(target: TentacleTarget)`, `missed()`
 
-**Methods:** `can_reach(target) -> bool`, `is_busy() -> bool`
+**Methods:** `can_reach(target) -> bool`, `is_busy() -> bool`, `tip_position() -> Vector2` (global; the base when retracted)
 
 ## TentacleTarget: `scenes/outside/tentacle/tentacle_target.tscn`
 

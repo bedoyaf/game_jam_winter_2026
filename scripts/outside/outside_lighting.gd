@@ -10,6 +10,15 @@ extends Node2D
 const MAX_LIGHTS := 16  ## must match MAX_LIGHTS in outside_lighting.gdshader
 
 @export var ground_y := 0.0  ## world y of the ground surface; light fades below it
+## Resolution of the shadow SDF (game only). The default 50% is ~20 world units per texel at the
+## outside zoom: coarse enough that thin, moving shapes (the running player) get rough edges.
+## Lower it if the web build is slow.
+@export var sdf_scale: Viewport.SDFScale = Viewport.SDF_SCALE_100_PERCENT
+
+
+func _ready() -> void:
+	if not Engine.is_editor_hint():
+		get_viewport().sdf_scale = sdf_scale
 
 
 func _process(_delta: float) -> void:

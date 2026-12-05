@@ -59,6 +59,12 @@ func shorten(seconds: float) -> void:
 		_burn_left = seconds
 
 
+## Starts its flicker now and lets it go out, even a lamp that holds (the dark taking it back).
+func die() -> void:
+	if enabled and _dying <= 0.0:
+		_dying = die_time
+
+
 ## True while it flickers before going out.
 func is_dying() -> bool:
 	return enabled and _dying > 0.0
@@ -69,7 +75,7 @@ func _process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
 	_target.enabled = can_light and not enabled
-	if not enabled or burn_time <= 0.0:
+	if not enabled or (burn_time <= 0.0 and _dying <= 0.0):
 		return
 	if _dying <= 0.0:
 		_burn_left -= delta

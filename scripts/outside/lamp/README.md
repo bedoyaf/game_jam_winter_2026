@@ -10,6 +10,10 @@ Instance `scenes/outside/lamp/lamp.tscn`. The scene needs the outside `Lighting`
 | Export | Default | Meaning |
 |---|---|---|
 | `tentacle_usable` | true | Off = the tentacle can't switch it |
+| `dust` | true | Dust motes drifting in the light while it's on; switchable at runtime. Only lit motes show |
+| `dust_amount` | 40 | How many motes (read at start; 0 = never build them) |
+
+All lamps at once: `Lamp.all_dust = false` (static, e.g. from a settings menu).
 | `enabled` (LightSource) | true | On/off |
 
 **Signal:** `toggled(on: bool)`, when the tentacle (or `toggle()`) switches it.

@@ -46,6 +46,10 @@
 		"priority": "event",
 		"lines": [["Buddy", "(trots to his kennel and curls up)"]]
 	},
+	"old_man_commotion": {
+		"priority": "event",
+		"lines": [["Old man", "What's the commotion outside? Did Buddy return?"]]
+	},
 	"gate_closed": {
 		"priority": "event",
 		"lines": [["", "(The gate clanks shut.)"]]

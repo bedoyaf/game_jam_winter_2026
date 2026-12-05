@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/old_man/right_walking2.png" id="16_om2"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/old_man/right_walking3.png" id="16_om3"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/old_man/right_walking4.png" id="16_om4"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/radio.png" id="17_radio"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sta6x"]
 size = Vector2(116678.57, 7071.4287)
@@ -238,13 +239,9 @@ color = Color(0.12, 0.12, 0.13, 1)
 [node name="Radio" type="Node2D" parent="House" unique_id=1532963349]
 position = Vector2(10607.143, -1060.7144)
 
-[node name="Box" type="ColorRect" parent="House/Radio" unique_id=1051818680]
-offset_left = -265.1786
-offset_top = -176.78572
-offset_right = 265.1786
-offset_bottom = 176.78572
-mouse_filter = 2
-color = Color(0.35, 0.3, 0.25, 1)
+[node name="Art" type="Sprite2D" parent="House/Radio"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("17_radio")
 
 [node name="RadioTarget" parent="House/Radio" unique_id=999472263 instance=ExtResource("6_kpfwo")]
 unique_name_in_owner = true

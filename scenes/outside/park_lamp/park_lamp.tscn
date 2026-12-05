@@ -49,4 +49,4 @@ color = Color(1, 0.85, 0.6, 1)
 unique_name_in_owner = true
 z_index = 101
 z_as_relative = false
-hover_radius = 400.0
+hover_radius = 700.0

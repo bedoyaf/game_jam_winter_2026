@@ -40,4 +40,4 @@ Checkpoints (spawns): `start`, `porch`, `window_out`, `hall`, `nook`, `attic`, `
 `COUNT_TIME`, `CHECK_TIME`, `TURN_TIME`, `RELIGHT_TIME`, `LOOK_AROUND`, `LOOK_TIME`, `GIRL_DELAY`. The routes (waypoints, which spot each checks), the lamps and the lures are in `_build_searchers()`. View ranges and speeds are on `%Dad` / `%Mom`.
 
 ## Placeholders
-Everyone is a grey figure. The lamps, TV, kettle and furniture are boxes. There's no TV, kettle or doorbell sound yet (it uses the lamp click and a creak). Art: `sandbox/jakub/art_list.md`.
+Art in: `%Girl` (`animated_npc.gd`: still `little_girl1`, hops `little_girl1–6` while moving), the closet on the `%Coats` spot (`Coats/Closet`; the coat rail boxes are hidden, the rect is still the hiding area), and a decorative drawer (`House/Drawer`) between the sofa and the living lamp. Dad, Mom, the lamps, TV, kettle and the other furniture are still boxes. There is no TV, kettle or doorbell sound yet (it uses the lamp click and a creak). Art: `sandbox/jakub/art_list.md`.

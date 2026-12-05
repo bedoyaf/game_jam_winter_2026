@@ -65,6 +65,13 @@ func can_reach(target: TentacleTarget) -> bool:
 	return global_position.distance_to(target.global_position) <= reach
 
 
+## Global position of the tip while the tentacle is out; its base (this node) when it's in.
+func tip_position() -> Vector2:
+	if _state == State.IDLE or _line.get_point_count() == 0:
+		return global_position
+	return _line.to_global(_line.get_point_position(_line.get_point_count() - 1))
+
+
 func is_busy() -> bool:
 	return _state != State.IDLE
 

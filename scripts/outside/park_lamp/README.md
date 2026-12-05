@@ -27,6 +27,7 @@ Instance `scenes/outside/park_lamp/park_lamp.tscn`; its origin is the bulb, so p
 | `can_light` | Whether the tentacle can light it now |
 | `light(with_sound)` | Light it from a script (resets its timer) |
 | `shorten(seconds)` | Make it die sooner, now and on later lightings |
+| `die()` | Start the flicker now and go out (even a lamp that holds) |
 | `is_dying()` | Flickering before going out |
 
 Dependencies: `Lamp`, `LightSource`, `TentacleTarget`, `Unlit`, `AudioManager`. Art: grey `ColorRect`s for now.

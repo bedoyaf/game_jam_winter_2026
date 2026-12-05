@@ -13,6 +13,15 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="12_pause"]
 [ext_resource type="PackedScene" path="res://scenes/outside/lamp/lamp.tscn" id="13_lamp"]
 [ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle_target.tscn" id="14_target"]
+[ext_resource type="Script" path="res://scripts/outside/animated_npc/animated_npc.gd" id="15_anim"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/little_girl/little_girl1.png" id="16_little_girl1"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/little_girl/little_girl2.png" id="16_little_girl2"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/little_girl/little_girl3.png" id="16_little_girl3"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/little_girl/little_girl4.png" id="16_little_girl4"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/little_girl/little_girl_5.png" id="16_little_girl_5"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/little_girl/little_girl_6.png" id="16_little_girl_6"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/closet.png" id="17_closet"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/drawer.png" id="17_drawer"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(159107.143, 7071.4287)
@@ -253,6 +262,7 @@ offset_top = -2156.786
 offset_right = 6806.25
 offset_bottom = -2068.393
 mouse_filter = 2
+visible = false
 color = Color(0.12, 0.12, 0.12, 1)
 
 [node name="CoatLong" type="ColorRect" parent="House"]
@@ -261,6 +271,7 @@ offset_top = -2068.393
 offset_right = 5922.321
 offset_bottom = -707.143
 mouse_filter = 2
+visible = false
 color = Color(0.3, 0.24, 0.33, 1)
 
 [node name="CoatShort" type="ColorRect" parent="House"]
@@ -269,6 +280,7 @@ offset_top = -2068.393
 offset_right = 6682.5
 offset_bottom = -972.321
 mouse_filter = 2
+visible = false
 color = Color(0.25, 0.3, 0.36, 1)
 
 [node name="Coats" type="ColorRect" parent="House"]
@@ -278,7 +290,13 @@ offset_left = 5126.786
 offset_top = -707.143
 offset_right = 6717.857
 mouse_filter = 2
-color = Color(0.28, 0.23, 0.31, 1)
+color = Color(0.28, 0.23, 0.31, 0)
+
+[node name="Closet" type="Sprite2D" parent="House/Coats"]
+position = Vector2(5, -1550)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("17_closet")
+centered = false
 
 [node name="HallLampPole" type="ColorRect" parent="House"]
 offset_left = 4039.554
@@ -346,6 +364,12 @@ offset_top = -707.143
 offset_right = 11491.071
 mouse_filter = 2
 color = Color(0.45, 0.2, 0.2, 1)
+
+[node name="Drawer" type="Sprite2D" parent="House"]
+position = Vector2(11523, -476)
+scale = Vector2(0.307, 0.307)
+texture = ExtResource("17_drawer")
+centered = false
 
 [node name="LivingLampPole" type="ColorRect" parent="House"]
 offset_left = 12171.696
@@ -758,13 +782,16 @@ unique_name_in_owner = true
 z_index = 1
 texture_filter = 4
 position = Vector2(94403.571, 0)
-script = ExtResource("3_npc")
+script = ExtResource("15_anim")
 npc_name = "Girl"
 facing = -1
 body_height = 618.75
 view_range = 0.0
 speed = 0.0
 active = false
+idle_frames = Array[Texture2D]([ExtResource("16_little_girl1")])
+move_frames = Array[Texture2D]([ExtResource("16_little_girl1"), ExtResource("16_little_girl2"), ExtResource("16_little_girl3"), ExtResource("16_little_girl4"), ExtResource("16_little_girl_5"), ExtResource("16_little_girl_6")])
+move_fps = 10.0
 
 [node name="Spawns" type="Node2D" parent="."]
 unique_name_in_owner = true

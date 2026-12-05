@@ -31,6 +31,11 @@ extends CharacterBody2D
 @export var look_back_time := 2.5
 ## The art is drawn bigger than the world: stand_height / figure height in sprite pixels.
 @export var sprite_scale := 0.5534
+## How far (world units) the traced shadow shape is grown (+) or shrunk (-) from the sprite's edge.
+## Keep it 0: the lighting lights everything inside an occluder without a shadow test, so a grown
+## shape shows a bright halo around the player and a shrunk one a dark rim inside him (tested with
+## rendered frames). Read once at start.
+@export var shadow_grow := 0.0
 ## Pixel of the frames where the feet touch the ground (all frames share it).
 @export var feet_pixel := Vector2(777.0, 2034.0)
 ## Where the landing foot is on run frames 1 and 5, ahead of the origin (world units):
@@ -226,9 +231,11 @@ func _trace_frames() -> void:
 ## The largest opaque area of a frame as [facing right, facing left] occluders, in player space
 ## (feet at the origin). Empty if the image can't be read; the occluder in player.tscn stays then.
 func _trace(tex: Texture2D) -> Array:
-	var img := tex.get_image()
-	if img == null:
+	var src := tex.get_image()
+	if src == null:
 		return []
+	var img := Image.new()
+	img.copy_from(src)  # our own copy: resizing must not touch the texture's cached image
 	if img.is_compressed():
 		img.decompress()
 	img.resize(maxi(1, img.get_width() / TRACE_DOWNSCALE), maxi(1, img.get_height() / TRACE_DOWNSCALE))
@@ -244,6 +251,13 @@ func _trace(tex: Texture2D) -> Array:
 	var right := PackedVector2Array()
 	for q in best:
 		right.append((q * px - feet_pixel) * sprite_scale)
+	if shadow_grow != 0.0:
+		var grown := PackedVector2Array()
+		for poly: PackedVector2Array in Geometry2D.offset_polygon(right, shadow_grow, Geometry2D.JOIN_ROUND):
+			if _area(poly) > _area(grown):
+				grown = poly
+		if grown.size() >= 3:
+			right = grown
 	# Wind it like this box: with CULL_CLOCKWISE only the far edges cast, so the player stays lit.
 	var box := PackedVector2Array([Vector2(-1, 0), Vector2(-1, -1), Vector2(1, -1), Vector2(1, 0)])
 	if Geometry2D.is_polygon_clockwise(right) != Geometry2D.is_polygon_clockwise(box):

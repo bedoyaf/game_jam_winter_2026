@@ -12,6 +12,20 @@
 [ext_resource type="Shader" uid="uid://go62g1g0n18j" path="res://content/shaders/outside_lighting.gdshader" id="10_shader"]
 [ext_resource type="Script" uid="uid://e4bkgprr5e5b" path="res://scripts/outside/outside_lighting.gd" id="11_lighting"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="12_pause"]
+[ext_resource type="Script" path="res://scripts/outside/animated_npc/animated_npc.gd" id="13_anim"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/child3/child_boy1.png" id="14_boy1"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/child1/child_girl1.png" id="15_girl1"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/child2/child_girl_other1.png" id="16_other1"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/child3/child_boy2.png" id="14_boy2"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/child1/child_girl2.png" id="15_girl2"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/child2/child_girl_other2.png" id="16_other2"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/child3/child_boy3.png" id="14_boy3"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/child1/child_girl3.png" id="15_girl3"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/child2/child_girl_other3.png" id="16_other3"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/child3/child_boy4.png" id="14_boy4"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/child1/child_girl4.png" id="15_girl4"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/child2/child_girl_other4.png" id="16_other4"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/radio.png" id="17_radio"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(99000, 7071.4287)
@@ -89,65 +103,83 @@ view_range = 0.0
 unique_name_in_owner = true
 texture_filter = 4
 position = Vector2(-47025, 0)
-script = ExtResource("3_npc")
+script = ExtResource("13_anim")
 npc_name = "Pete"
 facing = 1
 body_height = 800.0
 view_range = 6187.5
 speed = 1414.2857
+idle_frames = Array[Texture2D]([ExtResource("14_boy1"), ExtResource("14_boy2"), ExtResource("14_boy3"), ExtResource("14_boy4")])
+idle_fps = 4.0
+move_frames = Array[Texture2D]([ExtResource("14_boy1"), ExtResource("14_boy2"), ExtResource("14_boy3"), ExtResource("14_boy4")])
 
 [node name="Ben" type="Node2D" parent="." unique_id=1857442497]
 unique_name_in_owner = true
 texture_filter = 4
 position = Vector2(-58869.645, 0)
-script = ExtResource("3_npc")
+script = ExtResource("13_anim")
 npc_name = "Ben"
 body_height = 700.0
 view_range = 10607.143
 speed = 1414.2857
+idle_frames = Array[Texture2D]([ExtResource("14_boy1"), ExtResource("14_boy2"), ExtResource("14_boy3"), ExtResource("14_boy4")])
+idle_fps = 4.0
+move_frames = Array[Texture2D]([ExtResource("14_boy1"), ExtResource("14_boy2"), ExtResource("14_boy3"), ExtResource("14_boy4")])
 
 [node name="Lucy" type="Node2D" parent="." unique_id=11808785]
 unique_name_in_owner = true
 texture_filter = 4
 position = Vector2(-60107.145, 0)
-script = ExtResource("3_npc")
+script = ExtResource("13_anim")
 npc_name = "Lucy"
 body_height = 700.0
 view_range = 10607.143
 speed = 1414.2857
+idle_frames = Array[Texture2D]([ExtResource("16_other1"), ExtResource("16_other2"), ExtResource("16_other3"), ExtResource("16_other4")])
+idle_fps = 4.0
+move_frames = Array[Texture2D]([ExtResource("16_other1"), ExtResource("16_other2"), ExtResource("16_other3"), ExtResource("16_other4")])
 
 [node name="Max" type="Node2D" parent="." unique_id=1194856589]
 unique_name_in_owner = true
 texture_filter = 4
 position = Vector2(-73896.43, 0)
-script = ExtResource("3_npc")
+script = ExtResource("13_anim")
 npc_name = "Max"
 facing = 1
 body_height = 700.0
 view_range = 5303.571
 speed = 1414.2857
+idle_frames = Array[Texture2D]([ExtResource("14_boy1"), ExtResource("14_boy2"), ExtResource("14_boy3"), ExtResource("14_boy4")])
+idle_fps = 4.0
+move_frames = Array[Texture2D]([ExtResource("14_boy1"), ExtResource("14_boy2"), ExtResource("14_boy3"), ExtResource("14_boy4")])
 
 [node name="Ivy" type="Node2D" parent="." unique_id=650877823]
 unique_name_in_owner = true
 texture_filter = 4
 position = Vector2(-74780.36, 0)
-script = ExtResource("3_npc")
+script = ExtResource("13_anim")
 npc_name = "Ivy"
 facing = 1
 body_height = 700.0
 view_range = 5303.571
 speed = 1414.2857
+idle_frames = Array[Texture2D]([ExtResource("16_other1"), ExtResource("16_other2"), ExtResource("16_other3"), ExtResource("16_other4")])
+idle_fps = 4.0
+move_frames = Array[Texture2D]([ExtResource("16_other1"), ExtResource("16_other2"), ExtResource("16_other3"), ExtResource("16_other4")])
 
 [node name="Sam" type="Node2D" parent="." unique_id=463888177]
 unique_name_in_owner = true
 texture_filter = 4
 position = Vector2(-75664.29, 0)
-script = ExtResource("3_npc")
+script = ExtResource("13_anim")
 npc_name = "Sam"
 facing = 1
 body_height = 700.0
 view_range = 5303.571
 speed = 1414.2857
+idle_frames = Array[Texture2D]([ExtResource("15_girl1"), ExtResource("15_girl2"), ExtResource("15_girl3"), ExtResource("15_girl4")])
+idle_fps = 4.0
+move_frames = Array[Texture2D]([ExtResource("15_girl1"), ExtResource("15_girl2"), ExtResource("15_girl3"), ExtResource("15_girl4")])
 
 [node name="Patrol" type="Node2D" parent="." unique_id=300639712]
 unique_name_in_owner = true
@@ -172,13 +204,9 @@ gizmo_extents = 300.0
 unique_name_in_owner = true
 position = Vector2(-34915.18, -919.286)
 
-[node name="Box" type="ColorRect" parent="Radio" unique_id=441717640]
-offset_left = -130.0
-offset_top = -90.0
-offset_right = 130.0
-offset_bottom = 90.0
-mouse_filter = 2
-color = Color(0.35, 0.3, 0.25, 1)
+[node name="Art" type="Sprite2D" parent="Radio"]
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("17_radio")
 
 [node name="RadioTarget" parent="Radio" unique_id=993217492 instance=ExtResource("5_target")]
 unique_name_in_owner = true
