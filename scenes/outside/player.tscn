@@ -12,6 +12,11 @@
 [ext_resource type="Texture2D" path="res://content/sprites/outside/player/player_right_running6.png" id="10_run6"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/player/player_right_running7.png" id="11_run7"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/player/player_right_running8.png" id="12_run8"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/player/player_right_crouch1.png" id="21_crouch1"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/player/player_right_crouch2.png" id="22_crouch2"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/player/player_right_crouch3.png" id="23_crouch3"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/player/player_right_crouch4.png" id="24_crouch4"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/player/player_right_crouch5.png" id="25_crouch5"]
 
 [sub_resource type="Gradient" id="Gradient_snow_dot"]
 offsets = PackedFloat32Array(0, 0.55, 1)
@@ -37,6 +42,8 @@ script = ExtResource("1")
 breathe_frames = Array[Texture2D]([ExtResource("2_breathe1"), ExtResource("3_breathe2")])
 look_back_texture = ExtResource("4_lookback")
 run_frames = Array[Texture2D]([ExtResource("5_run1"), ExtResource("6_run2"), ExtResource("7_run3"), ExtResource("8_run4"), ExtResource("9_run5"), ExtResource("10_run6"), ExtResource("11_run7"), ExtResource("12_run8")])
+crouch_breathe_frames = Array[Texture2D]([ExtResource("21_crouch1"), ExtResource("25_crouch5")])
+crouch_frames = Array[Texture2D]([ExtResource("21_crouch1"), ExtResource("22_crouch2"), ExtResource("23_crouch3"), ExtResource("24_crouch4"), ExtResource("25_crouch5")])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1469278648]
 position = Vector2(0, -495)

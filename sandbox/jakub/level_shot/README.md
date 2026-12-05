@@ -8,3 +8,4 @@ godot --path . res://sandbox/jakub/level_shot/level_shot.tscn -- --shot=C:/tmp/s
 
 Any other scene: add `--scene=res://scenes/main_menu.tscn`.
 Trigger an event first: `--call=_take_book --wait=6` (e.g. the old man walking into the study).
+Crouch: `--crouch` (add `--walk` for the crouch walk).

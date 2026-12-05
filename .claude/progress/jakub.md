@@ -12,9 +12,11 @@ Role: puzzle and sequence design + dialogue (see team table in `doc/design_jakub
 - `doc/design_jakub.md`, `doc/act1_jakub.md`, `doc/act1_impl_jakub.md`, `doc/town_jakub.svg`, `doc/act1_house_jakub.svg`
 - `scenes/dialogue/`, `scripts/dialogue/`, `content/dialogue/`
 - `sandbox/jakub/`
+- `scenes/outside/street/`, `scripts/outside/street/` (the shared town street)
 
 ## Prefabs I made (name → README)
 - Dialogue (bubbles/subtitles, priorities, checkpoint-safe, lines in JSON) → [scripts/dialogue/README.md](../../scripts/dialogue/README.md)
+- Street (the town, shared by every act; instance it in each act level) → [scripts/outside/street/README.md](../../scripts/outside/street/README.md)
 - Tentacle + TentacleTarget, range-only prototype → [scripts/outside/tentacle/README.md](../../scripts/outside/tentacle/README.md) (Filip took over)
 
 ## Done
@@ -32,6 +34,7 @@ Role: puzzle and sequence design + dialogue (see team table in `doc/design_jakub
 - Filip: new act levels can use the Dialogue prefab the same way (`_build_dialogue()` in level_book.gd is the example)
 - **Martin: use the Dialogue prefab for the basement** (bogeyman demand + delivery lines; they're no longer on the street). It works in 3D: `add_speaker("Bogeyman", node3d, Vector3 offset)`, or no speaker = subtitles. Put the lines in `content/dialogue/basement.json`. See `scripts/dialogue/README.md`.
 - Dialogue lines can carry recorded voices (`["who", "text", "characters/old_man/act1_beat4_line1"]`); first 2 old-man lines of `overhear` are voiced. Cleanup script: `scripts/dialogue/process_voice.sh`
+- **Filip: the street is now its own prefab** `scenes/outside/street/street.tscn` (approved by Jakub), so every act shares one town. I moved the `Street` nodes out of `level_book.tscn` into it; level_book instances it as `%Street` and reaches `bedside`, `girl_window_light`, `porch`, `hedge` through `street.gd` (`class_name Street`). Act-1-only nodes stayed in level_book at the root: `WindowMan`, `Bounds`. Edit the town in street.tscn, not in a level; don't override its nodes in a level
 - Filip: `npc.gd` export `light_position` (feet-relative, mirrored when facing left, yellow cross in the editor) sets where the NPC light sits; player.tscn got a `SnowKick` CPUParticles2D: one round puff per snow footstep from the landing foot (pool of 3 in player.gd; exports `snow_puff_ahead`, `crouch_puff` = smaller/slower puffs when crouched)
 - Filip: `street_lamp.tscn` is now a Lamp (script `lamp.gd`, unique `%Bulb`, `TentacleTarget` hover 425): the tentacle switches street lamps (also in outside.tscn). `npc.gd`: the candle/vision light sits at the head (0, -0.9 × body_height) instead of held in front
 - Filip: `npc.gd` got `hidden_below` (hide the part of a figure below e.g. a windowsill); WindowMan is now full size (1237.5) with only head + torso above the sill. level_book: camera zoom override removed (0.1 like outside), one `street_lamp.tscn` added between your house and the girl's house
@@ -39,7 +42,7 @@ Role: puzzle and sequence design + dialogue (see team table in `doc/design_jakub
 - Filip: old man's window watch stops for good once you enter the house (flag `entered_house`, set in `_teleport("front")`; `_build_street` checks it instead of `book_taken`)
 - Filip: dialogue no longer jumps topics: JSON `"ends"` / `"pauses"` + `_dialogue.resume(id)`; level_book resumes `overhear` after `radio_off` and after the floor lamp is relit (2 small lines)
 - Filip: also in level_book.gd: bogeyman intro removed (`_after_spawn`, `intro_done`); give-book interact waits for the end of `girl_sees_book`
-- Filip: **I edited your player** (approved by Jakub): `player.tscn` uses the new sprites (old `player_front_facing.png` was renamed to `_depricated`, which broke the texture); `player.gd` got idle breathing (`player_right_facing1/2`), a look-back after 6 s still (`player_looking_back_left`), an 8-frame run cycle while moving (`run_frames`, driven by distance so footsteps land on frames 1 and 5), `facing` + mirroring, and a `sprite_scale` (new art is 1600×2560). Exports under "Look".
+- Filip: **I edited your player** (approved by Jakub): `player.tscn` uses the new sprites (old `player_front_facing.png` was renamed to `_depricated`, which broke the texture); `player.gd` got idle breathing (`player_right_facing1/2`), a look-back after 6 s still (`player_looking_back_left`), an 8-frame run cycle while moving (`run_frames`, driven by distance so footsteps land on frames 1 and 5), `facing` + mirroring, and a `sprite_scale` (new art is 1600×2560). Exports under "Look". Crouch art: `crouch_frames` (walk, crouch1–5) and `crouch_breathe_frames` (still, crouch1 + 5); with crouch art the sprite is no longer squashed.
 - Filip: **sounds added to your scripts** (approved by Jakub): `player.gd` footsteps by distance (`footstep_surface` "snow"/"wood", exports under "Sound") + cloth on crouch; `lamp.gd` click in `toggle()` (not in `set_on`); `level_book.gd` door/creak on teleport, caught sting, book take/give, window latch, surface set in `_spawn_at`. All non-positional `AudioManager.play_sfx`
 - Filip/Martin: decide how the delivered item / fake count reaches the basement (`doc/act1_impl_jakub.md` §6)
 

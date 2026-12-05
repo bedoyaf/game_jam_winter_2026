@@ -6,6 +6,8 @@ extends Node2D
 ## its room (metadata "room"), and not crouched in cover (unless the light has "ignores_cover").
 ## Positions are prototype px × S (S = player sprite height / prototype player height).
 ## The house interior sits at x + HOUSE, to the right of the street; doors teleport between them.
+## The street itself is the shared Street prefab (scripts/outside/street/README.md); act 1's parts
+## of it (window man, bounds) live in this scene.
 
 const State := preload("res://scripts/outside/level_book/level_book_state.gd")
 const DialogueScene := preload("res://scenes/dialogue/dialogue.tscn")
@@ -60,9 +62,10 @@ var _fade: ColorRect
 @onready var _snow: Snow = %Snow
 @onready var _debug: Node2D = %Debug
 @onready var _spawns: Node2D = %Spawns
-@onready var _bedside: Lamp = %Bedside
-@onready var _girl_window_light: LightSource = %GirlWindowLight
-@onready var _porch: Lamp = %Porch
+@onready var _street: Street = %Street
+@onready var _bedside: Lamp = _street.bedside
+@onready var _girl_window_light: LightSource = _street.girl_window_light
+@onready var _porch: Lamp = _street.porch
 @onready var _window_man: Node2D = %WindowMan
 @onready var _floor_lamp: Lamp = %FloorLamp
 @onready var _desk_lamp: Lamp = %DeskLamp
@@ -73,7 +76,7 @@ var _fade: ColorRect
 
 
 func _ready() -> void:
-	_covers = [%Hedge, %Desk]
+	_covers = [_street.hedge, %Desk]
 	_build_ui()
 	_debug.draw.connect(_draw_debug)
 	_build_dialogue()

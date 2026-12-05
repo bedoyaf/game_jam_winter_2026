@@ -12,11 +12,16 @@ extends CharacterBody2D
 
 @export_group("Look")
 ## Idle breathing: loops through these while standing still (exhale, inhale).
-## The first frame is also used while crouching still (and moving, if there are no run frames).
+## The first frame is also used while moving if there are no run frames.
 @export var breathe_frames: Array[Texture2D] = []
 ## Run cycle (two steps) while moving. Driven by distance, in sync with the footsteps:
 ## the first frame and the one halfway through are the ones where a foot lands.
 @export var run_frames: Array[Texture2D] = []
+## Crouched breathing while still (uses breathe_times). Empty = the breathe frames, squashed.
+@export var crouch_breathe_frames: Array[Texture2D] = []
+## Crouch walk cycle, driven by distance like run_frames (two crouched steps per loop).
+## Empty = the run frames, squashed. With crouch art the sprite isn't squashed.
+@export var crouch_frames: Array[Texture2D] = []
 ## Seconds each breathe frame is held (matched by index; cycles if shorter).
 @export var breathe_times: PackedFloat32Array = [1.6, 1.1]
 ## Shown after standing still for `look_back_after` seconds, for `look_back_time` seconds.
@@ -142,21 +147,25 @@ func _process(delta: float) -> void:
 	_animate(delta)
 
 
-## Breathing while standing still; after a while a look back over the shoulder.
+## Breathing while still (standing or crouched); after standing a while, a look back over the shoulder.
+## Moving plays the run or crouch-walk cycle.
 func _animate(delta: float) -> void:
 	if breathe_frames.is_empty():
 		return
-	var tex: Texture2D = breathe_frames[0]
+	var crouch_art := is_crouching and not crouch_frames.is_empty()
+	var cycle := crouch_frames if crouch_art else run_frames
+	var idle := crouch_breathe_frames if is_crouching and not crouch_breathe_frames.is_empty() else breathe_frames
+	var tex: Texture2D = idle[0]
 	var moving := absf(velocity.x) > 1.0
-	if moving and not run_frames.is_empty():
-		var n := run_frames.size()
-		tex = run_frames[int(_step_phase * n * 0.5) % n]
-	if moving or is_crouching:
+	if moving and not cycle.is_empty():
+		var n := cycle.size()
+		tex = cycle[int(_step_phase * n * 0.5) % n]
+	if moving:
 		_idle_time = 0.0
 		_frame = 0
 		_frame_time = 0.0
 	else:
-		_idle_time += delta
+		_idle_time = 0.0 if is_crouching else _idle_time + delta  # no look back while crouched
 		if look_back_texture and _idle_time >= look_back_after:
 			tex = look_back_texture
 			if _idle_time >= look_back_after + look_back_time:
@@ -168,8 +177,8 @@ func _animate(delta: float) -> void:
 			var hold := breathe_times[_frame % breathe_times.size()] if not breathe_times.is_empty() else 1.5
 			if _frame_time >= hold:
 				_frame_time = 0.0
-				_frame = (_frame + 1) % breathe_frames.size()
-			tex = breathe_frames[_frame]
+				_frame = (_frame + 1) % idle.size()
+			tex = idle[_frame % idle.size()]
 	_sprite.texture = tex
 	# Mirror for facing left; keep the feet on the origin either way.
 	_sprite.flip_h = facing < 0
@@ -181,8 +190,9 @@ func _set_height(h: float) -> void:
 	var w: float = _shape.shape.size.x
 	_shape.shape.size.y = h
 	_shape.position.y = -h * 0.5
-	# placeholder crouch: squash the sprite (feet stay planted)
-	_sprite.scale = Vector2(sprite_scale, sprite_scale * h / stand_height)
+	# Without crouch art, squash the sprite (feet stay planted); the crouch frames are drawn crouched.
+	var squash := 1.0 if not crouch_frames.is_empty() else h / stand_height
+	_sprite.scale = Vector2(sprite_scale, sprite_scale * squash)
 	var occ := OccluderPolygon2D.new()  # casts the player's shadow
 	occ.polygon = PackedVector2Array([
 		Vector2(-w * 0.5, 0), Vector2(-w * 0.5, -h), Vector2(w * 0.5, -h), Vector2(w * 0.5, 0)])
