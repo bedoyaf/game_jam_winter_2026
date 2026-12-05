@@ -1,0 +1,22 @@
+# level_book — act 1 (street + old man's house)
+
+Owner: **filip**. Design: Jakub (`doc/act1_jakub.md`, `doc/act1_impl_jakub.md`).
+
+Jakub's grey-box prototype rebuilt with real systems: the outside player (CharacterBody2D + sprite), `LightSource`/`Lamp` lights with SDF shadows, the tentacle prefab, and real NPC nodes. The street and the house interior share one scene; the interior sits at `x + HOUSE`, and doors teleport between them with a fade.
+
+## Run
+Open `scenes/outside/level_book/level_book.tscn` and press **F6**. A/D walk · S crouch · E interact · left click: tentacle.
+
+## Files
+| File | What |
+|---|---|
+| `level_book.gd` | Act logic: lit check, NPC vision → caught, checkpoints, triggers, interacts, subtitles, HUD, all story beats |
+| `npc.gd` | NPC that runs step lists (`walk`, `wait`, `say`, `face`, `hide`, `show`, `call`); draws a sprite or a grey box; optional candle light |
+| `level_book_state.gd` | Static flags/spawn/checkpoint that survive the reload after getting caught (no autoload) |
+
+## Rules
+- **Lit** = inside an enabled `LightSource`'s `light_range` (and spot cone), inside its `room` metadata x-range, and not crouched in cover (`%Hedge`, `%Desk`) unless the light has `ignores_cover` metadata.
+- **Caught** = lit **and** an active NPC sees you (within `view_range`, facing you, inside its `room`), then reload at the last checkpoint with the flags from that moment.
+
+## Units
+Prototype px × `S` = 990 / 56 (the player sprite height ÷ the prototype player height). Trigger and interact x positions are constants at the top of `level_book.gd`. Lights, NPCs, covers and spawns (`%Spawns/<id>`) are nodes in the scene; move them in the editor. Gameplay metadata (Inspector → Metadata) on lights: `room: Vector2`, `ignores_cover: bool`.

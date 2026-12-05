@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 720" width="100%" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c3c6ca"/>
+      <stop offset="1" stop-color="#8d9298"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#ffd77a" stop-opacity="0.85"/>
+      <stop offset="0.45" stop-color="#ffd77a" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#ffd77a" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="living"><rect x="500" y="220" width="560" height="320"/></clipPath>
+    <clipPath id="study"><rect x="1080" y="220" width="380" height="320"/></clipPath>
+    <clipPath id="hall"><rect x="100" y="220" width="380" height="320"/></clipPath>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#4aa3ff"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#ff5a4e"/>
+    </marker>
+  </defs>
+  <style>.halo{paint-order:stroke;stroke:#000;stroke-width:3.5px;stroke-linejoin:round;fill:#fff;font-size:12px;font-weight:600}.cap{font-size:13px;fill:#111}</style>
+
+  <!-- background -->
+  <rect x="0" y="0" width="1600" height="580" fill="url(#sky)"/>
+  <text x="24" y="36" font-size="22" font-weight="700" fill="#111">Act 1 · Scene 2: OLD MAN'S HOUSE (interior)</text>
+  <text x="24" y="58" font-size="13" fill="#222">Cross-section side view, one floor. Enter by the front door (left), leave by the study window (right). Not to scale.</text>
+
+  <!-- beat captions -->
+  <g class="cap">
+    <circle cx="112" cy="100" r="11" fill="#1f5fa8"/><text x="112" y="105" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+    <text x="130" y="105" font-weight="700">HALLWAY: breather</text>
+    <text x="130" y="124">Dark and empty, no danger. Walk through and</text>
+    <text x="130" y="141">overhear the old man (kitchen) and the doctor:</text>
+    <text x="130" y="158">Buddy, the plastic skeleton, the graveyard.</text>
+
+    <circle cx="512" cy="100" r="11" fill="#1f5fa8"/><text x="512" y="105" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+    <text x="530" y="105" font-weight="700">LIVING ROOM: lure</text>
+    <text x="530" y="124">The doctor sits in the lit armchair, watching the door.</text>
+    <text x="530" y="141">From the dark doorway, tentacle the radio in the kitchen.</text>
+    <text x="530" y="158">He goes to switch it off (~5 s). Cross the room behind him.</text>
+
+    <circle cx="1092" cy="100" r="11" fill="#1f5fa8"/><text x="1092" y="105" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+    <text x="1110" y="105" font-weight="700">STUDY: exam</text>
+    <text x="1110" y="124">Take the book; the old man comes to check (~3 s).</text>
+    <text x="1110" y="141">Window is latched: snuff the desk lamp, hide under the desk.</text>
+    <text x="1110" y="158">He opens the window ("Stuffy…") and leaves. Climb out.</text>
+  </g>
+
+  <!-- ===== room interiors ===== -->
+  <rect x="100" y="220" width="1360" height="320" fill="#55585e"/>
+
+  <!-- ===== HALLWAY ===== -->
+  <!-- back-wall window (seen from the street in beat 2) -->
+  <rect x="130" y="320" width="70" height="80" fill="#2b3440" stroke="#0d0d0d" stroke-width="5"/>
+  <line x1="165" y1="320" x2="165" y2="400" stroke="#0d0d0d" stroke-width="4"/>
+  <!-- stairs (decor) -->
+  <path d="M215 540 L445 280 L470 280 L470 302 L250 540 Z" fill="#0d0d0d"/>
+  <g fill="#0d0d0d">
+    <rect x="235" y="508" width="28" height="8"/><rect x="275" y="463" width="28" height="8"/><rect x="315" y="418" width="28" height="8"/><rect x="355" y="373" width="28" height="8"/><rect x="395" y="328" width="28" height="8"/>
+  </g>
+  <!-- player walking through (no patrol) -->
+  <path d="M110 520 L470 520" stroke="#4aa3ff" stroke-width="3" fill="none" marker-end="url(#arrBlue)"/>
+  <path d="M300 540 L302 486 Q312 474 322 486 L324 540 Z" fill="#000"/><circle cx="312" cy="468" r="8" fill="#000"/>
+  <!-- overheard talk -->
+  <path d="M230 400 H430 V440 H330 L316 456 L318 440 H230 Z" fill="#fff" fill-opacity="0.85" stroke="#0d0d0d" stroke-width="1.5"/>
+  <text x="240" y="418" font-size="11" fill="#111">"…then one night he just ran."</text>
+  <text x="240" y="433" font-size="11" fill="#111">"…from where, the graveyard?"</text>
+  <text x="200" y="390" class="halo">overheard (old man in kitchen)</text>
+
+  <!-- ===== LIVING ROOM ===== -->
+  <!-- floor lamp light -->
+  <g clip-path="url(#living)"><circle cx="1000" cy="372" r="430" fill="url(#glow)" opacity="0.8"/></g>
+  <!-- doctor view cone -->
+  <path d="M918 430 L600 330 L600 540 Z" fill="#ff3b2e" fill-opacity="0.16" stroke="#ff5a4e" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <!-- kitchen doorway in back wall -->
+  <rect x="640" y="380" width="72" height="160" fill="#26282c" stroke="#0d0d0d" stroke-width="4"/>
+  <rect x="650" y="440" width="52" height="6" fill="#0d0d0d"/>
+  <rect x="663" y="424" width="26" height="16" rx="3" fill="#0d0d0d"/>
+  <line x1="684" y1="424" x2="694" y2="406" stroke="#0d0d0d" stroke-width="2"/>
+  <circle cx="676" cy="432" r="18" fill="none" stroke="#ffd77a" stroke-width="2.5"/>
+  <text x="646" y="372" class="halo">kitchen + radio</text>
+  <!-- armchair + doctor (facing left) -->
+  <path d="M900 540 V470 Q900 455 915 455 H965 V440 Q965 420 985 420 V540 Z" fill="#0d0d0d"/>
+  <circle cx="926" cy="430" r="10" fill="#0d0d0d"/>
+  <path d="M916 470 Q918 444 934 442 Q948 446 948 470 Z" fill="#0d0d0d"/>
+  <rect x="898" y="452" width="16" height="12" fill="#efeee8" transform="rotate(-15 906 458)"/>
+  <!-- floor lamp -->
+  <rect x="998" y="380" width="5" height="160" fill="#0d0d0d"/>
+  <path d="M982 384 L1020 384 L1012 356 L990 356 Z" fill="#fff3c4" stroke="#0d0d0d" stroke-width="3"/>
+  <rect x="986" y="534" width="30" height="6" fill="#0d0d0d"/>
+  <text x="852" y="410" class="halo">doctor (reading)</text>
+  <text x="960" y="345" class="halo">floor lamp</text>
+  <!-- player in dark doorway -->
+  <path d="M528 540 L530 486 Q540 474 550 486 L552 540 Z" fill="#000"/><circle cx="540" cy="468" r="8" fill="#000"/>
+  <circle cx="540" cy="495" r="160" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="7 6"/>
+  <text x="508" y="560" class="halo">stand in the dark doorway</text>
+  <!-- doctor lure path -->
+  <path d="M900 520 L700 520" stroke="#ff5a4e" stroke-width="3" stroke-dasharray="8 5" fill="none" marker-end="url(#arrRed)"/>
+  <text x="725" y="512" class="halo">lured: into kitchen ~5 s</text>
+  <!-- player crossing -->
+  <path d="M560 500 Q800 470 1050 500" stroke="#4aa3ff" stroke-width="3" fill="none" marker-end="url(#arrBlue)"/>
+
+  <!-- ===== STUDY ===== -->
+  <g clip-path="url(#study)"><circle cx="1290" cy="444" r="190" fill="url(#glow)"/></g>
+  <!-- bookshelf (next to the study door) -->
+  <rect x="1120" y="300" width="45" height="240" fill="#0d0d0d"/>
+  <g fill="#3b3d42"><rect x="1124" y="350" width="37" height="3"/><rect x="1124" y="400" width="37" height="3"/><rect x="1124" y="450" width="37" height="3"/><rect x="1124" y="500" width="37" height="3"/></g>
+  <rect x="1138" y="378" width="10" height="22" fill="#ffd77a" stroke="#fff" stroke-width="1.5"/>
+  <text x="1112" y="292" class="halo">the book</text>
+  <!-- desk -->
+  <rect x="1180" y="468" width="140" height="10" fill="#0d0d0d"/>
+  <rect x="1184" y="478" width="10" height="62" fill="#0d0d0d"/><rect x="1306" y="478" width="10" height="62" fill="#0d0d0d"/>
+  <!-- desk lamp -->
+  <rect x="1278" y="462" width="26" height="6" fill="#0d0d0d"/>
+  <path d="M1291 462 L1282 440 L1296 426" stroke="#0d0d0d" stroke-width="4" fill="none"/>
+  <path d="M1286 420 L1308 428 L1300 444 Z" fill="#fff3c4" stroke="#0d0d0d" stroke-width="2.5"/>
+  <circle cx="1298" cy="434" r="17" fill="none" stroke="#ffd77a" stroke-width="2.5"/>
+  <text x="1262" y="410" class="halo">desk lamp</text>
+  <!-- hide zone under desk -->
+  <rect x="1196" y="482" width="108" height="58" fill="#2ecc71" fill-opacity="0.18" stroke="#2ecc71" stroke-width="2" stroke-dasharray="6 4"/>
+  <path d="M1232 540 Q1230 516 1242 510 Q1256 506 1260 522 L1262 540 Z" fill="#000"/><circle cx="1248" cy="504" r="7" fill="#000"/>
+  <text x="1196" y="560" class="halo">hide under desk</text>
+  <!-- old man path after book taken -->
+  <path d="M1090 525 L1445 525" stroke="#ff5a4e" stroke-width="3" stroke-dasharray="8 5" fill="none" marker-end="url(#arrRed)" marker-start="url(#arrRed)"/>
+  <text x="1180" y="250" class="halo">after you take the book: old man walks in,</text>
+  <text x="1180" y="265" class="halo">checks the shelf, opens the window, walks out</text>
+
+  <!-- ===== WALLS ===== -->
+  <g fill="#0d0d0d">
+    <!-- roof / ceiling -->
+    <path d="M60 220 L780 178 L1500 220 Z"/>
+    <rect x="80" y="200" width="1400" height="22"/>
+    <!-- floor -->
+    <rect x="80" y="540" width="1400" height="40"/>
+    <!-- outer left wall with front door gap -->
+    <rect x="80" y="220" width="20" height="210"/>
+    <!-- hallway | living -->
+    <rect x="480" y="220" width="20" height="200"/>
+    <!-- living | study -->
+    <rect x="1060" y="220" width="20" height="200"/>
+    <!-- outer right wall with window gap -->
+    <rect x="1460" y="220" width="20" height="140"/>
+    <rect x="1460" y="440" width="20" height="100"/>
+  </g>
+  <!-- front door ajar -->
+  <rect x="84" y="430" width="6" height="110" fill="#0d0d0d" transform="skewY(-8)"/>
+  <!-- study window (exit) -->
+  <rect x="1462" y="360" width="16" height="80" fill="#2b3440"/>
+  <path d="M1470 400 Q1530 400 1540 470" stroke="#4aa3ff" stroke-width="3" stroke-dasharray="8 5" fill="none" marker-end="url(#arrBlue)"/>
+  <text x="1490" y="318" font-size="12" font-weight="600" fill="#8a1c14">latched until</text>
+  <text x="1490" y="334" font-size="12" font-weight="600" fill="#8a1c14">he opens it</text>
+  <text x="1490" y="356" font-size="12" font-weight="600" fill="#0b3a75">climb out →</text>
+  <text x="1490" y="372" font-size="12" font-weight="600" fill="#0b3a75">street, side yard</text>
+  <text x="1490" y="388" font-size="12" font-weight="600" fill="#0b3a75">(checkpoint E)</text>
+  <!-- entry -->
+  <path d="M20 500 L95 500" stroke="#4aa3ff" stroke-width="3" fill="none" marker-end="url(#arrBlue)"/>
+  <text x="8" y="480" font-size="12" font-weight="600" fill="#0b3a75">from street</text>
+
+  <!-- checkpoints -->
+  <g><rect x="118" y="490" width="3" height="50" fill="#111"/><path d="M121 490 L146 499 L121 508 Z" fill="#2ecc71"/><text x="126" y="485" class="halo">B</text></g>
+  <g><rect x="508" y="430" width="3" height="50" fill="#111"/><path d="M511 430 L536 439 L511 448 Z" fill="#2ecc71"/><text x="516" y="425" class="halo">C</text></g>
+  <g><rect x="1088" y="430" width="3" height="50" fill="#111"/><path d="M1091 430 L1116 439 L1091 448 Z" fill="#2ecc71"/><text x="1096" y="425" class="halo">D</text></g>
+
+  <!-- room names under floor -->
+  <g font-size="13" font-weight="700" fill="#e8e8e8">
+    <text x="250" y="566">HALLWAY</text>
+    <text x="720" y="566">LIVING ROOM</text>
+    <text x="1230" y="574" fill="#e8e8e8"> </text>
+    <text x="1340" y="566">STUDY</text>
+  </g>
+
+  <!-- ===== legend ===== -->
+  <rect x="0" y="600" width="1600" height="120" fill="#ecebe7"/>
+  <g font-size="13" fill="#111">
+    <circle cx="40" cy="635" r="16" fill="url(#glow)"/><circle cx="40" cy="635" r="6" fill="#ffd77a"/><text x="64" y="640">Light</text>
+    <path d="M150 635 L190 620 L190 650 Z" fill="#ff3b2e" fill-opacity="0.16" stroke="#ff5a4e" stroke-width="1.5" stroke-dasharray="5 4"/><text x="200" y="640">NPC view (lit + in view = caught)</text>
+    <line x1="440" y1="635" x2="490" y2="635" stroke="#ff5a4e" stroke-width="3" stroke-dasharray="8 5" marker-end="url(#arrRed)"/><text x="500" y="640">NPC route</text>
+    <line x1="610" y1="635" x2="660" y2="635" stroke="#4aa3ff" stroke-width="3" marker-end="url(#arrBlue)"/><text x="670" y="640">Player route</text>
+    <circle cx="800" cy="635" r="12" fill="none" stroke="#d4a017" stroke-width="2.5"/><text x="822" y="640">Tentacle target</text>
+    <circle cx="975" cy="635" r="13" fill="none" stroke="#555" stroke-width="1.6" stroke-dasharray="5 4"/><text x="997" y="640">Tentacle reach</text>
+    <rect x="1130" y="622" width="34" height="26" fill="#2ecc71" fill-opacity="0.18" stroke="#2ecc71" stroke-width="2" stroke-dasharray="6 4"/><text x="1174" y="640">Hiding spot (crouch)</text>
+    <rect x="1350" y="620" width="3" height="30" fill="#111"/><path d="M1353 620 L1374 627 L1353 634 Z" fill="#2ecc71"/><text x="1384" y="640">Checkpoint</text>
+    <text x="40" y="680" fill="#444">Old man: sits in the kitchen while you're inside (you only hear him). After the book is taken he walks into the study with a candle (small light).</text>
+    <text x="40" y="702" fill="#444">Upstairs is decor only (not playable). The kitchen is a background door: NPCs walk in and disappear; the player can't enter.</text>
+  </g>
+</svg>

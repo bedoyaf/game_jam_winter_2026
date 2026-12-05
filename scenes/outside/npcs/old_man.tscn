@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/old_man/front_facing.png" id="1"]
+
+[node name="OldMan" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 4
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-296, -1110)
