@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" path="res://scenes/outside/street/street.tscn" id="2_street"]
 [ext_resource type="Script" path="res://scripts/outside/level_book/npc.gd" id="3_npc"]
 [ext_resource type="Script" path="res://scripts/outside/light_source.gd" id="4_light"]
-[ext_resource type="Texture2D" uid="uid://dkfqkufdjj1bn" path="res://content/sprites/outside/npcs/old_man/front_facing.png" id="5_old_man"]
 [ext_resource type="Script" path="res://scripts/outside/unlit.gd" id="6_unlit"]
 [ext_resource type="PackedScene" path="res://scenes/outside/player.tscn" id="7_player"]
 [ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle.tscn" id="8_tentacle"]
@@ -12,6 +11,17 @@
 [ext_resource type="Shader" path="res://content/shaders/outside_lighting.gdshader" id="10_shader"]
 [ext_resource type="Script" path="res://scripts/outside/outside_lighting.gd" id="11_lighting"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="12_pause"]
+[ext_resource type="Script" path="res://scripts/outside/animated_npc/animated_npc.gd" id="15_anim"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/old_man/right_walking1.png" id="16_om1"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/old_man/right_walking2.png" id="16_om2"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/old_man/right_walking3.png" id="16_om3"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/old_man/right_walking4.png" id="16_om4"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/dog/dog_right_sitting1.png" id="17_sit1"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/dog/dog_right_sitting2.png" id="17_sit2"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/dog/dog_right_running1.png" id="17_run1"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/dog/dog_right_running2.png" id="17_run2"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/dog/dog_right_running3.png" id="17_run3"]
+[ext_resource type="Texture2D" path="res://content/sprites/inside/items/plushie_dog.png" id="18_plush"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(99000.0, 7071.4287)
@@ -70,108 +80,33 @@ shape = SubResource("RectangleShape2D_bound")
 unique_name_in_owner = true
 texture_filter = 4
 position = Vector2(24131.25, 0)
-script = ExtResource("3_npc")
+script = ExtResource("15_anim")
 npc_name = "Old man"
 facing = 1
 body_height = 1237.5
 view_range = 0.0
 speed = 17.678571428571427
-texture = ExtResource("5_old_man")
+texture = ExtResource("16_om1")
 light_position = Vector2(24131.25, 0)
 active = false
+idle_frames = Array[Texture2D]([ExtResource("16_om1"), ExtResource("16_om2")])
+gait_frames = Array[Texture2D]([ExtResource("16_om1"), ExtResource("16_om2"), ExtResource("16_om3"), ExtResource("16_om4")])
 
 [node name="Buddy" type="Node2D" parent="."]
 unique_name_in_owner = true
 texture_filter = 4
 position = Vector2(77785.714, 0)
-script = ExtResource("3_npc")
+script = ExtResource("15_anim")
 npc_name = "Buddy"
 facing = -1
-body_height = 1.0
+body_height = 258.0
 view_range = 0.0
 speed = 2500.0
-
-[node name="Shape" type="Node2D" parent="Buddy"]
-unique_name_in_owner = true
-
-[node name="Body" type="ColorRect" parent="Buddy/Shape"]
-offset_left = -250.0
-offset_top = -330.0
-offset_right = 170.0
-offset_bottom = -170.0
-mouse_filter = 2
-color = Color(0.62, 0.58, 0.52, 1)
-
-[node name="LegBack" type="ColorRect" parent="Buddy/Shape"]
-offset_left = -240.0
-offset_top = -180.0
-offset_right = -190.0
-mouse_filter = 2
-color = Color(0.62, 0.58, 0.52, 1)
-
-[node name="LegBack2" type="ColorRect" parent="Buddy/Shape"]
-offset_left = -160.0
-offset_top = -180.0
-offset_right = -110.0
-mouse_filter = 2
-color = Color(0.62, 0.58, 0.52, 1)
-
-[node name="LegFront" type="ColorRect" parent="Buddy/Shape"]
-offset_left = 60.0
-offset_top = -180.0
-offset_right = 110.0
-mouse_filter = 2
-color = Color(0.62, 0.58, 0.52, 1)
-
-[node name="LegFront2" type="ColorRect" parent="Buddy/Shape"]
-offset_left = 130.0
-offset_top = -180.0
-offset_right = 170.0
-mouse_filter = 2
-color = Color(0.62, 0.58, 0.52, 1)
-
-[node name="Head" type="ColorRect" parent="Buddy/Shape"]
-offset_left = 120.0
-offset_top = -440.0
-offset_right = 320.0
-offset_bottom = -280.0
-mouse_filter = 2
-color = Color(0.62, 0.58, 0.52, 1)
-
-[node name="Snout" type="ColorRect" parent="Buddy/Shape"]
-offset_left = 300.0
-offset_top = -360.0
-offset_right = 380.0
-offset_bottom = -290.0
-mouse_filter = 2
-color = Color(0.62, 0.58, 0.52, 1)
-
-[node name="Ear" type="ColorRect" parent="Buddy/Shape"]
-offset_left = 140.0
-offset_top = -490.0
-offset_right = 200.0
-offset_bottom = -420.0
-mouse_filter = 2
-color = Color(0.62, 0.58, 0.52, 1)
-
-[node name="Tail" type="ColorRect" parent="Buddy/Shape"]
-offset_left = -330.0
-offset_top = -400.0
-offset_right = -240.0
-offset_bottom = -350.0
-mouse_filter = 2
-color = Color(0.62, 0.58, 0.52, 1)
-
-[node name="Unlit" type="Node2D" parent="Buddy/Shape"]
-script = ExtResource("6_unlit")
-
-[node name="Eye" type="ColorRect" parent="Buddy/Shape/Unlit"]
-offset_left = 245.0
-offset_top = -405.0
-offset_right = 285.0
-offset_bottom = -370.0
-mouse_filter = 2
-color = Color(0.95, 0.9, 0.7, 1)
+texture = ExtResource("17_sit1")
+idle_frames = Array[Texture2D]([ExtResource("17_sit1"), ExtResource("17_sit2")])
+idle_fps = 3.0
+move_frames = Array[Texture2D]([ExtResource("17_run1"), ExtResource("17_run2"), ExtResource("17_run3")])
+move_fps = 12.0
 
 [node name="Candle" type="Node2D" parent="."]
 unique_name_in_owner = true
@@ -194,6 +129,15 @@ offset_right = 22.0
 offset_bottom = -225.0
 mouse_filter = 2
 color = Color(1, 0.75, 0.3, 1)
+
+[node name="Plush" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+z_index = 4
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("18_plush")
+region_enabled = true
+region_rect = Rect2(362, 310, 1162, 1632)
 
 [node name="TrapEyes" type="Node2D" parent="."]
 unique_name_in_owner = true
@@ -292,6 +236,15 @@ glow_size = 50.0
 halo = 0.05
 halo_size = 150.0
 metadata/harmless = true
+
+[node name="HeldPlush" type="Sprite2D" parent="Player"]
+unique_name_in_owner = true
+visible = false
+position = Vector2(-90, -420)
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("18_plush")
+region_enabled = true
+region_rect = Rect2(362, 310, 1162, 1632)
 
 [node name="Unlit" type="Node2D" parent="Player/HandFlame"]
 script = ExtResource("6_unlit")

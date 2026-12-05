@@ -5,7 +5,9 @@ Branch: jakub
 Role: puzzle and sequence design + dialogue (see team table in `doc/design_jakub.md`)
 
 ## Now
-- **Act 3 (level_dog) built as grey boxes** from Jakub's act 3 sketch: candle + park lamps vs. the dark, Buddy follows, gate + doorbell for the plush dog. `scenes/outside/level_dog/` (README has the beats); 43-check playthrough test passes. Next: hands-on playtest of the lamp timing, sounds (doorbell, dog), art
+- **Act 4 (level_girl) built as grey boxes** from Jakub's act 4 sketch: hide and seek in the girl's house, Dad + Mom check every hiding spot, lamps/TV/kettle lure them, escort her from the attic to home base (she replays you 1 s behind), or out the window to the hatch. `scenes/outside/level_girl/` (README has the beats); 33-check playthrough test passes. Next: hands-on playtest of the timing, sounds (TV, kettle), art
+- **Sprites wired in:** `AnimatedNpc` (npc.gd + idle/move/shaky-gait frames): the old man (act 1 study, act 3 door: tremble, step, tremble), Buddy (sitting/running), the plush dog in the old man's hands then yours (act 3). Tests pass
+- Act 3 (level_dog) built as grey boxes from Jakub's act 3 sketch: candle + park lamps vs. the dark, Buddy follows, gate + doorbell for the plush dog. `scenes/outside/level_dog/` (README has the beats); 46-check playthrough test passes. Next: hands-on playtest of the lamp timing, sounds (doorbell, dog), art
 - Act 2 (level_bones, grey boxes, 39-check test) is now **Filip's** to improve and playtest
 - Act 1 grey-box prototype (playable reference): `sandbox/jakub/act1_proto/` (open `street.tscn`, F6)
 
@@ -16,13 +18,16 @@ Role: puzzle and sequence design + dialogue (see team table in `doc/design_jakub
 - `scenes/outside/street/`, `scripts/outside/street/` (the shared town street)
 - `scenes/outside/level_dog/`, `scripts/outside/level_dog/`, `content/dialogue/act3.json` (act 3)
 - `scenes/outside/park_lamp/`, `scripts/outside/park_lamp/`
+- `scenes/outside/level_girl/`, `scripts/outside/level_girl/`, `content/dialogue/act4.json` (act 4)
 - `scenes/outside/projector/`, `scripts/outside/projector/`, `scripts/outside/outside_level.gd`
+- `scripts/outside/animated_npc/`
 
 ## Prefabs I made (name → README)
 - Dialogue (bubbles/subtitles, priorities, checkpoint-safe, lines in JSON) → [scripts/dialogue/README.md](../../scripts/dialogue/README.md)
 - OutsideLevel (shared stealth rules, base of every act level) → [scripts/outside/README.md](../../scripts/outside/README.md)
 - Projector (beam + screen; tentacle switches it or casts a shadow) → [scripts/outside/projector/README.md](../../scripts/outside/projector/README.md)
 - ParkLamp (Lamp the tentacle only lights; burns down, flickers, goes out) → [scripts/outside/park_lamp/README.md](../../scripts/outside/park_lamp/README.md)
+- AnimatedNpc (npc.gd + sprite animation: idle, move, shaky gait) → [scripts/outside/animated_npc/README.md](../../scripts/outside/animated_npc/README.md)
 - Street (the town, shared by every act; instance it in each act level) → [scripts/outside/street/README.md](../../scripts/outside/street/README.md)
 - Tentacle + TentacleTarget, range-only prototype → [scripts/outside/tentacle/README.md](../../scripts/outside/tentacle/README.md) (Filip took over)
 
@@ -54,11 +59,13 @@ Role: puzzle and sequence design + dialogue (see team table in `doc/design_jakub
 - Filip: **I edited your player** (approved by Jakub): `player.tscn` uses the new sprites (old `player_front_facing.png` was renamed to `_depricated`, which broke the texture); `player.gd` got idle breathing (`player_right_facing1/2`), a look-back after 6 s still (`player_looking_back_left`), an 8-frame run cycle while moving (`run_frames`, driven by distance so footsteps land on frames 1 and 5), `facing` + mirroring, and a `sprite_scale` (new art is 1600×2560). Exports under "Look". Crouch art: `crouch_frames` (walk, crouch1–5) and `crouch_breathe_frames` (still, crouch1 + 5); with crouch art the sprite is no longer squashed.
 - Filip: **sounds added to your scripts** (approved by Jakub): `player.gd` footsteps by distance (`footstep_surface` "snow"/"wood", exports under "Sound") + cloth on crouch; `lamp.gd` click in `toggle()` (not in `set_on`); `level_book.gd` door/creak on teleport, caught sting, book take/give, window latch, surface set in `_spawn_at`. All non-positional `AudioManager.play_sfx`
 - **Filip: act 2 is yours now** (`scenes/outside/level_bones/`, `act2.json`, `sandbox/jakub/bones_test/` keeps checking it). Act 3 touched shared code: `OutsideLevel.is_point_lit` skips lights with `harmless` metadata (the act 3 candle); `ParkLamp` extends your `Lamp`; `street.tscn` got the garden gate, kennel and park in the east (ground extended to x 5300)
+- **Filip: act 1's `%StudyMan` now uses `scripts/outside/animated_npc/animated_npc.gd`** (approved by Jakub; extends your `npc.gd`, which is unchanged): the old man's walk sprites `right_walking1–4`, shaky gait (tremble, step, tremble; same average speed) and a 1↔2 tremble when idle. Only `level_book.tscn` changed (5 ext_resources + StudyMan's script/texture/frames). `%WindowMan` keeps the front-facing still
 - Filip/Martin: decide how the delivered item / fake count reaches the basement (`doc/act1_impl_jakub.md` §6)
 
 ## Doc deviations / open questions
 - **Act 2 (approved by Jakub, from his sketch), differs from doc/design_jakub.md:** no gravedigger with a lantern; instead the doctor's lamp-and-switch obstacle by the clinic, a sleeping guard (radio wakes him = caught), kids at a graveyard cinema (a lookout scared by eyes in a tree, two projector puzzles: switching one off = caught, a tentacle in the beam scares them). Item: a **skull** (not bones); fake: the doctor's plastic skull. Good deed: ring the clinic doorbell (as in the doc) on the way back while he sleeps. No Buddy cameo yet. The tree sits between the gravestones and the lamp (the sketch has it left of the lamp) so the tentacle can reach it
 - **Act 3 (approved by Jakub, from his sketch), differs from doc/design_jakub.md:** no dog-catcher and no escort past flashlights; instead the park is dark and the dark kills (a dark meter): you light park lamps with a candle via the tentacle, orange lamps burn down, yellow ones hold, a bush bogeyman blows one out; once Buddy follows, all lamps die fast. Good deed: close the old man's garden gate (button on his wall) with Buddy inside, then ring his doorbell: he gives you the plush dog (not the porch-lamp whistle)
+- **Act 4 (approved by Jakub, from his sketch), differs from doc/design_jakub.md:** all inside the house (no garden search, no flashlights); you enter by the front door while Dad counts; Dad + Mom check every hiding spot on their routes; home base is the front door inside (not the porch light); she's in the attic; the alternative is out of her attic window to the hatch (coming back in the front door with her = caught). No "story boy" recognition from act 1 (acts don't share state yet)
 - Good ending: how do the fakes beat the bogeyman?
 - Bittersweet: sister dies / town safe, or sister saved / town destroyed?
 - Slide and ladders: in or out?

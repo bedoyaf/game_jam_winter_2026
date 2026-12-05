@@ -114,11 +114,20 @@ func _ready() -> void:
 	_check("the old man gives you the plush dog", State.flag("gave_dog") and State.flag("has_plushie"))
 	await _wait(1.0)
 	_check("he stands at his door", _level.get_node("%OldMan").visible)
+	var plush: Sprite2D = _level.get_node("%Plush")
+	var held: Sprite2D = _level.get_node("%HeldPlush")
+	_check("he holds out the plush dog", plush.visible and not held.visible)
+	var t := 0.0
+	while t < 16.0 and not held.visible:
+		await get_tree().process_frame
+		t += get_process_delta_time()
+	_check("...and hands it to you", held.visible and not plush.visible)
 	_place(230)
 	await _wait(0.3)
 	_check("deliver prompt", str(_level._nearest_interact().get("prompt", "")) == "Give the bogeyman what you carry")
 	_interact()
 	_check("delivered at the hatch: act over", _level._ended and "PLUSH DOG" in _level._big_label.text)
+	_check("the plush dog is given away", not held.visible)
 
 	# 8. Respawning at a park checkpoint lights its lamp; too long in the dark: eaten (last: it reloads).
 	State.reset()

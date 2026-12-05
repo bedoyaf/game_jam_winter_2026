@@ -17,12 +17,12 @@ Tick items off as they land in `content/sprites/...`. Priority: **P1** = act 1 p
 | Pri | Character | Have | Still to draw |
 |---|---|---|---|
 | P1 | **Player (boy)** | idle breathing ×2, look-back, run ×8 | **crouch idle, crouch walk** (now a squashed run), reaching pose while the tentacle is out |
-| P1 | **Old man** | front-facing still (also used in his window) | **walk cycle** (study scene, window routine), standing side view, holding a candle |
+| P1 | **Old man** | front-facing still (his window); **walk** `right_walking1–4` (shaky gait + idle tremble, act 1 study, act 3 door) | **walk cycle** (study scene, window routine), standing side view, holding a candle |
 | P1 | **Doctor** | nothing (grey box) | **idle sitting in the armchair, walk cycle**, reaching for the radio / floor lamp |
 | P1 | **Girl** | nothing | **at her window** (torso: sleepy, then looking out), reaching out to take the book |
 | P1 | Mother | nothing | silhouette at the girl's window (only a voice right now, optional) |
 | P3 | Girl, full body | — | walk, crouch, follow (act 4 escort), sulking in the garden (act 3) |
-| P3 | **Buddy the dog** | — | walk, run, dig (act 2), cower from light, follow (act 3) |
+| P3 | **Buddy the dog** | **sitting** 1–2, **running** 1–3 (act 3) | walk, run, dig (act 2), cower from light, follow (act 3) |
 | P3 | Gravedigger | — | walk with lantern, look around (act 2) |
 | P3 | Dog-catcher | — | walk with flashlight (act 3) |
 | P3 | Girl's parents | — | walk, search with flashlights (act 4) |
@@ -86,8 +86,9 @@ Each needs a world sprite and a small icon for "carrying: …".
 - **Act 2, graveyard and clinic** (now playable as grey boxes in `scenes/outside/level_bones/`, so these are P1 for act 2): **clinic front** with door, wall lamp, **electric doorbell**, bench, bushes and the **light switch** on a pole; **guard's booth** with a radio; cemetery gate and fence; gravestones and a low wall; the **tree with eyes** (eyes open/closed); two tall graveyard lamps; **film projector** on a stand and a **screen** on poles; crates; **the skull**; moon and clouds
 - **Act 2 people:** doctor (sitting, walking with a candle, asleep, standing), guard (asleep in the booth, awake with a flashlight), kids (Pete standing; Ben, Lucy, Max, Ivy, Sam sitting, running away)
 - **Act 3, park** (now playable as grey boxes in `scenes/outside/level_dog/`, so these are P1 for act 3): park trees, the **trap bush** (with eyes), **park lamps** (orange tall ones that burn down, short yellow ones; lit/flickering/off), **the candle** (on the ground, held in the hand), the old man's **garden gate** (open/closed), **gate button** on his house wall, **kennel**; darkness effects (eyes opening in the dark, being eaten)
-- **Act 3 people:** **Buddy** (sitting, following/trotting, in his kennel), the old man at his door (grateful, holding the plush dog)
-- **Act 4, the girl's house and garden:** interior rooms, hiding spots (wardrobe, under the bed, curtains, bushes), **porch light = home base**, the doorbell
+- **Act 3 people:** **Buddy** (sitting, following/trotting, in his kennel), the old man at his door (grateful, holding the plush dog). **Done:** Buddy sitting/running, old man walk, plush dog (`content/sprites/inside/items/plushie_dog.png`)
+- **Act 4, the girl's house** (now playable as grey boxes in `scenes/outside/level_girl/`, so these are P1 for act 4): her **front door** on the street; inside: hall with the **HOME BASE** sign and rug, **coat rack**, living room with **sofa, armchair, TV** (on/off), kitchen with **table** (tablecloth to the floor), **counter + kettle** (steaming), three **floor lamps** (on/off), the **ladder** nook; **attic** with boxes, the **chest** she hides in (lid open/closed) and the moonlit **window**
+- **Act 4 people:** **Dad** (counting with his eyes covered, walking, looking into a hiding spot, relighting a lamp, cheering), **Mom** (same), **the girl** full body (walking, crouching, celebrating, holding out her doll), **the doll**
 
 ## 3D basement (Martin, all acts)
 

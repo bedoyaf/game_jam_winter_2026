@@ -41,7 +41,8 @@ var _trap_lit_at := -10.0
 @onready var _candle: Node2D = %Candle
 @onready var _hand_flame: Node2D = %HandFlame
 @onready var _trap_eyes: Node2D = %TrapEyes
-@onready var _dog_shape: Node2D = %Shape  ## Buddy's placeholder silhouette (no dog art yet)
+@onready var _plush: Sprite2D = %Plush  ## the plush dog in the old man's hands at his door
+@onready var _held_plush: Sprite2D = %HeldPlush  ## ...and in yours until you deliver it
 
 
 func _ready() -> void:
@@ -50,7 +51,7 @@ func _ready() -> void:
 
 
 func _build_level() -> void:
-	_dialogue.add_speaker("Buddy", _dog, Vector2(0.0, -700.0))
+	_dialogue.add_speaker("Buddy", _dog, Vector2(0.0, -450.0))
 	_dialogue.add_speaker("Old man", _old_man, Vector2(0.0, -_old_man.body_height * 1.1))
 	_dialogue.add_speaker("Girl", _street.girl_window_light, Vector2(0.0, -40.0 * S))
 	_build_dark()
@@ -58,6 +59,10 @@ func _build_level() -> void:
 	add_trigger(GIRL_X - 80.0 * S, GIRL_X + 80.0 * S, _dialogue.play.bind("girl_hide_seek"))
 	_build_garden()
 	_build_park()
+	_held_plush.visible = State.flag("has_plushie")
+	_dialogue.line_started.connect(func(id: String, i: int, _w: String, _t: String) -> void:
+		if id == "old_man_buddy" and i == 3:
+			_take_plush())
 	for id in ["park", "middle", "dog"]:
 		add_checkpoint(id)
 
@@ -82,7 +87,8 @@ func _process(delta: float) -> void:
 	super(delta)
 	_follow(delta)
 	_hand_flame.position = Vector2(170.0 * _player.facing, -330.0 if _player.is_crouching else -560.0)
-	_dog_shape.scale = Vector2(-1.4 if _dog.facing < 0 else 1.4, 1.4)
+	_held_plush.position = Vector2(110.0 * _player.facing, -230.0 if _player.is_crouching else -380.0)
+	_held_plush.flip_h = _player.facing < 0
 	if _frozen:
 		return
 	var in_park := _player.global_position.x > PARK_X
@@ -238,7 +244,10 @@ func _ring() -> void:
 		State.set_flag("gave_dog")
 		State.set_flag("has_plushie")
 		_dialogue.play("old_man_buddy")
-		_old_man.run([{"show": DOOR_X}, {"wait": 14.0}, {"hide": true}])
+		_old_man.run([{"show": DOOR_X}, {"wait": 14.0}, {"call": _take_plush}, {"hide": true}])
+		_plush.global_position = Vector2(DOOR_X + 230.0 * _old_man.facing, -560.0)
+		_plush.flip_h = _old_man.facing < 0
+		_plush.visible = true
 		_dog.run([{"wait": 5.0}, {"walk": DOOR_X + 40.0 * S}, {"face": -1}, {"wait": 9.0}, {"hide": true}])
 	else:
 		_dialogue.play("old_man_nobody")
@@ -247,8 +256,15 @@ func _ring() -> void:
 
 # ---------------------------------------------------------------- end
 
+## The old man hands the plush over (on his "(You got a plush dog.)" line, or as he goes in).
+func _take_plush() -> void:
+	_plush.visible = false
+	_held_plush.visible = State.flag("has_plushie")
+
+
 func _deliver() -> void:
 	var fake := State.flag("has_plushie")
+	_held_plush.visible = false
 	var text := "You give the bogeyman the %s.\n\"…A FRIEND. GOOD.\"\n\n" % ("PLUSH DOG" if fake else "DOG")
 	if fake:
 		text += "It couldn't tell the difference.\nGood deed done (fakes: 1 / 1)."

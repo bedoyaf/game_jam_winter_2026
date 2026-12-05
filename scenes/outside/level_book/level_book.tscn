@@ -13,6 +13,11 @@
 [ext_resource type="Script" uid="uid://e4bkgprr5e5b" path="res://scripts/outside/outside_lighting.gd" id="11_vpcv3"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="12_w17xy"]
 [ext_resource type="PackedScene" path="res://scenes/outside/street/street.tscn" id="14_street"]
+[ext_resource type="Script" path="res://scripts/outside/animated_npc/animated_npc.gd" id="15_anim"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/old_man/right_walking1.png" id="16_om1"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/old_man/right_walking2.png" id="16_om2"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/old_man/right_walking3.png" id="16_om3"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/old_man/right_walking4.png" id="16_om4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sta6x"]
 size = Vector2(116678.57, 7071.4287)
@@ -319,16 +324,18 @@ metadata/ignores_cover = true
 unique_name_in_owner = true
 texture_filter = 4
 position = Vector2(17236.607, 0)
-script = ExtResource("4_43npj")
+script = ExtResource("15_anim")
 npc_name = "Old man"
 facing = 1
 body_height = 1237.5
 view_range = 5303.571428571428
 room = Vector2(70007.14, 76017.86)
 speed = 1060.7142857142856
-texture = ExtResource("5_2x6xc")
+texture = ExtResource("16_om1")
 candle_radius = 2121.428571428571
 light_position = Vector2(28.995, -1113.75)
+idle_frames = Array[Texture2D]([ExtResource("16_om1"), ExtResource("16_om2")])
+gait_frames = Array[Texture2D]([ExtResource("16_om1"), ExtResource("16_om2"), ExtResource("16_om3"), ExtResource("16_om4")])
 
 [node name="Spawns" type="Node2D" parent="." unique_id=664906197]
 unique_name_in_owner = true
