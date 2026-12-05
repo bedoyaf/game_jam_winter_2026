@@ -40,3 +40,4 @@ World units, floor at y = 0, positions are prototype px × `S` = 990 / 56 (see `
 - `scenes/outside/level_book/level_book.tscn` (act 1)
 - `scenes/outside/level_bones/level_bones.tscn` (act 2)
 - `scenes/outside/level_dog/level_dog.tscn` (act 3)
+- `scenes/outside/level_girl/level_girl.tscn` (act 4; the girl's front door `GirlDoor` is at x 400–440)

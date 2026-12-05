@@ -41,6 +41,13 @@ offset_right = 12021.429
 mouse_filter = 2
 color = Color(0.48, 0.44, 0.4, 1)
 
+[node name="GirlDoor" type="ColorRect" parent="."]
+offset_left = 7071.429
+offset_top = -1414.286
+offset_right = 7778.571
+mouse_filter = 2
+color = Color(0.25, 0.21, 0.17, 1)
+
 [node name="GirlWindow" type="ColorRect" parent="."]
 offset_left = 8839.286
 offset_top = -4066.0715

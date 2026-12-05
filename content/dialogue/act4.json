@@ -1,0 +1,81 @@
+{
+	"_comment": "Act 4 'girl' lines (jakub, drafted by Claude: rewrite them in your own words if the jam rules count writing). Format: scripts/dialogue/README.md. Ids are used by scripts/outside/level_girl/level_girl.gd. Hide and seek in the girl's house: Dad and Mom search, she hides in the attic.",
+
+	"_beat_0": "The street. The girl's family plays hide and seek tonight.",
+	"street_intro": {
+		"priority": "talk",
+		"lines": [["", "(Laughter from next door. They're playing hide and seek. Their front door isn't locked.)"]]
+	},
+
+	"_beat_1": "The hall. Dad counts at home base, the front door, with his eyes covered. Then the rules.",
+	"count": {
+		"priority": "event",
+		"lines": [
+			["Dad", "…seven… eight… nine…"],
+			["", "(Hide before he stops counting!)"]
+		]
+	},
+	"home_base_rule": {
+		"priority": "event",
+		"lines": [
+			["Dad", "TEN! Ready or not, here I come!"],
+			["Dad", "And remember, pumpkin: home base is right here, by the front door. Get here before I find you and you win!"],
+			["Mom", "She never wins, love! I'll take the kitchen."]
+		]
+	},
+	"hint_spots": {
+		"priority": "talk",
+		"lines": [["", "(They look into every hiding spot on their way. Don't stay put: a dark lamp or a noise lures them away.)"]]
+	},
+
+	"_beat_2": "Searching. Barks while they look into the hiding spots; reactions to the lamps, the TV and the kettle.",
+	"dad_check_1": {"priority": "bark", "lines": [["Dad", "Behind the coats? …Nope."]]},
+	"dad_check_2": {"priority": "bark", "lines": [["Dad", "Fee-fi-fo-fum… not here either."]]},
+	"dad_check_3": {"priority": "bark", "lines": [["Dad", "I can hear you giggling, pumpkin!"]]},
+	"mom_check_1": {"priority": "bark", "lines": [["Mom", "Under the table? No…"]]},
+	"mom_check_2": {"priority": "bark", "lines": [["Mom", "Sweetie? Mommy's coming…"]]},
+	"dad_lamp": {"priority": "event", "lines": [["Dad", "Hey! Who switched the light off? Sneaky, sneaky…"]]},
+	"mom_lamp": {"priority": "event", "lines": [["Mom", "The light! Is that you, sweetie?"]]},
+	"dad_tv": {"priority": "event", "lines": [["Dad", "The TV? Nice try, pumpkin, I'm not falling for that."]]},
+	"mom_kettle": {"priority": "event", "lines": [["Mom", "Oh! Did I leave the kettle on?"]]},
+
+	"_beat_3": "Caught. Being found by them restarts the round.",
+	"caught_dad": {"priority": "event", "lines": [["Dad", "Found y— wait. Who are YOU?!"]]},
+	"caught_mom": {"priority": "event", "lines": [["Mom", "Who's there?! Honey, there's a boy in the house!"]]},
+	"girl_found_dad": {
+		"priority": "event",
+		"lines": [["Dad", "FOUND YOU, pumpkin!"], ["Girl", "Nooo… not again!"]]
+	},
+	"girl_found_mom": {
+		"priority": "event",
+		"lines": [["Mom", "Found you, sweetie!"], ["Girl", "Mooom!"]]
+	},
+	"caught_front_door": {
+		"priority": "event",
+		"lines": [["Dad", "Ha! Sneaking round the front? Nice try, pumpkin. Back you go!"]]
+	},
+
+	"_beat_4": "The attic. She's in the old chest.",
+	"girl_found": {
+		"priority": "event",
+		"lines": [
+			["Girl", "Eek! …You're not Daddy."],
+			["Girl", "You want to help me WIN? I never win. Daddy always finds me."],
+			["Girl", "Home base is the front door! I'll copy everything you do."],
+			["", "(She copies your moves a second behind you. If they spot her, she's found.)"],
+			["", "(Or… the window. Your hatch is right next door.)"]
+		]
+	},
+
+	"_beat_5": "Home base. She wins for the first time and gives you her doll.",
+	"girl_wins": {
+		"priority": "event",
+		"lines": [
+			["Girl", "HOME BASE! I WIN! I WIN!"],
+			["Dad", "What?! Nobody gets past me!"],
+			["Mom", "She did it! She actually did it!"],
+			["Girl", "(whispers) You're the best hider ever. Here, take Dolly. She's yours."],
+			["", "(You got her doll.)"]
+		]
+	}
+}
