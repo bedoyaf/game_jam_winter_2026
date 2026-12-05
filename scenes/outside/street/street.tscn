@@ -4,12 +4,13 @@
 [ext_resource type="PackedScene" path="res://scenes/outside/lamp/lamp.tscn" id="2_tj1cq"]
 [ext_resource type="Script" path="res://scripts/outside/light_source.gd" id="3_ju0i2"]
 [ext_resource type="PackedScene" path="res://scenes/outside/objects/street_lamp.tscn" id="13_streetlamp"]
+[ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle_target.tscn" id="20_target"]
 
 [node name="Street" type="Node2D"]
 script = ExtResource("1_street")
 
 [node name="Ground" type="ColorRect" parent="."]
-offset_left = -26517.857
+offset_left = -91928.571
 offset_right = 47732.14
 offset_bottom = 7071.4287
 mouse_filter = 2
@@ -129,3 +130,284 @@ offset_right = 30513.215
 offset_bottom = -318.2143
 mouse_filter = 2
 color = Color(0.85, 0.85, 0.82, 1)
+
+[node name="Clinic" type="ColorRect" parent="."]
+offset_left = -29169.643
+offset_top = -3005.357
+offset_right = -20683.929
+mouse_filter = 2
+color = Color(0.4, 0.39, 0.4, 1)
+
+[node name="ClinicRoof" type="ColorRect" parent="."]
+offset_left = -29434.821
+offset_top = -3182.143
+offset_right = -20418.75
+offset_bottom = -3005.357
+mouse_filter = 2
+color = Color(0.3, 0.3, 0.31, 1)
+
+[node name="ClinicWindow" type="ColorRect" parent="."]
+offset_left = -27578.571
+offset_top = -2121.429
+offset_right = -26164.286
+offset_bottom = -1237.5
+mouse_filter = 2
+color = Color(0.28, 0.28, 0.27, 1)
+
+[node name="ClinicDoor" type="ColorRect" parent="."]
+offset_left = -21833.036
+offset_top = -1555.714
+offset_right = -21072.857
+mouse_filter = 2
+color = Color(0.25, 0.21, 0.17, 1)
+
+[node name="Doorbell" type="ColorRect" parent="."]
+offset_left = -20984.464
+offset_top = -1043.036
+offset_right = -20843.036
+offset_bottom = -866.25
+mouse_filter = 2
+color = Color(0.6, 0.55, 0.3, 1)
+
+[node name="DoorbellTarget" parent="." instance=ExtResource("20_target")]
+unique_name_in_owner = true
+z_index = 101
+z_as_relative = false
+position = Vector2(-20913.75, -954.643)
+hover_radius = 250.0
+
+[node name="ClinicLamp" parent="." instance=ExtResource("2_tj1cq")]
+unique_name_in_owner = true
+position = Vector2(-20507.143, -2033.036)
+rotation = -1.3264
+scale = Vector2(0.6, 0.6)
+type = 1
+color = Color(1, 0.85, 0.6, 1)
+energy = 1.4
+light_range = 10960.714
+falloff_radius = 7425.0
+inner_angle = 7.0
+outer_angle = 14.0
+tentacle_usable = false
+
+[node name="Bench" type="ColorRect" parent="."]
+offset_left = -19623.214
+offset_top = -388.929
+offset_right = -18739.286
+mouse_filter = 2
+color = Color(0.22, 0.2, 0.18, 1)
+
+[node name="ClinicBushes" type="ColorRect" parent="."]
+unique_name_in_owner = true
+z_index = 2
+offset_left = -14673.214
+offset_top = -707.143
+offset_right = -12905.357
+mouse_filter = 2
+color = Color(0.14, 0.18, 0.14, 1)
+
+[node name="SwitchPole" type="ColorRect" parent="."]
+offset_left = -10006.071
+offset_top = -1060.714
+offset_right = -9935.357
+mouse_filter = 2
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="SwitchBox" type="ColorRect" parent="."]
+offset_left = -10094.464
+offset_top = -883.929
+offset_right = -9846.964
+offset_bottom = -601.071
+mouse_filter = 2
+color = Color(0.3, 0.3, 0.32, 1)
+
+[node name="LightSwitch" parent="." instance=ExtResource("20_target")]
+unique_name_in_owner = true
+z_index = 101
+z_as_relative = false
+position = Vector2(-9970.714, -742.5)
+hover_radius = 300.0
+
+[node name="Booth" type="ColorRect" parent="."]
+offset_left = -36771.429
+offset_top = -2298.214
+offset_right = -34296.429
+mouse_filter = 2
+color = Color(0.36, 0.35, 0.33, 1)
+
+[node name="BoothRoof" type="ColorRect" parent="."]
+offset_left = -36948.214
+offset_top = -2475.0
+offset_right = -34119.643
+offset_bottom = -2298.214
+mouse_filter = 2
+color = Color(0.28, 0.27, 0.26, 1)
+
+[node name="BoothWindow" type="ColorRect" parent="."]
+offset_left = -36506.25
+offset_top = -1856.25
+offset_right = -34561.607
+offset_bottom = -1060.714
+mouse_filter = 2
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="BoothLamp" parent="." instance=ExtResource("2_tj1cq")]
+unique_name_in_owner = true
+position = Vector2(-35533.929, -2086.071)
+scale = Vector2(0.4, 0.4)
+color = Color(1, 0.9, 0.7, 1)
+energy = 0.8
+light_range = 1944.643
+falloff_radius = 795.536
+tentacle_usable = false
+
+[node name="GatePostRight" type="ColorRect" parent="."]
+z_index = -1
+offset_left = -39069.643
+offset_top = -1591.071
+offset_right = -38892.857
+mouse_filter = 2
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="GatePostLeft" type="ColorRect" parent="."]
+z_index = -1
+offset_left = -40041.964
+offset_top = -1591.071
+offset_right = -39865.179
+mouse_filter = 2
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="GateDoor" type="ColorRect" parent="."]
+z_index = -1
+offset_left = -39865.179
+offset_top = -1378.929
+offset_right = -39387.857
+offset_bottom = -141.429
+mouse_filter = 2
+color = Color(0.17, 0.17, 0.17, 1)
+
+[node name="FenceTop" type="ColorRect" parent="."]
+z_index = -1
+offset_left = -83973.214
+offset_top = -1096.071
+offset_right = -40041.964
+offset_bottom = -1025.357
+mouse_filter = 2
+color = Color(0.17, 0.17, 0.17, 1)
+
+[node name="FenceBottom" type="ColorRect" parent="."]
+z_index = -1
+offset_left = -83973.214
+offset_top = -353.571
+offset_right = -40041.964
+offset_bottom = -282.857
+mouse_filter = 2
+color = Color(0.17, 0.17, 0.17, 1)
+
+[node name="Gravestone1" type="ColorRect" parent="."]
+z_index = -1
+offset_left = -52505.357
+offset_top = -495.0
+offset_right = -52151.786
+mouse_filter = 2
+color = Color(0.24, 0.24, 0.25, 1)
+
+[node name="Gravestone2" type="ColorRect" parent="."]
+z_index = -1
+offset_left = -54273.214
+offset_top = -388.929
+offset_right = -53919.643
+mouse_filter = 2
+color = Color(0.24, 0.24, 0.25, 1)
+
+[node name="Gravestone3" type="ColorRect" parent="."]
+z_index = -1
+offset_left = -62405.357
+offset_top = -495.0
+offset_right = -62051.786
+mouse_filter = 2
+color = Color(0.24, 0.24, 0.25, 1)
+
+[node name="Gravestone4" type="ColorRect" parent="."]
+z_index = -1
+offset_left = -63289.286
+offset_top = -388.929
+offset_right = -62935.714
+mouse_filter = 2
+color = Color(0.24, 0.24, 0.25, 1)
+
+[node name="Gravestone5" type="ColorRect" parent="."]
+z_index = -1
+offset_left = -81851.786
+offset_top = -495.0
+offset_right = -81498.214
+mouse_filter = 2
+color = Color(0.24, 0.24, 0.25, 1)
+
+[node name="Gravestone6" type="ColorRect" parent="."]
+z_index = -1
+offset_left = -83089.286
+offset_top = -388.929
+offset_right = -82735.714
+mouse_filter = 2
+color = Color(0.24, 0.24, 0.25, 1)
+
+[node name="Tree" type="ColorRect" parent="."]
+offset_left = -45522.321
+offset_top = -2651.786
+offset_right = -45168.75
+mouse_filter = 2
+color = Color(0.12, 0.13, 0.12, 1)
+
+[node name="TreeCrown" type="Polygon2D" parent="."]
+color = Color(0.12, 0.13, 0.12, 1)
+polygon = PackedVector2Array(-46353.21, -2121.43, -46141.07, -2916.96, -45699.11, -3447.32, -45257.14, -3677.14, -44691.43, -3500.36, -44196.43, -3040.71, -43984.29, -2386.61, -44161.07, -1803.21, -44726.79, -1626.43, -45257.14, -1767.86, -45875.89, -1697.14)
+
+[node name="GraveLamp1Pole" type="ColorRect" parent="."]
+offset_left = -46918.929
+offset_top = -3535.714
+offset_right = -46777.5
+mouse_filter = 2
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="GraveLamp1" parent="." instance=ExtResource("2_tj1cq")]
+unique_name_in_owner = true
+position = Vector2(-46848.214, -3535.714)
+scale = Vector2(0.6, 0.6)
+color = Color(1, 0.92, 0.75, 1)
+light_range = 5303.571
+falloff_radius = 1944.643
+
+[node name="LookoutGraves" type="ColorRect" parent="."]
+unique_name_in_owner = true
+z_index = 2
+offset_left = -43312.5
+offset_top = -671.786
+offset_right = -41544.643
+mouse_filter = 2
+color = Color(0.24, 0.24, 0.25, 1)
+
+[node name="GraveLamp2Pole" type="ColorRect" parent="."]
+offset_left = -69547.5
+offset_top = -2298.214
+offset_right = -69406.071
+mouse_filter = 2
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="GraveLamp2" parent="." instance=ExtResource("2_tj1cq")]
+unique_name_in_owner = true
+position = Vector2(-69476.786, -2298.214)
+scale = Vector2(0.6, 0.6)
+color = Color(1, 0.92, 0.75, 1)
+light_range = 4596.429
+falloff_radius = 1679.464
+metadata/ignores_cover = true
+
+[node name="GraveWall" type="ColorRect" parent="."]
+unique_name_in_owner = true
+z_index = 2
+offset_left = -79907.143
+offset_top = -530.357
+offset_right = -68239.286
+mouse_filter = 2
+color = Color(0.24, 0.24, 0.25, 1)

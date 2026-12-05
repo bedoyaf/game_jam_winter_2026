@@ -20,13 +20,19 @@ Don't override properties of the street's nodes in a level: an override sticks, 
 | `girl_window_light: LightSource` | The light on the street when the girl's window is open |
 | `porch: Lamp` | The old man's porch lamp |
 | `hedge: Control` | Cover for hiding while crouched |
+| `clinic_lamp: Lamp` | The doctor's lamp on the clinic wall, a spot aimed right down the street (act 2) |
+| `light_switch: TentacleTarget` | Switch at the far end of the clinic lamp's light |
+| `doorbell: TentacleTarget` | The clinic's electric doorbell |
+| `clinic_bushes`, `lookout_graves`, `grave_wall: Control` | Covers in the west end |
+| `grave_lamp_1`, `grave_lamp_2: Lamp` | Graveyard lamps (the second has `ignores_cover`: it lights over the wall) |
 
 No signals. Lamps and tentacle targets inside the street register themselves through their groups (`light`, tentacle targets), so lighting and the tentacle find them without wiring.
 
 ## Units
 
-World units, floor at y = 0, positions are prototype px × `S` = 990 / 56 (see `scripts/outside/level_book/README.md`). Act 1 walks x ≈ 500–34500 (your house to the fence). Act 2 opens the west (graveyard, clinic: x < 0); act 3 the east (park).
+World units, floor at y = 0, positions are prototype px × `S` = 990 / 56 (see `scripts/outside/level_book/README.md`). Prototype x: your house −200…260 (hatch 230). West end (act 2): clinic −1650…−560, booth −2080…−1940, gate −2230, graveyard to −4750. Act 1 walks world x ≈ 500–34500 (your house to the fence); act 3 will open the east (park).
 
 ## Used by
 
 - `scenes/outside/level_book/level_book.tscn` (act 1)
+- `scenes/outside/level_bones/level_bones.tscn` (act 2)

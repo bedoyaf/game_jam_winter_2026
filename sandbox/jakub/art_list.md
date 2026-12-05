@@ -83,7 +83,8 @@ Each needs a world sprite and a small icon for "carrying: …".
 
 ## Acts 2–4 locations (P3)
 
-- **Act 2, graveyard and clinic:** gravestones, crypt, open grave, cemetery gate and fence, bare trees, moon and clouds, **clinic building with an electric doorbell**
+- **Act 2, graveyard and clinic** (now playable as grey boxes in `scenes/outside/level_bones/`, so these are P1 for act 2): **clinic front** with door, wall lamp, **electric doorbell**, bench, bushes and the **light switch** on a pole; **guard's booth** with a radio; cemetery gate and fence; gravestones and a low wall; the **tree with eyes** (eyes open/closed); two tall graveyard lamps; **film projector** on a stand and a **screen** on poles; crates; **the skull**; moon and clouds
+- **Act 2 people:** doctor (sitting, walking with a candle, asleep, standing), guard (asleep in the booth, awake with a flashlight), kids (Pete standing; Ben, Lucy, Max, Ivy, Sam sitting, running away)
 - **Act 3, park:** trees, bushes, benches, park lamps, **dog-catcher's van** (headlights), the old man's porch (from act 1, lamp back on)
 - **Act 4, the girl's house and garden:** interior rooms, hiding spots (wardrobe, under the bed, curtains, bushes), **porch light = home base**, the doorbell
 

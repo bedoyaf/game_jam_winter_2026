@@ -5,7 +5,7 @@ Branch: jakub
 Role: puzzle and sequence design + dialogue (see team table in `doc/design_jakub.md`)
 
 ## Now
-- **Dialogue system + act 1 lines** (Filip took act 2 level design): Dialogue prefab done and wired into level_book; next: playtest the new lines, then write lines for act 2
+- **Act 2 (level_bones) built as grey boxes** from Jakub's "LEVEL: Skeleton" sketch: clinic + graveyard on the shared street, `scenes/outside/level_bones/` (README has the beats); 39-check playthrough test passes. Next: hands-on playtest, sounds (doorbell, radio, kids), art
 - Act 1 grey-box prototype (playable reference): `sandbox/jakub/act1_proto/` (open `street.tscn`, F6)
 
 ## Claimed (files & scenes I'm editing — teammates don't touch)
@@ -13,9 +13,13 @@ Role: puzzle and sequence design + dialogue (see team table in `doc/design_jakub
 - `scenes/dialogue/`, `scripts/dialogue/`, `content/dialogue/`
 - `sandbox/jakub/`
 - `scenes/outside/street/`, `scripts/outside/street/` (the shared town street)
+- `scenes/outside/level_bones/`, `scripts/outside/level_bones/`, `content/dialogue/act2.json` (act 2)
+- `scenes/outside/projector/`, `scripts/outside/projector/`, `scripts/outside/outside_level.gd`
 
 ## Prefabs I made (name → README)
 - Dialogue (bubbles/subtitles, priorities, checkpoint-safe, lines in JSON) → [scripts/dialogue/README.md](../../scripts/dialogue/README.md)
+- OutsideLevel (shared stealth rules, base of every act level) → [scripts/outside/README.md](../../scripts/outside/README.md)
+- Projector (beam + screen; tentacle switches it or casts a shadow) → [scripts/outside/projector/README.md](../../scripts/outside/projector/README.md)
 - Street (the town, shared by every act; instance it in each act level) → [scripts/outside/street/README.md](../../scripts/outside/street/README.md)
 - Tentacle + TentacleTarget, range-only prototype → [scripts/outside/tentacle/README.md](../../scripts/outside/tentacle/README.md) (Filip took over)
 
@@ -34,6 +38,7 @@ Role: puzzle and sequence design + dialogue (see team table in `doc/design_jakub
 - Filip: new act levels can use the Dialogue prefab the same way (`_build_dialogue()` in level_book.gd is the example)
 - **Martin: use the Dialogue prefab for the basement** (bogeyman demand + delivery lines; they're no longer on the street). It works in 3D: `add_speaker("Bogeyman", node3d, Vector3 offset)`, or no speaker = subtitles. Put the lines in `content/dialogue/basement.json`. See `scripts/dialogue/README.md`.
 - Dialogue lines can carry recorded voices (`["who", "text", "characters/old_man/act1_beat4_line1"]`); first 2 old-man lines of `overhear` are voiced. Cleanup script: `scripts/dialogue/process_voice.sh`
+- **Filip: act 2 is built (Jakub took it over from you)**: `scenes/outside/level_bones/`. **Your `level_book.gd` now `extends OutsideLevel`** (`scripts/outside/outside_level.gd`, approved by Jakub): the lit/caught checks, checkpoints, triggers, interacts, teleport, freeze, HUD and debug drawing moved there unchanged; level_book keeps only act 1's beats + overrides (`_carried_item`, `_is_indoors`, `_before_teleport`, `_check_hints`), `_end(text)` replaces the end-screen lines, the window teleport passes its creak sound. `level_book_state.gd` got `level` (resets when another act starts). Act 1 tests still pass
 - **Filip: the street is now its own prefab** `scenes/outside/street/street.tscn` (approved by Jakub), so every act shares one town. I moved the `Street` nodes out of `level_book.tscn` into it; level_book instances it as `%Street` and reaches `bedside`, `girl_window_light`, `porch`, `hedge` through `street.gd` (`class_name Street`). Act-1-only nodes stayed in level_book at the root: `WindowMan`, `Bounds`. Edit the town in street.tscn, not in a level; don't override its nodes in a level
 - Filip: `npc.gd` export `light_position` (feet-relative, mirrored when facing left, yellow cross in the editor) sets where the NPC light sits; player.tscn got a `SnowKick` CPUParticles2D: one round puff per snow footstep from the landing foot (pool of 3 in player.gd; exports `snow_puff_ahead`, `crouch_puff` = smaller/slower puffs when crouched)
 - Filip: `street_lamp.tscn` is now a Lamp (script `lamp.gd`, unique `%Bulb`, `TentacleTarget` hover 425): the tentacle switches street lamps (also in outside.tscn). `npc.gd`: the candle/vision light sits at the head (0, -0.9 × body_height) instead of held in front
@@ -47,6 +52,7 @@ Role: puzzle and sequence design + dialogue (see team table in `doc/design_jakub
 - Filip/Martin: decide how the delivered item / fake count reaches the basement (`doc/act1_impl_jakub.md` §6)
 
 ## Doc deviations / open questions
+- **Act 2 (approved by Jakub, from his sketch), differs from doc/design_jakub.md:** no gravedigger with a lantern; instead the doctor's lamp-and-switch obstacle by the clinic, a sleeping guard (radio wakes him = caught), kids at a graveyard cinema (a lookout scared by eyes in a tree, two projector puzzles: switching one off = caught, a tentacle in the beam scares them). Item: a **skull** (not bones); fake: the doctor's plastic skull. Good deed: ring the clinic doorbell (as in the doc) on the way back while he sleeps. No Buddy cameo yet. The tree sits between the gravestones and the lamp (the sketch has it left of the lamp) so the tentacle can reach it
 - Good ending: how do the fakes beat the bogeyman?
 - Bittersweet: sister dies / town safe, or sister saved / town destroyed?
 - Slide and ladders: in or out?

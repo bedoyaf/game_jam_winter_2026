@@ -1,7 +1,10 @@
 extends RefCounted
-## Act 1 (level_book) state that survives scene reloads: static vars, no autoload.
+## State of the outside act levels (level_book, level_bones… via OutsideLevel) that survives
+## scene reloads: static vars, no autoload. One act at a time; starting a different act resets it.
 ## Use through a preload: const State := preload("res://scripts/outside/level_book/level_book_state.gd")
 
+## Scene path of the act this state belongs to (OutsideLevel resets the state when another act starts).
+static var level := ""
 ## Spawn point (child name under Spawns) the next load uses.
 static var spawn := "start"
 ## Last checkpoint (a spawn name); caught -> reload here with these flags.

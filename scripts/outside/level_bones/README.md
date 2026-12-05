@@ -1,0 +1,31 @@
+# level_bones: act 2 (clinic and graveyard)
+
+Owner: **jakub**. Design: Jakub's level sketch "LEVEL: Skeleton" (it differs from `doc/design_jakub.md`, see the progress file's doc deviations).
+
+## Run
+Open `scenes/outside/level_bones/level_bones.tscn` and press **F6**. A/D walk · S crouch · E interact · left click: tentacle. You start at the hatch and walk **left**.
+Test: `godot --headless --path . res://sandbox/jakub/bones_test/bones_selftest.tscn` (a full playthrough, 39 checks).
+
+## Beats (way there, right to left; x in prototype px)
+
+| # | Where (x) | What | How to pass |
+|---|---|---|---|
+| 1 | Clinic, −1650…−560 | The doctor sits on his bench (−1085) under his lamp, watching the street. The lamp lights the street up to a switch (−564). | Tentacle the switch from the dark. He takes a candle and walks to relight it: hide in the bushes (−830…−730) while he passes, then run left before he comes back. |
+| 2 | Booth, −2080…−1940 | The guard sleeps. His radio is a tentacle target. | Just walk past. The radio wakes him: caught (teaches you not to touch everything). |
+| 3 | Lookout, −2660 | Pete stands under a tall lamp, facing you. The lamp is out of reach from the gravestones (−2450…−2350). | Crouch in the gravestones, tentacle the eyes in the tree (−2515): he runs. |
+| 4 | Cinema 1, −3617…−3150 | Projector faces left, Ben and Lucy watch with their backs to you. Switching it off = caught. | From the crates (−3230…−3090), reach into the beam in front of the lens: a shadow on the screen, they run. |
+| 5 | Cinema 2, −4450…−3900 | Projector faces right, Max, Ivy and Sam face you. The lamp at the screen lights over the wall (`ignores_cover`). | Switch the lamp off (stand at about −3800, out of their sight), crawl along the wall (standing up in the beam = caught), reach into the beam behind them. |
+| 6 | −4600 | Max drops the skull behind the projector, past the wall. | `[E] Take the skull`. |
+
+**Way back:** the kids are gone, the guard still sleeps, and the doctor dozed off on his bench. **Good deed:** ring the clinic doorbell (−1183) with the tentacle, walk up to him, and when he has asked about the skull, `[E] Give the skull to the doctor`. You get his plastic skull. Deliver at the hatch.
+
+Checkpoints (spawns): `start`, `clinic`, `gate`, `cinema`, `wall`.
+
+## Where things are
+- **Town (shared by all acts), `scenes/outside/street/street.tscn`:** clinic, its lamp, switch, doorbell, bushes; booth and booth lamp; gate, fence, gravestones, tree; graveyard lamps; gravestone and wall covers.
+- **This scene:** the people (`npc.gd`, grey boxes), the guard's radio, the tree's eyes, the crates, both projectors (`scenes/outside/projector/`), the skull, spawns, bounds.
+- **Lines:** `content/dialogue/act2.json` (drafted by Claude; rewrite if the jam rules count writing).
+- **Flags:** `pete_fled`, `cinema_1_fled`, `cinema_2_fled`, `skull_taken`, `has_skull`, `doctor_awake`, `gave_skull`, `has_plastic_skull`.
+
+## Placeholders
+No doorbell, radio or kid sounds yet (it uses the lamp click and a creak). All people, props and the tentacle shadow are grey boxes or code-drawn until there's art (`sandbox/jakub/art_list.md`).
