@@ -23,18 +23,22 @@ Role: puzzle and sequence design + dialogue (see team table in `doc/design_jakub
 - Act 1 simplified (hallway patrol cut); good deeds now start with a tentacle signal (girl's bedside lamp 3×)
 - Dialogue prefab + rewritten act 1 lines (`content/dialogue/act1.json`); tests: `sandbox/jakub/dialogue_test/`
 - Sound effects: 31 CC0 sounds in `content/sfx/` (sources in `content/sfx/CREDITS.md`), wired into act 1; test: `sandbox/jakub/sfx_test/`
+- Fonts: IM Fell English as the project-wide font (+ typewriter fonts kept in `content/fonts/`)
 - Added input action `tentacle` (left mouse) to `project.godot`; empty `doc/.gdignore`
 
 ## Requests to teammates
+- **Everyone: `project.godot` now sets a project-wide font** (GUI → Theme → Custom Font = IM Fell English, `content/fonts/storybook/`). All UI text uses it; spare typewriter fonts are in `content/fonts/typewriter/`. See `content/fonts/CREDITS.md`
 - **Filip: I edited your `scripts/outside/level_book/level_book.gd`** (approved by Jakub) to use the Dialogue prefab: `say(who, text)` and the subtitle label are gone; lines are ids in `content/dialogue/act1.json`; NPC `{"say": ...}` steps now take ids; `heard_talk` flag removed (dialogue `once` handles it); `_dialogue.stop()` on teleport. Behaviour otherwise unchanged.
 - Filip: new act levels can use the Dialogue prefab the same way (`_build_dialogue()` in level_book.gd is the example)
 - **Martin: use the Dialogue prefab for the basement** (bogeyman demand + delivery lines; they're no longer on the street). It works in 3D: `add_speaker("Bogeyman", node3d, Vector3 offset)`, or no speaker = subtitles. Put the lines in `content/dialogue/basement.json`. See `scripts/dialogue/README.md`.
+- Dialogue lines can carry recorded voices (`["who", "text", "characters/old_man/act1_beat4_line1"]`); first 2 old-man lines of `overhear` are voiced. Cleanup script: `scripts/dialogue/process_voice.sh`
+- Filip: `npc.gd` got `hidden_below` (hide the part of a figure below e.g. a windowsill); WindowMan is now full size (1237.5) with only head + torso above the sill. level_book: camera zoom override removed (0.1 like outside), one `street_lamp.tscn` added between your house and the girl's house
 - Filip: **tentacle reworked** (`scripts/outside/tentacle/tentacle.gd`, same API + `grab_time`, `arc`, `overshoot`): slow arcing reach, tug, then the target activates; `enabled = false` mid-reach pulls it back. level_book disables it while the player walks
 - Filip: old man's window watch stops for good once you enter the house (flag `entered_house`, set in `_teleport("front")`; `_build_street` checks it instead of `book_taken`)
 - Filip: dialogue no longer jumps topics: JSON `"ends"` / `"pauses"` + `_dialogue.resume(id)`; level_book resumes `overhear` after `radio_off` and after the floor lamp is relit (2 small lines)
 - Filip: also in level_book.gd: bogeyman intro removed (`_after_spawn`, `intro_done`); give-book interact waits for the end of `girl_sees_book`
 - Filip: **I edited your player** (approved by Jakub): `player.tscn` uses the new sprites (old `player_front_facing.png` was renamed to `_depricated`, which broke the texture); `player.gd` got idle breathing (`player_right_facing1/2`), a look-back after 6 s still (`player_looking_back_left`), an 8-frame run cycle while moving (`run_frames`, driven by distance so footsteps land on frames 1 and 5), `facing` + mirroring, and a `sprite_scale` (new art is 1600×2560). Exports under "Look".
-- Filip: **sounds added to your scripts** (approved by Jakub): `player.gd` footsteps by distance (`footstep_surface` "snow"/"wood", exports under "Sound") + cloth on crouch; `lamp.gd` click in `toggle()` (not in `set_on`); `level_book.gd` door/creak on teleport, checkpoint chime, caught sting, book take/give, window latch, surface set in `_spawn_at`. All non-positional `AudioManager.play_sfx`
+- Filip: **sounds added to your scripts** (approved by Jakub): `player.gd` footsteps by distance (`footstep_surface` "snow"/"wood", exports under "Sound") + cloth on crouch; `lamp.gd` click in `toggle()` (not in `set_on`); `level_book.gd` door/creak on teleport, caught sting, book take/give, window latch, surface set in `_spawn_at`. All non-positional `AudioManager.play_sfx`
 - Filip/Martin: decide how the delivered item / fake count reaches the basement (`doc/act1_impl_jakub.md` §6)
 
 ## Doc deviations / open questions

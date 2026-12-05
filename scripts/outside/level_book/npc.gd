@@ -29,6 +29,10 @@ signal said(who: String, text: String)
 ## Part of the texture that is the figure (feet at its bottom center).
 @export var figure_rect := Rect2(161, 96, 271, 1014):
 	set(v): figure_rect = v; queue_redraw()
+## World units above the feet that are not drawn (e.g. hidden behind a windowsill):
+## the NPC keeps its full size and only the part above this shows.
+@export var hidden_below := 0.0:
+	set(v): hidden_below = v; queue_redraw()
 
 @export_group("Candle")
 ## Range of the candle the NPC carries. 0 = no candle.
@@ -127,8 +131,10 @@ func _draw() -> void:
 		var s := body_height / figure_rect.size.y
 		# Mirror when looking left (the sprite leans right by default).
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2(-s if facing < 0 else s, s))
-		var dst := Rect2(-figure_rect.size.x * 0.5, -figure_rect.size.y, figure_rect.size.x, figure_rect.size.y)
-		draw_texture_rect_region(texture, dst, figure_rect)
+		var shown := figure_rect.size.y - clampf(hidden_below / s, 0.0, figure_rect.size.y)
+		var src := Rect2(figure_rect.position, Vector2(figure_rect.size.x, shown))
+		var dst := Rect2(-figure_rect.size.x * 0.5, -figure_rect.size.y, figure_rect.size.x, shown)
+		draw_texture_rect_region(texture, dst, src)
 		draw_set_transform(Vector2.ZERO)
 	else:
 		var w := body_height * 0.3

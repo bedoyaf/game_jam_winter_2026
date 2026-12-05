@@ -361,7 +361,6 @@ func _reach_checkpoint(id: String) -> void:
 		return
 	State.save_checkpoint(id)
 	_flash_time = 1.5
-	AudioManager.play_sfx("ui/checkpoint", -8.0, 0.0)
 
 
 # ---------------------------------------------------------------- light & detection

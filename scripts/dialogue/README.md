@@ -51,7 +51,11 @@ dialogue.play("overhear")
 }
 ```
 
-A line is `[who, text]` or `[who, text, seconds]`. Without seconds, a line stays `max(1.6, 0.9 + 0.055 × characters)` seconds (exports on the node).
+A line is `[who, text]`, optionally followed by a number (seconds on screen) and/or a string (a recorded voice):
+`["Old man", "Twelve years he slept at my feet.", "characters/old_man/act1_beat4_line1"]`.
+Without seconds, a line stays `max(1.6, 0.9 + 0.055 × characters)` seconds (exports on the node).
+
+**Voices** are names under `content/sfx/` (no extension), played with `AudioManager.play_sfx` (SFX bus, no pitch variation). A voiced line stays up at least as long as its recording plus `voice_tail`, and the recording stops when the line is cut (event, `ends`, `pauses`, `stop()`). Put recordings in `content/sfx/characters/<who>/<act>_<beat>_line<N>.ogg`. Phone recordings: see "Recording voices" below.
 
 ## API
 
@@ -59,6 +63,7 @@ A line is `[who, text]` or `[who, text, seconds]`. Without seconds, a line stays
 |---|---|
 | `@export lines_file` | JSON loaded in `_ready` |
 | `@export base_line_time, seconds_per_char, min_line_time, gap, on_screen_margin, max_bubble_width` | Timing and layout |
+| `@export voice_db, voice_tail` | Voice volume (dB) and seconds a voiced line stays up after the recording |
 | `var memory: Dictionary` | Where `once` / resume state is kept. Setting it resumes a cut-off talk. |
 | `load_file(path)` | Replace all conversations |
 | `add_speaker(who, node, offset)` | Bubble anchor for a speaker name: a `Node2D` (Vector2 local offset) or a `Node3D` (Vector3 world offset). Several nodes allowed; the first visible on-screen one wins |
@@ -69,3 +74,20 @@ A line is `[who, text]` or `[who, text, seconds]`. Without seconds, a line stays
 | `signal line_started(id, index, who, text)`, `finished(id)`, `interrupted(id)` | |
 
 **Depends on:** nothing (no autoloads).
+
+## Recording voices
+
+Record on a phone in a quiet room, about a hand's width from the mouth, one line per file. Then convert and clean it up with ffmpeg
+(trim silence, mono, rumble cut, a little warmth and presence, de-ess, gentle compression, a very small room tail, loudness -18 LUFS):
+
+```
+bash scripts/dialogue/process_voice.sh in.m4a content/sfx/characters/old_man/act1_beat4_line1.ogg
+```
+
+**Old man** (used for his act 1 lines): 2 semitones lower, 5% slower, a slight shake:
+
+```
+VOICE_FX="rubberband=pitch=0.891:tempo=0.95:formant=preserved:pitchq=quality,tremolo=f=5:d=0.08"   bash scripts/dialogue/process_voice.sh in.m4a content/sfx/characters/old_man/<name>.ogg
+```
+
+Open Godot once so it imports the `.ogg`, then add the name to the line in the JSON.

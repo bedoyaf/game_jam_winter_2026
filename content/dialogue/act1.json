@@ -45,8 +45,8 @@
 	"overhear": {
 		"once": true,
 		"lines": [
-			["Old man", "Twelve years he slept at my feet."],
-			["Old man", "Then one night the gate was open."],
+			["Old man", "Twelve years he slept at my feet.", "characters/old_man/act1_beat4_line1"],
+			["Old man", "Then one night the gate was open.", "characters/old_man/act1_beat4_line2"],
 			["Doctor", "He'll come home, Walter. They do."],
 			["Old man", "... and your students? Still the plastic one?"],
 			["Doctor", "Mr. Bones. Half his ribs are gone. They laugh at him."],

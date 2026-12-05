@@ -12,6 +12,7 @@
 [ext_resource type="Shader" uid="uid://go62g1g0n18j" path="res://content/shaders/outside_lighting.gdshader" id="10_asiyc"]
 [ext_resource type="Script" uid="uid://e4bkgprr5e5b" path="res://scripts/outside/outside_lighting.gd" id="11_vpcv3"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="12_w17xy"]
+[ext_resource type="PackedScene" path="res://scenes/outside/objects/street_lamp.tscn" id="13_streetlamp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sta6x"]
 size = Vector2(116678.57, 7071.4287)
@@ -110,6 +111,9 @@ offset_right = 4684.8213
 mouse_filter = 2
 color = Color(0.25, 0.25, 0.25, 1)
 
+[node name="StreetLamp" parent="Street" instance=ExtResource("13_streetlamp")]
+position = Vector2(5650, -1920)
+
 [node name="GirlHouse" type="ColorRect" parent="Street" unique_id=876716873]
 offset_left = 6717.8574
 offset_top = -5303.5713
@@ -195,11 +199,12 @@ falloff_radius = 804.3749999999998
 [node name="WindowMan" type="Node2D" parent="Street" unique_id=13452363]
 unique_name_in_owner = true
 texture_filter = 4
-position = Vector2(20860.715, -1237.5)
+position = Vector2(20860.715, -680.6)
 script = ExtResource("4_43npj")
 npc_name = "Old man"
 facing = 0
-body_height = 795.5357142857142
+body_height = 1237.5
+hidden_below = 556.9
 view_range = 5657.142857142857
 speed = 17.678571428571427
 texture = ExtResource("5_2x6xc")
@@ -476,7 +481,6 @@ crouch_height = 565.7142857142857
 
 [node name="Camera2D" parent="Player" index="1" unique_id=1343506123]
 offset = Vector2(0, -2651.7856)
-zoom = Vector2(0.07, 0.07)
 
 [node name="Tentacle" parent="Player" unique_id=618115600 instance=ExtResource("8_fafag")]
 unique_name_in_owner = true
