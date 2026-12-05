@@ -10,7 +10,28 @@ extends CharacterBody2D
 @export var stand_height := 990.0
 @export var crouch_height := 660.0
 
+@export_group("Look")
+## Idle breathing: loops through these while standing still (exhale, inhale).
+## The first frame is also used while walking and crouching.
+@export var breathe_frames: Array[Texture2D] = []
+## Seconds each breathe frame is held (matched by index; cycles if shorter).
+@export var breathe_times: PackedFloat32Array = [1.6, 1.1]
+## Shown after standing still for `look_back_after` seconds, for `look_back_time` seconds.
+@export var look_back_texture: Texture2D
+@export var look_back_after := 6.0
+@export var look_back_time := 2.5
+## The art is drawn bigger than the world: stand_height / figure height in sprite pixels.
+@export var sprite_scale := 0.5534
+## Pixel of the frames where the feet touch the ground (all frames share it).
+@export var feet_pixel := Vector2(777.0, 2034.0)
+
 var is_crouching := false
+## 1 = facing right, -1 = facing left (the frames face right; mirrored for left).
+var facing := 1
+
+var _idle_time := 0.0
+var _frame := 0
+var _frame_time := 0.0
 
 @onready var _shape: CollisionShape2D = $CollisionShape2D
 @onready var _sprite: Sprite2D = $Sprite2D
@@ -35,6 +56,7 @@ func _physics_process(delta: float) -> void:
 	var dir := Input.get_axis("move_left", "move_right")
 	var speed := crouch_speed if is_crouching else walk_speed
 	if dir != 0.0:
+		facing = 1 if dir > 0.0 else -1
 		velocity.x = move_toward(velocity.x, dir * speed, acceleration * delta)
 	else:
 		velocity.x = move_toward(velocity.x, 0.0, friction * delta)
@@ -42,11 +64,47 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 
+func _process(delta: float) -> void:
+	_animate(delta)
+
+
+## Breathing while standing still; after a while a look back over the shoulder.
+func _animate(delta: float) -> void:
+	if breathe_frames.is_empty():
+		return
+	var tex: Texture2D = breathe_frames[0]
+	if absf(velocity.x) > 1.0 or is_crouching:
+		_idle_time = 0.0
+		_frame = 0
+		_frame_time = 0.0
+	else:
+		_idle_time += delta
+		if look_back_texture and _idle_time >= look_back_after:
+			tex = look_back_texture
+			if _idle_time >= look_back_after + look_back_time:
+				_idle_time = 0.0
+				_frame = 0
+				_frame_time = 0.0
+		else:
+			_frame_time += delta
+			var hold := breathe_times[_frame % breathe_times.size()] if not breathe_times.is_empty() else 1.5
+			if _frame_time >= hold:
+				_frame_time = 0.0
+				_frame = (_frame + 1) % breathe_frames.size()
+			tex = breathe_frames[_frame]
+	_sprite.texture = tex
+	# Mirror for facing left; keep the feet on the origin either way.
+	_sprite.flip_h = facing < 0
+	var feet_x := tex.get_width() - feet_pixel.x if facing < 0 else feet_pixel.x
+	_sprite.offset = Vector2(-feet_x, -feet_pixel.y)
+
+
 func _set_height(h: float) -> void:
 	var w: float = _shape.shape.size.x
 	_shape.shape.size.y = h
 	_shape.position.y = -h * 0.5
-	_sprite.scale.y = h / stand_height  # placeholder crouch: squash the sprite (feet stay planted)
+	# placeholder crouch: squash the sprite (feet stay planted)
+	_sprite.scale = Vector2(sprite_scale, sprite_scale * h / stand_height)
 	var occ := OccluderPolygon2D.new()  # casts the player's shadow
 	occ.polygon = PackedVector2Array([
 		Vector2(-w * 0.5, 0), Vector2(-w * 0.5, -h), Vector2(w * 0.5, -h), Vector2(w * 0.5, 0)])
