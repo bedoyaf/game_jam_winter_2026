@@ -1,0 +1,41 @@
+class_name Street
+extends Node2D
+## The town street, shared by every act (doc/design_jakub.md, "Town layout"): ground, house fronts,
+## street lamps, the hedge, the girl's window and the basement hatch. Each act's level instances
+## street.tscn and adds its own NPCs, triggers, bounds and interiors on top, so a change to the
+## town here shows up in every act. See scripts/outside/street/README.md.
+
+## The girl's bedside lamp (a tentacle target; act 1's flicker signal).
+@onready var bedside: Lamp = %Bedside
+## The light that falls on the street when the girl's window is open.
+@onready var girl_window_light: LightSource = %GirlWindowLight
+## The old man's porch lamp.
+@onready var porch: Lamp = %Porch
+## Cover: crouch inside it to stay hidden from lights.
+@onready var hedge: Control = %Hedge
+
+# ---- west end (act 2): the doctor's clinic and the graveyard
+## The doctor's lamp on the clinic wall (a spot light aimed right, down the street).
+@onready var clinic_lamp: Lamp = %ClinicLamp
+## The switch at the far end of the clinic lamp's light (tentacle target).
+@onready var light_switch: TentacleTarget = %LightSwitch
+## The clinic's electric doorbell (tentacle target).
+@onready var doorbell: TentacleTarget = %DoorbellTarget
+## Cover between the light switch and the doctor's bench.
+@onready var clinic_bushes: Control = %ClinicBushes
+## Gravestones to hide behind, right of the first graveyard lamp.
+@onready var lookout_graves: Control = %LookoutGraves
+## Low graveyard wall to crawl along (the second lamp above it lights over it: ignores_cover).
+@onready var grave_wall: Control = %GraveWall
+## Tall graveyard lamp, too high for the tentacle from the gravestones.
+@onready var grave_lamp_1: Lamp = %GraveLamp1
+## Graveyard lamp above the wall.
+@onready var grave_lamp_2: Lamp = %GraveLamp2
+
+# ---- east end (act 3): the old man's garden and the park
+## The old man's garden gate at the end of his fence (shown = closed).
+@onready var garden_gate: CanvasItem = %GardenGate
+## The gate's button on the old man's house wall (tentacle target).
+@onready var gate_button: TentacleTarget = %GateButtonTarget
+## The park's lamps, west to east (ParkLamp0 is the lit one by the entrance).
+@onready var park_lamps: Array[ParkLamp] = [%ParkLamp0, %ParkLamp1, %ParkLamp2, %ParkLamp3, %ParkLamp4, %ParkLamp5, %ParkLamp6]

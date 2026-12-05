@@ -6,5 +6,9 @@
 	"talk2": {"lines": [["B", "Talk two."]]},
 	"event": {"priority": "event", "lines": [["B", "Event!"]]},
 	"narration": {"lines": [["", "(Narration goes to the subtitle.)"]]},
+	"pauser": {"priority": "event", "pauses": ["talk1"], "lines": [["B", "Hold on, the radio."]]},
+	"back": {"lines": [["B", "There. Quiet."]]},
+	"ender": {"priority": "event", "ends": ["talk1"], "lines": [["A", "My book!"]]},
+	"voiced": {"lines": [["A", "Short.", "characters/old_man/act1_beat4_line1"], ["B", "After the voice."]]},
 	"long": {"lines": [["A", "This is a much longer line that should wrap onto more than one line inside its bubble."]]}
 }

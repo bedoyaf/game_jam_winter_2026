@@ -7,7 +7,7 @@
 	},
 	"hint_tentacle": {
 		"once": true,
-		"lines": [["", "(Left click the lamp. Your tentacle can put it out.)"]]
+		"lines": [["", "(Stand still and left click the lamp. Your tentacle can put it out.)"]]
 	},
 
 	"_beat_1": "Girl's window, on the way there. Sets up the good deed and the 'shadow'.",
@@ -45,10 +45,10 @@
 	"overhear": {
 		"once": true,
 		"lines": [
-			["Old man", "Twelve years he slept at my feet."],
-			["Old man", "Then one night the gate was open."],
+			["Old man", "Twelve years he slept at my feet.", "characters/old_man/act1_beat4_line1"],
+			["Old man", "Then one night the gate was open.", "characters/old_man/act1_beat4_line2"],
 			["Doctor", "He'll come home, Walter. They do."],
-			["Old man", "And your students? Still the plastic one?"],
+			["Old man", "... and your students? Still the plastic one?"],
 			["Doctor", "Mr. Bones. Half his ribs are gone. They laugh at him."],
 			["Old man", "Then find them a real one."],
 			["Doctor", "Where? Dig one up?"]
@@ -58,6 +58,8 @@
 	"_beat_5": "Living room: the radio lure and the floor lamp trap.",
 	"radio": {
 		"priority": "event",
+		"_pauses": "The doctor goes to switch it off; level_book resumes the talk after radio_off.",
+		"pauses": ["overhear"],
 		"lines": [
 			["Radio", "KSSHH… —evening news— …KSHH"],
 			["Doctor", "Walter! Your radio again."]
@@ -68,12 +70,16 @@
 	},
 	"floor_lamp_fuses": {
 		"priority": "event",
+		"_pauses": "Resumed by level_book once the doctor has relit the lamp.",
+		"pauses": ["overhear"],
 		"lines": [["Doctor", "Fuses. Always the fuses."]]
 	},
 
 	"_beat_6": "Study: the old man notices the book is gone, blames himself, opens the window.",
 	"book_missed": {
 		"priority": "event",
+		"_ends": "The old man leaves for the study: the kitchen talk is over.",
+		"ends": ["overhear"],
 		"lines": [["Old man", "Doctor? Were you in the study?"]]
 	},
 	"study_gone": {
@@ -107,6 +113,8 @@
 	},
 	"flicker_1": {
 		"priority": "event",
+		"_ends": "She noticed you: no more sheep.",
+		"ends": ["girl_awake"],
 		"lines": [["Girl", "…Mom?"]]
 	},
 	"flicker_2": {

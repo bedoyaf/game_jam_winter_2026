@@ -1,0 +1,689 @@
+[gd_scene format=3 uid="uid://jxopqcynmyd2"]
+
+[ext_resource type="Script" uid="uid://cabbktek3qfwo" path="res://scripts/outside/street/street.gd" id="1_street"]
+[ext_resource type="PackedScene" path="res://scenes/outside/lamp/lamp.tscn" id="2_tj1cq"]
+[ext_resource type="Script" uid="uid://bp4lde1ocqimy" path="res://scripts/outside/light_source.gd" id="3_ju0i2"]
+[ext_resource type="PackedScene" path="res://scenes/outside/objects/street_lamp.tscn" id="13_streetlamp"]
+[ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle_target.tscn" id="20_target"]
+[ext_resource type="PackedScene" path="res://scenes/outside/park_lamp/park_lamp.tscn" id="21_park_lamp"]
+
+[node name="Street" type="Node2D" unique_id=852088313]
+script = ExtResource("1_street")
+
+[node name="Ground" type="ColorRect" parent="." unique_id=2089144347]
+offset_left = -91928.57
+offset_right = 93696.43
+offset_bottom = 7071.4287
+mouse_filter = 2
+color = Color(0.32, 0.33, 0.35, 1)
+
+[node name="YourHouse" type="ColorRect" parent="." unique_id=1712605151]
+offset_left = -3535.7144
+offset_top = -4596.4287
+offset_right = 4596.4287
+mouse_filter = 2
+color = Color(0.42, 0.4, 0.38, 1)
+
+[node name="Hatch" type="ColorRect" parent="." unique_id=502768435]
+offset_left = 3447.3215
+offset_top = -247.5
+offset_right = 4684.8213
+mouse_filter = 2
+color = Color(0.25, 0.25, 0.25, 1)
+
+[node name="StreetLamp" parent="." unique_id=2144991834 instance=ExtResource("13_streetlamp")]
+position = Vector2(5650, -1920)
+
+[node name="StreetLamp2" parent="." unique_id=228899262 instance=ExtResource("13_streetlamp")]
+position = Vector2(-8248, -1913)
+
+[node name="GirlHouse" type="ColorRect" parent="." unique_id=1163802855]
+offset_left = 6717.8574
+offset_top = -5303.5713
+offset_right = 12021.429
+mouse_filter = 2
+color = Color(0.48, 0.44, 0.4, 1)
+
+[node name="GirlDoor" type="ColorRect" parent="."]
+offset_left = 7071.429
+offset_top = -1414.286
+offset_right = 7778.571
+mouse_filter = 2
+color = Color(0.25, 0.21, 0.17, 1)
+
+[node name="GirlWindow" type="ColorRect" parent="." unique_id=1128978179]
+offset_left = 8839.286
+offset_top = -4066.0715
+offset_right = 9900.0
+offset_bottom = -3005.3572
+mouse_filter = 2
+color = Color(0.3, 0.3, 0.3, 1)
+
+[node name="Bedside" parent="." unique_id=1481585565 instance=ExtResource("2_tj1cq")]
+unique_name_in_owner = true
+position = Vector2(9104.465, -3182.1428)
+scale = Vector2(0.6, 0.6)
+color = Color(1, 0.8, 0.55, 1)
+light_range = 494.99999999999994
+falloff_radius = 173.24999999999997
+metadata/room = Vector2(8839.286, 9900)
+
+[node name="GirlWindowLight" type="Node2D" parent="." unique_id=1571615166]
+unique_name_in_owner = true
+position = Vector2(9369.643, -3535.7144)
+script = ExtResource("3_ju0i2")
+color = Color(1, 0.9, 0.75, 1)
+energy = 1.2
+light_range = 4596.428571428571
+falloff_radius = 1608.7499999999995
+fog = 0.04
+glow = 0.0
+halo = 0.05
+halo_size = 400.0
+
+[node name="BrokenStreetlamp" type="ColorRect" parent="." unique_id=84025482]
+offset_left = 14142.857
+offset_top = -3358.9287
+offset_right = 14266.607
+mouse_filter = 2
+color = Color(0.18, 0.18, 0.18, 1)
+
+[node name="OldManHouse" type="ColorRect" parent="." unique_id=1766259933]
+offset_left = 18739.285
+offset_top = -5303.5713
+offset_right = 26871.428
+mouse_filter = 2
+color = Color(0.46, 0.42, 0.37, 1)
+
+[node name="OldManWindow" type="ColorRect" parent="." unique_id=1210391750]
+offset_left = 20241.965
+offset_top = -2563.3928
+offset_right = 21479.465
+offset_bottom = -1237.5
+mouse_filter = 2
+color = Color(0.28, 0.27, 0.25, 1)
+
+[node name="Door" type="ColorRect" parent="." unique_id=1412357084]
+offset_left = 23742.322
+offset_top = -1502.6786
+offset_right = 24520.18
+mouse_filter = 2
+color = Color(0.25, 0.21, 0.17, 1)
+
+[node name="Hedge" type="ColorRect" parent="." unique_id=67015193]
+unique_name_in_owner = true
+z_index = 2
+offset_left = 16794.643
+offset_top = -707.1429
+offset_right = 22275.0
+mouse_filter = 2
+color = Color(0.16, 0.2, 0.16, 1)
+
+[node name="Porch" parent="." unique_id=1172599521 instance=ExtResource("2_tj1cq")]
+unique_name_in_owner = true
+position = Vector2(23512.5, -1679.4644)
+color = Color(1, 0.95, 0.85, 1)
+light_range = 2298.2142857142853
+falloff_radius = 804.3749999999998
+
+[node name="Fence" type="ColorRect" parent="." unique_id=1823874973]
+offset_left = 26871.428
+offset_top = -1060.7144
+offset_right = 32528.57
+offset_bottom = -919.28577
+mouse_filter = 2
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="LostDogPoster" type="ColorRect" parent="." unique_id=861023112]
+offset_left = 29876.787
+offset_top = -1025.3572
+offset_right = 30513.215
+offset_bottom = -318.2143
+mouse_filter = 2
+color = Color(0.85, 0.85, 0.82, 1)
+
+[node name="Clinic" type="ColorRect" parent="." unique_id=301321046]
+offset_left = -29169.643
+offset_top = -3005.357
+offset_right = -20683.93
+mouse_filter = 2
+color = Color(0.4, 0.39, 0.4, 1)
+
+[node name="ClinicRoof" type="ColorRect" parent="." unique_id=730298092]
+offset_left = -29434.82
+offset_top = -3182.143
+offset_right = -20418.75
+offset_bottom = -3005.357
+mouse_filter = 2
+color = Color(0.3, 0.3, 0.31, 1)
+
+[node name="ClinicWindow" type="ColorRect" parent="." unique_id=324749103]
+offset_left = -27578.57
+offset_top = -2121.429
+offset_right = -26164.285
+offset_bottom = -1237.5
+mouse_filter = 2
+color = Color(0.28, 0.28, 0.27, 1)
+
+[node name="ClinicDoor" type="ColorRect" parent="." unique_id=2008856345]
+offset_left = -21833.035
+offset_top = -1555.714
+offset_right = -21072.857
+mouse_filter = 2
+color = Color(0.25, 0.21, 0.17, 1)
+
+[node name="Doorbell" type="ColorRect" parent="." unique_id=1458865153]
+offset_left = -20984.465
+offset_top = -1043.036
+offset_right = -20843.035
+offset_bottom = -866.25
+mouse_filter = 2
+color = Color(0.6, 0.55, 0.3, 1)
+
+[node name="DoorbellTarget" parent="." unique_id=775631816 instance=ExtResource("20_target")]
+unique_name_in_owner = true
+z_index = 101
+z_as_relative = false
+position = Vector2(-20913.75, -954.643)
+hover_radius = 250.0
+
+[node name="ClinicLamp" parent="." unique_id=964750659 instance=ExtResource("2_tj1cq")]
+unique_name_in_owner = true
+position = Vector2(-20507.143, -2033.036)
+rotation = -1.3264
+scale = Vector2(0.6, 0.6)
+tentacle_usable = false
+type = 1
+color = Color(1, 0.85, 0.6, 1)
+energy = 1.4
+light_range = 8060.714
+falloff_radius = 7425.0
+inner_angle = 7.0
+outer_angle = 14.0
+
+[node name="Bench" type="ColorRect" parent="." unique_id=515138801]
+offset_left = -19623.215
+offset_top = -388.929
+offset_right = -18739.285
+mouse_filter = 2
+color = Color(0.22, 0.2, 0.18, 1)
+
+[node name="ClinicBushes" type="ColorRect" parent="." unique_id=1235303524 groups=["cover"]]
+unique_name_in_owner = true
+z_index = 2
+offset_left = -18409.0
+offset_top = -707.0
+offset_right = -16641.145
+offset_bottom = 0.14300537
+mouse_filter = 2
+color = Color(0.14, 0.18, 0.14, 1)
+
+[node name="ClinicBushes2" type="ColorRect" parent="." unique_id=697269566 groups=["cover"]]
+unique_name_in_owner = true
+z_index = 2
+offset_left = -8553.0
+offset_top = -716.0
+offset_right = -6785.1445
+offset_bottom = -8.856995
+mouse_filter = 2
+color = Color(0.14, 0.18, 0.14, 1)
+
+[node name="SwitchPole" type="ColorRect" parent="." unique_id=2058030090]
+offset_left = -15248.0
+offset_top = -1071.0
+offset_right = -15177.286
+offset_bottom = -10.286011
+mouse_filter = 2
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="SwitchBox" type="ColorRect" parent="." unique_id=1644797805]
+offset_left = -15339.0
+offset_top = -975.0
+offset_right = -15091.5
+offset_bottom = -692.14197
+mouse_filter = 2
+color = Color(0.3, 0.3, 0.32, 1)
+
+[node name="LightSwitch" parent="." unique_id=890274005 instance=ExtResource("20_target")]
+unique_name_in_owner = true
+z_index = 101
+z_as_relative = false
+position = Vector2(-15222, -819)
+hover_radius = 300.0
+
+[node name="Booth" type="ColorRect" parent="." unique_id=1562618925]
+offset_left = -36771.43
+offset_top = -2298.214
+offset_right = -34296.43
+mouse_filter = 2
+color = Color(0.36, 0.35, 0.33, 1)
+
+[node name="BoothRoof" type="ColorRect" parent="." unique_id=561786398]
+offset_left = -36948.215
+offset_top = -2475.0
+offset_right = -34119.645
+offset_bottom = -2298.214
+mouse_filter = 2
+color = Color(0.28, 0.27, 0.26, 1)
+
+[node name="BoothWindow" type="ColorRect" parent="." unique_id=1678961054]
+offset_left = -36506.25
+offset_top = -1856.25
+offset_right = -34561.605
+offset_bottom = -1060.714
+mouse_filter = 2
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="BoothLamp" parent="." unique_id=1813935779 instance=ExtResource("2_tj1cq")]
+unique_name_in_owner = true
+position = Vector2(-35533.93, -2086.071)
+scale = Vector2(0.4, 0.4)
+tentacle_usable = false
+color = Color(1, 0.9, 0.7, 1)
+energy = 0.3
+light_range = 1000.0
+falloff_radius = 200.0
+
+[node name="GatePostRight" type="ColorRect" parent="." unique_id=1710222033]
+z_index = -1
+offset_left = -39069.645
+offset_top = -1591.071
+offset_right = -38892.855
+mouse_filter = 2
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="GatePostLeft" type="ColorRect" parent="." unique_id=2093666133]
+z_index = -1
+offset_left = -40041.965
+offset_top = -1591.071
+offset_right = -39865.18
+mouse_filter = 2
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="GateDoor" type="ColorRect" parent="." unique_id=1225302107]
+z_index = -1
+offset_left = -39865.18
+offset_top = -1378.929
+offset_right = -39387.855
+offset_bottom = -141.429
+mouse_filter = 2
+color = Color(0.17, 0.17, 0.17, 1)
+
+[node name="FenceTop" type="ColorRect" parent="." unique_id=2030991138]
+z_index = -1
+offset_left = -83973.21
+offset_top = -1096.071
+offset_right = -40041.965
+offset_bottom = -1025.357
+mouse_filter = 2
+color = Color(0.17, 0.17, 0.17, 1)
+
+[node name="FenceBottom" type="ColorRect" parent="." unique_id=319254675]
+z_index = -1
+offset_left = -83973.21
+offset_top = -353.571
+offset_right = -40041.965
+offset_bottom = -282.857
+mouse_filter = 2
+color = Color(0.17, 0.17, 0.17, 1)
+
+[node name="Gravestone1" type="ColorRect" parent="." unique_id=1239197090]
+z_index = -1
+offset_left = -52505.355
+offset_top = -495.0
+offset_right = -52151.785
+mouse_filter = 2
+color = Color(0.24, 0.24, 0.25, 1)
+
+[node name="Gravestone2" type="ColorRect" parent="." unique_id=114271940]
+z_index = -1
+offset_left = -54273.215
+offset_top = -388.929
+offset_right = -53919.645
+mouse_filter = 2
+color = Color(0.24, 0.24, 0.25, 1)
+
+[node name="Gravestone3" type="ColorRect" parent="." unique_id=432825128]
+z_index = -1
+offset_left = -62405.355
+offset_top = -495.0
+offset_right = -62051.785
+mouse_filter = 2
+color = Color(0.24, 0.24, 0.25, 1)
+
+[node name="Gravestone4" type="ColorRect" parent="." unique_id=1184495929]
+z_index = -1
+offset_left = -63289.285
+offset_top = -388.929
+offset_right = -62935.715
+mouse_filter = 2
+color = Color(0.24, 0.24, 0.25, 1)
+
+[node name="Gravestone5" type="ColorRect" parent="." unique_id=81793909]
+z_index = -1
+offset_left = -81851.79
+offset_top = -495.0
+offset_right = -81498.21
+mouse_filter = 2
+color = Color(0.24, 0.24, 0.25, 1)
+
+[node name="Gravestone6" type="ColorRect" parent="." unique_id=1472308046]
+z_index = -1
+offset_left = -83089.29
+offset_top = -388.929
+offset_right = -82735.71
+mouse_filter = 2
+color = Color(0.24, 0.24, 0.25, 1)
+
+[node name="Tree" type="ColorRect" parent="." unique_id=578447736]
+offset_left = -45522.32
+offset_top = -2651.786
+offset_right = -45168.75
+mouse_filter = 2
+color = Color(0.12, 0.13, 0.12, 1)
+
+[node name="TreeCrown" type="Polygon2D" parent="." unique_id=448890148]
+color = Color(0.12, 0.13, 0.12, 1)
+polygon = PackedVector2Array(-46353.21, -2121.43, -46141.07, -2916.96, -45699.11, -3447.32, -45257.14, -3677.14, -44691.43, -3500.36, -44196.43, -3040.71, -43984.29, -2386.61, -44161.07, -1803.21, -44726.79, -1626.43, -45257.14, -1767.86, -45875.89, -1697.14)
+
+[node name="GraveLamp1Pole" type="ColorRect" parent="." unique_id=170538000]
+offset_left = -46918.93
+offset_top = -3535.714
+offset_right = -46777.5
+mouse_filter = 2
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="GraveLamp1" parent="." unique_id=1788855563 instance=ExtResource("2_tj1cq")]
+unique_name_in_owner = true
+position = Vector2(-46848.215, -3535.714)
+scale = Vector2(0.6, 0.6)
+color = Color(1, 0.92, 0.75, 1)
+light_range = 5303.571
+falloff_radius = 1944.643
+
+[node name="LookoutGraves" type="ColorRect" parent="." unique_id=1589159404 groups=["cover"]]
+unique_name_in_owner = true
+z_index = 2
+offset_left = -43312.5
+offset_top = -671.786
+offset_right = -41544.645
+mouse_filter = 2
+color = Color(0.24, 0.24, 0.25, 1)
+
+[node name="GraveLamp2Pole" type="ColorRect" parent="." unique_id=1787630906]
+offset_left = -69547.5
+offset_top = -2298.214
+offset_right = -69406.07
+mouse_filter = 2
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="GraveLamp2" parent="." unique_id=806815222 instance=ExtResource("2_tj1cq")]
+unique_name_in_owner = true
+position = Vector2(-69476.79, -2298.214)
+scale = Vector2(0.6, 0.6)
+color = Color(1, 0.92, 0.75, 1)
+light_range = 4596.429
+falloff_radius = 1679.464
+metadata/ignores_cover = true
+
+[node name="GraveWall" type="ColorRect" parent="." unique_id=522294775 groups=["cover"]]
+unique_name_in_owner = true
+z_index = 2
+offset_left = -79907.14
+offset_top = -530.357
+offset_right = -68239.29
+mouse_filter = 2
+color = Color(0.24, 0.24, 0.25, 1)
+
+[node name="GatePost" type="ColorRect" parent="." unique_id=1028482160]
+offset_left = 32528.57
+offset_top = -1237.5
+offset_right = 32670.0
+mouse_filter = 2
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="GardenGate" type="ColorRect" parent="." unique_id=1017503885]
+unique_name_in_owner = true
+visible = false
+z_index = -1
+offset_left = 31680.0
+offset_top = -990.0
+offset_right = 32528.57
+offset_bottom = -106.071
+mouse_filter = 2
+color = Color(0.17, 0.17, 0.17, 1)
+
+[node name="Kennel" type="ColorRect" parent="." unique_id=650863042]
+z_index = -1
+offset_left = 30672.32
+offset_top = -459.643
+offset_right = 31379.465
+mouse_filter = 2
+color = Color(0.3, 0.25, 0.2, 1)
+
+[node name="KennelDoor" type="ColorRect" parent="." unique_id=514934458]
+z_index = -1
+offset_left = 30902.143
+offset_top = -282.857
+offset_right = 31149.643
+mouse_filter = 2
+color = Color(0.08, 0.08, 0.08, 1)
+
+[node name="GateButton" type="ColorRect" parent="." unique_id=2001318482]
+offset_left = 26871.43
+offset_top = -671.786
+offset_right = 27012.857
+offset_bottom = -495.0
+mouse_filter = 2
+color = Color(0.85, 0.5, 0.2, 1)
+
+[node name="GateButtonTarget" parent="." unique_id=1601163801 instance=ExtResource("20_target")]
+unique_name_in_owner = true
+z_index = 101
+z_as_relative = false
+position = Vector2(26942.143, -583.393)
+hover_radius = 250.0
+
+[node name="Park" type="Node2D" parent="." unique_id=363438015]
+unique_name_in_owner = true
+
+[node name="Trunk1" type="ColorRect" parent="Park" unique_id=764599324]
+offset_left = 38061.965
+offset_top = -3358.929
+offset_right = 38309.465
+mouse_filter = 2
+color = Color(0.1, 0.11, 0.1, 1)
+
+[node name="Crown1" type="Polygon2D" parent="Park" unique_id=2127578869]
+color = Color(0.1, 0.11, 0.1, 1)
+polygon = PackedVector2Array(39511.605, -4154.464, 39421.145, -3559.512, 38961.29, -3181.925, 38503.645, -2761.516, 37913.83, -2963.255, 37305.875, -3051.182, 37036.273, -3600.923, 36854.473, -4154.464, 36954.69, -4747.294, 37407.957, -5129.739, 37868.1, -5546.015, 38457.4, -5344.789, 39067.47, -5260.15, 39330.965, -4705.988)
+
+[node name="Trunk2" type="ColorRect" parent="Park" unique_id=274334752]
+offset_left = 41951.25
+offset_top = -4066.071
+offset_right = 42198.75
+mouse_filter = 2
+color = Color(0.1, 0.11, 0.1, 1)
+
+[node name="Crown2" type="Polygon2D" parent="Park" unique_id=2120732749]
+color = Color(0.1, 0.11, 0.1, 1)
+polygon = PackedVector2Array(43666.07, -5020.714, 43557.52, -4306.771, 43005.688, -3853.667, 42456.52, -3349.176, 41748.74, -3591.263, 41019.195, -3696.775, 40695.67, -4356.465, 40477.51, -5020.714, 40597.773, -5732.11, 41141.69, -6191.044, 41693.863, -6690.575, 42401.02, -6449.104, 43133.105, -6347.537, 43449.3, -5682.543)
+
+[node name="Trunk3" type="ColorRect" parent="Park" unique_id=161252424]
+offset_left = 47961.965
+offset_top = -3182.143
+offset_right = 48209.465
+mouse_filter = 2
+color = Color(0.1, 0.11, 0.1, 1)
+
+[node name="Crown3" type="Polygon2D" parent="Park" unique_id=2138381509]
+color = Color(0.1, 0.11, 0.1, 1)
+polygon = PackedVector2Array(49323.215, -3924.643, 49238.785, -3369.354, 48809.586, -3016.939, 48382.45, -2624.558, 47831.953, -2812.847, 47264.53, -2894.912, 47012.902, -3408.004, 46843.223, -3924.643, 46936.758, -4477.95, 47359.81, -4834.899, 47789.277, -5223.424, 48339.285, -5035.613, 48908.684, -4956.616, 49154.613, -4439.398)
+
+[node name="Trunk4" type="ColorRect" parent="Park" unique_id=415097690]
+offset_left = 54326.25
+offset_top = -3889.286
+offset_right = 54573.75
+mouse_filter = 2
+color = Color(0.1, 0.11, 0.1, 1)
+
+[node name="Crown4" type="Polygon2D" parent="Park" unique_id=1596070817]
+color = Color(0.1, 0.11, 0.1, 1)
+polygon = PackedVector2Array(55952.68, -4790.893, 55850.156, -4116.613, 55328.984, -3688.681, 54810.32, -3212.218, 54141.863, -3440.856, 53452.85, -3540.506, 53147.3, -4163.546, 52941.26, -4790.893, 53054.84, -5462.766, 53568.543, -5896.204, 54090.04, -6367.984, 54757.906, -6139.928, 55449.32, -6044.003, 55747.95, -5415.953)
+
+[node name="Trunk5" type="ColorRect" parent="Park" unique_id=870626186]
+offset_left = 61397.68
+offset_top = -3535.714
+offset_right = 61645.18
+mouse_filter = 2
+color = Color(0.1, 0.11, 0.1, 1)
+
+[node name="Crown5" type="Polygon2D" parent="Park" unique_id=348434914]
+color = Color(0.1, 0.11, 0.1, 1)
+polygon = PackedVector2Array(62935.715, -4384.286, 62839.223, -3749.67, 62348.707, -3346.91, 61860.555, -2898.474, 61231.418, -3113.662, 60582.934, -3207.451, 60295.36, -3793.842, 60101.438, -4384.286, 60208.336, -5016.637, 60691.82, -5424.579, 61182.64, -5868.606, 61811.227, -5653.966, 62461.97, -5563.684, 62743.027, -4972.578)
+
+[node name="Trunk6" type="ColorRect" parent="Park" unique_id=1138258909]
+offset_left = 68115.54
+offset_top = -4154.464
+offset_right = 68363.04
+mouse_filter = 2
+color = Color(0.1, 0.11, 0.1, 1)
+
+[node name="Crown6" type="Polygon2D" parent="Park" unique_id=2018833989]
+color = Color(0.1, 0.11, 0.1, 1)
+polygon = PackedVector2Array(69830.36, -5109.107, 69721.805, -4395.164, 69169.98, -3942.06, 68620.805, -3437.569, 67913.02, -3679.656, 67183.48, -3785.168, 66859.95, -4444.858, 66641.8, -5109.107, 66762.055, -5820.503, 67305.98, -6279.437, 67858.15, -6778.968, 68565.305, -6537.497, 69297.39, -6435.93, 69613.586, -5770.935)
+
+[node name="Trunk7" type="ColorRect" parent="Park" unique_id=1247560979]
+offset_left = 72711.96
+offset_top = -3270.536
+offset_right = 72959.46
+mouse_filter = 2
+color = Color(0.1, 0.11, 0.1, 1)
+
+[node name="Crown7" type="Polygon2D" parent="Park" unique_id=557981503]
+color = Color(0.1, 0.11, 0.1, 1)
+polygon = PackedVector2Array(74108.57, -4034.25, 74021.73, -3463.096, 73580.266, -3100.612, 73140.93, -2697.02, 72574.7, -2890.689, 71991.07, -2975.099, 71732.25, -3502.85, 71557.73, -4034.25, 71653.93, -4603.366, 72089.07, -4970.514, 72530.805, -5370.139, 73096.53, -5176.962, 73682.195, -5095.708, 73935.16, -4563.713)
+
+[node name="Trunk8" type="ColorRect" parent="Park" unique_id=136888610]
+offset_left = 78899.46
+offset_top = -3800.893
+offset_right = 79146.96
+mouse_filter = 2
+color = Color(0.1, 0.11, 0.1, 1)
+
+[node name="Crown8" type="Polygon2D" parent="Park" unique_id=2144350079]
+color = Color(0.1, 0.11, 0.1, 1)
+polygon = PackedVector2Array(80525.89, -4702.5, 80423.37, -4028.22, 79902.195, -3600.289, 79383.54, -3123.825, 78715.08, -3352.463, 78026.06, -3452.113, 77720.516, -4075.153, 77514.48, -4702.5, 77628.055, -5374.373, 78141.76, -5807.812, 78663.26, -6279.591, 79331.125, -6051.535, 80022.54, -5955.61, 80321.164, -5327.56)
+
+[node name="TrapBush" type="ColorRect" parent="Park" unique_id=913374814]
+z_index = 2
+offset_left = 69565.18
+offset_top = -671.786
+offset_right = 71156.25
+mouse_filter = 2
+color = Color(0.13, 0.17, 0.13, 1)
+
+[node name="ParkLamp0" parent="Park" unique_id=1178805653 instance=ExtResource("21_park_lamp")]
+unique_name_in_owner = true
+position = Vector2(35180.355, -795.536)
+pole_height = 795.536
+enabled = true
+color = Color(1, 0.92, 0.6, 1)
+light_range = 2475.0
+falloff_radius = 1060.714
+
+[node name="ParkLamp1" parent="Park" unique_id=578024633 instance=ExtResource("21_park_lamp")]
+unique_name_in_owner = true
+position = Vector2(44196.43, -1944.643)
+burn_time = 7.0
+pole_height = 1944.643
+color = Color(1, 0.6, 0.25, 1)
+light_range = 3535.714
+falloff_radius = 1502.679
+
+[node name="ParkLamp2" parent="Park" unique_id=1671244731 instance=ExtResource("21_park_lamp")]
+unique_name_in_owner = true
+position = Vector2(52151.785, -1944.643)
+burn_time = 7.0
+pole_height = 1944.643
+color = Color(1, 0.6, 0.25, 1)
+light_range = 3535.714
+falloff_radius = 1502.679
+
+[node name="ParkLamp3" parent="Park" unique_id=1246699369 instance=ExtResource("21_park_lamp")]
+unique_name_in_owner = true
+position = Vector2(58692.855, -795.536)
+pole_height = 795.536
+color = Color(1, 0.92, 0.6, 1)
+light_range = 2475.0
+falloff_radius = 1060.714
+
+[node name="ParkLamp4" parent="Park" unique_id=1829584221 instance=ExtResource("21_park_lamp")]
+unique_name_in_owner = true
+position = Vector2(65410.715, -1944.643)
+burn_time = 7.0
+pole_height = 1944.643
+color = Color(1, 0.6, 0.25, 1)
+light_range = 3535.714
+falloff_radius = 1502.679
+
+[node name="ParkLamp5" parent="Park" unique_id=267637655 instance=ExtResource("21_park_lamp")]
+unique_name_in_owner = true
+position = Vector2(70360.71, -1944.643)
+burn_time = 0.4
+die_time = 0.3
+pole_height = 1944.643
+color = Color(1, 0.6, 0.25, 1)
+light_range = 3535.714
+falloff_radius = 1502.679
+
+[node name="ParkLamp6" parent="Park" unique_id=1686632589 instance=ExtResource("21_park_lamp")]
+unique_name_in_owner = true
+position = Vector2(76017.86, -795.536)
+pole_height = 795.536
+color = Color(1, 0.92, 0.6, 1)
+light_range = 2475.0
+falloff_radius = 1060.714
+
+[node name="TownEdge" type="Node2D" parent="."]
+z_index = -1
+position = Vector2(36417, 0)
+
+[node name="Post" type="ColorRect" parent="TownEdge"]
+offset_left = -50.0
+offset_top = -1900.0
+offset_right = 50.0
+mouse_filter = 2
+color = Color(0.22, 0.18, 0.14, 1)
+
+[node name="Board" type="ColorRect" parent="TownEdge"]
+offset_left = -1250.0
+offset_top = -3200.0
+offset_right = 1250.0
+offset_bottom = -1800.0
+mouse_filter = 2
+color = Color(0.3, 0.25, 0.2, 1)
+
+[node name="Text" type="Label" parent="TownEdge/Board"]
+offset_left = 40.0
+offset_top = 60.0
+offset_right = 2460.0
+offset_bottom = 760.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9, 0.85, 0.75, 1)
+theme_override_font_sizes/font_size = 300
+text = "EDGE OF TOWN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Night" type="Label" parent="TownEdge/Board"]
+offset_left = 40.0
+offset_top = 780.0
+offset_right = 2460.0
+offset_bottom = 1340.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.85, 0.3, 0.25, 1)
+theme_override_font_sizes/font_size = 220
+text = "forbidden at night"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -12,6 +12,13 @@
 [ext_resource type="Shader" uid="uid://go62g1g0n18j" path="res://content/shaders/outside_lighting.gdshader" id="10_asiyc"]
 [ext_resource type="Script" uid="uid://e4bkgprr5e5b" path="res://scripts/outside/outside_lighting.gd" id="11_vpcv3"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="12_w17xy"]
+[ext_resource type="PackedScene" path="res://scenes/outside/street/street.tscn" id="14_street"]
+[ext_resource type="Script" path="res://scripts/outside/animated_npc/animated_npc.gd" id="15_anim"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/old_man/right_walking1.png" id="16_om1"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/old_man/right_walking2.png" id="16_om2"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/old_man/right_walking3.png" id="16_om3"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/old_man/right_walking4.png" id="16_om4"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/radio.png" id="17_radio"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sta6x"]
 size = Vector2(116678.57, 7071.4287)
@@ -50,14 +57,14 @@ shader_parameter/sky_top = 0.01
 shader_parameter/sky_horizon = 0.06
 shader_parameter/exposure = 1.4
 shader_parameter/ground_depth_falloff = 448.0
-shader_parameter/light_count = 4
-shader_parameter/light_a = PackedVector4Array(0.5897167, 0.2067208, 0, 1, 0.59497905, 0.19143511, 0, 1, 0.87564045, 0.271685, 0, 1, 0.82301646, 0.26121432, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_b = PackedVector4Array(1.5, 495, 173.25, 7, 1.2, 4596.4287, 1608.75, 7, 1.5, 2298.2144, 804.375, 7, 1.1259193, 2828.5715, 990, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_c = PackedVector4Array(-2, -3, 1, 0.05, -2, -3, 1, 0.04, -2, -3, 1, 0.05, -2, -3, 1, 0.04, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_d = PackedVector4Array(0.3, 60, 0.08, 300, 0, 128, 0.05, 400, 0.3, 60, 0.08, 300, 0.5, 50, 0.1, 424.2857, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_e = PackedVector4Array(1, 0.8, 0.55, 0, 1, 0.9, 0.75, 0, 1, 0.95, 0.85, 0, 1, 0.75, 0.45, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/ground_uv_y = 0.34429209167559427
-shader_parameter/px_per_unit = 0.03341855
+shader_parameter/light_count = 3
+shader_parameter/light_a = PackedVector4Array(0.77526796, 0.37715474, 0, 1, 0.9341255, 0.41449812, 0, 1, 0.8179866, 0.42730156, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_b = PackedVector4Array(1.5, 7071.4287, 2475, 7, 1.5, 4596.4287, 1608.75, 7, 1.1523656, 2121.4285, 742.5, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_c = PackedVector4Array(-2, -3, 1, 0.05, -2, -3, 1, 0.05, -2, -3, 1, 0.04, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_d = PackedVector4Array(0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0.5, 50, 0.1, 318.2143, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_e = PackedVector4Array(1, 0.93, 0.8, 0, 1, 0.93, 0.8, 0, 1, 0.75, 0.45, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/ground_uv_y = 0.4945195895522388
+shader_parameter/px_per_unit = 0.064698316
 
 [node name="LevelBook" type="Node2D" unique_id=326504557]
 script = ExtResource("1_qv1r4")
@@ -77,149 +84,33 @@ color = Color(0, 0, 0.003921569, 1)
 position = Vector2(22982.143, 3535.7144)
 shape = SubResource("RectangleShape2D_sta6x")
 
-[node name="Street" type="Node2D" parent="." unique_id=1430630693]
-
-[node name="Ground" type="ColorRect" parent="Street" unique_id=563677522]
-offset_left = -26517.857
-offset_right = 47732.14
-offset_bottom = 7071.4287
-mouse_filter = 2
-color = Color(0.32, 0.33, 0.35, 1)
-
-[node name="Bounds" type="StaticBody2D" parent="Street" unique_id=649378361]
-
-[node name="Left" type="CollisionShape2D" parent="Street/Bounds" unique_id=1524995738]
-position = Vector2(498.75003, -5303.5713)
-shape = SubResource("RectangleShape2D_161hu")
-
-[node name="Right" type="CollisionShape2D" parent="Street/Bounds" unique_id=68778262]
-position = Vector2(34504.82, -5303.5713)
-shape = SubResource("RectangleShape2D_nceow")
-
-[node name="YourHouse" type="ColorRect" parent="Street" unique_id=145871226]
-offset_left = -3535.7144
-offset_top = -4596.4287
-offset_right = 4596.4287
-mouse_filter = 2
-color = Color(0.42, 0.4, 0.38, 1)
-
-[node name="Hatch" type="ColorRect" parent="Street" unique_id=40772703]
-offset_left = 3447.3215
-offset_top = -247.5
-offset_right = 4684.8213
-mouse_filter = 2
-color = Color(0.25, 0.25, 0.25, 1)
-
-[node name="GirlHouse" type="ColorRect" parent="Street" unique_id=876716873]
-offset_left = 6717.8574
-offset_top = -5303.5713
-offset_right = 12021.429
-mouse_filter = 2
-color = Color(0.48, 0.44, 0.4, 1)
-
-[node name="GirlWindow" type="ColorRect" parent="Street" unique_id=1470638473]
-offset_left = 8839.286
-offset_top = -4066.0715
-offset_right = 9900.0
-offset_bottom = -3005.3572
-mouse_filter = 2
-color = Color(0.3, 0.3, 0.3, 1)
-
-[node name="Bedside" parent="Street" unique_id=372467502 instance=ExtResource("2_tj1cq")]
+[node name="Street" parent="." instance=ExtResource("14_street")]
 unique_name_in_owner = true
-position = Vector2(9104.465, -3182.1428)
-scale = Vector2(0.6, 0.6)
-color = Color(1, 0.8, 0.55, 1)
-light_range = 494.99999999999994
-falloff_radius = 173.24999999999997
-metadata/room = Vector2(8839.286, 9900)
 
-[node name="GirlWindowLight" type="Node2D" parent="Street" unique_id=1794539017]
-unique_name_in_owner = true
-position = Vector2(9369.643, -3535.7144)
-script = ExtResource("3_ju0i2")
-color = Color(1, 0.9, 0.75, 1)
-energy = 1.2
-light_range = 4596.428571428571
-falloff_radius = 1608.7499999999995
-fog = 0.04
-glow = 0.0
-halo = 0.05
-halo_size = 400.0
-
-[node name="BrokenStreetlamp" type="ColorRect" parent="Street" unique_id=1964900164]
-offset_left = 14142.857
-offset_top = -3358.9287
-offset_right = 14266.607
-mouse_filter = 2
-color = Color(0.18, 0.18, 0.18, 1)
-
-[node name="OldManHouse" type="ColorRect" parent="Street" unique_id=1346103569]
-offset_left = 18739.285
-offset_top = -5303.5713
-offset_right = 26871.428
-mouse_filter = 2
-color = Color(0.46, 0.42, 0.37, 1)
-
-[node name="OldManWindow" type="ColorRect" parent="Street" unique_id=1299572808]
-offset_left = 20241.965
-offset_top = -2563.3928
-offset_right = 21479.465
-offset_bottom = -1237.5
-mouse_filter = 2
-color = Color(0.28, 0.27, 0.25, 1)
-
-[node name="Door" type="ColorRect" parent="Street" unique_id=853367822]
-offset_left = 23742.322
-offset_top = -1502.6786
-offset_right = 24520.18
-mouse_filter = 2
-color = Color(0.25, 0.21, 0.17, 1)
-
-[node name="Hedge" type="ColorRect" parent="Street" unique_id=2077357729]
-unique_name_in_owner = true
-z_index = 2
-offset_left = 16794.643
-offset_top = -707.1429
-offset_right = 22275.0
-mouse_filter = 2
-color = Color(0.16, 0.2, 0.16, 1)
-
-[node name="Porch" parent="Street" unique_id=675564494 instance=ExtResource("2_tj1cq")]
-unique_name_in_owner = true
-position = Vector2(23512.5, -1679.4644)
-color = Color(1, 0.95, 0.85, 1)
-light_range = 2298.2142857142853
-falloff_radius = 804.3749999999998
-
-[node name="WindowMan" type="Node2D" parent="Street" unique_id=13452363]
+[node name="WindowMan" type="Node2D" parent="." unique_id=13452363]
 unique_name_in_owner = true
 texture_filter = 4
-position = Vector2(20860.715, -1237.5)
+position = Vector2(20860.715, -680.6)
 script = ExtResource("4_43npj")
 npc_name = "Old man"
 facing = 0
-body_height = 795.5357142857142
+body_height = 1237.5
 view_range = 5657.142857142857
 speed = 17.678571428571427
 texture = ExtResource("5_2x6xc")
+hidden_below = 556.9
 candle_radius = 2828.5714285714284
+light_position = Vector2(47.175, -1113.75)
 
-[node name="Fence" type="ColorRect" parent="Street" unique_id=841062687]
-offset_left = 27932.143
-offset_top = -1060.7144
-offset_right = 32528.57
-offset_bottom = -919.28577
-mouse_filter = 2
-color = Color(0.2, 0.2, 0.2, 1)
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=649378361]
 
-[node name="LostDogPoster" type="ColorRect" parent="Street" unique_id=1095790353]
-offset_left = 29876.787
-offset_top = -1025.3572
-offset_right = 30513.215
-offset_bottom = -318.2143
-mouse_filter = 2
-color = Color(0.85, 0.85, 0.82, 1)
+[node name="Left" type="CollisionShape2D" parent="Bounds" unique_id=1524995738]
+position = Vector2(498.75003, -5303.5713)
+shape = SubResource("RectangleShape2D_161hu")
+
+[node name="Right" type="CollisionShape2D" parent="Bounds" unique_id=68778262]
+position = Vector2(34504.82, -5303.5713)
+shape = SubResource("RectangleShape2D_nceow")
 
 [node name="House" type="Node2D" parent="." unique_id=1070871802]
 position = Vector2(53035.715, 0)
@@ -348,13 +239,9 @@ color = Color(0.12, 0.12, 0.13, 1)
 [node name="Radio" type="Node2D" parent="House" unique_id=1532963349]
 position = Vector2(10607.143, -1060.7144)
 
-[node name="Box" type="ColorRect" parent="House/Radio" unique_id=1051818680]
-offset_left = -265.1786
-offset_top = -176.78572
-offset_right = 265.1786
-offset_bottom = 176.78572
-mouse_filter = 2
-color = Color(0.35, 0.3, 0.25, 1)
+[node name="Art" type="Sprite2D" parent="House/Radio"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("17_radio")
 
 [node name="RadioTarget" parent="House/Radio" unique_id=999472263 instance=ExtResource("6_kpfwo")]
 unique_name_in_owner = true
@@ -434,15 +321,18 @@ metadata/ignores_cover = true
 unique_name_in_owner = true
 texture_filter = 4
 position = Vector2(17236.607, 0)
-script = ExtResource("4_43npj")
+script = ExtResource("15_anim")
 npc_name = "Old man"
 facing = 1
 body_height = 1237.5
 view_range = 5303.571428571428
 room = Vector2(70007.14, 76017.86)
 speed = 1060.7142857142856
-texture = ExtResource("5_2x6xc")
+texture = ExtResource("16_om1")
 candle_radius = 2121.428571428571
+light_position = Vector2(28.995, -1113.75)
+idle_frames = Array[Texture2D]([ExtResource("16_om1"), ExtResource("16_om2")])
+gait_frames = Array[Texture2D]([ExtResource("16_om1"), ExtResource("16_om2"), ExtResource("16_om3"), ExtResource("16_om4")])
 
 [node name="Spawns" type="Node2D" parent="." unique_id=664906197]
 unique_name_in_owner = true
@@ -476,7 +366,6 @@ crouch_height = 565.7142857142857
 
 [node name="Camera2D" parent="Player" index="1" unique_id=1343506123]
 offset = Vector2(0, -2651.7856)
-zoom = Vector2(0.07, 0.07)
 
 [node name="Tentacle" parent="Player" unique_id=618115600 instance=ExtResource("8_fafag")]
 unique_name_in_owner = true
@@ -493,7 +382,7 @@ width = 141.42857
 unique_name_in_owner = true
 z_index = 99
 z_as_relative = false
-position = Vector2(4583.537, -8283.773)
+position = Vector2(60215.906, -8513.799)
 script = ExtResource("9_i3l5y")
 
 [node name="Lighting" type="Node2D" parent="." unique_id=543153445]

@@ -1,0 +1,153 @@
+{
+	"_comment": "Act 2 'bones' lines (jakub, drafted by Claude: rewrite them in your own words if the jam rules count writing). Format: scripts/dialogue/README.md. Ids are used by scripts/outside/level_bones/level_bones.gd. Continues act 1's overheard talk: Mr. Bones, the doctor's plastic skeleton.",
+
+	"_beat_1": "In front of the clinic. The doctor sits under his lamp, watching the street. The switch at the far end of the light makes him get up.",
+	"doctor_sad": {
+		"priority": "bark",
+		"lines": [
+			["Doctor", "Forty years of students… and Mr. Bones finally fell apart."],
+			["Doctor", "How do I teach anatomy with a bag of plastic?"]
+		]
+	},
+	"doctor_dark": {
+		"priority": "event",
+		"lines": [["Doctor", "Again? That switch…"]]
+	},
+	"doctor_relit": {
+		"priority": "event",
+		"lines": [["Doctor", "There."]]
+	},
+	"caught_doctor": {
+		"priority": "event",
+		"lines": [["Doctor", "Who's there? Show yourself!"]]
+	},
+
+	"_beat_2": "The graveyard guard sleeps in his booth. His radio wakes him: not everything should be touched.",
+	"guard_snore": {
+		"priority": "bark",
+		"lines": [["Guard", "(snores)"]]
+	},
+	"radio_on": {
+		"priority": "event",
+		"lines": [["Radio", "KSSHH… —and now, the late news— …KSHH"]]
+	},
+	"guard_wake": {
+		"priority": "event",
+		"lines": [["Guard", "Huh?! Who's there?!"]]
+	},
+	"caught_guard": {
+		"priority": "event",
+		"lines": [["Guard", "Hey! Out of my graveyard!"]]
+	},
+
+	"_beat_3": "The lookout under the tall lamp. The tree's eyes scare him off.",
+	"pete_alone": {
+		"once": true,
+		"lines": [
+			["Pete", "Lookout. Why am I always the lookout?"],
+			["Pete", "Nobody comes to a graveyard at night. Except us."],
+			["Pete", "…And whatever lives in that tree."]
+		]
+	},
+	"pete_scared": {
+		"priority": "event",
+		"lines": [
+			["Pete", "W-what was that?!"],
+			["Pete", "The tree… it LOOKED at me!"]
+		]
+	},
+
+	"_beat_4": "First cinema: the projector points left, the kids watch with their backs to you. Switching it off = caught. A tentacle in the beam = a shadow on the screen.",
+	"cinema_1": {
+		"once": true,
+		"lines": [
+			["Ben", "Shh, it's starting."],
+			["Lucy", "A graveyard is the best cinema in town."],
+			["Ben", "Nothing scares me. Not even this movie."]
+		]
+	},
+	"hint_shadow": {
+		"once": true,
+		"lines": [["", "(Their eyes are on the screen. Give them something to see.)"]]
+	},
+	"projector_off_1": {
+		"priority": "event",
+		"lines": [["Lucy", "Hey! Who turned it off?"]]
+	},
+	"shadow_1": {
+		"priority": "event",
+		"lines": [
+			["Lucy", "What's that on the screen?!"],
+			["Ben", "It's MOVING! Run!"]
+		]
+	},
+
+	"_beat_5": "Second cinema: the projector points right, the kids face you. The lamp lights over the wall: switch it off, crawl along the wall, then cast the shadow.",
+	"cinema_2": {
+		"once": true,
+		"lines": [
+			["Max", "The skull is the best part. It's real, you know."],
+			["Ivy", "It is not."],
+			["Max", "I found it by the old crypt."],
+			["Sam", "Can we just watch the movie?"]
+		]
+	},
+	"lamp_2_off": {
+		"priority": "event",
+		"lines": [
+			["Ivy", "Lamp's out."],
+			["Max", "Even better. Spookier."]
+		]
+	},
+	"projector_off_2": {
+		"priority": "event",
+		"lines": [["Max", "Hey! Who's back there?"]]
+	},
+	"shadow_2": {
+		"priority": "event",
+		"lines": [
+			["Sam", "Something's in the light!"],
+			["Ivy", "Max, your skull is CURSED!"],
+			["Max", "Leave it! RUN!"]
+		]
+	},
+	"caught_kid": {
+		"priority": "event",
+		"lines": [["", "(The kids spot you.)"]]
+	},
+
+	"_beat_6": "The skull, dropped where the kids sat.",
+	"skull_taken": {
+		"priority": "event",
+		"lines": [["", "(You took the skull.)"]]
+	},
+
+	"_beat_7": "Way back: the doctor dozed off. The doorbell wakes him; he trades his plastic skull for the real one.",
+	"doctor_snore": {
+		"priority": "bark",
+		"lines": [["Doctor", "(snores)"]]
+	},
+	"doorbell": {
+		"priority": "event",
+		"lines": [
+			["", "(Ding-dong.)"],
+			["Doctor", "Hm…? At this hour?"]
+		]
+	},
+	"doctor_sees_skull": {
+		"once": true,
+		"lines": [
+			["Doctor", "…Is that a real skull?"],
+			["Doctor", "No. Don't tell me where it's from."],
+			["Doctor", "My students would never laugh again."]
+		]
+	},
+	"give_skull": {
+		"priority": "event",
+		"once": true,
+		"lines": [
+			["Doctor", "Here. Take old Mr. Bones' head. A fair trade."],
+			["", "(You got a plastic skull.)"]
+		]
+	}
+}

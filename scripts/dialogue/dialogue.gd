@@ -18,6 +18,11 @@ extends CanvasLayer
 ##   event - reaction to something that just happened. Cuts anything immediately. A cut talk
 ##           resumes afterwards from the line it was on.
 ## "once": true conversations play to the end only once; that is remembered in `memory`.
+## A conversation can also stop others when it starts (so one character never jumps between topics):
+##   "ends": [ids]   - those stop for good (a "once" one counts as heard and won't play again).
+##   "pauses": [ids] - those wait, keeping their line, until the game calls resume(id).
+## A line can carry a recorded voice (name under content/sfx/, played through AudioManager);
+## the line then stays up at least as long as the recording, and the voice stops when the line is cut.
 ## See scripts/dialogue/README.md for the JSON format.
 
 ## Emitted when a line appears.
@@ -44,6 +49,10 @@ const RESUME_KEY := "dialogue_resume"
 @export var on_screen_margin := 40.0
 ## Bubbles wider than this (px) wrap onto more lines.
 @export var max_bubble_width := 560.0
+## Volume (dB) of recorded voice lines.
+@export var voice_db := 0.0
+## Extra seconds a voiced line stays up after its recording ends.
+@export var voice_tail := 0.3
 
 ## Where "once" conversations are remembered ("dialogue:<id>" = true) and where an unfinished
 ## "once" talk stores its resume point ("dialogue_resume" = "<id>:<line>"). Point it at your
@@ -58,8 +67,11 @@ var _data := {}            # id -> {priority, once, lines: [[who, text, time]]}
 var _speakers := {}        # who -> [[Node2D, offset], ...]
 var _current := {}         # {id, index, priority, once}
 var _queue: Array = []     # [{id, index}]
+var _paused := {}          # id -> line index, held by "pauses" until resume(id)
 var _line_time := 0.0
 var _gap_time := 0.0
+var _voice: AudioStreamPlayer
+var _voice_stream: AudioStream
 
 @onready var _bubble: Label = %Bubble
 @onready var _subtitle: Label = %Subtitle
@@ -88,10 +100,20 @@ func load_file(path: String) -> void:
 		var lines: Array = []
 		for raw in conv.get("lines", []):
 			var line: Array = raw
-			lines.append([str(line[0]), str(line[1]), float(line[2]) if line.size() > 2 else -1.0])
+			# Optional extras after [who, text]: a number = seconds on screen, a string = voice name.
+			var seconds := -1.0
+			var voice := ""
+			for extra: Variant in line.slice(2):
+				if extra is String:
+					voice = extra
+				else:
+					seconds = float(extra)
+			lines.append([str(line[0]), str(line[1]), seconds, voice])
 		_data[id] = {
 			"priority": Priority.get(str(conv.get("priority", "talk")).to_upper(), Priority.TALK),
 			"once": bool(conv.get("once", false)),
+			"ends": PackedStringArray(conv.get("ends", [])),
+			"pauses": PackedStringArray(conv.get("pauses", [])),
 			"lines": lines,
 		}
 
@@ -110,7 +132,7 @@ func add_speaker(who: String, node: Node, offset: Variant = null) -> void:
 
 
 ## Plays a conversation by id. Returns false if it was dropped (unknown id, already heard,
-## already playing/queued, or a bark that can't play right now).
+## already playing/queued/paused, or a bark that can't play right now).
 func play(id: String) -> bool:
 	if not _data.has(id):
 		push_warning("Dialogue: unknown conversation '%s'" % id)
@@ -118,7 +140,7 @@ func play(id: String) -> bool:
 	var conv: Dictionary = _data[id]
 	if conv["once"] and has_heard(id):
 		return false
-	if _current.get("id", "") == id or _queue.any(func(q: Dictionary) -> bool: return q["id"] == id):
+	if _current.get("id", "") == id or _paused.has(id) 			or _queue.any(func(q: Dictionary) -> bool: return q["id"] == id):
 		return false
 	var priority: int = conv["priority"]
 	var busy := not _current.is_empty()
@@ -144,10 +166,20 @@ func stop() -> void:
 	if not _current.is_empty():
 		interrupted.emit(_current["id"])
 	_current = {}
+	_stop_voice()
 	_queue.clear()
+	_paused.clear()
 	memory.erase(RESUME_KEY)
 	_bubble.hide()
 	_subtitle.hide()
+
+
+## Continues a conversation held by another one's "pauses", from the line it was on.
+## It plays after whatever is playing or queued now. Does nothing if `id` isn't paused.
+func resume(id: String) -> void:
+	if _paused.has(id):
+		_queue.append({"id": id, "index": _paused[id]})
+		_paused.erase(id)
 
 
 func has_heard(id: String) -> bool:
@@ -167,6 +199,7 @@ func _process(delta: float) -> void:
 	if _current.is_empty():
 		_bubble.hide()
 		_subtitle.hide()
+		_stop_voice() # the line was cut (event, ends, pauses)
 		if _gap_time > 0.0:
 			_gap_time -= delta
 		elif not _queue.is_empty():
@@ -181,6 +214,10 @@ func _process(delta: float) -> void:
 
 
 func _start(id: String, index: int) -> void:
+	for other: String in _data[id]["ends"]:
+		_end(other)
+	for other: String in _data[id]["pauses"]:
+		_pause(other)
 	_current = {"id": id, "index": index, "priority": _data[id]["priority"], "once": _data[id]["once"]}
 	_show_line()
 
@@ -190,6 +227,12 @@ func _show_line() -> void:
 	var text: String = line[1]
 	_line_time = line[2] if line[2] > 0.0 \
 			else maxf(min_line_time, base_line_time + seconds_per_char * text.length())
+	_stop_voice()
+	if not str(line[3]).is_empty():
+		_voice = AudioManager.play_sfx(line[3], voice_db, 0.0)
+		if _voice:
+			_voice_stream = _voice.stream
+			_line_time = maxf(_line_time, _voice_stream.get_length() + voice_tail)
 	if _current["once"] and _current["priority"] == Priority.TALK:
 		memory[RESUME_KEY] = "%s:%d" % [_current["id"], _current["index"]]
 	line_started.emit(_current["id"], _current["index"], line[0], text)
@@ -222,6 +265,41 @@ func _cut_current() -> void:
 	_current = {}
 
 
+## Stops `id` for good (playing, queued or paused). A "once" conversation counts as heard.
+func _end(id: String) -> void:
+	_paused.erase(id)
+	_queue = _queue.filter(func(q: Dictionary) -> bool: return q["id"] != id)
+	if _current.get("id", "") == id:
+		interrupted.emit(id)
+		_current = {}
+	if _data.has(id) and _data[id]["once"]:
+		memory[MEMORY_PREFIX + id] = true
+	if str(memory.get(RESUME_KEY, "")).begins_with(id + ":"):
+		memory.erase(RESUME_KEY)
+
+
+## Holds `id` (playing or queued) at its current line until resume(id).
+func _pause(id: String) -> void:
+	if _current.get("id", "") == id:
+		_paused[id] = _current["index"]
+		interrupted.emit(id)
+		_current = {}
+		return
+	for i in _queue.size():
+		if _queue[i]["id"] == id:
+			_paused[id] = _queue[i]["index"]
+			_queue.remove_at(i)
+			return
+
+
+## Stops the current voice recording, unless its pooled player was already reused.
+func _stop_voice() -> void:
+	if is_instance_valid(_voice) and _voice.playing and _voice.stream == _voice_stream:
+		_voice.stop()
+	_voice = null
+	_voice_stream = null
+
+
 func _resume_from_memory() -> void:
 	var entry := str(memory.get(RESUME_KEY, ""))
 	var cut := entry.rfind(":")
@@ -229,7 +307,7 @@ func _resume_from_memory() -> void:
 		return
 	var id := entry.left(cut)
 	var index := int(entry.substr(cut + 1))
-	if not _data.has(id) or has_heard(id) or is_playing(id):
+	if not _data.has(id) or has_heard(id) or is_playing(id) or _paused.has(id):
 		return
 	index = clampi(index, 0, _data[id]["lines"].size() - 1)
 	if _current.is_empty():

@@ -1,0 +1,74 @@
+{
+	"_comment": "Act 3 'dog' lines (jakub, drafted by Claude: rewrite them in your own words if the jam rules count writing). Format: scripts/dialogue/README.md. Ids are used by scripts/outside/level_dog/level_dog.gd. The bogeyman wants a friend; the old man lost his dog Buddy in the park.",
+
+	"_beat_0": "On the way east. The girl in the window plays hide and seek.",
+	"girl_hide_seek": {
+		"priority": "bark",
+		"lines": [
+			["Girl", "…ninety-eight, ninety-nine, a hundred! Ready or not!"],
+			["Girl", "Mum says Buddy ran into the park. Nobody goes in there after dark."]
+		]
+	},
+
+	"_beat_1": "The park entrance. Dark beyond the first lamp; a candle on the bench.",
+	"park_entry": {
+		"priority": "event",
+		"lines": [["", "(Something in there is hungry. Stay in the light.)"]]
+	},
+	"hint_light": {
+		"priority": "event",
+		"lines": [["", "(A candle. The tentacle can carry its flame to the lamps.)"]]
+	},
+	"whisper": {
+		"priority": "talk",
+		"lines": [["???", "…closer… closer…"]]
+	},
+	"eaten": {
+		"priority": "event",
+		"lines": [["???", "MINE."]]
+	},
+	"lamp_trap": {
+		"priority": "event",
+		"lines": [["???", "(something in the bush blows the lamp out)"]]
+	},
+
+	"_beat_2": "Buddy at the far end. From now on every lamp dies fast.",
+	"buddy_found": {
+		"priority": "event",
+		"lines": [
+			["Buddy", "Woof!"],
+			["", "(He follows me. The lamps are dying… run.)"]
+		]
+	},
+
+	"_beat_3": "The old man's garden. The button on the house wall closes the gate.",
+	"gate_buddy_home": {
+		"priority": "event",
+		"lines": [["Buddy", "(trots to his kennel and curls up)"]]
+	},
+	"old_man_commotion": {
+		"priority": "event",
+		"lines": [["Old man", "What's the commotion outside? Did Buddy return?"]]
+	},
+	"gate_closed": {
+		"priority": "event",
+		"lines": [["", "(The gate clanks shut.)"]]
+	},
+	"gate_open": {
+		"priority": "event",
+		"lines": [["", "(The gate swings open.)"]]
+	},
+	"old_man_buddy": {
+		"priority": "event",
+		"lines": [
+			["Old man", "Buddy?! You're home!"],
+			["Old man", "Did you bring him back, lad? Out of that dark park, at this hour?"],
+			["Old man", "Thank you. Here, take his old toy. He won't need it now."],
+			["", "(You got a plush dog.)"]
+		]
+	},
+	"old_man_nobody": {
+		"priority": "event",
+		"lines": [["Old man", "Hm? A boy, this late? …You haven't seen my Buddy, have you?"]]
+	}
+}

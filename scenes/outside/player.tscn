@@ -1,16 +1,50 @@
 [gd_scene format=3 uid="uid://maxfp3guegwf"]
 
 [ext_resource type="Script" uid="uid://cxthp6n47iwh6" path="res://scripts/outside/player.gd" id="1"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/player/player_right_facing1.png" id="2_breathe1"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/player/player_right_facing2.png" id="3_breathe2"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/player/player_looking_back_left.png" id="4_lookback"]
+[ext_resource type="Texture2D" uid="uid://cnqipi1qc1m7a" path="res://content/sprites/outside/player/player_right_facing1.png" id="2_breathe1"]
+[ext_resource type="Texture2D" uid="uid://rrq82y53ir7t" path="res://content/sprites/outside/player/player_right_facing2.png" id="3_breathe2"]
+[ext_resource type="Texture2D" uid="uid://d34k08bpmbcky" path="res://content/sprites/outside/player/player_looking_back_left.png" id="4_lookback"]
+[ext_resource type="Texture2D" uid="uid://uhmlpxuxdkgb" path="res://content/sprites/outside/player/player_right_running1.png" id="5_run1"]
+[ext_resource type="Texture2D" uid="uid://dc26tbnpg3b03" path="res://content/sprites/outside/player/player_right_running2.png" id="6_run2"]
+[ext_resource type="Texture2D" uid="uid://c5yaunmhx0pr7" path="res://content/sprites/outside/player/player_right_running3.png" id="7_run3"]
+[ext_resource type="Texture2D" uid="uid://who33tmtwyd3" path="res://content/sprites/outside/player/player_right_running4.png" id="8_run4"]
+[ext_resource type="Texture2D" uid="uid://bpi33x8fs4v6g" path="res://content/sprites/outside/player/player_right_running5.png" id="9_run5"]
+[ext_resource type="Texture2D" uid="uid://leqalgnlotkr" path="res://content/sprites/outside/player/player_right_running6.png" id="10_run6"]
+[ext_resource type="Texture2D" uid="uid://cuso7x717wke6" path="res://content/sprites/outside/player/player_right_running7.png" id="11_run7"]
+[ext_resource type="Texture2D" uid="uid://cy2kgk2b2bss5" path="res://content/sprites/outside/player/player_right_running8.png" id="12_run8"]
+[ext_resource type="Texture2D" uid="uid://bj2e7htokgd6e" path="res://content/sprites/outside/player/player_right_crouch1.png" id="21_crouch1"]
+[ext_resource type="Texture2D" uid="uid://8pe0wqaopytc" path="res://content/sprites/outside/player/player_right_crouch2.png" id="22_crouch2"]
+[ext_resource type="Texture2D" uid="uid://bx4hj5lymb6ly" path="res://content/sprites/outside/player/player_right_crouch3.png" id="23_crouch3"]
+[ext_resource type="Texture2D" uid="uid://c0nqydspnuwus" path="res://content/sprites/outside/player/player_right_crouch4.png" id="24_crouch4"]
+[ext_resource type="Texture2D" uid="uid://dtg3tjb4aqcgc" path="res://content/sprites/outside/player/player_right_crouch5.png" id="25_crouch5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(240, 990)
 
+[sub_resource type="Gradient" id="Gradient_snow_dot"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.85, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_snow_dot"]
+gradient = SubResource("Gradient_snow_dot")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_snow_kick"]
+colors = PackedColorArray(0.92, 0.94, 1, 0.9, 0.92, 0.94, 1, 0)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_8twhp"]
+polygon = PackedVector2Array(-76, -213, -48, -498, -47, -569, -85, -678, -89, -746, -52, -758, -48, -821, -74, -890, -60, -944, 1, -985, 55, -961, 66, -896, 40, -806, 16, -779, 63, -783, 99, -759, 74, -628, 47, -559, 53, -194, 43, -139, -12, -140, -57, -140)
+
 [node name="Player" type="CharacterBody2D" unique_id=2041972681]
 script = ExtResource("1")
 breathe_frames = Array[Texture2D]([ExtResource("2_breathe1"), ExtResource("3_breathe2")])
+run_frames = Array[Texture2D]([ExtResource("5_run1"), ExtResource("6_run2"), ExtResource("7_run3"), ExtResource("8_run4"), ExtResource("9_run5"), ExtResource("10_run6"), ExtResource("11_run7"), ExtResource("12_run8")])
+crouch_breathe_frames = Array[Texture2D]([ExtResource("21_crouch1"), ExtResource("25_crouch5")])
+crouch_frames = Array[Texture2D]([ExtResource("21_crouch1"), ExtResource("21_crouch1"), ExtResource("22_crouch2"), ExtResource("23_crouch3"), ExtResource("23_crouch3"), ExtResource("24_crouch4")])
 look_back_texture = ExtResource("4_lookback")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1469278648]
@@ -22,11 +56,31 @@ offset = Vector2(0, -960)
 zoom = Vector2(0.1, 0.1)
 position_smoothing_enabled = true
 
-[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1176952287]
-
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1298268317]
 texture_filter = 4
 scale = Vector2(0.5534, 0.5534)
 texture = ExtResource("2_breathe1")
 centered = false
 offset = Vector2(-777, -2034)
+
+[node name="SnowKick" type="CPUParticles2D" parent="." unique_id=663466368]
+position = Vector2(0, -20)
+emitting = false
+amount = 7
+texture = SubResource("GradientTexture2D_snow_dot")
+lifetime = 0.55
+one_shot = true
+explosiveness = 0.85
+emission_shape = 3
+emission_rect_extents = Vector2(70, 8)
+direction = Vector2(-1, -1.4)
+spread = 35.0
+gravity = Vector2(0, 3000)
+initial_velocity_min = 350.0
+initial_velocity_max = 800.0
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+color_ramp = SubResource("Gradient_snow_kick")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=727260525]
+occluder = SubResource("OccluderPolygon2D_8twhp")
