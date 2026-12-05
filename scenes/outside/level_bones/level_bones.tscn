@@ -52,6 +52,7 @@
 [ext_resource type="Texture2D" uid="uid://cbjrg5mq3txl" path="res://content/sprites/outside/npcs/doctor/doctor_sitting_sleeping.png" id="41_sleep1"]
 [ext_resource type="Texture2D" uid="uid://o2p5wpbxi377" path="res://content/sprites/outside/npcs/doctor/doctor_sitting_sleeping2.png" id="41_sleep2"]
 [ext_resource type="Texture2D" uid="uid://cnvcp6pb7geve" path="res://content/sprites/outside/objects/outside/chair.png" id="42_seat"]
+[ext_resource type="Texture2D" uid="uid://dakxgc85osm3x" path="res://content/sprites/outside/objects/outside/shovel.png" id="53_3mtyv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(99000, 7071.4287)
@@ -66,14 +67,14 @@ shader_parameter/sky_top = 0.01
 shader_parameter/sky_horizon = 0.06
 shader_parameter/exposure = 1.4
 shader_parameter/ground_depth_falloff = 448.0
-shader_parameter/light_count = 9
-shader_parameter/light_a = PackedVector4Array(1.0516218, 0.4534795, 0, 1, 0.89593863, 0.45360443, 0, 1, 0.7586137, 0.45146218, 0.7995686, 0.6005748, 0.590286, 0.4505157, 0, 1, 0.46354523, 0.4246444, 0, 1, 0.21006358, 0.44672966, 0, 1, 0.59846735, 0.47139955, 0, 1, 0.36116844, 0.4713261, -1, -4.371139e-08, 0.11044725, 0.4713261, 1, -4.371139e-08, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_b = PackedVector4Array(1, 4800, 1120, 7, 1, 4800, 1120, 7, 1.4, 8700, 7425, 7, 0.3, 1000, 200, 7, 1.5, 5303.571, 1944.643, 7, 1.5, 4596.429, 1679.464, 7, 2.3079662, 50, 10, 0, 2, 8255.357, 5000, 7, 2, 9723.214, 5000, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_c = PackedVector4Array(0.9659258, 0.70710677, 0.04, 0.1, 0.9659258, 0.70710677, 0.04, 0.1, 0.9909504, 0.8622574, 0.04, 0.05, -2, -3, 1, 0.05, -2, -3, 1, 0.05, -2, -3, 1, 0.05, -2, -3, 1, 0.045, 0.9986295, 0.99254614, 0, 0.25, 0.9986295, 0.99254614, 0, 0.25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_d = PackedVector4Array(0.05, 48, 0.1, 240, 0.05, 48, 0.1, 240, 0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0, 80, 0, 20, 0.4, 90, 0, 960, 0.4, 90, 0, 960, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_e = PackedVector4Array(1, 1, 1, 0, 1, 1, 1, 0, 1, 0.85, 0.6, 0, 1, 0.9, 0.7, 0, 1, 0.92, 0.75, 0, 1, 0.92, 0.75, 0, 1, 0.08, 0.05, 0, 0.85, 0.9, 1, 0, 0.85, 0.9, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/ground_uv_y = 0.4877450414276845
-shader_parameter/px_per_unit = 0.018863898
+shader_parameter/light_count = 7
+shader_parameter/light_a = PackedVector4Array(0.38575038, 0.5956325, 0, 1, 0.1973737, 0.5958392, 0, 1, 0.43257296, 0.5583637, 0, 1, 0.43616724, 0.5479233, 0, 1, 0.6243048, 0.6027351, 0, 1, 0.031210493, 0.59229475, 0.7995686, 0.6005748, 0.7860115, 0.6288359, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_b = PackedVector4Array(1, 4800, 1120, 7, 1, 4800, 1120, 7, 1.5, 495, 173.25, 7, 1.2, 4596.4287, 1608.75, 7, 1.5, 2298.2144, 804.375, 7, 1.4, 8700, 7425, 7, 1.4, 2475, 1060.714, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_c = PackedVector4Array(0.9659258, 0.70710677, 0.04, 0.1, 0.9659258, 0.70710677, 0.04, 0.1, -2, -3, 1, 0.05, -2, -3, 1, 0.04, -2, -3, 1, 0.05, 0.9909504, 0.8622574, 0.04, 0.05, -2, -3, 1, 0.06, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_d = PackedVector4Array(0.05, 48, 0.1, 240, 0.05, 48, 0.1, 240, 0.3, 60, 0.08, 300, 0, 128, 0.05, 400, 0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0.5, 70, 0.1, 400, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_e = PackedVector4Array(1, 1, 1, 0, 1, 1, 1, 0, 1, 0.8, 0.55, 0, 1, 0.9, 0.75, 0, 1, 0.95, 0.85, 0, 1, 0.85, 0.6, 0, 1, 0.92, 0.6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/ground_uv_y = 0.6523266948981242
+shader_parameter/px_per_unit = 0.02282532
 
 [node name="LevelBones" type="Node2D" unique_id=355389814]
 script = ExtResource("1_level")
@@ -431,7 +432,7 @@ width = 141.42857
 unique_name_in_owner = true
 z_index = 99
 z_as_relative = false
-position = Vector2(-43593.855, -27649.799)
+position = Vector2(14079.08, -22411.633)
 script = ExtResource("9_snow")
 
 [node name="Lighting" type="Node2D" parent="." unique_id=1353288105]
@@ -446,6 +447,10 @@ z_as_relative = false
 
 [node name="PauseMenu" parent="." unique_id=1196930809 instance=ExtResource("12_pause")]
 visible = false
+
+[node name="Shovel" type="Sprite2D" parent="." unique_id=2002473806]
+position = Vector2(-80770, -457)
+texture = ExtResource("53_3mtyv")
 
 [editable path="Player"]
 [editable path="Player/Tentacle"]

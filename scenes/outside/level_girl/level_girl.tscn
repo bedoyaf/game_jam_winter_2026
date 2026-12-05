@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/lamp_inside.png" id="lamp_inside_tex"]
 [ext_resource type="Script" path="res://scripts/outside/level_girl/level_girl.gd" id="1_level"]
 [ext_resource type="PackedScene" path="res://scenes/outside/street/street.tscn" id="2_street"]
 [ext_resource type="Script" path="res://scripts/outside/level_book/npc.gd" id="3_npc"]
@@ -301,6 +302,7 @@ texture = ExtResource("17_closet")
 centered = false
 
 [node name="HallLampPole" type="ColorRect" parent="House"]
+visible = false
 offset_left = 4039.554
 offset_top = -1944.643
 offset_right = 4092.589
@@ -308,6 +310,9 @@ mouse_filter = 2
 color = Color(0.15, 0.15, 0.15, 1)
 
 [node name="HallLamp" parent="House" instance=ExtResource("13_lamp")]
+art = ExtResource("lamp_inside_tex")
+art_height = 670.0
+to_floor = true
 unique_name_in_owner = true
 position = Vector2(4066.071, -1944.643)
 color = Color(1, 0.9, 0.72, 1)
@@ -374,6 +379,7 @@ texture = ExtResource("17_drawer")
 centered = false
 
 [node name="LivingLampPole" type="ColorRect" parent="House"]
+visible = false
 offset_left = 12171.696
 offset_top = -1944.643
 offset_right = 12224.732
@@ -381,6 +387,9 @@ mouse_filter = 2
 color = Color(0.15, 0.15, 0.15, 1)
 
 [node name="LivingLamp" parent="House" instance=ExtResource("13_lamp")]
+art = ExtResource("lamp_inside_tex")
+art_height = 670.0
+to_floor = true
 unique_name_in_owner = true
 position = Vector2(12198.214, -1944.643)
 color = Color(1, 0.9, 0.72, 1)
@@ -464,6 +473,7 @@ mouse_filter = 2
 color = Color(0.85, 0.84, 0.78, 1)
 
 [node name="KitchenLampPole" type="ColorRect" parent="House"]
+visible = false
 offset_left = 19773.482
 offset_top = -1944.643
 offset_right = 19826.518
@@ -471,6 +481,10 @@ mouse_filter = 2
 color = Color(0.15, 0.15, 0.15, 1)
 
 [node name="KitchenLamp" parent="House" instance=ExtResource("13_lamp")]
+art = ExtResource("lamp_inside_tex")
+art_flip = true
+art_height = 670.0
+to_floor = true
 unique_name_in_owner = true
 position = Vector2(19800.0, -1944.643)
 color = Color(1, 0.9, 0.72, 1)
