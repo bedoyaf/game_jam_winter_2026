@@ -24,6 +24,7 @@ extends CanvasLayer
 ## A line can carry a recorded voice (name under content/sfx/, played through AudioManager);
 ## the line then stays up at least as long as the recording, and the voice stops when the line is cut.
 ## "advance": "key" - lines wait for `continue_action` (E) instead of a timer.
+## Pressing `continue_action` on any other line skips to the next one (`skip_hint` says so).
 ## Text is BBCode ([i], [b], [color=#ff8080]...); a "_speakers" block styles each speaker.
 ## See scripts/dialogue/README.md for the JSON format.
 
@@ -59,6 +60,9 @@ const RESUME_KEY := "dialogue_resume"
 @export var continue_action := "interact"
 ## BBCode appended to a line that waits for `continue_action`.
 @export var continue_hint := "  [color=#ffffff88][font_size=22](E)[/font_size][/color]"
+## BBCode added under a timed line: pressing `continue_action` skips to the next line.
+## Empty = no note (the skip still works).
+@export var skip_hint := "\n[color=#ffffff66][font_size=16](E) skip[/font_size][/color]"
 
 ## Where "once" conversations are remembered ("dialogue:<id>" = true) and where an unfinished
 ## "once" talk stores its resume point ("dialogue_resume" = "<id>:<line>"). Point it at your
@@ -214,12 +218,16 @@ func is_playing(id := "") -> bool:
 
 # ---------------------------------------------------------------- internals
 
-## A key-advanced line takes `continue_action` (so the level doesn't also act on it).
+## `continue_action` shows the next line. A key-advanced line takes the press (so the level
+## doesn't also act on it); a timed line is skipped and the press still reaches the level,
+## so E next to a door both skips the chatter and opens the door.
 func _unhandled_input(event: InputEvent) -> void:
-	if is_waiting_for_key() and InputMap.has_action(continue_action) \
-			and event.is_action_pressed(continue_action):
+	if _current.is_empty() or not InputMap.has_action(continue_action) \
+			or not event.is_action_pressed(continue_action):
+		return
+	if is_waiting_for_key():
 		get_viewport().set_input_as_handled()
-		_advance()
+	_advance()
 
 
 func _process(delta: float) -> void:
@@ -368,7 +376,7 @@ func _update_display() -> void:
 	var line: Array = _data[_current["id"]]["lines"][_current["index"]]
 	var who: String = line[0]
 	var text: String = line[1]
-	var hint := continue_hint if is_waiting_for_key() else ""
+	var hint := continue_hint if is_waiting_for_key() else skip_hint
 	var anchor := _anchor(who) if not who.is_empty() else {}
 	if anchor.is_empty():
 		_bubble.hide()

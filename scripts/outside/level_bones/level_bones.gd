@@ -24,10 +24,13 @@ const SKULL_X := -4600.0 * S  ## dropped behind (left of) projector 2, past the 
 ## How far the guard sees once the radio wakes him (asleep he sees nothing).
 @export var guard_view := 400.0 * S
 @export var guard_flashlight := 300.0 * S
-## Kids running off walk away from the camera: seconds until they're gone, and how far (world
-## units) their feet rise toward the horizon on the way.
-@export var vanish_time := 2.5
-@export var vanish_rise := 250.0
+## Kids running off run away from the camera: seconds until they're gone, how small they get,
+## and how fast their run cycle plays. Their feet stay on the ground line while they shrink;
+## `vanish_rise` (world units, at the end) lifts them toward the horizon instead (0 = planted).
+@export var vanish_time := 1.4
+@export var vanish_scale := 0.3
+@export var vanish_fps := 14.0
+@export var vanish_rise := 0.0
 
 var _doctor_busy := false
 var _guard_awake := false
@@ -71,6 +74,7 @@ func _build_level() -> void:
 
 func _build_clinic() -> void:
 	_street.light_switch.activated.connect(_on_light_switch)
+	_street.bench.visible = false  # the doctor draws his own chair (sitting frames + seat)
 	_street.clinic_lamp.set_on(true)
 	if State.flag("doctor_awake"):
 		_doctor_wakes()
@@ -85,6 +89,7 @@ func _build_clinic() -> void:
 ## Way there: he sits under his lamp, watching the street.
 func _doctor_sits() -> void:
 	_doctor_busy = false
+	_doctor.sleeping = false
 	_doctor.candle_radius = 0.0
 	_doctor.view_range = _doctor_view
 	_doctor.facing = 1
@@ -127,6 +132,7 @@ func _relight() -> void:
 ## Way back: asleep on his bench in the dark, his lamp off (sees nothing).
 func _doctor_sleeps() -> void:
 	_doctor_busy = false
+	_doctor.sleeping = true
 	_street.clinic_lamp.set_on(false)
 	_doctor.candle_radius = 0.0
 	_doctor.view_range = 0.0
@@ -146,6 +152,7 @@ func _wake_doctor() -> void:
 
 ## Awake and friendly: he only wants to talk.
 func _doctor_wakes() -> void:
+	_doctor.sleeping = false
 	_doctor.candle_radius = 0.0
 	_doctor.view_range = 0.0
 	_doctor.global_position.x = _bench_x
@@ -302,8 +309,8 @@ func _take_skull() -> void:
 	get_tree().create_timer(5.0).timeout.connect(_dialogue.play.bind("watchman_arrives"))  # after the skull line
 
 
-## Running away: they stop watching and, one after another, walk off into the distance (away from
-## the camera, at 90 degrees to the street): they shrink, rise a little toward the horizon and fade.
+## Running away: they stop watching and, one after another, run off into the distance (away from
+## the camera, at 90 degrees to the street): they shrink on the spot, feet on the ground, and fade.
 func _flee(people: Array[Node2D], delay: float) -> void:
 	for i in people.size():
 		var who := people[i]
@@ -312,11 +319,24 @@ func _flee(people: Array[Node2D], delay: float) -> void:
 
 
 func _walk_away(who: Node2D) -> void:
+	# Their frames are a bounce/run cycle: a quick patter while they go (they don't move in x).
+	who.idle_fps = vanish_fps
+	who.move_fps = vanish_fps
 	var tw := create_tween().set_parallel()
-	tw.tween_property(who, "scale", Vector2.ONE * 0.2, vanish_time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	tw.tween_property(who, "position:y", who.position.y - vanish_rise, vanish_time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	tw.tween_property(who, "modulate:a", 0.0, vanish_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	# Running off at a steady pace looks like shrinking fast at first, then slower (perspective).
+	tw.tween_method(_set_distance.bind(who, who.position.y), 1.0, vanish_scale, vanish_time) \
+			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	# Gone quickly once small: fade over the second half.
+	tw.tween_property(who, "modulate:a", 0.0, vanish_time * 0.5).set_delay(vanish_time * 0.5) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	tw.chain().tween_callback(func() -> void: who.active = false)
+
+
+## How far off a fleeing kid is, as their scale: the node's origin is the feet, so they shrink
+## standing on the ground (plus `vanish_rise` toward the horizon, if set).
+func _set_distance(s: float, who: Node2D, ground_y: float) -> void:
+	who.scale = Vector2.ONE * s
+	who.position.y = ground_y - vanish_rise * (1.0 - s) / (1.0 - vanish_scale)
 
 
 # ---------------------------------------------------------------- end

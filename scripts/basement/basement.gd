@@ -430,6 +430,9 @@ var _text: Label
 var _hint: Label
 var _button: Button
 var _prompt: Label
+## Frames left of the shader/glyph warm-up at the start (see _warm_up).
+var _warmup_frames := 3
+var _warmup_labels: Array[Label] = []
 var _line := 0
 var _lines := PackedStringArray()  # the bubbles being shown now
 var _before_item := true  # true while showing the bubbles before the hand-over
@@ -446,6 +449,7 @@ func _ready() -> void:
 		past_actions = Story.actions
 	else:
 		Settings.set_fullscreen(true)  # standalone playtest only; in the game Settings decides
+	AudioManager.play_music("creepy_music")
 	_rng.seed = 2026  # same layout every run
 	_hw = room_width / 2.0
 	_hd = room_depth / 2.0
@@ -486,6 +490,8 @@ func _process(delta: float) -> void:
 	_update_handwriting(delta)
 	_update_tentacles(delta)
 	_update_eyes()
+	if _warmup_frames > 0:
+		_warm_up()
 	_shake = move_toward(_shake, 0.0, delta * 0.5)
 	# Camera shake: one-off jolts (_shake) plus the effects' continuous rumble,
 	# which also has a slow heave so it feels like the room, not the camera.
@@ -1120,6 +1126,45 @@ func _apply_tentacle_skin() -> void:
 	_tent_mat.set_shader_parameter("bump_strength", skin_bump)
 	_tent_mat.set_shader_parameter("glow_color", skin_glow_color)
 	_tent_mat.set_shader_parameter("glow_strength", skin_glow)
+
+
+## Shaders compile and font glyphs render the first time they are drawn, which
+## froze the game when the shoggoth first appeared (worst on web). For the first
+## few frames (behind the SceneManager fade) this draws one tiny tentacle and eye
+## right in front of the camera, the handwriting and the UI text, so that work
+## happens at load. Runs after the normal updates, which hide everything again
+## on the next frame (they also reset the moved tentacle and eye).
+func _warm_up() -> void:
+	_warmup_frames -= 1
+	if _warmup_frames <= 0:
+		for l in _warmup_labels:
+			l.queue_free()
+		_warmup_labels.clear()
+		return
+	var front := _cam.global_transform * Transform3D(Basis.from_scale(Vector3.ONE * 0.02), Vector3(0.0, 0.0, -1.0))
+	if not _tentacles.is_empty():
+		var root: Node3D = _tentacles[0].root
+		root.global_transform = front
+		root.visible = true
+	if not _eyes.is_empty():
+		var ball: Node3D = _eyes[0].ball
+		(_eyes[0].pivot as Node3D).global_position = front.origin
+		ball.scale = Vector3.ONE * 0.02
+		ball.visible = true
+	if not handwriting_styles.is_empty():
+		_handwriting.texture = handwriting_styles[0]
+		_handwriting.size = Vector2(4.0, 4.0)
+		_handwriting.visible = true
+	if _warmup_labels.is_empty():
+		const GLYPHS := "ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 .,;:!?'\"-()[]/…—"
+		for font_size in [14, 22, 26, 28]:  # the UI's font sizes (_build_ui)
+			var l := Label.new()
+			l.text = GLYPHS
+			l.add_theme_font_size_override("font_size", font_size)
+			l.modulate.a = 0.02  # still drawn (fully transparent items are skipped)
+			l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_prompt.add_sibling(l)
+			_warmup_labels.append(l)
 
 
 ## Per-bone shares of the curl (pushed toward the tip by curl_focus) and of the waves.

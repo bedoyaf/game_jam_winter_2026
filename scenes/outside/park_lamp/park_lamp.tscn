@@ -3,6 +3,47 @@
 [ext_resource type="Script" path="res://scripts/outside/park_lamp/park_lamp.gd" id="1_park_lamp"]
 [ext_resource type="Script" path="res://scripts/outside/unlit.gd" id="2_unlit"]
 [ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle_target.tscn" id="3_target"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/torch1.png" id="4_torch1"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/torch2.png" id="5_torch2"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/torch3.png" id="6_torch3"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/torch4.png" id="7_torch4"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/torch_extenguished.png" id="8_torch_out"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1"]
+atlas = ExtResource("4_torch1")
+region = Rect2(940, 80, 330, 1360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t2"]
+atlas = ExtResource("5_torch2")
+region = Rect2(940, 80, 330, 1360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t3"]
+atlas = ExtResource("6_torch3")
+region = Rect2(940, 80, 330, 1360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4"]
+atlas = ExtResource("7_torch4")
+region = Rect2(940, 80, 330, 1360)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_torch"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t4")
+}],
+"loop": true,
+"name": &"burn",
+"speed": 8.0
+}]
 
 [node name="ParkLamp" type="Node2D"]
 script = ExtResource("1_park_lamp")
@@ -17,33 +58,24 @@ glow_size = 70.0
 halo = 0.1
 halo_size = 400.0
 
-[node name="Pole" type="ColorRect" parent="."]
+[node name="Stick" type="Sprite2D" parent="."]
 unique_name_in_owner = true
-offset_left = -45.0
-offset_right = 45.0
-offset_bottom = 1900.0
-mouse_filter = 2
-color = Color(0.2, 0.2, 0.21, 1)
-
-[node name="Body" type="ColorRect" parent="."]
-offset_left = -120.0
-offset_top = -110.0
-offset_right = 120.0
-offset_bottom = 60.0
-mouse_filter = 2
-color = Color(0.17, 0.17, 0.18, 1)
+texture = ExtResource("8_torch_out")
+centered = false
+offset = Vector2(-85, -270)
+region_enabled = true
+region_rect = Rect2(940, 80, 330, 1360)
 
 [node name="Unlit" type="Node2D" parent="."]
 script = ExtResource("2_unlit")
 
-[node name="Bulb" type="ColorRect" parent="Unlit"]
+[node name="Bulb" type="AnimatedSprite2D" parent="Unlit"]
 unique_name_in_owner = true
-offset_left = -75.0
-offset_top = -75.0
-offset_right = 75.0
-offset_bottom = 35.0
-mouse_filter = 2
-color = Color(1, 0.85, 0.6, 1)
+sprite_frames = SubResource("SpriteFrames_torch")
+animation = &"burn"
+autoplay = "burn"
+centered = false
+offset = Vector2(-85, -270)
 
 [node name="TentacleTarget" parent="." instance=ExtResource("3_target")]
 unique_name_in_owner = true

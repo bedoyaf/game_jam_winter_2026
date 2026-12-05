@@ -58,6 +58,7 @@ func _ready() -> void:
 	if State.level != scene_file_path:  # a fresh start of this act, not a reload after being caught
 		State.reset()
 		State.level = scene_file_path
+	AudioManager.play_music("background_music")  # ambient for every 2D act; keeps playing across reloads
 	_build_ui()
 	_debug.draw.connect(_draw_debug)
 	_build_dialogue()

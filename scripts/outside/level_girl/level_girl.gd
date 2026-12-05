@@ -60,6 +60,7 @@ func _ready() -> void:
 
 
 func _build_level() -> void:
+	_street.trap_bush.visible = false  # act 3's park overlaps the house interior
 	_dialogue.add_speaker("Girl", _girl, Vector2(0.0, -_girl.body_height * 1.2))
 	_build_searchers()
 	# street

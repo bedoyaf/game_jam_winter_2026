@@ -24,6 +24,8 @@
 [ext_resource type="Texture2D" path="res://content/sprites/inside/items/plushie_dog.png" id="18_plush"]
 [ext_resource type="PackedScene" path="res://scenes/outside/park_lamp/park_lamp.tscn" id="19_torch"]
 [ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle_target.tscn" id="20_target"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/candle.png" id="21_candle"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/other/evil_eyes.png" id="22_eyes"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(99000.0, 7071.4287)
@@ -114,23 +116,24 @@ move_fps = 12.0
 unique_name_in_owner = true
 position = Vector2(35533.929, 0)
 
-[node name="Wax" type="ColorRect" parent="Candle"]
-offset_left = -40.0
-offset_top = -220.0
-offset_right = 40.0
-mouse_filter = 2
-color = Color(0.85, 0.82, 0.72, 1)
+[node name="Art" type="Sprite2D" parent="Candle"]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("21_candle")
+centered = false
+offset = Vector2(-313, -1037)
+region_enabled = true
+region_rect = Rect2(940, 230, 900, 1050)
 
 [node name="Unlit" type="Node2D" parent="Candle"]
 script = ExtResource("6_unlit")
 
-[node name="Flame" type="ColorRect" parent="Candle/Unlit"]
-offset_left = -22.0
-offset_top = -300.0
-offset_right = 22.0
-offset_bottom = -225.0
-mouse_filter = 2
-color = Color(1, 0.75, 0.3, 1)
+[node name="Flame" type="Sprite2D" parent="Candle/Unlit"]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("21_candle")
+centered = false
+offset = Vector2(-73, -1017)
+region_enabled = true
+region_rect = Rect2(1180, 250, 150, 170)
 
 [node name="Torch" parent="." instance=ExtResource("19_torch")]
 unique_name_in_owner = true
@@ -155,21 +158,11 @@ position = Vector2(70272.321, -424.286)
 [node name="Unlit" type="Node2D" parent="TrapEyes"]
 script = ExtResource("6_unlit")
 
-[node name="EyeLeft" type="ColorRect" parent="TrapEyes/Unlit"]
-offset_left = -110.0
-offset_top = -16.0
-offset_right = -50.0
-offset_bottom = 16.0
-mouse_filter = 2
-color = Color(0.95, 0.85, 0.5, 1)
-
-[node name="EyeRight" type="ColorRect" parent="TrapEyes/Unlit"]
-offset_left = 50.0
-offset_top = -16.0
-offset_right = 110.0
-offset_bottom = 16.0
-mouse_filter = 2
-color = Color(0.95, 0.85, 0.5, 1)
+[node name="Eyes" type="Sprite2D" parent="TrapEyes/Unlit"]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("22_eyes")
+region_enabled = true
+region_rect = Rect2(731, 449, 987, 457)
 
 [node name="TrapEyesTarget" parent="TrapEyes" instance=ExtResource("20_target")]
 unique_name_in_owner = true
@@ -261,15 +254,24 @@ texture = ExtResource("18_plush")
 region_enabled = true
 region_rect = Rect2(362, 310, 1162, 1632)
 
+[node name="Art" type="Sprite2D" parent="Player/HandFlame"]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("21_candle")
+centered = false
+offset = Vector2(-313, -110)
+region_enabled = true
+region_rect = Rect2(940, 230, 900, 1050)
+
 [node name="Unlit" type="Node2D" parent="Player/HandFlame"]
 script = ExtResource("6_unlit")
 
-[node name="Flame" type="ColorRect" parent="Player/HandFlame/Unlit"]
-offset_left = -18.0
-offset_top = -60.0
-offset_right = 18.0
-mouse_filter = 2
-color = Color(1, 0.75, 0.3, 1)
+[node name="Flame" type="Sprite2D" parent="Player/HandFlame/Unlit"]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("21_candle")
+centered = false
+offset = Vector2(-73, -90)
+region_enabled = true
+region_rect = Rect2(1180, 250, 150, 170)
 
 [editable path="Player"]
 [editable path="Player/Tentacle"]

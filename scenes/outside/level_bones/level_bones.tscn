@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle_target.tscn" id="5_target"]
 [ext_resource type="Script" uid="uid://bonrw8omy46wj" path="res://scripts/outside/unlit.gd" id="6_unlit"]
 [ext_resource type="PackedScene" uid="uid://maxfp3guegwf" path="res://scenes/outside/player.tscn" id="7_player"]
-[ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle.tscn" id="8_tentacle"]
+[ext_resource type="PackedScene" uid="uid://bjnbe40y7s3u3" path="res://scenes/outside/tentacle/tentacle.tscn" id="8_tentacle"]
 [ext_resource type="Script" uid="uid://cx41adyk00prn" path="res://scripts/outside/snow.gd" id="9_snow"]
 [ext_resource type="Shader" uid="uid://go62g1g0n18j" path="res://content/shaders/outside_lighting.gdshader" id="10_shader"]
 [ext_resource type="Script" uid="uid://e4bkgprr5e5b" path="res://scripts/outside/outside_lighting.gd" id="11_lighting"]
@@ -26,7 +26,6 @@
 [ext_resource type="Texture2D" uid="uid://djk4gtreqjbac" path="res://content/sprites/outside/npcs/child2/child_girl_other3.png" id="16_other3"]
 [ext_resource type="Texture2D" uid="uid://bjybl6ibe8mw2" path="res://content/sprites/outside/npcs/child2/child_girl_other4.png" id="16_other4"]
 [ext_resource type="Texture2D" uid="uid://pco0rqbkku4s" path="res://content/sprites/outside/objects/inside_house/radio.png" id="17_radio"]
-[ext_resource type="Script" path="res://scripts/outside/light_source.gd" id="19_light"]
 [ext_resource type="Texture2D" uid="uid://b8pqu8ykgtha7" path="res://content/sprites/outside/npcs/doctor/doctor_idle1.png" id="18_doc1"]
 [ext_resource type="Texture2D" uid="uid://cg2vu5ueml17n" path="res://content/sprites/outside/npcs/doctor/doctor_idle2.png" id="18_doc2"]
 [ext_resource type="Texture2D" uid="uid://btgx46naupu7g" path="res://content/sprites/outside/npcs/doctor/doctor_idle3.png" id="18_doc3"]
@@ -36,6 +35,23 @@
 [ext_resource type="Texture2D" uid="uid://bh2otmbaibqlc" path="res://content/sprites/outside/npcs/doctor/doctor_idle7.png" id="18_doc7"]
 [ext_resource type="Texture2D" uid="uid://cnnqa6sonpic5" path="res://content/sprites/outside/npcs/doctor/doctor_idle8.png" id="18_doc8"]
 [ext_resource type="Texture2D" uid="uid://5cq7txfcw0wu" path="res://content/sprites/outside/npcs/doctor/doctor_idle9.png" id="18_doc9"]
+[ext_resource type="Script" uid="uid://bp4lde1ocqimy" path="res://scripts/outside/light_source.gd" id="19_light"]
+[ext_resource type="Script" uid="uid://bnwby63ye2cbs" path="res://scripts/outside/rect_art/rect_art.gd" id="29_rect_art"]
+[ext_resource type="Texture2D" uid="uid://jwfrj4qdwdit" path="res://content/sprites/outside/objects/outside/bush.png" id="30_bush"]
+[ext_resource type="Texture2D" uid="uid://d3wjjplisjx8w" path="res://content/sprites/outside/objects/outside/skull.png" id="31_skull"]
+[ext_resource type="Texture2D" uid="uid://dspehvhr1lelv" path="res://content/sprites/outside/other/evil_eyes.png" id="32_eyes"]
+[ext_resource type="Texture2D" uid="uid://bas7f88a8og3c" path="res://content/sprites/outside/npcs/doctor/doctor_walk1.png" id="40_walk1"]
+[ext_resource type="Texture2D" uid="uid://cdk7413rea8ip" path="res://content/sprites/outside/npcs/doctor/doctor_walk2.png" id="40_walk2"]
+[ext_resource type="Texture2D" uid="uid://bepaqismrwdex" path="res://content/sprites/outside/npcs/doctor/doctor_walk3.png" id="40_walk3"]
+[ext_resource type="Texture2D" uid="uid://msugkjk4as2y" path="res://content/sprites/outside/npcs/doctor/doctor_walk4.png" id="40_walk4"]
+[ext_resource type="Texture2D" uid="uid://b01d0y8au5s" path="res://content/sprites/outside/npcs/doctor/doctor_walk5.png" id="40_walk5"]
+[ext_resource type="Texture2D" uid="uid://m5tdvxfrhi60" path="res://content/sprites/outside/npcs/doctor/doctor_walk6.png" id="40_walk6"]
+[ext_resource type="Texture2D" uid="uid://cen8pb363osiq" path="res://content/sprites/outside/npcs/doctor/doctor_sitting.png" id="41_sit0"]
+[ext_resource type="Texture2D" uid="uid://bq7hv3arla5qu" path="res://content/sprites/outside/npcs/doctor/doctor_sitting1.png" id="41_sit1"]
+[ext_resource type="Texture2D" uid="uid://ffoev2ibc2qb" path="res://content/sprites/outside/npcs/doctor/doctor_sitting2.png" id="41_sit2"]
+[ext_resource type="Texture2D" uid="uid://cbjrg5mq3txl" path="res://content/sprites/outside/npcs/doctor/doctor_sitting_sleeping.png" id="41_sleep1"]
+[ext_resource type="Texture2D" uid="uid://o2p5wpbxi377" path="res://content/sprites/outside/npcs/doctor/doctor_sitting_sleeping2.png" id="41_sleep2"]
+[ext_resource type="Texture2D" uid="uid://cnvcp6pb7geve" path="res://content/sprites/outside/objects/outside/chair.png" id="42_seat"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(99000, 7071.4287)
@@ -50,14 +66,14 @@ shader_parameter/sky_top = 0.01
 shader_parameter/sky_horizon = 0.06
 shader_parameter/exposure = 1.4
 shader_parameter/ground_depth_falloff = 448.0
-shader_parameter/light_count = 3
-shader_parameter/light_a = PackedVector4Array(0.82802165, 0.46647537, 0, 1, 1.2591414, 0.5624349, -1, -4.371139e-08, 0.5438047, 0.5624349, 1, -4.371139e-08, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_b = PackedVector4Array(1.5, 4596.429, 1679.464, 7, 2, 8255.357, 5000, 7, 2, 9723.214, 5000, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_c = PackedVector4Array(-2, -3, 1, 0.05, 0.9986295, 0.99254614, 0, 0.25, 0.9986295, 0.99254614, 0, 0.25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_d = PackedVector4Array(0.3, 60, 0.08, 300, 0.4, 90, 0, 960, 0.4, 90, 0, 960, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_e = PackedVector4Array(1, 0.92, 0.75, 0, 0.85, 0.9, 1, 0, 0.85, 0.9, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/ground_uv_y = 0.6264908606762412
-shader_parameter/px_per_unit = 0.053820916
+shader_parameter/light_count = 9
+shader_parameter/light_a = PackedVector4Array(1.0516218, 0.4534795, 0, 1, 0.89593863, 0.45360443, 0, 1, 0.7586137, 0.45146218, 0.7995686, 0.6005748, 0.590286, 0.4505157, 0, 1, 0.46354523, 0.4246444, 0, 1, 0.21006358, 0.44672966, 0, 1, 0.59846735, 0.47139955, 0, 1, 0.36116844, 0.4713261, -1, -4.371139e-08, 0.11044725, 0.4713261, 1, -4.371139e-08, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_b = PackedVector4Array(1, 4800, 1120, 7, 1, 4800, 1120, 7, 1.4, 8700, 7425, 7, 0.3, 1000, 200, 7, 1.5, 5303.571, 1944.643, 7, 1.5, 4596.429, 1679.464, 7, 2.3079662, 50, 10, 0, 2, 8255.357, 5000, 7, 2, 9723.214, 5000, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_c = PackedVector4Array(0.9659258, 0.70710677, 0.04, 0.1, 0.9659258, 0.70710677, 0.04, 0.1, 0.9909504, 0.8622574, 0.04, 0.05, -2, -3, 1, 0.05, -2, -3, 1, 0.05, -2, -3, 1, 0.05, -2, -3, 1, 0.045, 0.9986295, 0.99254614, 0, 0.25, 0.9986295, 0.99254614, 0, 0.25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_d = PackedVector4Array(0.05, 48, 0.1, 240, 0.05, 48, 0.1, 240, 0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0, 80, 0, 20, 0.4, 90, 0, 960, 0.4, 90, 0, 960, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_e = PackedVector4Array(1, 1, 1, 0, 1, 1, 1, 0, 1, 0.85, 0.6, 0, 1, 0.9, 0.7, 0, 1, 0.92, 0.75, 0, 1, 0.92, 0.75, 0, 1, 0.08, 0.05, 0, 0.85, 0.9, 1, 0, 0.85, 0.9, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/ground_uv_y = 0.4877450414276845
+shader_parameter/px_per_unit = 0.018863898
 
 [node name="LevelBones" type="Node2D" unique_id=355389814]
 script = ExtResource("1_level")
@@ -97,6 +113,12 @@ position = Vector2(-19181.25, 0)
 script = ExtResource("13_anim")
 idle_frames = Array[Texture2D]([ExtResource("18_doc1"), ExtResource("18_doc2"), ExtResource("18_doc3"), ExtResource("18_doc4"), ExtResource("18_doc5"), ExtResource("18_doc6"), ExtResource("18_doc7"), ExtResource("18_doc8"), ExtResource("18_doc9")])
 idle_fps = 6.0
+move_frames = Array[Texture2D]([ExtResource("40_walk1"), ExtResource("40_walk2"), ExtResource("40_walk3"), ExtResource("40_walk4"), ExtResource("40_walk5"), ExtResource("40_walk6")])
+move_fps = 9.0
+sit_frames = Array[Texture2D]([ExtResource("41_sit0"), ExtResource("41_sit1"), ExtResource("41_sit2"), ExtResource("41_sit1")])
+sleep_frames = Array[Texture2D]([ExtResource("41_sleep1"), ExtResource("41_sleep2")])
+seat_texture = ExtResource("42_seat")
+sit_region = Rect2(150, 450, 1100, 1650)
 npc_name = "Doctor"
 facing = 1
 body_height = 1100.0
@@ -138,7 +160,6 @@ idle_frames = Array[Texture2D]([ExtResource("14_boy1"), ExtResource("14_boy2"), 
 idle_fps = 4.0
 move_frames = Array[Texture2D]([ExtResource("14_boy1"), ExtResource("14_boy2"), ExtResource("14_boy3"), ExtResource("14_boy4")])
 npc_name = "Ben"
-facing = 1
 body_height = 700.0
 view_range = 10607.143
 speed = 1414.2857
@@ -154,7 +175,6 @@ idle_frames = Array[Texture2D]([ExtResource("16_other1"), ExtResource("16_other2
 idle_fps = 4.0
 move_frames = Array[Texture2D]([ExtResource("16_other1"), ExtResource("16_other2"), ExtResource("16_other3"), ExtResource("16_other4")])
 npc_name = "Lucy"
-facing = 1
 body_height = 700.0
 view_range = 10607.143
 speed = 1414.2857
@@ -228,8 +248,9 @@ gizmo_extents = 300.0
 position = Vector2(2395, 0)
 gizmo_extents = 300.0
 
-[node name="Watchman" type="Node2D" parent="."]
+[node name="Watchman" type="Node2D" parent="." unique_id=2004067716]
 unique_name_in_owner = true
+visible = false
 texture_filter = 4
 position = Vector2(-39900, 0)
 script = ExtResource("3_npc")
@@ -237,26 +258,30 @@ npc_name = "Guard"
 facing = 1
 body_height = 1150.0
 view_range = 1600.0
-candle_radius = 2500.0
-active = false
 speed = 600.0
+active = false
 behaviour = 1
+candle_radius = 2500.0
 
-[node name="PointA" type="Marker2D" parent="Watchman"]
+[node name="PointA" type="Marker2D" parent="Watchman" unique_id=1747718517]
 position = Vector2(-1900, 0)
 gizmo_extents = 300.0
 
-[node name="PointB" type="Marker2D" parent="Watchman"]
+[node name="PointB" type="Marker2D" parent="Watchman" unique_id=46019528]
 position = Vector2(1900, 0)
 gizmo_extents = 300.0
 
-[node name="GateBushes" type="ColorRect" parent="." groups=["cover"]]
+[node name="GateBushes" type="ColorRect" parent="." unique_id=849229086 groups=["cover"]]
 z_index = 2
 offset_left = -39600.0
 offset_top = -707.0
 offset_right = -38400.0
 mouse_filter = 2
-color = Color(0.14, 0.18, 0.14, 1)
+color = Color(0.14, 0.18, 0.14, 0)
+
+[node name="Art" type="Node2D" parent="GateBushes" unique_id=1319112077]
+script = ExtResource("29_rect_art")
+texture = ExtResource("30_bush")
 
 [node name="Radio" type="Node2D" parent="." unique_id=1074891382]
 unique_name_in_owner = true
@@ -266,32 +291,36 @@ position = Vector2(-34915.18, -919.286)
 scale = Vector2(0.28, 0.28)
 texture = ExtResource("17_radio")
 
-[node name="DotUnlit" type="Node2D" parent="Radio"]
+[node name="DotUnlit" type="Node2D" parent="Radio" unique_id=1952760582]
 unique_name_in_owner = true
+z_index = 101
+z_as_relative = false
 script = ExtResource("6_unlit")
 
-[node name="Dot" type="Polygon2D" parent="Radio/DotUnlit"]
+[node name="Dot" type="Polygon2D" parent="Radio/DotUnlit" unique_id=865111821]
 modulate = Color(4, 0.5, 0.35, 1)
-position = Vector2(-142.940, -143.920)
+position = Vector2(-142.94, -143.92)
 scale = Vector2(0.28, 0.28)
 texture = ExtResource("17_radio")
-polygon = PackedVector2Array(933.0, 526.0, 931.2, 535.2, 926.0, 543.0, 918.2, 548.2, 909.0, 550.0, 899.8, 548.2, 892.0, 543.0, 886.8, 535.2, 885.0, 526.0, 886.8, 516.8, 892.0, 509.0, 899.8, 503.8, 909.0, 502.0, 918.2, 503.8, 926.0, 509.0, 931.2, 516.8)
-uv = PackedVector2Array(933.0, 526.0, 931.2, 535.2, 926.0, 543.0, 918.2, 548.2, 909.0, 550.0, 899.8, 548.2, 892.0, 543.0, 886.8, 535.2, 885.0, 526.0, 886.8, 516.8, 892.0, 509.0, 899.8, 503.8, 909.0, 502.0, 918.2, 503.8, 926.0, 509.0, 931.2, 516.8)
+polygon = PackedVector2Array(933, 526, 931.2, 535.2, 926, 543, 918.2, 548.2, 909, 550, 899.8, 548.2, 892, 543, 886.8, 535.2, 885, 526, 886.8, 516.8, 892, 509, 899.8, 503.8, 909, 502, 918.2, 503.8, 926, 509, 931.2, 516.8)
+uv = PackedVector2Array(933, 526, 931.2, 535.2, 926, 543, 918.2, 548.2, 909, 550, 899.8, 548.2, 892, 543, 886.8, 535.2, 885, 526, 886.8, 516.8, 892, 509, 899.8, 503.8, 909, 502, 918.2, 503.8, 926, 509, 931.2, 516.8)
 
-[node name="DotShine" type="Node2D" parent="Radio"]
+[node name="DotShine" type="Node2D" parent="Radio" unique_id=949360589]
 unique_name_in_owner = true
 position = Vector2(111.6, 3.4)
 script = ExtResource("19_light")
 color = Color(1, 0.08, 0.05, 1)
-energy = 3.0
-light_range = 2500.0
-falloff_radius = 500.0
+energy = 2.35
+light_range = 50.0
+falloff_radius = 10.0
 casts_shadows = false
-fog = 0.12
-glow = 2.0
+fog = 0.045
+glow = 0.0
 glow_size = 80.0
-halo = 0.5
-halo_size = 500.0
+halo = 0.0
+halo_size = 20.0
+flicker = 0.1
+flicker_speed = 3.0
 metadata/harmless = true
 
 [node name="RadioTarget" parent="Radio" unique_id=993217492 instance=ExtResource("5_target")]
@@ -309,21 +338,11 @@ z_index = 101
 z_as_relative = false
 script = ExtResource("6_unlit")
 
-[node name="EyeLeft" type="ColorRect" parent="TreeEyes/Unlit" unique_id=1616385396]
-offset_left = -90.0
-offset_top = -18.0
-offset_right = -30.0
-offset_bottom = 18.0
-mouse_filter = 2
-color = Color(0.95, 0.9, 0.55, 1)
-
-[node name="EyeRight" type="ColorRect" parent="TreeEyes/Unlit" unique_id=742422936]
-offset_left = 30.0
-offset_top = -18.0
-offset_right = 90.0
-offset_bottom = 18.0
-mouse_filter = 2
-color = Color(0.95, 0.9, 0.55, 1)
+[node name="Eyes" type="Sprite2D" parent="TreeEyes/Unlit" unique_id=1482728144]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("32_eyes")
+region_enabled = true
+region_rect = Rect2(731, 449, 987, 457)
 
 [node name="EyesTarget" parent="TreeEyes" unique_id=840973098 instance=ExtResource("5_target")]
 unique_name_in_owner = true
@@ -355,20 +374,13 @@ throw = 9423.214
 unique_name_in_owner = true
 position = Vector2(-81321.43, 0)
 
-[node name="Cranium" type="ColorRect" parent="Skull" unique_id=411048522]
-offset_left = -120.0
-offset_top = -230.0
-offset_right = 120.0
-offset_bottom = -60.0
-mouse_filter = 2
-color = Color(0.85, 0.82, 0.72, 1)
-
-[node name="Jaw" type="ColorRect" parent="Skull" unique_id=1331508046]
-offset_left = -80.0
-offset_top = -60.0
-offset_right = 80.0
-mouse_filter = 2
-color = Color(0.8, 0.77, 0.68, 1)
+[node name="Art" type="Sprite2D" parent="Skull" unique_id=26990701]
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("31_skull")
+centered = false
+offset = Vector2(-476, -1200)
+region_enabled = true
+region_rect = Rect2(880, 170, 950, 1210)
 
 [node name="Spawns" type="Node2D" parent="." unique_id=863517062]
 unique_name_in_owner = true
@@ -404,9 +416,6 @@ acceleration = 30000.0
 friction = 40000.0
 crouch_height = 565.7142857142857
 
-[node name="Camera2D" parent="Player" index="1" unique_id=1343506123]
-offset = Vector2(0, -1620)
-
 [node name="Tentacle" parent="Player" unique_id=2016038928 instance=ExtResource("8_tentacle")]
 unique_name_in_owner = true
 z_index = 101
@@ -415,14 +424,14 @@ position = Vector2(0, -707.1429)
 reach = 2828.5714285714284
 wave_amplitude = 106.07142857142856
 
-[node name="Line" parent="Player/Tentacle" index="0"]
+[node name="Line" parent="Player/Tentacle" index="0" unique_id=1580584867]
 width = 141.42857
 
 [node name="Snow" type="Node2D" parent="." unique_id=438387011]
 unique_name_in_owner = true
 z_index = 99
 z_as_relative = false
-position = Vector2(-79740.24, -9317.941)
+position = Vector2(-43593.855, -27649.799)
 script = ExtResource("9_snow")
 
 [node name="Lighting" type="Node2D" parent="." unique_id=1353288105]

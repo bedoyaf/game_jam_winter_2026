@@ -26,6 +26,8 @@ const FOREST_SPEED := 0.6  ## walking speed in the park, times the normal speed
 const DARK_SHAKE := 90.0  ## screen shake at a full dark meter (world units); grows with the meter
 const HAUNT_SHAKE := 10.0  ## constant tiny tremble on the way out of the park with Buddy
 const HAUNT_EYES := 4  ## eyes always watching on the way out of the park with Buddy
+const EYES_TEX := preload("res://content/sprites/outside/other/evil_eyes.png")
+const EYES_REGION := Rect2(731, 449, 987, 457)  ## the drawn pair of eyes in that image
 const GATE_CLOSED_W := 120.0  ## the closed gate is a thin bar at its park end; open, it swings wide
 const GATE_SWING := 0.5  ## seconds to swing open or shut
 ## The way back: after finding Buddy the park lamps go out one by one, far end first (toward town).
@@ -156,7 +158,7 @@ func _draw_eyes() -> void:
 		a = maxf(a, 0.45)
 	if a <= 0.0 or _frozen and _dark < 1.0:
 		return
-	var c := Color(0.95, 0.9, 0.6, a)
+	var c := Color(1, 1, 1, a)
 	var center := _player.global_position
 	var offsets := [Vector2(-1500, -1100), Vector2(1700, -700), Vector2(-2300, -400), Vector2(2400, -1500),
 			Vector2(-900, -1900), Vector2(1100, -2100)]
@@ -168,8 +170,7 @@ func _draw_eyes() -> void:
 		if _dark < start + 0.05 + i * step and not (haunted and i < HAUNT_EYES):
 			break
 		var p: Vector2 = center + offsets[i] + Vector2(0.0, sin(Time.get_ticks_msec() / 400.0 + i) * 40.0)
-		_eyes.draw_rect(Rect2(p + Vector2(-110, -20), Vector2(70, 40)), c)
-		_eyes.draw_rect(Rect2(p + Vector2(40, -20), Vector2(70, 40)), c)
+		_eyes.draw_texture_rect_region(EYES_TEX, Rect2(p + Vector2(-125, -58), Vector2(250, 116)), EYES_REGION, c)
 
 
 # ---------------------------------------------------------------- park: candle, lamps, Buddy

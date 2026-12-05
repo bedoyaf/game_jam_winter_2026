@@ -22,6 +22,8 @@
 [ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/little_girl/little_girl_6.png" id="16_little_girl_6"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/closet.png" id="17_closet"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/drawer.png" id="17_drawer"]
+[ext_resource type="Script" path="res://scripts/outside/rect_art/rect_art.gd" id="29_rect_art"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/chair.png" id="30_chair"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(159107.143, 7071.4287)
@@ -392,7 +394,7 @@ offset_top = -1166.786
 offset_right = 14496.429
 offset_bottom = -707.143
 mouse_filter = 2
-color = Color(0.22, 0.27, 0.18, 1)
+color = Color(0.22, 0.27, 0.18, 0)
 
 [node name="Armchair" type="ColorRect" parent="House"]
 unique_name_in_owner = true
@@ -401,7 +403,13 @@ offset_left = 13082.143
 offset_top = -707.143
 offset_right = 14496.429
 mouse_filter = 2
-color = Color(0.3, 0.35, 0.25, 1)
+color = Color(0.3, 0.35, 0.25, 0)
+
+[node name="Art" type="Node2D" parent="House/Armchair"]
+script = ExtResource("29_rect_art")
+texture = ExtResource("30_chair")
+height_scale = 1.65
+repeat = false
 
 [node name="Counter" type="ColorRect" parent="House"]
 offset_left = 15822.321

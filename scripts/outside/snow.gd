@@ -8,6 +8,8 @@ extends Node2D
 ## Snow is lit by the outside lighting unless `unlit` is on.
 
 const DRAW_SHADER := preload("res://content/shaders/snow_particle.gdshader")
+## Default flake: the drawn part of this image (it sits small in the middle of a big canvas).
+const SNOWFLAKE := preload("res://content/particles/snowflake.png")
 const LIGHTING_Z := 100  ## z_index of the Lighting node
 
 @export var enabled := true:
@@ -17,7 +19,7 @@ const LIGHTING_Z := 100  ## z_index of the Lighting node
 	set(v): color = v; _dirty = true
 
 @export_group("Shapes")
-## Flake textures (white shapes on transparent work best). Empty = soft round dot.
+## Flake textures (white shapes on transparent work best). Empty = the drawn snowflake.
 @export var textures: Array[Texture2D] = []:
 	set(v): textures = v; _dirty = true
 
@@ -56,7 +58,7 @@ const LIGHTING_Z := 100  ## z_index of the Lighting node
 var _dirty := true
 var _view_size := Vector2.ZERO
 var _emitters: Array[GPUParticles2D] = []
-var _default_texture: Texture2D
+static var _default_texture: Texture2D  # shared by every Snow node, built once
 
 
 func _process(_delta: float) -> void:
@@ -141,18 +143,12 @@ func _make_process_material(tex: Texture2D, half_w: float) -> ParticleProcessMat
 
 func _get_default_texture() -> Texture2D:
 	if _default_texture == null:
-		var g := Gradient.new()
-		g.set_color(0, Color(1, 1, 1, 1))
-		g.set_color(1, Color(1, 1, 1, 0))
-		g.add_point(0.45, Color(1, 1, 1, 1))
-		var t := GradientTexture2D.new()
-		t.gradient = g
-		t.width = 16
-		t.height = 16
-		t.fill = GradientTexture2D.FILL_RADIAL
-		t.fill_from = Vector2(0.5, 0.5)
-		t.fill_to = Vector2(0.5, 0.0)
-		_default_texture = t
+		# A real cropped texture (particles ignore an AtlasTexture's region and would draw
+		# the whole 2560x1600 canvas per flake).
+		var img := SNOWFLAKE.get_image()
+		if img.is_compressed():
+			img.decompress()
+		_default_texture = ImageTexture.create_from_image(img.get_region(img.get_used_rect()))
 	return _default_texture
 
 

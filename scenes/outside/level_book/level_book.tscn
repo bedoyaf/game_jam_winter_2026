@@ -29,6 +29,18 @@
 [ext_resource type="Texture2D" uid="uid://5cq7txfcw0wu" path="res://content/sprites/outside/npcs/doctor/doctor_idle9.png" id="18_doc9"]
 [ext_resource type="Script" uid="uid://bonrw8omy46wj" path="res://scripts/outside/unlit.gd" id="19_unlit"]
 [ext_resource type="Script" path="res://scripts/outside/light_source.gd" id="20_light"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_walk1.png" id="40_walk1"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_walk2.png" id="40_walk2"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_walk3.png" id="40_walk3"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_walk4.png" id="40_walk4"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_walk5.png" id="40_walk5"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_walk6.png" id="40_walk6"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_sitting.png" id="41_sit0"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_sitting1.png" id="41_sit1"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_sitting2.png" id="41_sit2"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_sitting_sleeping.png" id="41_sleep1"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_sitting_sleeping2.png" id="41_sleep2"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/chair.png" id="42_seat"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sta6x"]
 size = Vector2(116678.57, 7071.4287)
@@ -46,7 +58,7 @@ size = Vector2(883.9286, 10607.143)
 size = Vector2(883.9286, 10607.143)
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_8wtuh"]
-polygon = PackedVector2Array(-707.1429, -4596.4287, 23689.285, -4596.4287, 23689.285, -4066.0715, -707.1429, -4066.0715)
+polygon = PackedVector2Array(-707.1429, -4596.4287, 21744.642, -4596.4287, 21744.642, -4066.0715, -707.1429, -4066.0715)
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_dt782"]
 polygon = PackedVector2Array(-707.1429, -4596.4287, 353.57144, -4596.4287, 353.57144, 0, -707.1429, 0)
@@ -55,10 +67,10 @@ polygon = PackedVector2Array(-707.1429, -4596.4287, 353.57144, -4596.4287, 353.5
 polygon = PackedVector2Array(6983.0356, -4596.4287, 7159.822, -4596.4287, 7159.822, 0, 6983.0356, 0)
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_dacjh"]
-polygon = PackedVector2Array(16883.035, -4596.4287, 17059.822, -4596.4287, 17059.822, 0, 16883.035, 0)
+polygon = PackedVector2Array(14938.392, -4596.4287, 15115.179, -4596.4287, 15115.179, 0, 14938.392, 0)
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_2y7fi"]
-polygon = PackedVector2Array(22982.143, -4596.4287, 23689.285, -4596.4287, 23689.285, 0, 22982.143, 0)
+polygon = PackedVector2Array(21037.500, -4596.4287, 21744.642, -4596.4287, 21744.642, 0, 21037.500, 0)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nygq4"]
 shader = ExtResource("10_asiyc")
@@ -128,13 +140,13 @@ position = Vector2(53035.715, 0)
 [node name="Void" type="ColorRect" parent="House" unique_id=511738105]
 offset_left = -10607.143
 offset_top = -26517.857
-offset_right = 35357.14
+offset_right = 33412.497
 mouse_filter = 2
 color = Color(0.06, 0.06, 0.06, 1)
 
 [node name="Floor" type="ColorRect" parent="House" unique_id=1401390922]
 offset_left = -10607.143
-offset_right = 35357.14
+offset_right = 33412.497
 offset_bottom = 7071.4287
 mouse_filter = 2
 color = Color(0.22, 0.2, 0.18, 1)
@@ -142,7 +154,7 @@ color = Color(0.22, 0.2, 0.18, 1)
 [node name="Wallpaper" type="ColorRect" parent="House" unique_id=1802799009]
 offset_left = -707.1429
 offset_top = -4596.4287
-offset_right = 23689.287
+offset_right = 21744.644
 mouse_filter = 2
 color = Color(0.5, 0.5, 0.52, 1)
 
@@ -153,13 +165,13 @@ position = Vector2(-31.60713, -5303.5713)
 shape = SubResource("RectangleShape2D_a8qhr")
 
 [node name="Right" type="CollisionShape2D" parent="House/Bounds" unique_id=1075266263]
-position = Vector2(23367.32, -5303.5713)
+position = Vector2(21422.677, -5303.5713)
 shape = SubResource("RectangleShape2D_in066")
 
 [node name="Ceiling" type="ColorRect" parent="House" unique_id=1094863852]
 offset_left = -707.1429
 offset_top = -4596.4287
-offset_right = 23689.287
+offset_right = 21744.644
 offset_bottom = -4066.0715
 mouse_filter = 2
 color = Color(0.18, 0.18, 0.18, 1)
@@ -189,9 +201,9 @@ color = Color(0.18, 0.18, 0.18, 1)
 occluder = SubResource("OccluderPolygon2D_nvcdr")
 
 [node name="WallLivingStudy" type="ColorRect" parent="House" unique_id=489919589]
-offset_left = 16883.035
+offset_left = 14938.392
 offset_top = -4596.4287
-offset_right = 17059.82
+offset_right = 15115.177
 offset_bottom = -1767.8572
 mouse_filter = 2
 color = Color(0.18, 0.18, 0.18, 1)
@@ -200,9 +212,9 @@ color = Color(0.18, 0.18, 0.18, 1)
 occluder = SubResource("OccluderPolygon2D_dacjh")
 
 [node name="RightWall" type="ColorRect" parent="House" unique_id=1644256796]
-offset_left = 22982.143
+offset_left = 21037.500
 offset_top = -4596.4287
-offset_right = 23689.285
+offset_right = 21744.642
 mouse_filter = 2
 color = Color(0.18, 0.18, 0.18, 1)
 
@@ -210,9 +222,9 @@ color = Color(0.18, 0.18, 0.18, 1)
 occluder = SubResource("OccluderPolygon2D_2y7fi")
 
 [node name="StudyWindow" type="ColorRect" parent="House" unique_id=1536408118]
-offset_left = 23017.5
+offset_left = 21072.857
 offset_top = -2651.7856
-offset_right = 23653.928
+offset_right = 21709.285
 offset_bottom = -1237.4999
 mouse_filter = 2
 color = Color(0.3, 0.32, 0.34, 1)
@@ -269,14 +281,17 @@ uv = PackedVector2Array(933, 526, 931.2, 535.2, 926, 543, 918.2, 548.2, 909, 550
 position = Vector2(199.25, 6)
 script = ExtResource("20_light")
 color = Color(1, 0.08, 0.05, 1)
-light_range = 2500.0
-falloff_radius = 500.0
+energy = 2.35
+light_range = 90.0
+falloff_radius = 18.0
 casts_shadows = false
-fog = 0.12
-glow = 2.0
+fog = 0.045
+glow = 0.0
 glow_size = 80.0
-halo = 0.5
-halo_size = 500.0
+halo = 0.0
+halo_size = 36.0
+flicker = 0.1
+flicker_speed = 3.0
 metadata/harmless = true
 
 [node name="RadioTarget" parent="House/Radio" unique_id=999472263 instance=ExtResource("6_kpfwo")]
@@ -286,54 +301,60 @@ z_as_relative = false
 hover_radius = 425.0
 
 [node name="FloorLampPole" type="ColorRect" parent="House" unique_id=1233727822]
-offset_left = 15875.357
+offset_left = 13930.714
 offset_top = -1856.25
-offset_right = 15946.071
+offset_right = 14001.428
 mouse_filter = 2
 color = Color(0.2, 0.2, 0.2, 1)
 
 [node name="FloorLamp" parent="House" unique_id=1526782898 instance=ExtResource("2_tj1cq")]
 unique_name_in_owner = true
-position = Vector2(15910.715, -1944.643)
+position = Vector2(13966.072, -1944.643)
 color = Color(1, 0.93, 0.8, 1)
 light_range = 7071.428571428571
 falloff_radius = 2474.9999999999995
-metadata/room = Vector2(60107.145, 70007.14)
+metadata/room = Vector2(60107.145, 68062.497)
 
 [node name="Armchair" type="ColorRect" parent="House" unique_id=565445555]
-offset_left = 14850.0
+offset_left = 12905.357
 offset_top = -795.5357
-offset_right = 15733.929
+offset_right = 13789.286
 mouse_filter = 2
-color = Color(0.3, 0.24, 0.22, 1)
+color = Color(0.3, 0.24, 0.22, 0)
 
 [node name="Doctor" type="Node2D" parent="House" unique_id=1811968926]
 unique_name_in_owner = true
 texture_filter = 4
-position = Vector2(15203.571, 0)
+position = Vector2(13258.928, 0)
 script = ExtResource("15_anim")
 idle_frames = Array[Texture2D]([ExtResource("18_doc1"), ExtResource("18_doc2"), ExtResource("18_doc3"), ExtResource("18_doc4"), ExtResource("18_doc5"), ExtResource("18_doc6"), ExtResource("18_doc7"), ExtResource("18_doc8"), ExtResource("18_doc9")])
 idle_fps = 6.0
+move_frames = Array[Texture2D]([ExtResource("40_walk1"), ExtResource("40_walk2"), ExtResource("40_walk3"), ExtResource("40_walk4"), ExtResource("40_walk5"), ExtResource("40_walk6")])
+move_fps = 9.0
+sit_frames = Array[Texture2D]([ExtResource("41_sit0"), ExtResource("41_sit1"), ExtResource("41_sit2"), ExtResource("41_sit1")])
+sleep_frames = Array[Texture2D]([ExtResource("41_sleep1"), ExtResource("41_sleep2")])
+seat_texture = ExtResource("42_seat")
+sit_region = Rect2(150, 450, 1100, 1650)
 npc_name = "Doctor"
 body_height = 883.9285714285713
 view_range = 9192.85714285714
-room = Vector2(60107.145, 70007.14)
+room = Vector2(60107.145, 68062.497)
 speed = 1414.2857142857142
 texture = ExtResource("18_doc1")
 figure_rect = Rect2(439, 239, 684, 1791)
 
 [node name="Bookshelf" type="ColorRect" parent="House" unique_id=1178987195]
-offset_left = 17501.785
+offset_left = 15557.142
 offset_top = -3005.3572
-offset_right = 18385.713
+offset_right = 16441.070
 mouse_filter = 2
 color = Color(0.32, 0.26, 0.2, 1)
 
 [node name="Book" type="ColorRect" parent="House" unique_id=1118794541]
 unique_name_in_owner = true
-offset_left = 17855.357
+offset_left = 15910.714
 offset_top = -1944.643
-offset_right = 18032.143
+offset_right = 16087.500
 offset_bottom = -1555.7144
 mouse_filter = 2
 color = Color(0.9, 0.88, 0.8, 1)
@@ -341,26 +362,26 @@ color = Color(0.9, 0.88, 0.8, 1)
 [node name="Desk" type="ColorRect" parent="House" unique_id=1699664701]
 unique_name_in_owner = true
 z_index = 2
-offset_left = 19623.215
+offset_left = 17678.572
 offset_top = -795.5357
-offset_right = 21391.072
+offset_right = 19446.429
 mouse_filter = 2
 color = Color(0.28, 0.22, 0.17, 1)
 
 [node name="DeskLamp" parent="House" unique_id=1122355081 instance=ExtResource("2_tj1cq")]
 unique_name_in_owner = true
-position = Vector2(20949.107, -1325.8928)
+position = Vector2(19004.464, -1325.8928)
 scale = Vector2(0.7, 0.7)
 color = Color(1, 0.93, 0.8, 1)
 light_range = 4596.428571428571
 falloff_radius = 1608.7499999999995
-metadata/room = Vector2(70007.14, 76017.86)
+metadata/room = Vector2(68062.497, 74073.217)
 metadata/ignores_cover = true
 
 [node name="StudyMan" type="Node2D" parent="House" unique_id=531167047]
 unique_name_in_owner = true
 texture_filter = 4
-position = Vector2(17236.607, 0)
+position = Vector2(15291.964, 0)
 script = ExtResource("15_anim")
 idle_frames = Array[Texture2D]([ExtResource("16_om1"), ExtResource("16_om2")])
 gait_frames = Array[Texture2D]([ExtResource("16_om1"), ExtResource("16_om2"), ExtResource("16_om3"), ExtResource("16_om4")])
@@ -368,7 +389,7 @@ npc_name = "Old man"
 facing = 1
 body_height = 1237.5
 view_range = 5303.571428571428
-room = Vector2(70007.14, 76017.86)
+room = Vector2(68062.497, 74073.217)
 speed = 1060.7142857142856
 texture = ExtResource("16_om1")
 candle_radius = 2121.428571428571
@@ -393,7 +414,7 @@ position = Vector2(54096.43, 0)
 position = Vector2(60637.5, 0)
 
 [node name="study" type="Marker2D" parent="Spawns" unique_id=1280251323]
-position = Vector2(70449.11, 0)
+position = Vector2(68504.467, 0)
 
 [node name="Player" parent="." unique_id=2041972681 instance=ExtResource("7_a3h5o")]
 unique_name_in_owner = true

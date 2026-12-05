@@ -21,11 +21,11 @@ const DOOR_X := 1365.0 * S
 # house
 const FRONT_DOOR_X := HOUSE + 40.0 * S
 const RADIO_X := HOUSE + 600.0 * S
-const CHAIR_X := HOUSE + 860.0 * S
-const FLOOR_LAMP_X := HOUSE + 900.0 * S
-const SHELF_X := HOUSE + 1015.0 * S
-const STUDY_ENTRY_X := HOUSE + 975.0 * S
-const WINDOW_X := HOUSE + 1280.0 * S
+const CHAIR_X := HOUSE + 750.0 * S
+const FLOOR_LAMP_X := HOUSE + 790.0 * S
+const SHELF_X := HOUSE + 905.0 * S
+const STUDY_ENTRY_X := HOUSE + 865.0 * S
+const WINDOW_X := HOUSE + 1170.0 * S
 
 var _flickers := 0
 var _radio_busy := false
@@ -54,6 +54,7 @@ func _ready() -> void:
 
 ## Lines are ids in act1.json; NPC "say" steps pass ids too.
 func _build_level() -> void:
+	_street.trap_bush.visible = false  # act 3's park overlaps the house interior
 	for who in ["Girl", "Mother"]:
 		_dialogue.add_speaker(who, _girl_window_light, Vector2(0.0, -40.0 * S))
 	_dialogue.add_speaker("Radio", _radio_target, Vector2(0.0, -30.0 * S))

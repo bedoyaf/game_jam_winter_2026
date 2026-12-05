@@ -62,6 +62,8 @@ dialogue.play("overhear")
 
 **Press to continue:** `"advance": "key"` on a conversation makes each line wait for E (the `continue_action` export) instead of a timer, with a small `(E)` hint. That E press goes only to the dialogue, not to the level's interacts. A line with explicit seconds still advances on its own. Keep stealth-time lines (barks, events while NPCs move) timed: a key line waits for as long as the player doesn't press E.
 
+**Skip:** pressing E on a timed line jumps to the next line (a small `(E) skip` note sits under it, the `skip_hint` export; empty = no note). That press also still reaches the level, so E next to a door skips the chatter and opens the door.
+
 A line is `[who, text]`, optionally followed by a number (seconds on screen) and/or a string (a recorded voice):
 `["Old man", "Twelve years he slept at my feet.", "characters/old_man/act1_beat4_line1"]`.
 Without seconds, a line stays `max(1.6, 0.9 + 0.055 × characters)` seconds (exports on the node).
@@ -76,6 +78,7 @@ Without seconds, a line stays `max(1.6, 0.9 + 0.055 × characters)` seconds (exp
 | `@export base_line_time, seconds_per_char, min_line_time, gap, on_screen_margin, max_bubble_width` | Timing and layout |
 | `@export voice_db, voice_tail` | Voice volume (dB) and seconds a voiced line stays up after the recording |
 | `@export continue_action, continue_hint` | Input action and BBCode hint for `"advance": "key"` lines |
+| `@export skip_hint` | BBCode note under timed lines; `continue_action` skips to the next line |
 | `can_play(id)`, `is_waiting_for_key()` | Queries: id exists and isn't a heard `once`; current line waits for the key |
 | `var memory: Dictionary` | Where `once` / resume state is kept. Setting it resumes a cut-off talk. |
 | `load_file(path)` | Replace all conversations |
