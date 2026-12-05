@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bqqsp0y4usc3x"]
 
-[ext_resource type="Script" path="res://sandbox/martin/monologue_test/monologue_test.gd" id="1_test"]
+[ext_resource type="Script" uid="uid://b4hmxuc1uf1je" path="res://sandbox/martin/monologue_test/monologue_test.gd" id="1_test"]
 
-[node name="MonologueTest" type="Control"]
+[node name="MonologueTest" type="Control" unique_id=32097595]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
