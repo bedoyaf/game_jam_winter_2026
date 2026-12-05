@@ -25,12 +25,13 @@
 - **Stairs:** `step_count`, `step_rise`, `step_run`, `stair_width`, `landing_depth`
 - **Pit:** `pit_radius`, `pit_raggedness`, `pit_depth`, `broken_plank_count`, `trigger_radius` (keep it below half of `room_depth`, or the scare starts while you're still on the stairs)
 - **Chandelier:** `chandelier_drop`, `chandelier_radius`, `candle_count`, `light_color`, `light_energy`, `light_range`
-- **Shoggoth:** `eye_color`, `pit_eye_count`, `floor_tentacle_count`, `pit_tentacle_count`, `floor_tentacle_length`, `pit_tentacle_length`
+- **Shoggoth:** `eye_color`, `eye_glow` (glow strength, evened out across colours; the pit light is separate), `pit_eye_count`, `eye_model`, `floor_tentacle_count`, `pit_tentacle_count`, `floor_tentacle_length`, `pit_tentacle_length`
 - **Candles:** `candle_model`, `candle_group_count`, `candles_per_group`, `candle_size`, `chandelier_candle_size`. Adjustable while running: `flame_color`, `flame_energy`, `candle_light_energy`, `candle_light_range`, `blowout_time`, `blowout_spread`
 - **Tentacle motion** (all adjustable while running): `tentacle_model`, `tentacle_thickness`, `curl`, `curl_focus`, `curl_breathing`, `curl_spiral`, `wave`, `wave_speed`, `waves_along`, `twist_speed`, `lean`, `reach`, `variance`, `retreat_time`, `retreat_spread`, `retreat_thrash`, `retreat_stutter`, `retreat_freeze`. `pit_tentacle_ring` is read at start.
 - **Tentacle skin** (adjustable while running; **Y** in game cycles the styles): `tentacle_style` (Slimy black, Pale flesh, Oily, Bruised, Bioluminescent) copies a preset into `skin_base_color`, `skin_tip_color`, `skin_roughness`, `skin_specular`, `skin_metallic`, `skin_wetness`, `skin_rim`, `skin_rim_tint`, `skin_backlight`, `skin_pattern_color`, `skin_pattern_strength`, `skin_pattern_scale`, `skin_pattern_veins`, `skin_bump`, `skin_glow_color` and `skin_glow`. Fine-tune from there.
 - **Atmosphere:** `ambient_lit`, `ambient_dark`, `fog_density`
 - **Player:** `walk_speed`, `eye_height`, `mouse_sensitivity`, `gaze_depth` and `gaze_turn_time` (when the shoggoth wakes, the view turns into the pit over `gaze_turn_time` and stays locked until the monologue ends)
+- **Sound:** `soundscape_scene` (the shoggoth's looping sound channels, see [scripts/shoggoth_sound/README.md](../shoggoth_sound/README.md)), `sound_wake_time`, `sound_sleep_time`. The shoggoth is silent while hidden (the "asleep" mix is all zeros) and fades in as it wakes; each emotion fades in the sound mood with the same tag.
 - **Debug:** `debug_keys` (F6 toggles it while running)
 - **Story:** `exit_scene`
 - **Monologue (playtest):** `playtest`, `monologue` (the .tres with all lines), `meeting` (1–5), `brought_real_book`, `brought_real_skeleton`, `brought_real_dog`, `brought_real_girl`, `past_actions`
@@ -48,6 +49,8 @@
 
 **Candles:** `candle_model` (default `res://content/models/cellar/candle.glb`, built from Martin's Unity jam candle; the source is `objects3d/candle.blend`) is a 13 cm chamberstick. Its wax glows at the top through a gradient emission map, and a flat "Flame" quad sits on the wick. In game the flame uses `candle_flame.gdshader`: it turns to face the camera, sways, and adds a soft glow. The candles stand in clusters, mostly along the walls and sometimes on the pit's rim, plus a few on the landing and on the chandelier ring. Each cluster shares one light, which keeps the web build under its limit of about 8 lights per object. The scare is a gust from the pit: the chandelier gutters first, then the wave rolls outward. Each candle flickers hard while keeping a faint glow, then goes out. After the sacrifice they catch again in the same order. No sounds.
 
-**Placeholder visuals:** beams, posts, crates, barrels, the chandelier frame and the eyes are still code-built primitives.
+**Eyes:** `eye_model` (default `res://content/models/cellar/eye.glb`, from Martin's `objects3d/eye.blend`) is used for the pit eyes and the tentacle eyes. It needs two objects: `Eyeball` (gets the glowing `eye_color`, which emotions can change) and `Slit` (gets unshaded black), a 1 m radius, and the slit on the −Z side (Blender's +Y), which is turned toward the player. The eyes don't blink. Leave `eye_model` empty for the old code-built sphere eye.
+
+**Placeholder visuals:** beams, posts, crates, barrels and the chandelier frame are still code-built primitives.
 **Signals:** `revealed`, `sacrificed(item: String)`, `exited`.
 **Depends on:** `SceneManager`.

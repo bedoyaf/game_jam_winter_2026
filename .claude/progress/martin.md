@@ -3,6 +3,7 @@
 Branch: martin
 
 ## Now
+- Basement sound: Martin is making looping "channels"; test bench sandbox/martin/sound_mixer/ (sliders per channel) + mood_demo.tscn; hooked into the basement (moods follow emotion tags). TODO: fill in sound sources in content/sfx/CREDITS.md.
 - 2D↔3D connected: acts deliver real/fake to the story state, the basement plays the matching meeting and leads to the next act.
 - ParallaxTrees prefab done; needs adding to the outside scenes by their owners.
 
@@ -11,6 +12,7 @@ Branch: martin
 - scenes/basement/, scripts/basement/, content/shaders/basement/ (the basement, promoted from the sandbox cellar demo)
 - scripts/story/ (story state across acts + basement)
 - content/models/cellar/**, content/sprites/cellar/**, content/cellar/**
+- scripts/shoggoth_sound/, scenes/shoggoth_sound/, content/sfx/shoggoth/ (shoggoth sound moods)
 - scripts/shoggoth_monologue/ (monologue data + logic), sandbox/martin/monologue_test/
 - scenes/parallax_trees/, scripts/parallax_trees/ (ParallaxTrees prefab), sandbox/martin/parallax_test/
 - The 3D cellar / shoggoth phase of the game
@@ -20,6 +22,7 @@ Branch: martin
 - Story state (static, no autoload): deliveries, next meeting, actions → scripts/story/README.md
 - Shoggoth monologue: 5 meetings, real/fake branches, 3 endings by fake count; emotions/actions via [tag] in bubbles (Resources, edit in Inspector) → scripts/shoggoth_monologue/README.md
 - ParallaxTrees: parallax forest of Martin's hand-drawn tree sprites (random size/flip), background behind everything / foreground, per-layer blur + colour, never lit by outside lights → scripts/parallax_trees/README.md (procedural generator removed: not allowed in the jam)
+- Shoggoth sound: looping channels mixed by mood (asleep/awake/suspicious/pleased/anger), follows the monologue emotions → scripts/shoggoth_sound/README.md
 
 ## Done
 - Branch `martin` from dev + main merged in; merged origin/dev (Jakub's docs + Filip's outside level) on 2026-12-05
@@ -33,7 +36,8 @@ Branch: martin
 - cellar_demo: 5 toggleable screen shaders (grade, silhouette, paint, vignette, grain) aimed at the doc's Limbo-like style; P bypasses all
 - Story hand-off: Story.deliver() in each act, OutsideLevel end screen → basement, basement door → next act / main menu after the ending (2026-12-05)
 - Game start in the basement (main scene + main menu Play); basement debug keys off by default, F6 toggles them (2026-12-05)
-- Waiting on: chandelier frame model, eye models
+- Basement eyes: Martin's eye.glb (Eyeball + Slit) for pit and tentacle eyes; blinking removed (2026-12-05)
+- Waiting on: chandelier frame model
 
 ## Requests to teammates
 - **Filip: I edited your files (approved by Martin), minimal, marked `# martin`:** `outside_level.gd` preloads `Story`; the end screen now says "Press interact to go down to the basement" and interact loads the basement (was: replay the act). Each act's `_deliver()` (`level_book`, `level_bones`, `level_dog`, `level_girl`) has one line `Story.deliver(<act>, not fake)` before `_end(text)`. The placeholder delivery texts are still yours to cut/keep.
