@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/parallax_trees/parallax_trees.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/parallax_trees/parallax_tree_layer.gd" id="2_layer"]
+
+[sub_resource type="Resource" id="Resource_far"]
+script = ExtResource("2_layer")
+color = Color(0.2, 0.21, 0.25, 1)
+scroll_scale = 0.5
+blur = 225.0
+tree_count = 55
+spacing_jitter = 1.0
+height_min = 2700.0
+height_max = 8000.0
+
+[sub_resource type="Resource" id="Resource_mid"]
+script = ExtResource("2_layer")
+color = Color(0.045610547, 0.045610413, 0.06423175, 1)
+scroll_scale = 0.35
+blur = 85.0
+tree_count = 27
+height_min = 1000.0
+height_max = 6500.0
+
+[sub_resource type="Resource" id="Resource_near"]
+script = ExtResource("2_layer")
+color = Color(0, 0, 0, 1)
+scroll_scale = 0.6
+tree_count = 10
+spacing_jitter = 0.83
+height_min = 5000.0
+height_max = 9000.0
+
+[node name="ParallaxTreesOutside" instance=ExtResource("1_base")]
+layers = Array[ExtResource("2_layer")]([SubResource("Resource_far"), SubResource("Resource_mid"), SubResource("Resource_near")])

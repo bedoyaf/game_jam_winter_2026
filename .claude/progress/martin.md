@@ -3,14 +3,19 @@
 Branch: martin
 
 ## Now
-- Cellar + shoggoth ATMOSPHERE DEMO (sandbox, Martin builds the real scene by hand). Next: screen-space post-processing shaders.
+- Cellar + shoggoth ATMOSPHERE DEMO (sandbox, Martin builds the real scene by hand).
+- ParallaxTrees prefab done; needs adding to the outside scenes by their owners.
 
 ## Claimed (files & scenes I'm editing — teammates don't touch)
 - sandbox/martin/** (cellar_demo)
-- content/models/cellar/**
+- content/models/cellar/**, content/sprites/cellar/**, content/cellar/**
+- scripts/shoggoth_monologue/ (monologue data + logic), sandbox/martin/monologue_test/
+- scenes/parallax_trees/, scripts/parallax_trees/ (ParallaxTrees prefab), sandbox/martin/parallax_test/
 - The 3D cellar / shoggoth phase of the game
 
 ## Prefabs I made (name → README)
+- Shoggoth monologue: 5 meetings, real/fake branches, 3 endings by fake count; emotions/actions via [tag] in bubbles (Resources, edit in Inspector) → scripts/shoggoth_monologue/README.md
+- ParallaxTrees: parallax forest of Martin's hand-drawn tree sprites (random size/flip), background behind everything / foreground, per-layer blur + colour, never lit by outside lights → scripts/parallax_trees/README.md (procedural generator removed: not allowed in the jam)
 
 ## Done
 - Branch `martin` from dev + main merged in; merged origin/dev (Jakub's docs + Filip's outside level) on 2026-12-05
@@ -19,9 +24,13 @@ Branch: martin
 - cellar_demo: rigged tentacle model with procedural bone motion; skin shader with 5 presets (Y); path-following emerge/retreat with variance; pit tentacles from a ring
 - cellar_demo: Unity candle rebuilt in Blender (objects3d/candle.blend → content/models/cellar/candle.glb); candle clusters + chandelier candles; wind blow-out / relight; per-group calm flicker
 - cellar_demo: fullscreen on start, F3 debug toggle for the shoggoth
+- cellar_demo: handwritten shoggoth line (H, J switches lettering: script / capitals) extracted from Martin's scans; glow/halo/soft-edge shader with fade + write-in transition
+- monologue_test: text-only playtest scene for the whole monologue (real/fake picks, jumps, endings)
+- cellar_demo: 5 toggleable screen shaders (grade, silhouette, paint, vignette, grain) aimed at the doc's Limbo-like style; P bypasses all
 - Waiting on: chandelier frame model
 
 ## Requests to teammates
+- Filip / Jakub: if you want the background forest, instance scenes/parallax_trees/parallax_trees.tscn behind everything in your outside/street scenes (I don't touch your scenes).
 - Someone: merge `main` into `dev` — dev is missing the "Prepare repo for Claude" commits.
 
 ## Doc deviations / open questions

@@ -18,6 +18,8 @@ extends Node3D
 signal revealed
 signal sacrificed(item: String)
 signal exited
+## An action (permanent effect) happened; the game should remember it for later meetings.
+signal action_taken(tag: String)
 
 enum State { EXPLORE, REVEAL, DIALOG, CHOICE, CALMING, CALM, LEAVING }
 enum WoodStyle { OLD_OAK, FRESH_PINE, DARK_WALNUT, WEATHERED_GREY, DAMP_ROT }
@@ -30,6 +32,28 @@ const BOARD := 0.05  # plank thickness
 const WOOD_SHADER := preload("res://sandbox/martin/cellar_demo/wood.gdshader")
 const FLAME_SHADER := preload("res://sandbox/martin/cellar_demo/candle_flame.gdshader")
 const TENTACLE_SHADER := preload("res://sandbox/martin/cellar_demo/tentacle_skin.gdshader")
+const HANDWRITING_SHADER := preload("res://sandbox/martin/cellar_demo/handwriting.gdshader")
+## Full-screen passes, applied in this order (each reads the previous one's
+## result). "toggle" and the "params" values are export names; params map
+## shader uniform -> export.
+const POST_PASSES := [
+	{"shader": preload("res://sandbox/martin/cellar_demo/post/post_grade.gdshader"), "toggle": "post_grade", "params": {
+		"saturation": "grade_saturation", "temperature": "grade_temperature", "shadow_tint": "grade_shadow_tint",
+		"highlight_tint": "grade_highlight_tint", "tint_strength": "grade_tint_strength",
+		"contrast": "grade_contrast", "lift": "grade_lift"}},
+	{"shader": preload("res://sandbox/martin/cellar_demo/post/post_silhouette.gdshader"), "toggle": "post_silhouette", "params": {
+		"black_point": "silhouette_black", "white_point": "silhouette_white", "monochrome": "silhouette_monochrome",
+		"fog_color": "silhouette_fog_color", "fog_amount": "silhouette_fog"}},
+	{"shader": preload("res://sandbox/martin/cellar_demo/post/post_paint.gdshader"), "toggle": "post_paint", "params": {
+		"levels": "paint_levels", "dither": "paint_dither", "ink": "paint_ink",
+		"ink_threshold": "paint_ink_threshold", "ink_width": "paint_ink_width"}},
+	{"shader": preload("res://sandbox/martin/cellar_demo/post/post_vignette.gdshader"), "toggle": "post_vignette", "params": {
+		"strength": "vignette_strength", "softness": "vignette_softness", "edge_blur": "vignette_edge_blur",
+		"haze": "vignette_haze", "aberration": "vignette_aberration"}},
+	{"shader": preload("res://sandbox/martin/cellar_demo/post/post_grain.gdshader"), "toggle": "post_grain", "params": {
+		"amount": "grain_amount", "size": "grain_size", "fps": "grain_fps", "shadow_bias": "grain_shadow_bias",
+		"color_grain": "grain_color", "flicker": "grain_flicker", "scratches": "grain_scratches", "dust": "grain_dust"}},
+]
 ## Starting points for the "Tentacle skin" exports; picking a style copies these in.
 const TENTACLE_STYLES := {
 	TentacleStyle.SLIMY_BLACK: {
@@ -168,6 +192,12 @@ const WOOD_STYLES := {
 @export_range(0, 20) var pit_tentacle_count := 7
 @export_range(0.5, 5.0, 0.1, "suffix:m") var floor_tentacle_length := 2.1
 @export_range(0.5, 6.0, 0.1, "suffix:m") var pit_tentacle_length := 3.2
+## Hidden extra tentacles / pit eyes built at start, as a fraction of the counts
+## above: the most that effects can add (1 = up to twice as many).
+@export_range(0.0, 3.0, 0.05) var tentacle_reserve := 1.0
+@export_range(0.0, 3.0, 0.05) var eye_reserve := 1.0
+## Seconds for one tentacle to emerge/retract when effects change the count.
+@export_range(0.2, 6.0, 0.1, "suffix:s") var tentacle_appear_time := 1.6
 
 @export_group("Tentacle motion")
 ## Rigged tentacle: one bone chain, straight along +Y, base at the origin.
@@ -223,6 +253,68 @@ const WOOD_STYLES := {
 @export var skin_glow_color := Color(0.2, 1.0, 0.6)
 @export_range(0.0, 5.0, 0.05) var skin_glow := 0.0  # the pattern glows in the dark
 
+@export_group("Post-processing")
+# Five full-screen passes, each with its own toggle; all adjustable while
+# running. P in game switches all of them off/on for comparison.
+@export var post_grade := true  # 1. cold, muted colours
+@export_range(0.0, 1.0, 0.01) var grade_saturation := 0.45
+@export_range(-1.0, 1.0, 0.01) var grade_temperature := -0.4  # negative = colder
+@export var grade_shadow_tint := Color(0.35, 0.45, 0.6)
+@export var grade_highlight_tint := Color(0.85, 0.92, 1.0)
+@export_range(0.0, 1.0, 0.01) var grade_tint_strength := 0.35
+@export_range(0.5, 2.0, 0.01) var grade_contrast := 1.1
+@export_range(0.0, 0.3, 0.005) var grade_lift := 0.03  # faded blacks
+@export var post_silhouette := false  # 2. crushed blacks, foggy highlights
+@export_range(0.0, 0.5, 0.01) var silhouette_black := 0.06
+@export_range(0.5, 1.0, 0.01) var silhouette_white := 0.9
+@export_range(0.0, 1.0, 0.01) var silhouette_monochrome := 0.0
+@export var silhouette_fog_color := Color(0.7, 0.74, 0.78)
+@export_range(0.0, 1.0, 0.01) var silhouette_fog := 0.25
+@export var post_paint := false  # 3. posterize + ink outlines
+@export_range(2.0, 32.0, 1.0) var paint_levels := 8.0
+@export_range(0.0, 1.0, 0.01) var paint_dither := 0.5
+@export_range(0.0, 1.0, 0.01) var paint_ink := 0.6
+@export_range(0.01, 1.0, 0.01) var paint_ink_threshold := 0.2
+@export_range(0.5, 4.0, 0.1) var paint_ink_width := 1.0
+@export var post_vignette := true  # 4. dark, blurred edges + haze
+@export_range(0.0, 1.0, 0.01) var vignette_strength := 0.55
+@export_range(0.0, 1.0, 0.01) var vignette_softness := 0.55
+@export_range(0.0, 5.0, 0.1) var vignette_edge_blur := 1.5
+@export_range(0.0, 1.0, 0.01) var vignette_haze := 0.2
+@export_range(0.0, 0.01, 0.0005) var vignette_aberration := 0.0015
+@export var post_grain := true  # 5. film grain, flicker, scratches, dust
+@export_range(0.0, 0.5, 0.005) var grain_amount := 0.1
+@export_range(1.0, 6.0, 0.1) var grain_size := 1.5
+@export_range(1.0, 60.0, 1.0) var grain_fps := 24.0
+@export_range(0.0, 1.0, 0.01) var grain_shadow_bias := 0.6
+@export_range(0.0, 1.0, 0.01) var grain_color := 0.0
+@export_range(0.0, 0.2, 0.005) var grain_flicker := 0.03
+@export_range(0.0, 1.0, 0.01) var grain_scratches := 0.0
+@export_range(0.0, 1.0, 0.01) var grain_dust := 0.0
+
+@export_group("Handwriting")
+# Martin's handwritten line, shown/hidden with H, independent of the demo
+# dialog. Everything below can be changed while running.
+## Versions of the line to compare (e.g. different lettering); J cycles them.
+@export var handwriting_styles: Array[Texture2D] = [
+	preload("res://content/sprites/cellar/handwriting/shoggoth_line_01.png"),
+	preload("res://content/sprites/cellar/handwriting/shoggoth_line_01_caps.png"),
+]
+@export var handwriting_style := 0  # index into handwriting_styles
+@export_range(0.0, 10.0, 0.1, "suffix:s") var handwriting_fade_time := 2.5  # transition in and out
+@export_range(0.0, 1.0, 0.01) var handwriting_wipe := 0.6  # 0 = fade, 1 = written left to right
+@export_range(0.1, 1.0, 0.01) var handwriting_width := 0.6  # x screen width
+@export var handwriting_position := Vector2(0.5, 0.4)  # centre, as a fraction of the screen
+@export_range(0.0, 3.0, 0.05) var handwriting_brightness := 1.3
+@export var handwriting_ink_color := Color(0.75, 0.1, 0.08)
+@export_range(0.0, 1.0, 0.01) var handwriting_ink_tint := 0.0  # 0 = real ink colour
+@export_range(0.0, 4.0, 0.1) var handwriting_edge_soften := 1.0  # smooths jagged edges
+@export var handwriting_glow_color := Color(1.0, 0.3, 0.15)
+@export_range(0.0, 3.0, 0.05) var handwriting_glow := 0.8
+@export_range(1.0, 32.0, 0.5) var handwriting_glow_radius := 8.0
+@export_range(0.0, 1.0, 0.01) var handwriting_halo := 0.5  # dark halo for contrast
+@export_range(0.0, 1.0, 0.01) var handwriting_pulse := 0.15
+
 @export_group("Atmosphere")
 @export_range(0.0, 1.0, 0.01) var ambient_lit := 0.22  # ambient light while the chandelier burns
 @export_range(0.0, 0.2, 0.005) var ambient_dark := 0.01  # ambient light after it dies
@@ -232,17 +324,28 @@ const WOOD_STYLES := {
 @export_range(0.5, 6.0, 0.1, "suffix:m/s") var walk_speed := 2.2
 @export_range(1.0, 2.0, 0.05, "suffix:m") var eye_height := 1.6
 @export var mouse_sensitivity := 0.0025
+## When the shoggoth wakes, the view turns to this point (pit centre, this far
+## below the floor) and stays there until the monologue ends.
+@export_range(0.0, 5.0, 0.1, "suffix:m") var gaze_depth := 0.6
+@export_range(0.1, 4.0, 0.1, "suffix:s") var gaze_turn_time := 1.2
 
 @export_group("Story")
 @export_file("*.tscn") var exit_scene := "res://sandbox/martin/cellar_demo/door_2d.tscn"
-@export var item_name := "item"
-@export var lines := PackedStringArray([
-	"...",
-	"Small one. You walk upon my roof.",
-	"All who come down the steps bring something.",
-	"All who go back up leave it behind.",
-	"GIVE.",
-])
+
+@export_group("Monologue (playtest)")
+## All the shoggoth's lines: open the .tres to edit or add bubbles.
+@export var monologue: ShoggothMonologue = preload("res://content/cellar/shoggoth_monologue.tres")
+## Which meeting plays when you approach the pit.
+@export_range(1, 5) var meeting := 2
+## What you brought to each meeting (on = the real thing, off = the fake).
+## The ending at meeting 5 depends on how many fakes these add up to.
+@export var brought_real_book := true
+@export var brought_real_skeleton := true
+@export var brought_real_dog := true
+@export var brought_real_girl := true
+## Actions (permanent effects) that already happened in earlier meetings, by tag,
+## e.g. "grow_tentacles". They are in place from the start.
+@export var past_actions := PackedStringArray()
 
 var _state := State.EXPLORE
 var _rng := RandomNumberGenerator.new()
@@ -252,6 +355,18 @@ var _eye_amt := 0.0  # pit eyes, 0..1 (tweened)
 var _tent_amt := 0.0  # tentacles, 0..1 (tweened)
 var _shake := 0.0
 var _prompt_time := 0.0
+var _post: Array[Dictionary] = []  # {rect, copy, mat, def} per pass
+var _post_bypass := false  # P: all passes off for comparison
+var _handwriting: TextureRect
+var _handwriting_mat: ShaderMaterial
+var _handwriting_shown := false  # H toggles this; the reveal follows it over handwriting_fade_time
+var _handwriting_reveal := 0.0
+var _effects: Array[Dictionary] = []  # one per started copy: {effect: ShoggothEffect, w: 0..1 strength, target: 0 or 1}
+var _fx := {}  # the combined effect values this frame, see _update_effects()
+var _base_tentacles := 0  # tentacles shown with no effects; the rest are the reserve
+var _tentacle_order: Array[int] = []  # base (shuffled) then reserve (shuffled): the first N are out
+var _base_eyes := 0
+var _eye_order: Array[int] = []  # pit eye indices into _eyes, same idea
 var _debug_shown := false  # F3 debug toggle
 var _debug_busy := false
 
@@ -301,6 +416,9 @@ var _hint: Label
 var _button: Button
 var _prompt: Label
 var _line := 0
+var _lines := PackedStringArray()  # the bubbles being shown now
+var _before_item := true  # true while showing the bubbles before the hand-over
+var _sequence := {}  # from ShoggothMonologue.sequence()
 var _type_tween: Tween
 
 
@@ -324,21 +442,36 @@ func _ready() -> void:
 	_build_tentacles()
 	_build_player()
 	_build_ui()
+	_build_post()
+	_build_handwriting()
 	_apply_wood_style()
+	if monologue:
+		for problem in monologue.validate():
+			push_warning("Shoggoth monologue: " + problem)
+	for tag in past_actions:  # actions from earlier meetings are already in place
+		start_effect(tag, true)
+	_update_effects(0.0)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_show_prompt("WASD to move, mouse to look, T to change the wood", 5.0)
 
 
 func _process(delta: float) -> void:
 	_time += delta
+	_update_effects(delta)
 	_update_candles()
 	_update_lights()
+	_update_post()
+	_update_handwriting(delta)
 	_update_tentacles(delta)
 	_update_eyes()
 	_shake = move_toward(_shake, 0.0, delta * 0.5)
-	_cam.h_offset = randf_range(-1.0, 1.0) * _shake * 0.05
-	_cam.v_offset = randf_range(-1.0, 1.0) * _shake * 0.05
-	var sway := 1.0 + _shake * 6.0
+	# Camera shake: one-off jolts (_shake) plus the effects' continuous rumble,
+	# which also has a slow heave so it feels like the room, not the camera.
+	var rumble: float = _fx.rumble
+	var heave := Vector2(sin(_time * 5.3), sin(_time * 4.1 + 1.0)) * rumble * 0.015
+	_cam.h_offset = randf_range(-1.0, 1.0) * (_shake * 0.05 + rumble * 0.025) + heave.x
+	_cam.v_offset = randf_range(-1.0, 1.0) * (_shake * 0.05 + rumble * 0.025) + heave.y
+	var sway := 1.0 + _shake * 6.0 + rumble * 10.0
 	_chandelier.rotation = Vector3(sin(_time * 0.7) * 0.02, 0.0, sin(_time * 0.53) * 0.025) * sway
 
 	if _prompt_time > 0.0:
@@ -375,6 +508,30 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("cycle_wood"):
 		wood_style = ((wood_style + 1) % WoodStyle.size()) as WoodStyle
 		return
+	if event.is_action_pressed("toggle_handwriting"):
+		_handwriting_shown = not _handwriting_shown
+		return
+	if event.is_action_pressed("cycle_handwriting") and not handwriting_styles.is_empty():
+		handwriting_style = (handwriting_style + 1) % handwriting_styles.size()
+		var path := handwriting_styles[handwriting_style].resource_path.get_file()
+		_show_prompt("Handwriting %d/%d: %s   [J] next" % [handwriting_style + 1, handwriting_styles.size(), path], 2.5)
+		return
+	if event.is_action_pressed("toggle_post"):
+		_post_bypass = not _post_bypass
+		_show_prompt("Post-processing %s   [P]" % ("OFF" if _post_bypass else "ON"), 2.0)
+		return
+	for n in range(1, 10):  # 1-9: start/end the monologue's effects in list order, for tuning
+		if event.is_action_pressed("test_effect_%d" % n) and monologue and n <= monologue.effects.size():
+			var e := monologue.effects[n - 1]
+			# Emotions toggle; actions add one more copy per press.
+			var on := effect_stacks(e.tag) > 0
+			if on and not e.permanent:
+				end_effect(e.tag)
+			else:
+				start_effect(e.tag)
+			var state := "off" if on and not e.permanent else "on ×%d" % effect_stacks(e.tag)
+			_show_prompt("Effect %d [%s]: %s" % [n, e.tag, state], 2.0)
+			return
 	if event.is_action_pressed("debug_shoggoth"):
 		_toggle_debug_shoggoth()
 		return
@@ -391,7 +548,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif is_click and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and _state != State.REVEAL:
 		var motion := event as InputEventMouseMotion
 		_player.rotate_y(-motion.relative.x * mouse_sensitivity)
 		_head.rotation.x = clampf(_head.rotation.x - motion.relative.y * mouse_sensitivity, -1.4, 1.4)
@@ -402,12 +559,26 @@ func _unhandled_input(event: InputEvent) -> void:
 # --- story beats -------------------------------------------------------------
 
 func _reveal() -> void:
-	_state = State.REVEAL
+	_state = State.REVEAL  # from here until the monologue ends, mouse look is ignored
 	_prompt.text = ""
+	_gaze_into_pit()
 	await _awaken()
 	revealed.emit()
 	await _wait(0.8)
 	_start_dialog()
+
+
+## Turns the player (yaw) and head (pitch) smoothly to look into the pit.
+func _gaze_into_pit() -> void:
+	var eye := _head.global_position
+	var d := Vector3(0.0, -gaze_depth, 0.0) - eye
+	var yaw := atan2(-d.x, -d.z)  # the player looks along -Z
+	var pitch := clampf(atan2(d.y, Vector2(d.x, d.z).length()), -1.4, 1.4)
+	var from_yaw := _player.rotation.y
+	var to_yaw := from_yaw + wrapf(yaw - from_yaw, -PI, PI)  # shortest way round
+	var tw := create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(_player, "rotation:y", to_yaw, gaze_turn_time)
+	tw.tween_property(_head, "rotation:x", pitch, gaze_turn_time)
 
 
 ## Candles blown out, eyes open, tentacles emerge.
@@ -455,22 +626,60 @@ func _toggle_debug_shoggoth() -> void:
 	_debug_busy = false
 
 
+## Plays the selected meeting: `before` bubbles, then the hand-over button (if
+## the meeting has an item), then the branch + `after` (or the ending).
 func _start_dialog() -> void:
+	var brought: Array[bool] = [true, brought_real_book, brought_real_skeleton, brought_real_dog, brought_real_girl]
+	_sequence = monologue.sequence(meeting - 1, brought)
+	var info: String = _sequence.title
+	if _sequence.item != "":
+		info += "  ·  brought: %s" % _sequence.item
+	if _sequence.ending != ShoggothMonologue.Ending.NONE:
+		var ending_name: String = ShoggothMonologue.Ending.keys()[_sequence.ending]
+		info += "  ·  fakes %d → %s ending" % [monologue.count_fakes(brought), ending_name.capitalize()]
+	_show_prompt(info, 5.0)
 	_state = State.DIALOG
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_play_lines(_sequence.before, true)
+
+
+## Shows `bubbles` one by one; `before_item` says what comes after the last one.
+func _play_lines(bubbles: PackedStringArray, before_item: bool) -> void:
+	_lines = bubbles
+	_before_item = before_item
 	_line = 0
+	if _lines.is_empty():
+		_lines_done()
+		return
+	_state = State.DIALOG
 	_hint.show()
 	_panel.show()
 	_show_line()
 
 
+## Shows the current bubble. Its [tag] / [/tag] start and end effects as it
+## appears; a bubble with only tags shows no box and moves straight on.
 func _show_line() -> void:
-	_text.text = lines[_line]
+	var parsed := ShoggothMonologue.parse_bubble(_lines[_line])
+	for tag: String in parsed.ends:
+		end_effect(tag)
+	for tag: String in parsed.starts:
+		start_effect(tag)
+	var text: String = parsed.text
+	if text == "":
+		_line += 1
+		if _line < _lines.size():
+			_show_line()
+		else:
+			_lines_done()
+		return
+	_panel.show()
+	_text.text = text
 	_text.visible_ratio = 0.0
 	if _type_tween:
 		_type_tween.kill()
 	_type_tween = create_tween()
-	_type_tween.tween_property(_text, "visible_ratio", 1.0, 0.04 * lines[_line].length())
+	_type_tween.tween_property(_text, "visible_ratio", 1.0, 0.04 * text.length())
 
 
 func _advance_dialog() -> void:
@@ -479,19 +688,36 @@ func _advance_dialog() -> void:
 		_text.visible_ratio = 1.0
 		return
 	_line += 1
-	if _line < lines.size():
+	if _line < _lines.size():
 		_show_line()
 	else:
-		_state = State.CHOICE
+		_lines_done()
+
+
+func _lines_done() -> void:
+	if _before_item and _sequence.item != "":
+		_state = State.CHOICE  # hand the item over
 		_hint.hide()
+		_panel.hide()
+		_button.text = "Sacrifice the %s" % _sequence.item
 		_button.show()
+	elif _before_item:
+		_play_lines(_sequence.after, false)  # no item: straight on
+	else:
+		_finish_meeting()
 
 
 func _on_sacrifice() -> void:
-	_state = State.CALMING
 	_button.hide()
+	sacrificed.emit(_sequence.item)
+	_shake = 0.5
+	_play_lines(_sequence.after, false)
+
+
+func _finish_meeting() -> void:
+	_state = State.CALMING
 	_panel.hide()
-	sacrificed.emit(item_name)
+	_end_all_emotions()  # anything without a [/tag] fades out now; actions stay
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	await _calm_down()
 	_state = State.CALM
@@ -556,6 +782,77 @@ func _show_prompt(text: String, seconds: float) -> void:
 
 
 # --- per-frame animation -----------------------------------------------------
+
+# --- emotions and actions ------------------------------------------------------
+
+## Starts an effect by tag (from a bubble's [tag], a number key, or past_actions).
+## Every start adds one more copy that stacks with the others, each with its own
+## fade-in, so [grow][grow][grow] applies it three times. `instant` skips the
+## fade-in (actions from earlier meetings).
+func start_effect(tag: String, instant := false) -> void:
+	var e := monologue.find_effect(tag) if monologue else null
+	if e == null:
+		push_warning("Shoggoth: unknown effect [%s]" % tag)
+		return
+	_effects.append({"effect": e, "w": 1.0 if instant else 0.0, "target": 1.0})
+	if e.permanent and not instant:
+		action_taken.emit(tag)  # once per copy, so the game remembers how many
+
+
+## Ends every copy of an emotion ([/tag]); actions can't be ended.
+func end_effect(tag: String) -> void:
+	for entry in _effects:
+		var e: ShoggothEffect = entry.effect
+		if e.tag == tag and not e.permanent:
+			entry.target = 0.0
+
+
+## How many copies of this effect are running (not fading out).
+func effect_stacks(tag: String) -> int:
+	var n := 0
+	for entry in _effects:
+		if (entry.effect as ShoggothEffect).tag == tag and entry.target > 0.0:
+			n += 1
+	return n
+
+
+func _end_all_emotions() -> void:
+	for entry in _effects:
+		if not (entry.effect as ShoggothEffect).permanent:
+			entry.target = 0.0
+
+
+## Fades every effect copy toward its target and combines them into _fx:
+## percentages (counts, thickness, speed) add up, eye size multiplies,
+## shake/rumble take the strongest, the eye colour blends in each
+## colour-changing effect by its strength.
+func _update_effects(delta: float) -> void:
+	var fx := {
+		"eye_shake": 0.0, "eye_size": 1.0, "eye_count": 0.0, "eye_color": eye_color,
+		"tentacle_count": 0.0, "thickness": 1.0, "speed": 1.0, "rumble": 0.0,
+	}
+	for entry in _effects:
+		var e: ShoggothEffect = entry.effect
+		var fading_in: bool = entry.target > entry.w
+		var time := e.fade_in if fading_in else e.fade_out
+		entry.w = move_toward(entry.w, entry.target, delta / maxf(time, 0.01))
+		var w := smoothstep(0.0, 1.0, entry.w)
+		fx.eye_shake = maxf(fx.eye_shake, e.eye_shake * w)
+		fx.eye_size *= lerpf(1.0, e.eye_size, w)
+		fx.eye_count += e.eye_count * w
+		if e.change_eye_color:
+			fx.eye_color = (fx.eye_color as Color).lerp(e.eye_color, w)
+		fx.tentacle_count += e.tentacle_count * w
+		fx.thickness += e.tentacle_thickness * w
+		fx.speed += e.tentacle_speed * w
+		fx.rumble = maxf(fx.rumble, e.rumble * w)
+	_effects = _effects.filter(func(entry: Dictionary) -> bool: return entry.w > 0.0 or entry.target > 0.0)
+	fx.thickness = maxf(fx.thickness, 0.1)
+	fx.speed = maxf(fx.speed, 0.05)
+	_fx = fx
+	_eye_mat.albedo_color = fx.eye_color
+	_eye_mat.emission = fx.eye_color
+
 
 ## Per candle: brightness `level` from its state (calm flicker, wind, relight),
 ## applied to its flame, its wax glow and its group's light.
@@ -646,15 +943,21 @@ func _update_tentacles(delta: float) -> void:
 	var cam_pos := _cam.global_position
 	var curl_rad := deg_to_rad(curl)
 	var wave_rad := deg_to_rad(wave)
+	# Effects change how many are out: the first N in _tentacle_order are wanted;
+	# each one slides in/out of its hole on its own (the same path-following
+	# motion as the whole shoggoth), even while hidden, so it's ready at the reveal.
+	var wanted := clampi(roundi(_base_tentacles * (1.0 + _fx.tentacle_count)), 0, _tentacle_order.size())
+	for k in _tentacle_order.size():
+		var t: Dictionary = _tentacles[_tentacle_order[k]]
+		var target := 1.0 if k < wanted else 0.0
+		t.presence = move_toward(t.presence, target, delta / (tentacle_appear_time * (t.appear_k as float)))
 	for tent in _tentacles:
 		var emerge := smoothstep(0.0, 1.0, clampf((_tent_amt - tent.delay) / 0.5, 0.0, 1.0))
 		var pulled := _retract_amount(tent)
-		var g := emerge * (1.0 - pulled)
+		var g := emerge * (1.0 - pulled) * smoothstep(0.0, 1.0, tent.presence)
 		tent.grow = g
 		var root: Node3D = tent.root
 		root.visible = g > 0.001
-		if tent.hole:
-			(tent.hole as MeshInstance3D).visible = root.visible
 		if not root.visible:
 			continue
 		var skel: Skeleton3D = tent.skel
@@ -662,7 +965,7 @@ func _update_tentacles(delta: float) -> void:
 		var rests: PackedFloat32Array = tent.rests
 		var r: Vector3 = tent.rand  # per-tentacle random numbers in -1..1
 		var ph: float = tent.phase
-		var thick: float = tent.thick * tentacle_thickness
+		var thick: float = tent.thick * tentacle_thickness * _fx.thickness
 		var length: float = tent.length
 		# While being pulled: thrash harder, and/or freeze the shape so the tip
 		# traces a cleaner path (retreat_freeze).
@@ -670,7 +973,7 @@ func _update_tentacles(delta: float) -> void:
 		if tent.retreat_t0 >= 0.0 and pulled < 1.0:
 			pulling = clampf((_time - (tent.retreat_t0 as float)) / 0.2, 0.0, 1.0)
 		var thrash := 1.0 + retreat_thrash * (1.0 - retreat_freeze) * 4.0 * pulled * (1.0 - pulled)
-		var speed := (1.0 + r.x * variance * 0.6) * (1.0 + (thrash - 1.0) * 1.5) * (1.0 - retreat_freeze * pulling)
+		var speed: float = (1.0 + r.x * variance * 0.6) * (1.0 + (thrash - 1.0) * 1.5) * (1.0 - retreat_freeze * pulling) * _fx.speed
 		var curl_k := 1.0 + r.y * variance * 0.5
 		var wave_k := (1.0 + r.z * variance * 0.6) * thrash
 		tent.clock += delta * speed  # own clock, so speeding up never jumps the motion
@@ -778,19 +1081,31 @@ func _apply_tentacle_skin() -> void:
 ## Per-bone shares of the curl (pushed toward the tip by curl_focus) and of the waves.
 func _update_eyes() -> void:
 	var cam_pos := _cam.global_position
+	var delta := get_process_delta_time()
+	# Effects change how many pit eyes are open, like the tentacles.
+	var wanted := clampi(roundi(_base_eyes * (1.0 + _fx.eye_count)), 0, _eye_order.size())
+	for k in _eye_order.size():
+		var pe: Dictionary = _eyes[_eye_order[k]]
+		pe.presence = move_toward(pe.presence, 1.0 if k < wanted else 0.0, delta / 0.8)
+	var shake: float = _fx.eye_shake
 	for e in _eyes:
 		var pivot: Node3D = e.pivot
 		var ball: Node3D = e.ball
 		var amt: float
 		var size: float = e.size
 		var t: int = e.tentacle
+		var pos: Vector3 = e.pos
 		if t < 0:
-			amt = clampf((_eye_amt - e.delay) / 0.4, 0.0, 1.0)
+			amt = clampf((_eye_amt - e.delay) / 0.4, 0.0, 1.0) * (e.presence as float)
 		else:
 			var tent: Dictionary = _tentacles[t]
 			amt = clampf((tent.grow - 0.6) / 0.4, 0.0, 1.0)
 			size = tent.eye_size
-			pivot.position = tent.eye_pos
+			pos = tent.eye_pos
+		size *= _fx.eye_size
+		# Shaking: a fast jitter of up to about half the eye's size.
+		var jitter := Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)) * shake * size * 0.5
+		pivot.position = pos + jitter
 		ball.visible = amt > 0.001
 		if not ball.visible:
 			continue
@@ -813,6 +1128,12 @@ func _ensure_actions() -> void:
 		"cycle_wood": [KEY_T],
 		"cycle_tentacle_skin": [KEY_Y],
 		"debug_shoggoth": [KEY_F3],
+		"toggle_post": [KEY_P],
+		"toggle_handwriting": [KEY_H],
+		"cycle_handwriting": [KEY_J],
+		"test_effect_1": [KEY_1], "test_effect_2": [KEY_2], "test_effect_3": [KEY_3],
+		"test_effect_4": [KEY_4], "test_effect_5": [KEY_5], "test_effect_6": [KEY_6],
+		"test_effect_7": [KEY_7], "test_effect_8": [KEY_8], "test_effect_9": [KEY_9],
 	}
 	for action: String in keys:
 		if InputMap.has_action(action):
@@ -1339,12 +1660,26 @@ func _build_pit() -> void:
 	_eye_mat.emission = eye_color
 	_eye_mat.emission_energy_multiplier = 4.0
 
-	for i in pit_eye_count:
+	# Base eyes, then a hidden reserve that effects can open (eye_count).
+	var reserve := ceili(pit_eye_count * eye_reserve)
+	var base_order: Array[int] = []
+	var reserve_order: Array[int] = []
+	for i in pit_eye_count + reserve:
 		var big := i < 2  # the first two are the huge deep ones
 		var p := _rand_in_disk(pit_radius * (0.5 if big else 0.85))
 		var size := _rng.randf_range(0.3, 0.42) if big else _rng.randf_range(0.07, 0.2)
 		var y := _rng.randf_range(-pit_depth, -pit_depth * 0.7) if big else _rng.randf_range(-pit_depth * 0.7, -0.35)
 		_add_eye(Vector3(p.x, y, p.y), size, _rng.randf_range(0.0, 0.6), -1)
+		var idx := _eyes.size() - 1
+		if i < pit_eye_count:
+			base_order.append(idx)
+		else:
+			reserve_order.append(idx)
+			_eyes[idx].presence = 0.0
+	base_order.shuffle()
+	reserve_order.shuffle()
+	_base_eyes = pit_eye_count
+	_eye_order = base_order + reserve_order
 
 
 func _add_eye(pos: Vector3, size: float, delay: float, tentacle: int) -> void:
@@ -1356,8 +1691,8 @@ func _add_eye(pos: Vector3, size: float, delay: float, tentacle: int) -> void:
 	var pupil := _mesh(_sphere, Vector3(0, 0, -0.93), _black, ball)  # vertical slit, -Z faces the camera
 	pupil.scale = Vector3(0.16, 0.75, 0.12)
 	_eyes.append({
-		"pivot": pivot, "ball": ball, "size": size, "delay": delay, "tentacle": tentacle,
-		"phase": _rng.randf_range(0.0, 10.0), "period": _rng.randf_range(2.5, 6.0),
+		"pivot": pivot, "ball": ball, "size": size, "delay": delay, "tentacle": tentacle, "pos": pos,
+		"phase": _rng.randf_range(0.0, 10.0), "period": _rng.randf_range(2.5, 6.0), "presence": 1.0,
 	})
 
 
@@ -1386,11 +1721,30 @@ func _build_tentacles() -> void:
 	_tent_mat = ShaderMaterial.new()
 	_tent_mat.shader = TENTACLE_SHADER
 
+	# Base tentacles first, then a hidden reserve that effects can bring out
+	# (tentacle_count). The order list decides who comes out / goes back first.
+	var floor_reserve := ceili(floor_tentacle_count * tentacle_reserve)
+	var pit_reserve := ceili(pit_tentacle_count * tentacle_reserve)
+	_spawn_floor_tentacles(floor_tentacle_count, false)
+	_spawn_pit_tentacles(pit_tentacle_count, 0.0, false)
+	_base_tentacles = _tentacles.size()
+	_spawn_floor_tentacles(floor_reserve, true)
+	_spawn_pit_tentacles(pit_reserve, 0.5, true)  # in the gaps between the base ones
+	var base_order: Array[int] = []
+	var reserve_order: Array[int] = []
+	for i in _tentacles.size():
+		(base_order if i < _base_tentacles else reserve_order).append(i)
+	base_order.shuffle()
+	reserve_order.shuffle()
+	_tentacle_order = base_order + reserve_order
+
+
+func _spawn_floor_tentacles(count: int, reserve: bool) -> void:
 	var tries := 0
 	var floor_count := 0
 	var mx := _hw - 1.1
 	var mz := _hd - 1.1
-	while floor_count < floor_tentacle_count and tries < floor_tentacle_count * 40:
+	while floor_count < count and tries < count * 40:
 		tries += 1
 		var p := Vector2(_rng.randf_range(-mx, mx), _rng.randf_range(-mz, mz))
 		if p.length() < pit_radius + 0.7:
@@ -1400,28 +1754,31 @@ func _build_tentacles() -> void:
 		var crowded := _too_close(p, _candle_spots, 1.0) or _too_close(p, _prop_spots, 0.9)
 		for tent in _tentacles:
 			var b: Vector3 = tent.base
-			if Vector2(b.x, b.z).distance_to(p) < 1.4:
+			if Vector2(b.x, b.z).distance_to(p) < (1.0 if reserve else 1.4):
 				crowded = true
 		if crowded:
 			continue
 		var lean_dir := (Vector3(-p.x, 0, -p.y).normalized() * 0.5 + Vector3(_rng.randf_range(-1, 1), 0, _rng.randf_range(-1, 1))).normalized()
 		var length := floor_tentacle_length * _rng.randf_range(0.75, 1.25)
-		_add_tentacle(Vector3(p.x, 0, p.y), lean_dir, 1.0, length, _rng.randf_range(0.75, 1.15), true)
+		_add_tentacle(Vector3(p.x, 0, p.y), lean_dir, 1.0, length, _rng.randf_range(0.75, 1.15), reserve)
 		floor_count += 1
 
-	# Big ones rising out of the pit from a wide ring (not one point), each leaning
-	# outward and a bit sideways so their lines never meet at a single centre.
-	for i in pit_tentacle_count:
-		var a := TAU * i / pit_tentacle_count + _rng.randf_range(-0.25, 0.25)
+
+## Big ones rising out of the pit from a wide ring (not one point), each leaning
+## outward and a bit sideways so their lines never meet at a single centre.
+## `offset` shifts them around the ring (0.5 = in the gaps of another set).
+func _spawn_pit_tentacles(count: int, offset: float, reserve: bool) -> void:
+	for i in count:
+		var a := TAU * (i + offset) / maxi(count, 1) + _rng.randf_range(-0.25, 0.25)
 		var dir := Vector3(cos(a), 0, sin(a))
 		var side := Vector3(-dir.z, 0, dir.x)
 		var lean_dir := (dir + side * _rng.randf_range(-0.7, 0.7)).normalized()
 		var depth := pit_depth * _rng.randf_range(0.6, 0.9)
 		var length := pit_tentacle_length * _rng.randf_range(0.85, 1.15)
-		_add_tentacle(dir * pit_radius * pit_tentacle_ring + Vector3(0, -depth, 0), lean_dir, 1.1, length, _rng.randf_range(1.3, 1.8), false)
+		_add_tentacle(dir * pit_radius * pit_tentacle_ring + Vector3(0, -depth, 0), lean_dir, 1.1, length, _rng.randf_range(1.3, 1.8), reserve)
 
 
-func _add_tentacle(base: Vector3, lean_dir: Vector3, lean_k: float, length: float, thick: float, on_floor: bool) -> void:
+func _add_tentacle(base: Vector3, lean_dir: Vector3, lean_k: float, length: float, thick: float, reserve := false) -> void:
 	var root: Node3D = tentacle_model.instantiate()
 	root.visible = false
 	add_child(root)
@@ -1437,22 +1794,16 @@ func _add_tentacle(base: Vector3, lean_dir: Vector3, lean_k: float, length: floa
 		rests.append(skel.get_bone_rest(b).origin.length())
 		along += rests[rests.size() - 1]
 		arc.append(along / _tentacle_len)
-	var hole: MeshInstance3D = null
-	if on_floor:  # black splintered hole where it burst through the planks
-		var disc := CylinderMesh.new()
-		disc.top_radius = _tentacle_radius * thick * 2.2
-		disc.bottom_radius = disc.top_radius
-		disc.height = 0.01
-		hole = _mesh(disc, base + Vector3(0, 0.006, 0), _black)
-		hole.visible = false
 	var idx := _tentacles.size()
 	_tentacles.append({
-		"root": root, "skel": skel, "bones": bones, "rests": rests, "arc": arc, "hole": hole,
+		"root": root, "skel": skel, "bones": bones, "rests": rests, "arc": arc,
 		"base": base, "lean_dir": lean_dir, "lean_k": lean_k, "length": length, "thick": thick,
 		"phase": _rng.randf_range(0.0, TAU), "delay": 0.0, "delay0": _rng.randf_range(0.0, 0.5),
 		"rand": Vector3(_rng.randf_range(-1, 1), _rng.randf_range(-1, 1), _rng.randf_range(-1, 1)),
 		"grow": 0.0, "eye_pos": base, "eye_size": 0.0, "clock": _rng.randf_range(0.0, 10.0),
 		"retreat_t0": -1.0, "retreat_dur": 1.0, "stutter": false,
+		"presence": 0.0 if reserve else 1.0,  # 0..1, driven by effects (tentacle_count)
+		"appear_k": _rng.randf_range(0.7, 1.3),  # each one comes/goes at its own pace
 	})
 	if idx % 2 == 0:
 		_add_eye(base, 0.0, 0.0, idx)
@@ -1514,6 +1865,85 @@ func _build_player() -> void:
 	_cam.make_current()
 
 
+## The five full-screen passes on their own CanvasLayer below the dialog UI.
+## A BackBufferCopy before each pass makes it read the previous pass's result.
+func _build_post() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 0  # the dialog/prompt UI is on layer 1, so text stays clean
+	add_child(layer)
+	for def: Dictionary in POST_PASSES:
+		var copy := BackBufferCopy.new()
+		copy.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT
+		layer.add_child(copy)
+		var mat := ShaderMaterial.new()
+		mat.shader = def.shader
+		var rect := ColorRect.new()
+		rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+		rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		rect.material = mat
+		layer.add_child(rect)
+		_post.append({"rect": rect, "copy": copy, "mat": mat, "def": def})
+	_update_post()
+
+
+func _update_post() -> void:
+	for p in _post:
+		var def: Dictionary = p.def
+		var on: bool = get(def.toggle) and not _post_bypass
+		(p.rect as ColorRect).visible = on
+		(p.copy as BackBufferCopy).visible = on
+		if not on:
+			continue
+		var mat: ShaderMaterial = p.mat
+		var params: Dictionary = def.params
+		for uniform: String in params:
+			mat.set_shader_parameter(uniform, get(params[uniform]))
+
+
+## The handwritten line: one TextureRect on its own layer above the
+## post-processing and dialog, so it stays crisp and independent of the demo.
+func _build_handwriting() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 2
+	add_child(layer)
+	_handwriting_mat = ShaderMaterial.new()
+	_handwriting_mat.shader = HANDWRITING_SHADER
+	_handwriting = TextureRect.new()
+	_handwriting.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_handwriting.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_handwriting.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_handwriting.material = _handwriting_mat
+	_handwriting.visible = false
+	layer.add_child(_handwriting)
+
+
+func _update_handwriting(delta: float) -> void:
+	var target := 1.0 if _handwriting_shown else 0.0
+	_handwriting_reveal = move_toward(_handwriting_reveal, target, delta / maxf(handwriting_fade_time, 0.01))
+	_handwriting.visible = _handwriting_reveal > 0.0 and not handwriting_styles.is_empty()
+	if not _handwriting.visible:
+		return
+	var tex := handwriting_styles[posmod(handwriting_style, handwriting_styles.size())]
+	_handwriting.texture = tex
+	var screen := get_viewport().get_visible_rect().size
+	var tex_size := tex.get_size()
+	var size := Vector2(screen.x * handwriting_width, screen.x * handwriting_width * tex_size.y / tex_size.x)
+	_handwriting.size = size
+	_handwriting.position = screen * handwriting_position - size / 2.0
+	var m := _handwriting_mat
+	m.set_shader_parameter("reveal", _handwriting_reveal)
+	m.set_shader_parameter("wipe", handwriting_wipe)
+	m.set_shader_parameter("ink_color", handwriting_ink_color)
+	m.set_shader_parameter("ink_tint", handwriting_ink_tint)
+	m.set_shader_parameter("brightness", handwriting_brightness)
+	m.set_shader_parameter("edge_soften", handwriting_edge_soften)
+	m.set_shader_parameter("glow_color", handwriting_glow_color)
+	m.set_shader_parameter("glow_strength", handwriting_glow)
+	m.set_shader_parameter("glow_radius", handwriting_glow_radius)
+	m.set_shader_parameter("halo", handwriting_halo)
+	m.set_shader_parameter("pulse", handwriting_pulse)
+
+
 func _build_ui() -> void:
 	var ui := CanvasLayer.new()
 	add_child(ui)
@@ -1549,7 +1979,7 @@ func _build_ui() -> void:
 	box.add_child(_hint)
 
 	_button = Button.new()
-	_button.text = "Sacrifice %s" % item_name
+	_button.text = "Sacrifice"
 	_button.anchor_left = 0.5
 	_button.anchor_right = 0.5
 	_button.anchor_top = 0.5

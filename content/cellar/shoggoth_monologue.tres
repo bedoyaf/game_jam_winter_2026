@@ -1,0 +1,111 @@
+[gd_resource type="Resource" script_class="ShoggothMonologue" format=3 uid="uid://c3t5cn50bm6dw"]
+
+[ext_resource type="Script" uid="uid://bsfnvq7axjjt1" path="res://scripts/shoggoth_monologue/shoggoth_monologue.gd" id="1_mono"]
+[ext_resource type="Script" uid="uid://bqduj3ph605t7" path="res://scripts/shoggoth_monologue/shoggoth_meeting.gd" id="2_meet"]
+[ext_resource type="Script" uid="uid://lxsoutuur4jb" path="res://scripts/shoggoth_monologue/shoggoth_effect.gd" id="3_fx"]
+
+[sub_resource type="Resource" id="Effect_suspicious"]
+script = ExtResource("3_fx")
+tag = "suspicious"
+fade_in = 1.5
+eye_shake = 0.15
+eye_size = 0.8
+eye_count = -0.4
+tentacle_speed = -0.6
+
+[sub_resource type="Resource" id="Effect_pleased"]
+script = ExtResource("3_fx")
+tag = "pleased"
+fade_in = 1.5
+fade_out = 3.0
+eye_size = 1.25
+eye_count = 0.5
+change_eye_color = true
+eye_color = Color(0.5198806, 0.67226624, 0.90525943, 1)
+tentacle_speed = 0.6
+
+[sub_resource type="Resource" id="Effect_anger"]
+script = ExtResource("3_fx")
+tag = "anger"
+fade_in = 1.0
+fade_out = 2.5
+eye_shake = 0.4
+eye_size = 1.4
+change_eye_color = true
+tentacle_count = 0.3
+tentacle_speed = 1.2
+rumble = 0.5
+
+[sub_resource type="Resource" id="Effect_grow_tentacles"]
+script = ExtResource("3_fx")
+tag = "grow_tentacles"
+permanent = true
+fade_in = 4.0
+tentacle_count = 1.0
+tentacle_thickness = 0.4999999999999999
+
+[sub_resource type="Resource" id="Resource_eu33e"]
+script = ExtResource("3_fx")
+tag = "lose_tentacles"
+permanent = true
+fade_in = 4.0
+tentacle_count = -0.30000000000000004
+tentacle_thickness = -0.30000000000000004
+rumble = 0.3
+metadata/_custom_type_script = "uid://lxsoutuur4jb"
+
+[sub_resource type="Resource" id="Meeting_1"]
+script = ExtResource("2_meet")
+title = "Meeting 1: exposition"
+before = PackedStringArray("WHO COMES HERE? [suspicious]", "...", "OH, I KNOW WHO YOU ARE [/suspicious]", "I KNOW WHY YOU SEEK ME", "YOUR SISTER.", "FEAR NOT, FOR SHE IS WITH ME.", "I COULD GIVE HER BACK TO YOU...", "BUT FOR THIS GENEROSITY I REQUIRE SOMETHING IN RETURN", "BRING ME A BOOK FROM THE OLD MAN\'S HOUSE. DON\'T ASK QUESTIONS.", "SERVE ME WELL AND YOUR SISTER SURVIVES.")
+if_real = PackedStringArray()
+if_fake = PackedStringArray()
+after = PackedStringArray()
+
+[sub_resource type="Resource" id="Meeting_2"]
+script = ExtResource("2_meet")
+title = "Meeting 2: book -> skeleton"
+item_real = "book"
+item_fake = "newspaper"
+before = PackedStringArray()
+if_real = PackedStringArray("YOU\'VE DONE WELL, HUMAN [pleased]", "THERE IS PLENTY OF SOUL IN THIS BOOK TO SUCK OUT...\n[grow_tentacles]", "A VERITABLE FEAST. [grow_tentacles] [/pleased]")
+if_fake = PackedStringArray("STRANGE... STRANGE. [suspicious]", "IS THIS WHAT CHILDREN READ THESE DAYS???", "THERE IS BARELY ANY SOUL IN THIS BOOK TO SUCK OUT OF.\n[lose_tentacles]", "GRRR... I SUPPOSE WE CAN MAKE IT WORK... [/suspicious]")
+after = PackedStringArray("BUT A SOUL MUST BE GIVEN A PLACE TO RESIDE.", "THERE\'S AN OLD GRAVE NEAR THE DOCTOR\'S HOUSE", "LEGEND HAS IT THAT HE PERFORMED HORRIBLE EXPERIMENTS ON LIVING HUMANS...", "NO ONE WILL NOTICE IF HIS SKULL... DISAPPEARS", "DISAPPEARS.", "BRING ME HIS SKULL, AND I WILL SPARE YOUR SISTER\'S LIFE.")
+
+[sub_resource type="Resource" id="Meeting_3"]
+script = ExtResource("2_meet")
+title = "Meeting 3: skeleton -> dog"
+item_real = "skeleton"
+item_fake = "fake skeleton"
+before = PackedStringArray()
+if_real = PackedStringArray("A FINE SKULL YOU BROUGHT... [pleased]", "JUST WHAT I NEEDED", "IT WILL SERVE US WELL.", "ITS BONES WILL SOON DANCE ONCE AGAIN\n[/pleased]")
+if_fake = PackedStringArray("WHAT IS THIS? [anger]", "I HOPED HIS SKULL WOULD BE OF FINER QUALITY...\n", "I SUPPOSE TIME CHIPS AWAY AT EVERYTHING IN THE END\n[/anger]", "FOR NOW, IT WILL HAVE TO DO")
+after = PackedStringArray("BUT THE RITUAL IS NOT OVER.", "THERE\'S AN OLD MAN LIVING NEARBY", "HE IS VERY FOND OF HIS HOUND", "DID YOU KNOW THE HOUND TORE APART THE FACE OF A LITTLE GIRL JUST A MONTH AGO?", "HOW HER MOTHER WEPT UPON SEEING HER INNOCENT FACE TURNED INTO A RUIN", "BRING ME THE HOUND AND YOUR SISTER MAY YET LIVE")
+
+[sub_resource type="Resource" id="Meeting_4"]
+script = ExtResource("2_meet")
+title = "Meeting 4: dog -> girl"
+item_real = "dog"
+item_fake = "fake dog"
+before = PackedStringArray()
+if_real = PackedStringArray("YES--- [pleased]", "YES! [grow_tentacles]", "I TASTE WILDERNESS IN ITS BLOOD", "THE BLOOD WILL SOON FLOW ONCE AGAIN... THOUGH NOW THROUGH HIS VEINS\n\n[/pleased]", "BUT ANIMAL BLOOD WILL NOT SUFFICE")
+if_fake = PackedStringArray("STRANGE... [suspicious]", "I HOPED HIS BLOOD WOULD QUENCH MY THIRST", "YET I FIND MYSELF WEAKER...\n\n[/suspicious]", "I SEE ANIMAL BLOOD WILL NOT SUFFICE.")
+after = PackedStringArray("ONLY A HUMAN LIFE TAKEN CAN PAY FOR A HUMAN LIFE RESTORED", "THERE\'S A YOUNG GIRL. ALICE IS HER NAME", "HER MOTHER DOESN\'T KNOW--", "SHE WILL SUCCUMB TO HEMOPHILIA BEFORE THE MOON TURNS...", "THERE IS NOTHING ANYONE CAN DO FOR HER", "BUT YOUR SISTER MAY YET LIVE", "BRING ALICE TO ME.", "BRING HER.")
+
+[sub_resource type="Resource" id="Meeting_5"]
+script = ExtResource("2_meet")
+title = "Meeting 5: girl -> ending"
+item_real = "girl"
+item_fake = "doll"
+before = PackedStringArray()
+if_real = PackedStringArray("YOU... YOU BROUGHT THE CHILD.\n[pleased]\n[grow_tentacles]", "I HAVEN\'T TASTED HUMAN BLOOD IN AGES\n[grow_tentacles]", "I CAN SENSE MY POWER RISING...")
+if_fake = PackedStringArray("NEUGGHHH----\n[anger]", "I CAN SENSE THE FALSITY OF YOUR SACRIFICE", "THIS IS NO HUMAN CHILD\n[lose_tentacles]")
+after = PackedStringArray()
+
+[resource]
+script = ExtResource("1_mono")
+meetings = Array[ExtResource("2_meet")]([SubResource("Meeting_1"), SubResource("Meeting_2"), SubResource("Meeting_3"), SubResource("Meeting_4"), SubResource("Meeting_5")])
+effects = Array[ExtResource("3_fx")]([SubResource("Effect_suspicious"), SubResource("Effect_pleased"), SubResource("Effect_anger"), SubResource("Effect_grow_tentacles"), SubResource("Resource_eu33e")])
+good_ending = PackedStringArray("WHAT HAVE YOU DONE?\n[lose_tentacles]", "WHAT HAVE YOU DONE???", "NO!!! MY PRECIOUS TENTACLES!\n\n[lose_tentacles]\n", "YOU WILL DIE FOR THIS.\n[lose_tentacles]", "YOU---")
+neutral_ending = PackedStringArray("YOU\'VE SERVED YOUR PURPOSE, I SUPPOSE", "BUT SOME OF YOUR SACRIFICES WERE MEANT TO DECEIVE ME", "INSOLENT HUMAN", "FOR YOUR DISHONESTY, YOU WILL NEVER GET YOUR SISTER BACK", "GET LOST IF YOU DON\'T WANT TO JOIN HER SISTER IN DEATH")
+bad_ending = PackedStringArray("NAIVE HUMAN\n[grow_tentacles]", "NO FORCE IN THE UNIVERSE CAN STOP ME NOW\n[grow_tentacles]", "GOODBYE.\n[grow_tentacles]")
