@@ -41,7 +41,7 @@ The house's front door also leads back to the street (`porch` spawn, just outsid
 | S4 | **NPC vision → caught** | Caught = player lit **AND** an active NPC sees them: within `view range` horizontally, facing them (or facing both ways), and in the NPC's room. Then "Who's there?!", 1.4 s, restart. *(The doc also mentions line of sight; the prototype doesn't need it.)* | Lit but behind the NPC → safe. Lit in front → caught. |
 | S5 | **Checkpoints** | Every spawn and checkpoint saves position **and all story flags**. Caught → restore both and reload the scene. | Caught in the study after taking the book → book is back on the shelf. |
 | S6 | **NPC routines** | Step lists: `walk x`, `wait s`, `say line`, `face -1/1/both`, `hide` (leaves through a background door: invisible, no light, no vision), `show at x`, `call function`. Can loop. Can be replaced at runtime (lures). | See §5. |
-| S7 | **Tentacle targets** | Three kinds: **lamp** (toggle on/off), **device** (radio: triggers a reaction), **signal** (counts uses; the NPC reacts each time and acts after N). The tentacle prefab already exists (`scenes/tentacle/`, `scripts/tentacle/README.md`), reach 160. | Porch lamp off from the hedge; radio lure; girl's lamp 3×. |
+| S7 | **Tentacle targets** | Three kinds: **lamp** (toggle on/off), **device** (radio: triggers a reaction), **signal** (counts uses; the NPC reacts each time and acts after N). The tentacle prefab already exists (`scenes/outside/tentacle/`, `scripts/outside/tentacle/README.md`), reach 160. | Porch lamp off from the hedge; radio lure; girl's lamp 3×. |
 | S8 | **Triggers + subtitles** | One-shot x-range triggers with a condition. Lines queue as subtitles `Speaker: line`. | Each trigger in §3/§4 fires once. |
 | S9 | **Interact + one item** | Interact within 45 px of a point when its condition is true. Player carries one item. | Take book → give book → get comic. |
 | S10 | **Story flags across scenes** | Flags survive scene changes (street ↔ house) and are snapshotted by checkpoints. | See §6. |
@@ -65,7 +65,7 @@ Walkable x 60–1920. All positions are x on the floor unless a y is given.
 | Trigger *way there* | x 450–620 | If not `book_taken`: mother/girl lines (§7). |
 | Trigger *awake hint* | x 380–700 | If `book_taken` and not `girl_window_open`: whisper. |
 | Trigger *way back* | x 430–640 | If `girl_window_open` and not `gave_book`: girl talks to you. |
-| Interact *give book* | 530 | If `girl_window_open` and `has_book` and not `gave_book`. |
+| Interact *give book* | 530 | If `girl_window_open` and `has_book` and not `gave_book`, and only after she has finished asking for it (`girl_sees_book` heard). |
 | Broken streetlamp | 800 | Decor (dark). |
 | Old man's house | x 1060…1520 | Front window x 1180 (y −145…−70). |
 | **Hedge** (cover) | x 950…1260, 40 px tall | Crouch inside = hidden. |
@@ -106,18 +106,20 @@ Walkable x 30–1290. Rooms (each NPC and each light only works inside its room)
 | Doctor | 50 | left (towards the living-room door) | 520 | — | 80 | 400–960 |
 | Old man in the study | 70 | direction he walks | 300 | 120 | 60 | 960–1300 |
 
+Lines are referenced by their **conversation id** in `content/dialogue/act1.json` (see §7).
+
 **Old man at the street window** (loop, only while not `book_taken`):
-wait 2 → appear at 1180 → "Buddy? …Is that you, boy?" → wait 2.5 → leave → wait 5 → appear → "(whistles) You always came back when I whistled…" → wait 2.5 → leave → wait 3 → repeat.
+wait 2 → appear at 1180 → `window_buddy` → wait 2.5 → leave → wait 5 → appear → `window_whistle` → wait 2.5 → leave → wait 3 → repeat.
 
 **Doctor** sits in the armchair at 860 facing left, under the floor lamp.
-- **Radio lure** (tentacle on the radio while he's sitting): Radio: "KSSHHH… and now, the evening news…" → wait 0.8 → "Walter, your radio's acting up again!" → walks to 600 → into the kitchen → **5 s** → "There. Peace and quiet." → walks back to 860, faces left. Ignored while he's already busy.
-- **Floor lamp trap** (tentacle turns the lamp off while he's sitting): "These old fuses…" → wait 1 → walks to the lamp (900), faces right → wait 1 → lamp back **on** → back to 860, faces left. Teaches that lights can come back.
+- **Radio lure** (tentacle on the radio while he's sitting): `radio` (the crackle, then his line) → wait 0.8 → walks to 600 → into the kitchen → **5 s** → `radio_off` → walks back to 860, faces left. Ignored while he's already busy.
+- **Floor lamp trap** (tentacle turns the lamp off while he's sitting): `floor_lamp_fuses` → wait 1 → walks to the lamp (900), faces right → wait 1 → lamp back **on** → back to 860, faces left. Teaches that lights can come back.
 
 **Old man in the study** (starts when the book is taken; he's in the kitchen until then):
-"(from the kitchen) Doctor? Did you take something from the study?" → wait 3 → appears at 975 facing right → walks to the shelf (1015) → wait 1 → "Martha's book… gone?" → wait 2 → "…No. I must have moved it. I'm getting old." → wait 1.5 → walks to the window (1270) → "Stuffy in here…" → wait 1 → **opens the window** (flag `window_open`, "(He opened the window.)") → walks back to 975 → leaves.
+`book_missed` (from the kitchen) → wait 3 → appears at 975 facing right → walks to the shelf (1015) → wait 1 → `study_gone` → wait 2 → `study_doubt` → wait 1.5 → walks to the window (1270) → `study_stuffy` → wait 1 → **opens the window** (flag `window_open`, `window_open`) → walks back to 975 → leaves.
 
 **Girl** (no body needed, she's in her window; she never catches you). Signal = the bedside lamp, only counted while `book_taken` and not `girl_window_open`:
-1st tentacle use: "(inside) …Mom?" → 2nd: "(inside) …Is someone there?" → **3rd:** window light on, flag `girl_window_open`, "(She opens the window and leans out. Her light falls on the street.)", Girl: "Is it you? The shadow? …I'm not scared of you."
+1st tentacle use: `flicker_1` → 2nd: `flicker_2` → **3rd:** window light on, flag `girl_window_open`, `flicker_3`.
 
 ---
 
@@ -125,8 +127,7 @@ wait 2 → appear at 1180 → "Buddy? …Is that you, boy?" → wait 2.5 → lea
 
 | Flag | Set when | Read by |
 |---|---|---|
-| `intro_done` | First spawn at the hatch (bogeyman line plays) | Intro doesn't replay |
-| `heard_talk` | Overhear trigger | Trigger fires once |
+| `dialogue:<id>`, `dialogue_resume` | Written by the Dialogue prefab (its `memory` is `State.flags`) | `once` conversations; resuming a talk cut off by a reload (§7) |
 | `book_taken` | Take the book | Shelf, front door, window old man (gone), girl triggers, bedside lamp state |
 | `has_book` | Take the book; cleared when given to the girl | Give interact, delivery |
 | `window_open` | Old man opens the study window | Study window interact |
@@ -138,16 +139,30 @@ The delivery result (book = real, comic = fake) is what the basement and the end
 
 ---
 
-## 7. All lines (triggers not listed in §5)
+## 7. Dialogue
 
-- **Intro** (first spawn at the hatch). Bogeyman: "EVERYTHING WILL BE OK… IF YOU BRING ME A BOOK OF FAIRY TALES." (Belongs to Martin's basement in the real game.)
-- **Way there** (girl's window). Mother: "No story tonight, sweetie. Your book got soaked in the rain." / Girl: "But I can't sleep without a story…" / Mother: "Just close your eyes. There's nothing out there." / Girl: "There is. A shadow. Under my window."
-- **Overhear** (hallway). Old man (from the kitchen): "Twelve years he slept at my feet. Then one night he just… ran." / Doctor: "He'll come back, Walter. Dogs do." / Doctor: "Meanwhile I'm teaching anatomy with a plastic skeleton missing half its ribs." / Doctor: "The students call him Mr. Bones. They laugh more than they learn." / Old man (from the kitchen): "So get them a real one." / Doctor: "Ha! From where, the graveyard?"
-- **Awake hint** (way back). Girl: "(whispering, inside) …can't sleep… can't sleep…"
-- **Way back** (in her light). Girl: "Hey! …Are you the shadow?" / "No… you're just a kid." / if carrying the book: "Is that… a storybook? Can I have it? Please? I can't sleep."
-- **Give book.** Girl: "Thank you! You can have this, it's boring anyway." / "(You got the girl's comic.)"
-- **Delivery.** Bogeyman: "…FAIRY TALES. GOOD." (it can't tell the comic from the book).
-- **Caught** (any NPC). "Who's there?!"
+**All lines live in [`content/dialogue/act1.json`](../content/dialogue/act1.json)** (the source of truth for text; edit lines there, not in code). They're played by the **Dialogue prefab** (`scenes/dialogue/`, rules and API in `scripts/dialogue/README.md`): one conversation at a time, a bubble over the speaker when they're on screen, a subtitle otherwise (the kitchen, narration).
+
+| When | Conversation id | Priority |
+|---|---|---|
+| Old man first at the window / porch lamp in reach | `hint_crouch`, `hint_tentacle` (once) | talk |
+| Girl's window, way there | `girl_way_there` (once) | talk |
+| Street window loop | `window_buddy`, `window_whistle` | bark (only if he's on screen and nothing else plays) |
+| Porch lamp off while he's at the window | `porch_bulb` | event |
+| Hallway | `overhear` (once) | talk |
+| Radio / radio done / floor lamp trap | `radio`, `radio_off`, `floor_lamp_fuses` | event, talk, event |
+| Book taken → study sequence | `book_missed`, `study_gone`, `study_doubt`, `study_stuffy`, `window_open` | event |
+| Girl's window, way back (dark) | `girl_awake` (once) | talk |
+| Bedside lamp flickers 1–3 | `flicker_1`, `flicker_2`, `flicker_3` (once) | event |
+| Stepping into her light | `girl_sees_book` / `girl_sees_you` (once) | talk |
+| Give the book | `give_book` (once) | event |
+| Caught by an NPC | `caught_<npc name in snake_case>` | event |
+
+Rules that fix the old subtitle queue: barks are dropped instead of piling up; reactions (events) play immediately and a cut conversation resumes afterwards; a `once` conversation counts as heard only after its last line, and a checkpoint saved mid-conversation resumes it from that line after getting caught; teleporting through a door cuts what's playing.
+
+**The bogeyman doesn't speak on the street.** All its lines (the demand at the start, the delivery) belong to Martin's 3D basement scene, which uses the same Dialogue prefab. The delivery end screen in `level_book.gd` is a placeholder until then.
+
+**Give the book:** the interact only appears once the girl has finished asking for it (`girl_sees_book` heard).
 
 ---
 
@@ -163,7 +178,7 @@ All of these pass in the prototype; the real act should pass them too.
 6. **Study:** take the book → he arrives about 3 s later. Standing in light → caught → restart at D with the book back on the shelf. Desk lamp **on** + under the desk → caught. Desk lamp **off** + under the desk → safe.
 7. **Window:** latched until "Stuffy in here…"; then it leads to the side yard (E).
 8. **No good deed:** walk past the dark girl's window (hear the whisper) → she never appears → deliver the **book** → 0 fakes.
-9. **Good deed:** flicker the bedside lamp 3× → reactions, window opens → step into her light → dialogue → give the book → get the comic → deliver the **comic** → 1 fake.
+9. **Good deed:** flicker the bedside lamp 3× → reactions, window opens → step into her light → she asks for the book (no give prompt until she's done) → give the book → get the comic → deliver the **comic** → 1 fake.
 10. **Checkpoint restore:** getting caught anywhere puts you back at the last checkpoint with the flags exactly as they were there.
 
 ---

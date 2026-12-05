@@ -2,6 +2,8 @@
 
 Draft for discussion. Overall design: `doc/design_jakub.md`.
 
+> **Dialogue:** the quotes below are the first draft. The current lines (rewritten: sparse and eerie) are in `content/dialogue/act1.json`.
+
 **Goal:** steal the old man's fairy-tale book, then either give it to the girl (and get her comic) or take it to the bogeyman.
 
 **This act is the tutorial.** Teach one thing at a time, then test everything together:
