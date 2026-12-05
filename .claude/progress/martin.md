@@ -32,11 +32,12 @@ Branch: martin
 - monologue_test: text-only playtest scene for the whole monologue (real/fake picks, jumps, endings)
 - cellar_demo: 5 toggleable screen shaders (grade, silhouette, paint, vignette, grain) aimed at the doc's Limbo-like style; P bypasses all
 - Story hand-off: Story.deliver() in each act, OutsideLevel end screen → basement, basement door → next act / main menu after the ending (2026-12-05)
+- Game start in the basement (main scene + main menu Play); basement debug keys off by default, F6 toggles them (2026-12-05)
 - Waiting on: chandelier frame model, eye models
 
 ## Requests to teammates
 - **Filip: I edited your files (approved by Martin), minimal, marked `# martin`:** `outside_level.gd` preloads `Story`; the end screen now says "Press interact to go down to the basement" and interact loads the basement (was: replay the act). Each act's `_deliver()` (`level_book`, `level_bones`, `level_dog`, `level_girl`) has one line `Story.deliver(<act>, not fake)` before `_end(text)`. The placeholder delivery texts are still yours to cut/keep.
-- Team: starting the real game flow (main menu Play / main scene) should call `Story.reset()` + `Story.go_to_basement()` (meeting 1 → act 1). Not wired; needs a team decision.
+- Team: **the game now starts in the basement** (approved by Filip): `project.godot` main scene = scenes/basement/basement.tscn (was outside.tscn; use F6 to run your own scenes); main menu Play (`scripts/ui/main_menu.gd`, marked `# martin`) starts the story at meeting 1.
 - Filip / Jakub: if you want the background forest, instance scenes/parallax_trees/parallax_trees.tscn behind everything in your outside/street scenes (I don't touch your scenes).
 - Someone: merge `main` into `dev` — dev is missing the "Prepare repo for Claude" commits.
 

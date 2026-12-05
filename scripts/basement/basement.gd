@@ -330,6 +330,10 @@ const WOOD_STYLES := {
 @export_range(0.0, 5.0, 0.1, "suffix:m") var gaze_depth := 0.6
 @export_range(0.1, 4.0, 0.1, "suffix:s") var gaze_turn_time := 1.2
 
+@export_group("Debug")
+## Enables the debug keys (F3 H J T Y P 1-9). F6 toggles it while running.
+@export var debug_keys := false
+
 @export_group("Story")
 ## Where the door leads. Empty = follow the story: the act this meeting demanded
 ## the item for, or the main menu after the ending (scripts/story/story_state.gd).
@@ -429,6 +433,9 @@ var _type_tween: Tween
 
 
 func _ready() -> void:
+	if not Story.active and _is_game_start():  # the game boots here: meeting 1 of the story
+		Story.reset()
+		Story.active = true
 	if Story.active:  # reached through the game: the story decides what happens
 		meeting = Story.meeting
 		past_actions = Story.actions
@@ -462,7 +469,7 @@ func _ready() -> void:
 		start_effect(tag, true)
 	_update_effects(0.0)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	_show_prompt("WASD to move, mouse to look, T to change the wood", 5.0)
+	_show_prompt("WASD to move, mouse to look", 5.0)
 
 
 func _process(delta: float) -> void:
@@ -515,38 +522,11 @@ func _physics_process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	var click := event as InputEventMouseButton
 	var is_click := click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT
-	if event.is_action_pressed("cycle_wood"):
-		wood_style = ((wood_style + 1) % WoodStyle.size()) as WoodStyle
+	if event.is_action_pressed("toggle_debug"):
+		debug_keys = not debug_keys
+		_show_prompt("Debug keys %s   [F6]" % ("ON: F3 H J T Y P 1-9" if debug_keys else "OFF"), 2.5)
 		return
-	if event.is_action_pressed("toggle_handwriting"):
-		_handwriting_shown = not _handwriting_shown
-		return
-	if event.is_action_pressed("cycle_handwriting") and not handwriting_styles.is_empty():
-		handwriting_style = (handwriting_style + 1) % handwriting_styles.size()
-		var path := handwriting_styles[handwriting_style].resource_path.get_file()
-		_show_prompt("Handwriting %d/%d: %s   [J] next" % [handwriting_style + 1, handwriting_styles.size(), path], 2.5)
-		return
-	if event.is_action_pressed("toggle_post"):
-		_post_bypass = not _post_bypass
-		_show_prompt("Post-processing %s   [P]" % ("OFF" if _post_bypass else "ON"), 2.0)
-		return
-	for n in range(1, 10):  # 1-9: start/end the monologue's effects in list order, for tuning
-		if event.is_action_pressed("test_effect_%d" % n) and monologue and n <= monologue.effects.size():
-			var e := monologue.effects[n - 1]
-			# Emotions toggle; actions add one more copy per press.
-			var on := effect_stacks(e.tag) > 0
-			if on and not e.permanent:
-				end_effect(e.tag)
-			else:
-				start_effect(e.tag)
-			var state := "off" if on and not e.permanent else "on ×%d" % effect_stacks(e.tag)
-			_show_prompt("Effect %d [%s]: %s" % [n, e.tag, state], 2.0)
-			return
-	if event.is_action_pressed("debug_shoggoth"):
-		_toggle_debug_shoggoth()
-		return
-	if event.is_action_pressed("cycle_tentacle_skin"):
-		tentacle_style = ((tentacle_style + 1) % TentacleStyle.size()) as TentacleStyle
+	if debug_keys and _debug_input(event):
 		return
 	if _state == State.DIALOG:
 		if is_click or event.is_action_pressed("ui_accept") or event.is_action_pressed("interact"):
@@ -564,6 +544,56 @@ func _unhandled_input(event: InputEvent) -> void:
 		_head.rotation.x = clampf(_head.rotation.x - motion.relative.y * mouse_sensitivity, -1.4, 1.4)
 	elif event.is_action_pressed("interact") and _state == State.CALM and _at_door():
 		_leave()
+
+
+## The debug keys (only while `debug_keys` is on; F6 toggles it). Returns true when the event was used.
+func _debug_input(event: InputEvent) -> bool:
+	if event.is_action_pressed("cycle_wood"):
+		wood_style = ((wood_style + 1) % WoodStyle.size()) as WoodStyle
+		return true
+	if event.is_action_pressed("toggle_handwriting"):
+		_handwriting_shown = not _handwriting_shown
+		return true
+	if event.is_action_pressed("cycle_handwriting") and not handwriting_styles.is_empty():
+		handwriting_style = (handwriting_style + 1) % handwriting_styles.size()
+		var path := handwriting_styles[handwriting_style].resource_path.get_file()
+		_show_prompt("Handwriting %d/%d: %s   [J] next" % [handwriting_style + 1, handwriting_styles.size(), path], 2.5)
+		return true
+	if event.is_action_pressed("toggle_post"):
+		_post_bypass = not _post_bypass
+		_show_prompt("Post-processing %s   [P]" % ("OFF" if _post_bypass else "ON"), 2.0)
+		return true
+	for n in range(1, 10):  # 1-9: start/end the monologue's effects in list order, for tuning
+		if event.is_action_pressed("test_effect_%d" % n) and monologue and n <= monologue.effects.size():
+			var e := monologue.effects[n - 1]
+			# Emotions toggle; actions add one more copy per press.
+			var on := effect_stacks(e.tag) > 0
+			if on and not e.permanent:
+				end_effect(e.tag)
+			else:
+				start_effect(e.tag)
+			var state := "off" if on and not e.permanent else "on ×%d" % effect_stacks(e.tag)
+			_show_prompt("Effect %d [%s]: %s" % [n, e.tag, state], 2.0)
+			return true
+	if event.is_action_pressed("debug_shoggoth"):
+		_toggle_debug_shoggoth()
+		return true
+	if event.is_action_pressed("cycle_tentacle_skin"):
+		tentacle_style = ((tentacle_style + 1) % TentacleStyle.size()) as TentacleStyle
+		return true
+	return false
+
+
+## True when the game itself booted into this scene as the project's main scene
+## (F5, or an exported build), not when one scene was run on its own (F6, --scene).
+func _is_game_start() -> bool:
+	for arg in OS.get_cmdline_args():
+		if arg.ends_with(".tscn") or arg.begins_with("uid://"):
+			return false
+	var main: String = ProjectSettings.get_setting("application/run/main_scene", "")
+	if main.begins_with("uid://"):
+		main = ResourceUID.get_id_path(ResourceUID.text_to_id(main))
+	return main == scene_file_path
 
 
 # --- story beats -------------------------------------------------------------
@@ -1148,6 +1178,7 @@ func _ensure_actions() -> void:
 		"interact": [KEY_E],
 		"cycle_wood": [KEY_T],
 		"cycle_tentacle_skin": [KEY_Y],
+		"toggle_debug": [KEY_F6],
 		"debug_shoggoth": [KEY_F3],
 		"toggle_post": [KEY_P],
 		"toggle_handwriting": [KEY_H],

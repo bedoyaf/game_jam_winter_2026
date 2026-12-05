@@ -5,12 +5,15 @@
 - `scenes/basement/basement.tscn`: the cellar. The whole room is built in code in `scripts/basement/basement.gd`, so the scene tree is empty in the editor.
 - Shaders: `content/shaders/basement/` (wood, candle flame, tentacle skin, handwriting) and `content/shaders/basement/post/` (screen passes).
 - **In the game:** the acts load it through `scripts/story/story_state.gd` ([README](../story/README.md)). The story decides the meeting, the delivered items (real or fake) and the actions from earlier meetings. The door leads to the next act, or to the main menu after the ending. Actions it triggers are written back to the story.
-- **On its own (F6):** the **Monologue (playtest)** exports decide instead, and the door follows the same rule for the exported meeting. `exit_scene` overrides the door's destination.
+- **Game start:** it's the project's main scene. When the game boots into it (F5, exported build) or the main menu's Play is pressed, the story starts at meeting 1.
+- **On its own (F6 in the editor, or `--scene`):** the **Monologue (playtest)** exports decide instead, and the door follows the same rule for the exported meeting. `exit_scene` overrides the door's destination.
 - **Test house:** `sandbox/martin/cellar_demo/door_2d.tscn` is a placeholder 2D house; walk with ←/→ and click **Enter** at the cellar door.
 
 **Flow:** you spawn behind the door, go down about 10 steps, and walk toward the pit. Within `trigger_radius` a gust from the pit blows the candles out, eyes appear in the pit and tentacles grow out of the floor. Then the selected meeting of the shoggoth's monologue plays (see [scripts/shoggoth_monologue/README.md](../shoggoth_monologue/README.md)): its opening bubbles, the **Sacrifice the …** button (real or fake item), the reaction and the next demand, or the ending at meeting 5. Then the candles relight and the tentacles recede. Walk back to the door and press **[E]** to leave (see above for where the door leads).
 
-**Controls:** WASD/arrows to move, mouse to look, Esc to free the mouse (click to capture it again), E to interact, click or Space to advance the dialog. T cycles the wood styles and Y the tentacle skins. **1–9** start or end the shoggoth's effects (emotions and actions) in list order. **F3 (debug)** wakes or hides the shoggoth without the dialog; it only works while exploring. While it's shown, walking to the pit does nothing; after hiding it, walking up runs the normal sequence.
+**Controls:** WASD/arrows to move, mouse to look, Esc to free the mouse (click to capture it again), E to interact, click or Space to advance the dialog.
+
+**Debug keys:** off by default, so players can't trigger them. **F6** switches them on and off while running (or tick `debug_keys` in the Inspector). With them on: T cycles the wood styles and Y the tentacle skins. **1–9** start or end the shoggoth's effects (emotions and actions) in list order. **F3 (debug)** wakes or hides the shoggoth without the dialog; it only works while exploring. While it's shown, walking to the pit does nothing; after hiding it, walking up runs the normal sequence.
 
 **Running it fullscreen:** a game embedded in the editor's Game tab can't go fullscreen. Run it from a terminal instead:
 `/home/m/Desktop/Godot_v4.7.2-stable_linux.x86_64 --path /home/m/Desktop/game_jam_winter_2026 --scene res://sandbox/martin/cellar_demo/door_2d.tscn --fullscreen` (use `res://scenes/basement/basement.tscn` to skip the 2D door). The other option is to turn off embedding in the editor's Game tab. The input actions are added at runtime when they're missing, so `project.godot` is not changed.
@@ -28,6 +31,7 @@
 - **Tentacle skin** (adjustable while running; **Y** in game cycles the styles): `tentacle_style` (Slimy black, Pale flesh, Oily, Bruised, Bioluminescent) copies a preset into `skin_base_color`, `skin_tip_color`, `skin_roughness`, `skin_specular`, `skin_metallic`, `skin_wetness`, `skin_rim`, `skin_rim_tint`, `skin_backlight`, `skin_pattern_color`, `skin_pattern_strength`, `skin_pattern_scale`, `skin_pattern_veins`, `skin_bump`, `skin_glow_color` and `skin_glow`. Fine-tune from there.
 - **Atmosphere:** `ambient_lit`, `ambient_dark`, `fog_density`
 - **Player:** `walk_speed`, `eye_height`, `mouse_sensitivity`, `gaze_depth` and `gaze_turn_time` (when the shoggoth wakes, the view turns into the pit over `gaze_turn_time` and stays locked until the monologue ends)
+- **Debug:** `debug_keys` (F6 toggles it while running)
 - **Story:** `exit_scene`
 - **Monologue (playtest):** `monologue` (the .tres with all lines), `meeting` (1–5), `brought_real_book`, `brought_real_skeleton`, `brought_real_dog`, `brought_real_girl`, `past_actions`
 - **Shoggoth (effects):** `tentacle_reserve`, `eye_reserve`, `tentacle_appear_time`; signal `action_taken(tag)`
