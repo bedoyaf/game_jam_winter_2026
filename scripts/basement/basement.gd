@@ -340,9 +340,14 @@ const WOOD_STYLES := {
 @export_file("*.tscn") var exit_scene := ""
 
 @export_group("Monologue (playtest)")
-## These playtest settings are used when the basement is started on its own
-## (F6). Reached through the game, the story state (scripts/story/story_state.gd)
-## decides the meeting, the items and the past actions instead.
+## The settings below marked "playtest" are used only while `playtest` is on and
+## the game runs from the editor. Otherwise the story state
+## (scripts/story/story_state.gd) decides the meeting, the items and the past
+## actions; started directly (F5/F6 or an exported build) that is meeting 1.
+## Use the playtest settings (meeting, brought_real_*, past_actions) instead of
+## the story when the game starts here. Editor runs only; exported builds always
+## play the story.
+@export var playtest := false
 ## All the shoggoth's lines: open the .tres to edit or add bubbles.
 @export var monologue: ShoggothMonologue = preload("res://content/cellar/shoggoth_monologue.tres")
 ## Which meeting plays when you approach the pit.
@@ -433,8 +438,8 @@ var _type_tween: Tween
 
 
 func _ready() -> void:
-	if not Story.active and _is_game_start():  # the game boots here: meeting 1 of the story
-		Story.reset()
+	if not Story.active and not (playtest and OS.has_feature("editor")):
+		Story.reset()  # the game starts here: meeting 1 of the story
 		Story.active = true
 	if Story.active:  # reached through the game: the story decides what happens
 		meeting = Story.meeting
@@ -582,18 +587,6 @@ func _debug_input(event: InputEvent) -> bool:
 		tentacle_style = ((tentacle_style + 1) % TentacleStyle.size()) as TentacleStyle
 		return true
 	return false
-
-
-## True when the game itself booted into this scene as the project's main scene
-## (F5, or an exported build), not when one scene was run on its own (F6, --scene).
-func _is_game_start() -> bool:
-	for arg in OS.get_cmdline_args():
-		if arg.ends_with(".tscn") or arg.begins_with("uid://"):
-			return false
-	var main: String = ProjectSettings.get_setting("application/run/main_scene", "")
-	if main.begins_with("uid://"):
-		main = ResourceUID.get_id_path(ResourceUID.text_to_id(main))
-	return main == scene_file_path
 
 
 # --- story beats -------------------------------------------------------------

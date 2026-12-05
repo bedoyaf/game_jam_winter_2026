@@ -25,7 +25,7 @@ basement meeting 1 → act 1 (book) → meeting 2 → act 2 (bones) → meeting 
 
 | | |
 |---|---|
-| `active: bool` | True once the story flow runs (game start, a delivery, or the basement entered through it). The basement uses its playtest exports while false, e.g. when you press F6 on it. |
+| `active: bool` | True once the story flow runs (game start, a delivery, or the basement entered through it). False only before the game starts or after the ending; the basement sets it on start unless its `playtest` export is ticked. |
 | `meeting: int` | The basement meeting to play next (1–5). |
 | `brought_real: Array[bool]` | Index = meeting − 1 (meeting 1 has no item). |
 | `actions: PackedStringArray` | Shoggoth actions that already happened, repeats included. |
@@ -35,5 +35,5 @@ basement meeting 1 → act 1 (book) → meeting 2 → act 2 (bones) → meeting 
 ## Game start
 
 The game starts in the basement (agreed with Filip; cutscenes may come before it later):
-- `project.godot`'s main scene is `scenes/basement/basement.tscn`. When the game boots into it (not a single-scene run like F6 or `--scene`), the basement resets the story and plays meeting 1.
+- `project.godot`'s main scene is `scenes/basement/basement.tscn`. Whenever the basement is started directly (F5, F6, exported build), it resets the story and plays meeting 1, unless its `playtest` export is ticked (editor runs only).
 - The main menu's **Play** calls `Story.reset()` then `Story.go_to_basement()` (when its `game_scene` export is empty, the default).
