@@ -11,6 +11,7 @@ var _enter: Button
 
 
 func _ready() -> void:
+	Settings.set_fullscreen(true)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var ui := CanvasLayer.new()
 	add_child(ui)

@@ -21,10 +21,53 @@ signal exited
 
 enum State { EXPLORE, REVEAL, DIALOG, CHOICE, CALMING, CALM, LEAVING }
 enum WoodStyle { OLD_OAK, FRESH_PINE, DARK_WALNUT, WEATHERED_GREY, DAMP_ROT }
+enum CandleState { LIT, BLOWING, OUT, LIGHTING }
+enum TentacleStyle { SLIMY_BLACK, PALE_FLESH, OILY, BRUISED, BIOLUMINESCENT }
+enum LightKind { CHANDELIER, LANDING, ROOM }
 
 const WALL := 0.3  # wall thickness
 const BOARD := 0.05  # plank thickness
 const WOOD_SHADER := preload("res://sandbox/martin/cellar_demo/wood.gdshader")
+const FLAME_SHADER := preload("res://sandbox/martin/cellar_demo/candle_flame.gdshader")
+const TENTACLE_SHADER := preload("res://sandbox/martin/cellar_demo/tentacle_skin.gdshader")
+## Starting points for the "Tentacle skin" exports; picking a style copies these in.
+const TENTACLE_STYLES := {
+	TentacleStyle.SLIMY_BLACK: {
+		"name": "Slimy black", "skin_base_color": Color(0.03, 0.04, 0.03), "skin_tip_color": Color(0.12, 0.14, 0.09),
+		"skin_roughness": 0.25, "skin_specular": 0.6, "skin_metallic": 0.0, "skin_wetness": 0.8,
+		"skin_rim": 0.6, "skin_rim_tint": 0.3, "skin_backlight": Color(0.05, 0.08, 0.02),
+		"skin_pattern_color": Color(0.0, 0.0, 0.0), "skin_pattern_strength": 0.3, "skin_pattern_scale": 6.0,
+		"skin_pattern_veins": 0.0, "skin_bump": 0.4, "skin_glow_color": Color(0.2, 1.0, 0.6), "skin_glow": 0.0,
+	},
+	TentacleStyle.PALE_FLESH: {
+		"name": "Pale flesh", "skin_base_color": Color(0.42, 0.3, 0.28), "skin_tip_color": Color(0.75, 0.56, 0.5),
+		"skin_roughness": 0.45, "skin_specular": 0.5, "skin_metallic": 0.0, "skin_wetness": 0.5,
+		"skin_rim": 0.3, "skin_rim_tint": 0.6, "skin_backlight": Color(0.55, 0.12, 0.08),
+		"skin_pattern_color": Color(0.35, 0.05, 0.06), "skin_pattern_strength": 0.6, "skin_pattern_scale": 9.0,
+		"skin_pattern_veins": 1.0, "skin_bump": 0.3, "skin_glow_color": Color(1.0, 0.3, 0.2), "skin_glow": 0.0,
+	},
+	TentacleStyle.OILY: {
+		"name": "Oily", "skin_base_color": Color(0.02, 0.02, 0.035), "skin_tip_color": Color(0.1, 0.05, 0.15),
+		"skin_roughness": 0.08, "skin_specular": 1.0, "skin_metallic": 0.35, "skin_wetness": 1.0,
+		"skin_rim": 1.0, "skin_rim_tint": 1.0, "skin_backlight": Color(0.0, 0.0, 0.0),
+		"skin_pattern_color": Color(0.15, 0.05, 0.25), "skin_pattern_strength": 0.4, "skin_pattern_scale": 4.0,
+		"skin_pattern_veins": 0.0, "skin_bump": 0.15, "skin_glow_color": Color(0.5, 0.2, 1.0), "skin_glow": 0.0,
+	},
+	TentacleStyle.BRUISED: {
+		"name": "Bruised", "skin_base_color": Color(0.12, 0.05, 0.12), "skin_tip_color": Color(0.38, 0.27, 0.3),
+		"skin_roughness": 0.4, "skin_specular": 0.5, "skin_metallic": 0.0, "skin_wetness": 0.4,
+		"skin_rim": 0.4, "skin_rim_tint": 0.5, "skin_backlight": Color(0.25, 0.05, 0.2),
+		"skin_pattern_color": Color(0.05, 0.02, 0.08), "skin_pattern_strength": 0.8, "skin_pattern_scale": 8.0,
+		"skin_pattern_veins": 0.0, "skin_bump": 0.6, "skin_glow_color": Color(0.6, 0.2, 0.8), "skin_glow": 0.0,
+	},
+	TentacleStyle.BIOLUMINESCENT: {
+		"name": "Bioluminescent", "skin_base_color": Color(0.02, 0.04, 0.045), "skin_tip_color": Color(0.05, 0.1, 0.1),
+		"skin_roughness": 0.2, "skin_specular": 0.6, "skin_metallic": 0.0, "skin_wetness": 0.7,
+		"skin_rim": 0.5, "skin_rim_tint": 0.8, "skin_backlight": Color(0.0, 0.1, 0.08),
+		"skin_pattern_color": Color(0.1, 0.5, 0.35), "skin_pattern_strength": 0.7, "skin_pattern_scale": 7.0,
+		"skin_pattern_veins": 1.0, "skin_bump": 0.3, "skin_glow_color": Color(0.2, 1.0, 0.6), "skin_glow": 1.5,
+	},
+}
 ## Shader uniforms per style (see wood.gdshader). "name" is only for the on-screen label.
 const WOOD_STYLES := {
 	WoodStyle.OLD_OAK: {
@@ -101,6 +144,23 @@ const WOOD_STYLES := {
 @export_range(0.0, 8.0, 0.1) var light_energy := 2.2
 @export_range(2.0, 30.0, 0.5, "suffix:m") var light_range := 9.0
 
+@export_group("Candles")
+## Martin's candle (from the Unity jam): a "Candle" mesh with a "candle_wax"
+## surface, plus a "Flame" quad on the wick.
+@export var candle_model: PackedScene = preload("res://content/models/cellar/candle.glb")
+@export_range(0, 12) var candle_group_count := 5  # each room group has one light (web build: ~8 lights max per object)
+@export var candles_per_group := Vector2i(3, 7)
+@export_range(0.3, 3.0, 0.05) var candle_size := 1.0
+@export_range(0.3, 3.0, 0.05) var chandelier_candle_size := 0.8
+# The rest can be tuned while running.
+@export var flame_color := Color(1.0, 0.55, 0.18)
+@export_range(0.0, 10.0, 0.1) var flame_energy := 3.0
+@export_range(0.0, 1.0, 0.01) var calm_flicker := 0.25  # flicker before the gust; each group on its own rhythm
+@export_range(0.0, 4.0, 0.05) var candle_light_energy := 0.9  # one light per room group
+@export_range(0.5, 8.0, 0.1, "suffix:m") var candle_light_range := 3.5
+@export_range(0.2, 3.0, 0.05, "suffix:s") var blowout_time := 1.0  # how long one candle fights the wind
+@export_range(0.0, 4.0, 0.1, "suffix:s") var blowout_spread := 1.5  # how long the gust takes to cross the room
+
 @export_group("Shoggoth")
 @export var eye_color := Color(1.0, 0.75, 0.1)
 @export_range(0, 60) var pit_eye_count := 16
@@ -125,6 +185,43 @@ const WOOD_STYLES := {
 @export_range(0.0, 80.0, 1.0, "suffix:°") var lean := 25.0  # tilt away from straight up
 @export_range(0.0, 1.0, 0.05) var reach := 0.3  # bend toward the player
 @export_range(0.0, 1.0, 0.05) var variance := 0.5  # how differently each tentacle moves
+@export_range(0.2, 5.0, 0.1, "suffix:s") var retreat_time := 1.6  # one tentacle's pull back into the void
+@export_range(0.0, 6.0, 0.1, "suffix:s") var retreat_spread := 2.0  # window in which they start pulling back
+@export_range(0.0, 3.0, 0.05) var retreat_thrash := 1.0  # extra writhing while being pulled
+@export_range(0.0, 1.0, 0.05) var retreat_stutter := 0.4  # share that tug, slip back, then get yanked
+@export_range(0.0, 1.0, 0.05) var retreat_freeze := 0.3  # 0 = keep writhing while pulled, 1 = shape freezes so the tip traces an exact path
+## Pit tentacles start on a ring this far out (x pit radius), so they look
+## like they come from a huge body rather than one point. Set at start.
+@export_range(0.2, 1.0, 0.05) var pit_tentacle_ring := 0.9
+
+@export_group("Tentacle skin")
+## Picking a style copies its values into the settings below (Y in game cycles).
+@export var tentacle_style := TentacleStyle.SLIMY_BLACK:
+	set(value):
+		tentacle_style = value
+		var style: Dictionary = TENTACLE_STYLES[value]
+		for key: String in style:
+			if key != "name":
+				set(key, style[key])
+		if _prompt:
+			_show_prompt("Tentacles: %s   [Y] next" % style.name, 2.5)
+# Read every frame, so they can be tuned while running.
+@export var skin_base_color := Color(0.03, 0.04, 0.03)
+@export var skin_tip_color := Color(0.12, 0.14, 0.09)
+@export_range(0.0, 1.0, 0.01) var skin_roughness := 0.25
+@export_range(0.0, 1.0, 0.01) var skin_specular := 0.6
+@export_range(0.0, 1.0, 0.01) var skin_metallic := 0.0
+@export_range(0.0, 1.0, 0.01) var skin_wetness := 0.8  # sharp wet highlight on top
+@export_range(0.0, 1.0, 0.01) var skin_rim := 0.6  # bright edges
+@export_range(0.0, 1.0, 0.01) var skin_rim_tint := 0.3  # 0 = white edges, 1 = skin-coloured
+@export var skin_backlight := Color(0.05, 0.08, 0.02)  # light shining through thin parts
+@export var skin_pattern_color := Color(0.0, 0.0, 0.0)
+@export_range(0.0, 1.0, 0.01) var skin_pattern_strength := 0.3
+@export_range(1.0, 30.0, 0.5) var skin_pattern_scale := 6.0
+@export_range(0.0, 1.0, 0.01) var skin_pattern_veins := 0.0  # 0 = blotches, 1 = veins
+@export_range(0.0, 2.0, 0.05) var skin_bump := 0.4
+@export var skin_glow_color := Color(0.2, 1.0, 0.6)
+@export_range(0.0, 5.0, 0.05) var skin_glow := 0.0  # the pattern glows in the dark
 
 @export_group("Atmosphere")
 @export_range(0.0, 1.0, 0.01) var ambient_lit := 0.22  # ambient light while the chandelier burns
@@ -150,11 +247,13 @@ const WOOD_STYLES := {
 var _state := State.EXPLORE
 var _rng := RandomNumberGenerator.new()
 var _time := 0.0
-var _light := 1.0  # chandelier, 0..1
+var _light := 1.0  # average candle brightness, 0..1
 var _eye_amt := 0.0  # pit eyes, 0..1 (tweened)
 var _tent_amt := 0.0  # tentacles, 0..1 (tweened)
 var _shake := 0.0
 var _prompt_time := 0.0
+var _debug_shown := false  # F3 debug toggle
+var _debug_busy := false
 
 # Derived layout, computed from the exports in _ready().
 var _hw := 0.0  # half room width
@@ -172,7 +271,10 @@ var _chandelier: Node3D
 var _chandelier_light: OmniLight3D
 var _stair_light: OmniLight3D
 var _pit_light: OmniLight3D
-var _flames: Array[MeshInstance3D] = []
+var _candles: Array[Dictionary] = []
+var _candle_groups: Array[Dictionary] = []  # {light, kind, candles}
+var _prop_spots: Array[Vector2] = []  # crates/barrels, kept free of candles and tentacles
+var _candle_spots: Array[Vector2] = []  # room candle group centres
 var _eyes: Array[Dictionary] = []
 var _tentacles: Array[Dictionary] = []
 
@@ -187,11 +289,10 @@ var _unit_box: BoxMesh
 var _plank_mesh: Mesh
 var _black: StandardMaterial3D
 var _eye_mat: StandardMaterial3D
-var _tent_mat: StandardMaterial3D
+var _tent_mat: ShaderMaterial
+var _tentacle_mesh: Mesh  # the model's mesh plus a baked UV2 (along, around) for the skin shader
 var _tentacle_len := 2.0  # model size, measured in _build_tentacles()
 var _tentacle_radius := 0.12
-var _curl_w := PackedFloat32Array()  # per-bone share of the curl (sums to 1)
-var _wave_w := PackedFloat32Array()  # per-bone share of the waves (sums to 1)
 var _sphere: SphereMesh
 
 var _panel: PanelContainer
@@ -204,6 +305,7 @@ var _type_tween: Tween
 
 
 func _ready() -> void:
+	Settings.set_fullscreen(true)
 	_rng.seed = 2026  # same layout every run
 	_hw = room_width / 2.0
 	_hd = room_depth / 2.0
@@ -218,6 +320,7 @@ func _ready() -> void:
 	_build_props()
 	_build_chandelier()
 	_build_pit()
+	_build_candles()
 	_build_tentacles()
 	_build_player()
 	_build_ui()
@@ -228,8 +331,9 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
+	_update_candles()
 	_update_lights()
-	_update_tentacles()
+	_update_tentacles(delta)
 	_update_eyes()
 	_shake = move_toward(_shake, 0.0, delta * 0.5)
 	_cam.h_offset = randf_range(-1.0, 1.0) * _shake * 0.05
@@ -245,7 +349,8 @@ func _process(delta: float) -> void:
 	match _state:
 		State.EXPLORE:
 			var p := _player.global_position
-			if p.y < 0.5 and Vector2(p.x, p.z).length() < trigger_radius:
+			var debug_active := _debug_shown or _debug_busy  # F3 debug owns the shoggoth
+			if not debug_active and p.y < 0.5 and Vector2(p.x, p.z).length() < trigger_radius:
 				_reveal()
 		State.CALM:
 			if _at_door():
@@ -270,6 +375,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("cycle_wood"):
 		wood_style = ((wood_style + 1) % WoodStyle.size()) as WoodStyle
 		return
+	if event.is_action_pressed("debug_shoggoth"):
+		_toggle_debug_shoggoth()
+		return
+	if event.is_action_pressed("cycle_tentacle_skin"):
+		tentacle_style = ((tentacle_style + 1) % TentacleStyle.size()) as TentacleStyle
+		return
 	if _state == State.DIALOG:
 		if is_click or event.is_action_pressed("ui_accept") or event.is_action_pressed("interact"):
 			_advance_dialog()
@@ -293,13 +404,20 @@ func _unhandled_input(event: InputEvent) -> void:
 func _reveal() -> void:
 	_state = State.REVEAL
 	_prompt.text = ""
+	await _awaken()
+	revealed.emit()
+	await _wait(0.8)
+	_start_dialog()
+
+
+## Candles blown out, eyes open, tentacles emerge.
+func _awaken() -> void:
 	# Don't sprout a tentacle right inside the player.
 	var p := _player.global_position
 	for tent in _tentacles:
 		var b: Vector3 = tent.base
-		if Vector2(b.x - p.x, b.z - p.z).length() < 1.3:
-			tent.delay = 99.0
-	await _flicker([0.4, 1.0, 0.2, 0.9, 0.05, 0.7, 0.0, 0.3, 0.0])
+		tent.delay = 99.0 if Vector2(b.x - p.x, b.z - p.z).length() < 1.3 else tent.delay0
+	await _blow_out()
 	await _wait(1.0)
 	var tw := create_tween()
 	tw.tween_property(self, "_eye_amt", 1.0, 2.5)
@@ -308,9 +426,33 @@ func _reveal() -> void:
 	tw = create_tween()
 	tw.tween_property(self, "_tent_amt", 1.0, 3.5)
 	await tw.finished
-	revealed.emit()
-	await _wait(0.8)
-	_start_dialog()
+
+
+## Eyes close, tentacles pulled back one by one, candles relight.
+func _calm_down() -> void:
+	_shake = 1.2
+	create_tween().tween_property(self, "_eye_amt", 0.0, 1.2)
+	_retreat_tentacles()  # not awaited: runs alongside the relight below
+	await _wait(2.0)
+	await _relight()
+	while _tent_amt > 0.0:  # set to 0 when the last tentacle is gone
+		await get_tree().process_frame
+
+
+## DEBUG (F3): wake / calm the shoggoth without the dialog. Only while
+## exploring; walking up to the pit afterwards still runs the normal sequence.
+func _toggle_debug_shoggoth() -> void:
+	if _state != State.EXPLORE or _debug_busy:
+		return
+	_debug_busy = true
+	if _debug_shown:
+		_show_prompt("DEBUG: shoggoth hiding", 2.0)
+		await _calm_down()
+	else:
+		_show_prompt("DEBUG: shoggoth waking (no dialog)", 2.0)
+		await _awaken()
+	_debug_shown = not _debug_shown
+	_debug_busy = false
 
 
 func _start_dialog() -> void:
@@ -351,14 +493,7 @@ func _on_sacrifice() -> void:
 	_panel.hide()
 	sacrificed.emit(item_name)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	_shake = 1.2
-	var tw := create_tween().set_parallel()
-	tw.tween_property(self, "_eye_amt", 0.0, 1.2)
-	tw.tween_property(self, "_tent_amt", 0.0, 3.0).set_delay(0.5)
-	await _wait(2.0)
-	await _flicker([0.3, 0.0, 0.6, 0.1, 0.8, 0.4, 1.0])
-	if tw.is_running():
-		await tw.finished
+	await _calm_down()
 	_state = State.CALM
 	_show_prompt("Climb back up the stairs.", 4.0)
 
@@ -372,10 +507,38 @@ func _leave() -> void:
 		SceneManager.change_scene(exit_scene)
 
 
-func _flicker(pattern: Array) -> void:
-	for v: float in pattern:
-		_light = v
-		await _wait(randf_range(0.05, 0.2))
+## A gust from the pit: candles nearest the pit (the chandelier first) gutter
+## and go out first, the wave rolls outward. Each candle flickers hard but
+## keeps a small glow until it finally dies.
+func _blow_out() -> void:
+	var max_d := _max_candle_distance()
+	for c in _candles:
+		c.state = CandleState.BLOWING
+		c.t0 = _time + _candle_distance(c) / max_d * blowout_spread + _rng.randf_range(0.0, 0.25)
+		c.dur = blowout_time * _rng.randf_range(0.7, 1.3)
+	await _wait(blowout_spread + blowout_time * 1.3 + 0.4)
+
+
+## Candles catch again, rolling outward from the pit.
+func _relight() -> void:
+	var max_d := _max_candle_distance()
+	for c in _candles:
+		c.state = CandleState.LIGHTING
+		c.t0 = _time + _candle_distance(c) / max_d * blowout_spread * 0.6 + _rng.randf_range(0.0, 0.3)
+		c.dur = _rng.randf_range(0.4, 0.7)
+	await _wait(blowout_spread * 0.6 + 1.1)
+
+
+func _candle_distance(c: Dictionary) -> float:
+	var p := (c.root as Node3D).global_position
+	return Vector2(p.x, p.z).length()
+
+
+func _max_candle_distance() -> float:
+	var d := 0.01
+	for c in _candles:
+		d = maxf(d, _candle_distance(c))
+	return d
 
 
 func _wait(seconds: float) -> Signal:
@@ -394,12 +557,78 @@ func _show_prompt(text: String, seconds: float) -> void:
 
 # --- per-frame animation -----------------------------------------------------
 
+## Per candle: brightness `level` from its state (calm flicker, wind, relight),
+## applied to its flame, its wax glow and its group's light.
+func _update_candles() -> void:
+	# Each group (one draught, one light) gets its own uneven 0..1 flicker.
+	var group_flicker := PackedFloat32Array()
+	for g in _candle_groups:
+		var t: float = _time * (g.speed as float) + (g.phase as float)
+		var n := sin(t * 2.3) * 0.45 + sin(t * 5.7 + 1.3) * 0.3 + sin(t * 13.1 + 2.1) * 0.25
+		group_flicker.append(clampf(0.5 + 0.5 * n, 0.0, 1.0))
+
+	var total := 0.0
+	for c in _candles:
+		var ph: float = c.phase
+		var u: float = (_time - c.t0) / c.dur
+		var fast := 0.5 + 0.5 * sin(_time * 37.0 + ph) * sin(_time * 23.7 + ph * 1.3)
+		var own := 0.5 + 0.5 * sin(_time * 7.3 + ph) * sin(_time * 3.1 + ph * 2.0)  # this flame alone
+		var calm := 1.0 - calm_flicker * (0.7 * group_flicker[c.group] + 0.3 * own)
+		var level := calm
+		var bend := 0.0
+		match c.state:
+			CandleState.BLOWING:
+				if u >= 1.0:
+					c.state = CandleState.OUT
+					level = 0.0
+				elif u >= 0.0:
+					# Fighting the wind: violent flicker that never quite reaches zero, fading overall.
+					level = maxf(0.12, (0.2 + 0.8 * fast) * (1.0 - 0.75 * u))
+					bend = (1.0 - level) * 0.6 * (c.lean as float)
+			CandleState.OUT:
+				level = 0.0
+			CandleState.LIGHTING:
+				if u >= 1.0:
+					c.state = CandleState.LIT
+				elif u >= 0.0:
+					level = smoothstep(0.0, 1.0, u) * (0.7 + 0.3 * fast)
+				else:
+					level = 0.0
+		c.level = level
+		total += level
+		var flame: MeshInstance3D = c.flame
+		if flame:
+			flame.visible = level > 0.01
+			flame.scale = Vector3(0.75 + 0.25 * level, 0.3 + 0.7 * level, 1.0)
+			var fm: ShaderMaterial = c.flame_mat
+			fm.set_shader_parameter("level", level)
+			fm.set_shader_parameter("lean", bend)
+			fm.set_shader_parameter("flame_color", flame_color)
+			fm.set_shader_parameter("energy", flame_energy)
+		if c.wax_mat:
+			var wax: StandardMaterial3D = c.wax_mat
+			wax.emission = flame_color
+			wax.emission_energy_multiplier = 1.5 * level
+	_light = total / _candles.size() if not _candles.is_empty() else 1.0
+
+	for g in _candle_groups:
+		var sum := 0.0
+		for i: int in g.candles:
+			sum += _candles[i].level
+		var avg := sum / maxf(1.0, (g.candles as Array).size())
+		var base := candle_light_energy
+		if g.kind == LightKind.CHANDELIER:
+			base = light_energy
+		elif g.kind == LightKind.LANDING:
+			base = 0.7
+		var light: OmniLight3D = g.light
+		light.light_energy = base * avg
+		if g.kind == LightKind.ROOM:
+			light.omni_range = candle_light_range
+			light.light_color = flame_color.lerp(Color.WHITE, 0.35)
+
+
 func _update_lights() -> void:
-	var flicker := 0.93 + 0.07 * sin(_time * 13.0) * sin(_time * 7.3)
-	_chandelier_light.light_energy = light_energy * _light * flicker
-	for f in _flames:
-		f.visible = _light > 0.3
-	_stair_light.light_energy = 0.7 * (0.3 + 0.7 * _light)
 	_env.ambient_light_energy = lerpf(ambient_dark, ambient_lit, _light)
 	_pit_light.light_energy = 0.9 * maxf(_eye_amt, _tent_amt) * (1.0 - 0.7 * _light)
 
@@ -407,16 +636,20 @@ func _update_lights() -> void:
 ## Poses every tentacle's bone chain. Each bone gets a share of: the curl
 ## (weighted toward the tip), two travelling waves, and a slowly rotating bend
 ## direction that turns the curl into a 3D spiral. The first bone also leans
-## and reaches toward the player. Growing = rising out of the floor + uncurling.
-func _update_tentacles() -> void:
+## and reaches toward the player. Growing = sliding out of its hole along its
+## own axis + uncurling; retreating is the reverse, each on its own schedule,
+## thrashing harder while it is being pulled.
+func _update_tentacles(delta: float) -> void:
 	if _tentacles.is_empty():
 		return
+	_apply_tentacle_skin()
 	var cam_pos := _cam.global_position
 	var curl_rad := deg_to_rad(curl)
 	var wave_rad := deg_to_rad(wave)
-	_update_bone_weights((_tentacles[0].bones as Array).size())
 	for tent in _tentacles:
-		var g := smoothstep(0.0, 1.0, clampf((_tent_amt - tent.delay) / 0.5, 0.0, 1.0))
+		var emerge := smoothstep(0.0, 1.0, clampf((_tent_amt - tent.delay) / 0.5, 0.0, 1.0))
+		var pulled := _retract_amount(tent)
+		var g := emerge * (1.0 - pulled)
 		tent.grow = g
 		var root: Node3D = tent.root
 		root.visible = g > 0.001
@@ -431,33 +664,56 @@ func _update_tentacles() -> void:
 		var ph: float = tent.phase
 		var thick: float = tent.thick * tentacle_thickness
 		var length: float = tent.length
-		var speed := 1.0 + r.x * variance * 0.6
-		var curl_k := (1.0 + r.y * variance * 0.5) * (1.0 + (1.0 - g) * 1.5)  # curled up while emerging
-		var wave_k := 1.0 + r.z * variance * 0.6
-		var t_now := _time * speed
-
-		# Size: uniform scale for thickness, bone spacing for length.
-		var base: Vector3 = tent.base
-		root.transform = Transform3D(Basis.from_scale(Vector3.ONE * thick), base + Vector3.UP * (-(1.0 - g) * length * 1.05))
-		var stretch := length / (_tentacle_len * thick)
+		# While being pulled: thrash harder, and/or freeze the shape so the tip
+		# traces a cleaner path (retreat_freeze).
+		var pulling := 0.0  # ramps to 1 over the first 0.2 s of this tentacle's pull
+		if tent.retreat_t0 >= 0.0 and pulled < 1.0:
+			pulling = clampf((_time - (tent.retreat_t0 as float)) / 0.2, 0.0, 1.0)
+		var thrash := 1.0 + retreat_thrash * (1.0 - retreat_freeze) * 4.0 * pulled * (1.0 - pulled)
+		var speed := (1.0 + r.x * variance * 0.6) * (1.0 + (thrash - 1.0) * 1.5) * (1.0 - retreat_freeze * pulling)
+		var curl_k := 1.0 + r.y * variance * 0.5
+		var wave_k := (1.0 + r.z * variance * 0.6) * thrash
+		tent.clock += delta * speed  # own clock, so speeding up never jumps the motion
+		var t_now: float = tent.clock
 
 		# Lean (fixed per tentacle) blended toward the player.
+		var base: Vector3 = tent.base
 		var up: Vector3 = (Vector3.UP.slerp(tent.lean_dir, deg_to_rad(lean * tent.lean_k) / (PI / 2))).normalized()
 		var to_cam := (cam_pos - base).normalized()
-		up = up.slerp(to_cam, reach * g * 0.6).normalized()
+		up = up.slerp(to_cam, reach * emerge * 0.6).normalized()
 		var lean_q := Quaternion(Vector3.UP, up) if not up.is_equal_approx(Vector3.UP) else Quaternion.IDENTITY
+
+		# In/out of the hole along its own path, like a rope through a hole:
+		# the hidden part (1 - g of the length) is below the hole, straight along
+		# the base direction; every bone takes the bend of the path point it now
+		# sits on, so the bend pattern shifts toward the tip and the tip retraces
+		# the body's curve. Bones keep their length (nothing shrinks).
+		var hidden := 1.0 - g  # as a fraction of the length
+		root.transform = Transform3D(Basis.from_scale(Vector3.ONE * thick), base - up * (hidden * length))
+		var stretch := length / (_tentacle_len * thick)
+		var arc: PackedFloat32Array = tent.arc  # each bone's position along the length, 0..1
 
 		var breathe := 1.0 + curl_breathing * sin(t_now * 0.5 + ph * 2.0)
 		var n := bones.size()
 		for i in n:
-			var t := float(i) / maxf(1.0, n - 1)
-			var a := ph + t_now * twist_speed + t * curl_spiral * PI
-			var axis1 := Vector3(cos(a), 0.0, sin(a))
-			var axis2 := Vector3(-sin(a), 0.0, cos(a))
-			var bend: float = curl_rad * curl_k * breathe * _curl_w[i]
-			bend += wave_rad * wave_k * _wave_w[i] * sin(t_now * wave_speed * TAU * 0.35 - t * waves_along * TAU + ph)
-			var bend2: float = wave_rad * 0.6 * wave_k * _wave_w[i] * sin(t_now * wave_speed * TAU * 0.25 - t * waves_along * TAU * 0.8 + ph * 1.9)
-			var q := Quaternion(axis1, bend) * Quaternion(axis2, bend2)
+			var q := Quaternion.IDENTITY
+			var t := arc[i] - hidden  # this bone's place on the path; < 0 = still below the hole
+			if t >= 0.0:
+				var a := ph + t_now * twist_speed + t * curl_spiral * PI
+				var axis1 := Vector3(cos(a), 0.0, sin(a))
+				var axis2 := Vector3(-sin(a), 0.0, cos(a))
+				# Bend per unit of length (each integrates to 1 over the tentacle)
+				# times this bone's length, so the curve keeps its shape when it
+				# slides onto shorter or longer bones.
+				# The joint turns the curve for the stretch centred on it (half of
+				# the bone before, half of the bone after).
+				var seg := ((arc[i + 1] if i + 1 < n else 1.0) - arc[maxi(i - 1, 0)]) * 0.5
+				var curl_w := pow(t, curl_focus) * (curl_focus + 1.0) * seg
+				var wave_w := (0.4 + t) / 0.9 * seg
+				var bend := curl_rad * curl_k * breathe * curl_w
+				bend += wave_rad * wave_k * wave_w * sin(t_now * wave_speed * TAU * 0.35 - t * waves_along * TAU + ph)
+				var bend2 := wave_rad * 0.6 * wave_k * wave_w * sin(t_now * wave_speed * TAU * 0.25 - t * waves_along * TAU * 0.8 + ph * 1.9)
+				q = Quaternion(axis1, bend) * Quaternion(axis2, bend2)
 			if i == 0:
 				q = lean_q * q
 			else:
@@ -472,23 +728,54 @@ func _update_tentacles() -> void:
 		tent.eye_size = radius * 1.2
 
 
+## 0..1 how far this tentacle has been pulled back into the void.
+## Most get a slow start and a final yank; some tug, slip back out a little,
+## then get yanked.
+func _retract_amount(tent: Dictionary) -> float:
+	if tent.retreat_t0 < 0.0:
+		return 0.0
+	var p := clampf((_time - tent.retreat_t0) / tent.retreat_dur, 0.0, 1.0)
+	if tent.stutter:
+		var tug := 0.35 * smoothstep(0.0, 0.3, p)
+		var slip := 0.12 * sin(clampf((p - 0.3) / 0.2, 0.0, 1.0) * PI)
+		return tug - slip + 0.65 * pow(clampf((p - 0.5) / 0.5, 0.0, 1.0), 2.0)
+	return pow(p, 2.2)
+
+
+## Starts every tentacle's retreat at its own moment; returns when the last one is gone.
+func _retreat_tentacles() -> void:
+	var end := _time
+	for tent in _tentacles:
+		tent.retreat_t0 = _time + _rng.randf_range(0.0, retreat_spread)
+		tent.retreat_dur = retreat_time * _rng.randf_range(0.6, 1.5)
+		tent.stutter = _rng.randf() < retreat_stutter
+		end = maxf(end, tent.retreat_t0 + tent.retreat_dur)
+	await _wait(end - _time + 0.1)
+	_tent_amt = 0.0
+	for tent in _tentacles:
+		tent.retreat_t0 = -1.0
+
+
+func _apply_tentacle_skin() -> void:
+	_tent_mat.set_shader_parameter("base_color", skin_base_color)
+	_tent_mat.set_shader_parameter("tip_color", skin_tip_color)
+	_tent_mat.set_shader_parameter("roughness_value", skin_roughness)
+	_tent_mat.set_shader_parameter("specular_value", skin_specular)
+	_tent_mat.set_shader_parameter("metallic_value", skin_metallic)
+	_tent_mat.set_shader_parameter("wetness", skin_wetness)
+	_tent_mat.set_shader_parameter("rim_value", skin_rim)
+	_tent_mat.set_shader_parameter("rim_tint_value", skin_rim_tint)
+	_tent_mat.set_shader_parameter("backlight_color", skin_backlight)
+	_tent_mat.set_shader_parameter("pattern_color", skin_pattern_color)
+	_tent_mat.set_shader_parameter("pattern_strength", skin_pattern_strength)
+	_tent_mat.set_shader_parameter("pattern_scale", skin_pattern_scale)
+	_tent_mat.set_shader_parameter("pattern_veins", skin_pattern_veins)
+	_tent_mat.set_shader_parameter("bump_strength", skin_bump)
+	_tent_mat.set_shader_parameter("glow_color", skin_glow_color)
+	_tent_mat.set_shader_parameter("glow_strength", skin_glow)
+
+
 ## Per-bone shares of the curl (pushed toward the tip by curl_focus) and of the waves.
-func _update_bone_weights(n: int) -> void:
-	_curl_w.resize(n)
-	_wave_w.resize(n)
-	var curl_sum := 0.0
-	var wave_sum := 0.0
-	for i in n:
-		var t := float(i) / maxf(1.0, n - 1)
-		_curl_w[i] = pow(t, curl_focus)
-		_wave_w[i] = 0.4 + t
-		curl_sum += _curl_w[i]
-		wave_sum += _wave_w[i]
-	for i in n:
-		_curl_w[i] /= maxf(curl_sum, 0.0001)
-		_wave_w[i] /= wave_sum
-
-
 func _update_eyes() -> void:
 	var cam_pos := _cam.global_position
 	for e in _eyes:
@@ -524,6 +811,8 @@ func _ensure_actions() -> void:
 		"move_right": [KEY_D, KEY_RIGHT],
 		"interact": [KEY_E],
 		"cycle_wood": [KEY_T],
+		"cycle_tentacle_skin": [KEY_Y],
+		"debug_shoggoth": [KEY_F3],
 	}
 	for action: String in keys:
 		if InputMap.has_action(action):
@@ -866,17 +1155,16 @@ func _build_stairs() -> void:
 	_box(Vector3(door_w, 0.12, 0.04), Vector3(0, _top_y + 1.55, _door_z + BOARD + 0.08), _wood_dark)  # cross braces
 	_box(Vector3(door_w, 0.12, 0.04), Vector3(0, _top_y + 0.45, _door_z + BOARD + 0.08), _wood_dark)
 	_box(Vector3(0.05, 0.05, 0.08), Vector3(minf(0.33, sw - 0.15), _top_y + 1.0, _door_z + BOARD + 0.12), _black)
-	var bulb_mat := StandardMaterial3D.new()
-	bulb_mat.emission_enabled = true
-	bulb_mat.emission = Color(1.0, 0.7, 0.35)
-	bulb_mat.emission_energy_multiplier = 3.0
-	var bulb := _mesh(_sphere, Vector3(sw - 0.1, _top_y + 1.9, _door_z + 0.5), bulb_mat)
-	bulb.scale = Vector3.ONE * 0.05
+	# A few candles on the landing by the door, sharing one light.
 	_stair_light = OmniLight3D.new()
-	_stair_light.position = Vector3(sw - 0.25, _top_y + 1.85, _door_z + 0.5)
+	_stair_light.position = Vector3(sw - 0.25, _top_y + 0.5, _door_z + 0.4)
 	_stair_light.light_color = Color(1.0, 0.72, 0.42)
 	_stair_light.omni_range = 5.0
 	add_child(_stair_light)
+	var landing := _add_candle_group(_stair_light, LightKind.LANDING)
+	_spawn_candle(self, Vector3(sw - 0.15, _top_y, _door_z + 0.2), candle_size * 1.2, landing)
+	_spawn_candle(self, Vector3(sw - 0.3, _top_y, _door_z + 0.15), candle_size * 0.85, landing)
+	_spawn_candle(self, Vector3(-sw + 0.15, _top_y, _door_z + 0.25), candle_size, landing)
 
 
 func _build_props() -> void:
@@ -886,7 +1174,9 @@ func _build_props() -> void:
 	var sz := _hd
 	for c: Vector4 in [Vector4(0.7, 0, -0.7, 0.7), Vector4(1.55, 0, -0.6, 0.6), Vector4(0.7, 0.7, -0.7, 0.5)]:
 		_box(Vector3.ONE * c.w, Vector3(sx + c.x, c.y + c.w / 2, sz + c.z), crate, true)
+		_prop_spots.append(Vector2(sx + c.x, sz + c.z))
 	_box(Vector3.ONE * 0.65, Vector3(_hw - 0.7, 0.325, -_hd + 0.8), crate, true)
+	_prop_spots.append(Vector2(_hw - 0.7, -_hd + 0.8))
 	var barrel := CylinderMesh.new()  # unit size, scaled so the grain runs vertically
 	barrel.top_radius = 0.5
 	barrel.bottom_radius = 0.5
@@ -895,6 +1185,7 @@ func _build_props() -> void:
 		var pos := Vector3(_hw + p.x, 0.45, _hd + p.y)
 		_mesh(barrel, pos, _wood_crate, null, Basis.from_scale(Vector3(0.64, 0.9, 0.64)))
 		_collider(Vector3(0.64, 0.9, 0.64), Transform3D(Basis.IDENTITY, pos))
+		_prop_spots.append(Vector2(pos.x, pos.z))
 
 
 func _build_chandelier() -> void:
@@ -920,31 +1211,110 @@ func _build_chandelier() -> void:
 	_mesh(spoke, Vector3(0, ring_y, 0), iron, _chandelier)
 	_mesh(spoke, Vector3(0, ring_y, 0), iron, _chandelier, Basis(Vector3.UP, PI / 2))
 
-	var wax := StandardMaterial3D.new()
-	wax.albedo_color = Color(0.9, 0.85, 0.7)
-	var flame_mat := StandardMaterial3D.new()
-	flame_mat.albedo_color = Color(1.0, 0.6, 0.2)
-	flame_mat.emission_enabled = true
-	flame_mat.emission = light_color
-	flame_mat.emission_energy_multiplier = 6.0
-	var candle := CylinderMesh.new()
-	candle.top_radius = 0.025
-	candle.bottom_radius = 0.025
-	candle.height = 0.14
-	for i in candle_count:
-		var a := TAU * i / candle_count
-		var p := Vector3(cos(a) * chandelier_radius, ring_y, sin(a) * chandelier_radius)
-		_mesh(candle, p + Vector3(0, 0.08, 0), wax, _chandelier)
-		var flame := _mesh(_sphere, p + Vector3(0, 0.18, 0), flame_mat, _chandelier)
-		flame.scale = Vector3(0.022, 0.04, 0.022)
-		_flames.append(flame)
-
 	_chandelier_light = OmniLight3D.new()
 	_chandelier_light.position = Vector3(0, ring_y + 0.15, 0)
 	_chandelier_light.light_color = light_color
 	_chandelier_light.omni_range = light_range
 	_chandelier_light.shadow_enabled = true
 	_chandelier.add_child(_chandelier_light)
+	var group := _add_candle_group(_chandelier_light, LightKind.CHANDELIER)
+	for i in candle_count:
+		var a := TAU * i / candle_count
+		var p := Vector3(cos(a) * chandelier_radius, ring_y + 0.015, sin(a) * chandelier_radius)
+		_spawn_candle(_chandelier, p, chandelier_candle_size, group)
+
+
+## Room candles in clusters: mostly along the walls, sometimes on the pit's
+## rim, never on the stairs' landing zone, the props, or each other.
+func _build_candles() -> void:
+	var sw := stair_width / 2.0
+	var tries := 0
+	while _candle_spots.size() < candle_group_count and tries < 300:
+		tries += 1
+		var p: Vector2
+		if _rng.randf() < 0.25:  # on the rim of the pit
+			var a := _rng.randf_range(0.0, TAU)
+			p = Vector2(cos(a), sin(a)) * (pit_radius + 0.55)
+		else:  # along a wall
+			var inset := _rng.randf_range(0.35, 0.8)
+			match _rng.randi_range(0, 3):
+				0: p = Vector2(_rng.randf_range(-_hw + 0.6, _hw - 0.6), _hd - inset)
+				1: p = Vector2(_rng.randf_range(-_hw + 0.6, _hw - 0.6), -_hd + inset)
+				2: p = Vector2(_hw - inset, _rng.randf_range(-_hd + 0.6, _hd - 0.6))
+				_: p = Vector2(-_hw + inset, _rng.randf_range(-_hd + 0.6, _hd - 0.6))
+		if absf(p.x) < sw + 0.8 and p.y < -_hd + 2.0:  # foot of the stairs
+			continue
+		if _too_close(p, _prop_spots, 1.1) or _too_close(p, _candle_spots, 2.5):
+			continue
+		_candle_spots.append(p)
+
+	for spot in _candle_spots:
+		var light := OmniLight3D.new()
+		light.position = Vector3(spot.x, 0.45, spot.y)
+		light.omni_range = candle_light_range
+		add_child(light)
+		var group := _add_candle_group(light, LightKind.ROOM)
+		var count := _rng.randi_range(candles_per_group.x, maxi(candles_per_group.x, candles_per_group.y))
+		var placed: Array[Vector2] = []
+		var spread := 0.12 + 0.04 * count
+		for attempt in count * 15:
+			if placed.size() >= count:
+				break
+			var q := spot + _rand_in_disk(spread)
+			if _too_close(q, placed, 0.11) or Vector2(q.x, q.y).length() < pit_radius + 0.25:
+				continue
+			placed.append(q)
+			# A few tall ones and many small ones.
+			var size := candle_size * (_rng.randf_range(1.3, 1.7) if _rng.randf() < 0.25 else _rng.randf_range(0.7, 1.15))
+			_spawn_candle(self, Vector3(q.x, 0.0, q.y), size, group)
+
+
+func _too_close(p: Vector2, spots: Array[Vector2], distance: float) -> bool:
+	for s in spots:
+		if s.distance_to(p) < distance:
+			return true
+	return false
+
+
+func _add_candle_group(light: OmniLight3D, kind: LightKind) -> int:
+	light.shadow_enabled = light.shadow_enabled and kind == LightKind.CHANDELIER
+	_candle_groups.append({
+		"light": light, "kind": kind, "candles": [] as Array[int],
+		"phase": _rng.randf_range(0.0, 100.0), "speed": _rng.randf_range(0.75, 1.35),
+	})
+	return _candle_groups.size() - 1
+
+
+func _spawn_candle(parent: Node3D, pos: Vector3, size: float, group: int) -> void:
+	var root: Node3D = candle_model.instantiate()
+	root.position = pos
+	root.rotation.y = _rng.randf_range(0.0, TAU)
+	root.scale = Vector3.ONE * size
+	parent.add_child(root)
+	var wax_mat: StandardMaterial3D = null
+	var body := root.find_child("Candle", true, false) as MeshInstance3D
+	if body:
+		for s in body.mesh.get_surface_count():
+			var m := body.mesh.surface_get_material(s)
+			if m and m.resource_name == "candle_wax":
+				wax_mat = m.duplicate()  # each candle glows on its own
+				body.set_surface_override_material(s, wax_mat)
+	var flame := root.find_child("Flame", true, false) as MeshInstance3D
+	var flame_mat := ShaderMaterial.new()
+	flame_mat.shader = FLAME_SHADER
+	flame_mat.set_shader_parameter("seed", _rng.randf_range(0.0, 100.0))
+	if flame:
+		var src := flame.mesh.surface_get_material(0) as BaseMaterial3D
+		if src:
+			flame_mat.set_shader_parameter("flame_tex", src.albedo_texture)
+		flame.material_override = flame_mat
+		flame.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	(_candle_groups[group].candles as Array[int]).append(_candles.size())
+	_candles.append({
+		"root": root, "flame": flame, "flame_mat": flame_mat, "wax_mat": wax_mat, "group": group,
+		"state": CandleState.LIT, "t0": 0.0, "dur": 1.0, "level": 1.0,
+		"phase": _rng.randf_range(0.0, TAU), "lean": -1.0 if _rng.randf() < 0.5 else 1.0,
+	})
 
 
 func _build_pit() -> void:
@@ -994,17 +1364,27 @@ func _add_eye(pos: Vector3, size: float, delay: float, tentacle: int) -> void:
 func _build_tentacles() -> void:
 	# Measure the model once; per-bone weights depend only on the bone count.
 	var probe := tentacle_model.instantiate()
-	var aabb := _find_mesh_instance(probe).mesh.get_aabb()
+	var src := _find_mesh_instance(probe).mesh
+	var aabb := src.get_aabb()
 	_tentacle_len = aabb.size.y
 	_tentacle_radius = maxf(aabb.size.x, aabb.size.z) / 2.0
+	# Bake UV2 = (along 0..1 base to tip, around 0..1) from the rest pose, for the skin shader.
+	_tentacle_mesh = ArrayMesh.new()
+	for s in src.get_surface_count():
+		var arrays := src.surface_get_arrays(s)
+		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var uv2 := PackedVector2Array()
+		uv2.resize(verts.size())
+		for i in verts.size():
+			var v := verts[i]
+			uv2[i] = Vector2((v.y - aabb.position.y) / aabb.size.y, atan2(v.z, v.x) / TAU + 0.5)
+		arrays[Mesh.ARRAY_TEX_UV2] = uv2
+		var flags: int = src.surface_get_format(s) & Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS
+		_tentacle_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, flags)
 	probe.free()
 
-	_tent_mat = StandardMaterial3D.new()
-	_tent_mat.albedo_color = Color(0.07, 0.09, 0.06)
-	_tent_mat.roughness = 0.3
-	_tent_mat.rim_enabled = true
-	_tent_mat.rim = 0.7
-	_tent_mat.rim_tint = 0.3
+	_tent_mat = ShaderMaterial.new()
+	_tent_mat.shader = TENTACLE_SHADER
 
 	var tries := 0
 	var floor_count := 0
@@ -1017,7 +1397,7 @@ func _build_tentacles() -> void:
 			continue
 		if absf(p.x) < stair_width / 2 + 0.7 and p.y < -_hd + 2.2:  # keep the foot of the stairs clear
 			continue
-		var crowded := false
+		var crowded := _too_close(p, _candle_spots, 1.0) or _too_close(p, _prop_spots, 0.9)
 		for tent in _tentacles:
 			var b: Vector3 = tent.base
 			if Vector2(b.x, b.z).distance_to(p) < 1.4:
@@ -1029,23 +1409,34 @@ func _build_tentacles() -> void:
 		_add_tentacle(Vector3(p.x, 0, p.y), lean_dir, 1.0, length, _rng.randf_range(0.75, 1.15), true)
 		floor_count += 1
 
-	for i in pit_tentacle_count:  # big ones rising out of the pit, leaning out over the floor
-		var a := TAU * i / pit_tentacle_count + _rng.randf_range(-0.3, 0.3)
+	# Big ones rising out of the pit from a wide ring (not one point), each leaning
+	# outward and a bit sideways so their lines never meet at a single centre.
+	for i in pit_tentacle_count:
+		var a := TAU * i / pit_tentacle_count + _rng.randf_range(-0.25, 0.25)
 		var dir := Vector3(cos(a), 0, sin(a))
+		var side := Vector3(-dir.z, 0, dir.x)
+		var lean_dir := (dir + side * _rng.randf_range(-0.7, 0.7)).normalized()
+		var depth := pit_depth * _rng.randf_range(0.6, 0.9)
 		var length := pit_tentacle_length * _rng.randf_range(0.85, 1.15)
-		_add_tentacle(dir * pit_radius * 0.75 + Vector3(0, -pit_depth * 0.8, 0), dir, 1.4, length, _rng.randf_range(1.3, 1.8), false)
+		_add_tentacle(dir * pit_radius * pit_tentacle_ring + Vector3(0, -depth, 0), lean_dir, 1.1, length, _rng.randf_range(1.3, 1.8), false)
 
 
 func _add_tentacle(base: Vector3, lean_dir: Vector3, lean_k: float, length: float, thick: float, on_floor: bool) -> void:
 	var root: Node3D = tentacle_model.instantiate()
 	root.visible = false
 	add_child(root)
-	_find_mesh_instance(root).material_override = _tent_mat
+	var skin := _find_mesh_instance(root)
+	skin.mesh = _tentacle_mesh  # same mesh + baked UV2; keeps the model's skin/skeleton
+	skin.material_override = _tent_mat
 	var skel := _find_skeleton(root)
 	var bones := _bone_chain(skel)
 	var rests := PackedFloat32Array()
+	var arc := PackedFloat32Array()  # each bone's position along the model, 0 = base .. ~1 = tip
+	var along := 0.0
 	for b in bones:
 		rests.append(skel.get_bone_rest(b).origin.length())
+		along += rests[rests.size() - 1]
+		arc.append(along / _tentacle_len)
 	var hole: MeshInstance3D = null
 	if on_floor:  # black splintered hole where it burst through the planks
 		var disc := CylinderMesh.new()
@@ -1056,11 +1447,12 @@ func _add_tentacle(base: Vector3, lean_dir: Vector3, lean_k: float, length: floa
 		hole.visible = false
 	var idx := _tentacles.size()
 	_tentacles.append({
-		"root": root, "skel": skel, "bones": bones, "rests": rests, "hole": hole,
+		"root": root, "skel": skel, "bones": bones, "rests": rests, "arc": arc, "hole": hole,
 		"base": base, "lean_dir": lean_dir, "lean_k": lean_k, "length": length, "thick": thick,
-		"phase": _rng.randf_range(0.0, TAU), "delay": _rng.randf_range(0.0, 0.5),
+		"phase": _rng.randf_range(0.0, TAU), "delay": 0.0, "delay0": _rng.randf_range(0.0, 0.5),
 		"rand": Vector3(_rng.randf_range(-1, 1), _rng.randf_range(-1, 1), _rng.randf_range(-1, 1)),
-		"grow": 0.0, "eye_pos": base, "eye_size": 0.0,
+		"grow": 0.0, "eye_pos": base, "eye_size": 0.0, "clock": _rng.randf_range(0.0, 10.0),
+		"retreat_t0": -1.0, "retreat_dur": 1.0, "stutter": false,
 	})
 	if idx % 2 == 0:
 		_add_eye(base, 0.0, 0.0, idx)
