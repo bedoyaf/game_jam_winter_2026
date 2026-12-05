@@ -28,7 +28,7 @@ Checkpoints (spawns): `start`, `clinic`, `gate`, `cinema`, `wall`.
 - **Flags:** `pete_fled`, `cinema_1_fled`, `cinema_2_fled`, `skull_taken`, `has_skull`, `doctor_awake`, `gave_skull`, `has_plastic_skull`.
 
 ## Placeholders
-No doorbell, radio or kid sounds yet (it uses the lamp click and a creak). Art in: the kids (`animated_npc.gd`, bouncing idle: Pete/Ben/Max = `child3`, Lucy/Ivy = `child2`, Sam = `child1`) and the radio (`Radio/Art`). The doctor, guard, patrol, tree eyes, skull and tentacle shadow are still grey boxes or code-drawn (`sandbox/jakub/art_list.md`).
+No doorbell, radio or kid sounds yet (it uses the lamp click and a creak). Art in: the doctor (`animated_npc.gd`, idle `doctor_idle1–9`), the kids (`animated_npc.gd`, bouncing idle: Pete/Ben/Max = `child3`, Lucy/Ivy = `child2`, Sam = `child1`) and the radio (`Radio/Art`). The guard, patrol, tree eyes, skull and tentacle shadow are still grey boxes or code-drawn (`sandbox/jakub/art_list.md`).
 
 **Tuning in the editor:** covers are any Control in group `cover` (Ctrl+D a cover and the copy works too). NPCs catch you only after seeing you lit for their `notice_time` (0.6 s). The doctor's bench = where his node stands; his sitting view = his `view_range`. Walk-to spots are Marker2Ds under `Spots` (`SwitchSpot`, `PeteRunTo`, `Cinema1RunTo`, `Cinema2RunTo`). Candle, guard view/flashlight and run speed are exports on the `LevelBones` root. Trigger x ranges are still constants in `level_bones.gd`.
 

@@ -19,6 +19,15 @@
 [ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/old_man/right_walking3.png" id="16_om3"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/old_man/right_walking4.png" id="16_om4"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/radio.png" id="17_radio"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_idle1.png" id="18_doc1"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_idle2.png" id="18_doc2"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_idle3.png" id="18_doc3"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_idle4.png" id="18_doc4"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_idle5.png" id="18_doc5"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_idle6.png" id="18_doc6"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_idle7.png" id="18_doc7"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_idle8.png" id="18_doc8"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_idle9.png" id="18_doc9"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sta6x"]
 size = Vector2(116678.57, 7071.4287)
@@ -275,12 +284,14 @@ color = Color(0.3, 0.24, 0.22, 1)
 unique_name_in_owner = true
 texture_filter = 4
 position = Vector2(15203.571, 0)
-script = ExtResource("4_43npj")
+script = ExtResource("15_anim")
 npc_name = "Doctor"
 body_height = 883.9285714285713
 view_range = 9192.85714285714
 room = Vector2(60107.145, 70007.14)
 speed = 1414.2857142857142
+idle_frames = Array[Texture2D]([ExtResource("18_doc1"), ExtResource("18_doc2"), ExtResource("18_doc3"), ExtResource("18_doc4"), ExtResource("18_doc5"), ExtResource("18_doc6"), ExtResource("18_doc7"), ExtResource("18_doc8"), ExtResource("18_doc9")])
+idle_fps = 6.0
 
 [node name="Bookshelf" type="ColorRect" parent="House" unique_id=1178987195]
 offset_left = 17501.785

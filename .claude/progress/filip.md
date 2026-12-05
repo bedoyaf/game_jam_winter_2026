@@ -15,7 +15,7 @@ Branch: filip1
 
 ## Done
 - Outside test scene: SDF soft-shadow lighting (LightSource, Unlit), particle snow, player walk/crouch
-- New sprites wired in: act 2 kids (AnimatedNpc), radios in act 1 + act 2, act 4 girl, closet (Coats spot) + drawer
+- New sprites wired in: act 2 kids (AnimatedNpc), radios in act 1 + act 2, act 4 girl, closet (Coats spot) + drawer; doctor idle (acts 1+2)
 - Merged origin/jakub into filip1 (project.godot: kept both input action sets)
 - level_book: act 1 street + old man's house from Jakub's prototype, real player/lights/tentacle (scripts/outside/level_book/README.md)
 - project.godot: added `interact` action (E, W, Up, pad A)

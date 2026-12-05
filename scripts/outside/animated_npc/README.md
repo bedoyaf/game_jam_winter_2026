@@ -16,5 +16,6 @@ On an NPC node, swap the script `npc.gd` for `animated_npc.gd` and fill the **An
 - Buddy in act 3: idle `dog_right_sitting1/2` (tail, 3 fps), move `dog_right_running1–3` (12 fps).
 - Act 2 kids (`level_bones`): idle/move = their 4 bounce frames (`child1`–`child3`), 4 fps idle.
 - The girl in act 4 (`level_girl`): idle `little_girl1`, move `little_girl1–6` (10 fps).
+- The doctor in act 1 (`level_book`) and act 2 (`level_bones`): idle `doctor_idle1–9` (6 fps, breathing; no walk frames yet, so he idles while walking).
 
 No signals or public methods beyond `npc.gd`'s.
