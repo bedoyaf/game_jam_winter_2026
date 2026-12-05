@@ -5,8 +5,12 @@ extends Node2D
 ##   {"walk": global x}  {"wait": seconds}  {"say": "text"}  {"face": -1/1/0}
 ##   {"hide": true}  {"show": global x}  {"call": some_callable}
 ## run(steps, true) loops the list. Hidden NPCs (active = false) don't draw, see or light.
+## Without a level script: pick a `behaviour` in the inspector. PATROL walks between the NPC's
+## Marker2D children (add them, drag them; the editor draws the route). Every NPC is in group "npc".
 
 signal said(who: String, text: String)
+
+enum Behaviour { STAND, PATROL }
 
 @export var npc_name := "NPC"
 ## -1 looks left, 1 looks right, 0 looks both ways.
@@ -16,11 +20,22 @@ signal said(who: String, text: String)
 	set(v): body_height = v; _update_candle(); queue_redraw()
 ## How far the NPC sees a lit player. 0 = never catches you.
 @export var view_range := 5000.0
+## Seconds a lit player must stay in view before this NPC notices them (higher = more lenient).
+## Used by levels that call notices() (act 2).
+@export var notice_time := 0.6
 ## The NPC only sees (and its candle only counts) inside this x range: its room.
 @export var room := Vector2(-1e7, 1e7)
 @export var speed := 1200.0  ## world units / s
 @export var active := true:
 	set(v): active = v; visible = v
+
+@export_group("Behaviour")
+## What the NPC does on its own until a level script gives it steps with run().
+## STAND: stays put. PATROL: walks to each Marker2D child in order, then loops.
+@export var behaviour := Behaviour.STAND:
+	set(v): behaviour = v; queue_redraw()
+## Seconds the patrol waits at each point.
+@export var patrol_wait := 1.5
 
 @export_group("Look")
 ## Character sprite; empty = grey box placeholder.
@@ -48,11 +63,49 @@ var _queue: Array = []
 var _loop := false
 var _wait := 0.0
 var _candle: LightSource
+var _patrol_xs: Array[float] = []  # global x of the patrol points, taken at start (they move with the NPC)
+var _seen_since := -1.0  # when the player came into view (s), -1 = not in view
+var _seen_last := -1.0
 
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_update_candle()
+	if Engine.is_editor_hint():
+		return
+	add_to_group("npc")
+	for m in _patrol_markers():
+		_patrol_xs.append(m.global_position.x)
+	start_behaviour()
+
+
+## (Re)starts the inspector `behaviour`, e.g. after a scripted run() is over.
+func start_behaviour() -> void:
+	if behaviour == Behaviour.PATROL and not _patrol_xs.is_empty():
+		var steps := []
+		for x in _patrol_xs:
+			steps.append_array([{"walk": x}, {"wait": patrol_wait}])
+		run(steps, true)
+
+
+## Call every frame with whether the NPC can see the lit player; true once that has lasted
+## `notice_time` seconds in a row (a gap of more than 0.2 s starts the count over).
+func notices(sees: bool) -> bool:
+	if not sees:
+		return false
+	var now := Time.get_ticks_msec() / 1000.0
+	if _seen_since < 0.0 or now - _seen_last > 0.2:
+		_seen_since = now
+	_seen_last = now
+	return now - _seen_since >= notice_time
+
+
+func _patrol_markers() -> Array[Marker2D]:
+	var out: Array[Marker2D] = []
+	for c in get_children():
+		if c is Marker2D:
+			out.append(c)
+	return out
 
 
 func run(steps: Array, loop := false) -> void:
@@ -93,6 +146,8 @@ func _update_candle() -> void:
 
 func _process(delta: float) -> void:
 	if Engine.is_editor_hint():
+		if behaviour == Behaviour.PATROL:
+			queue_redraw()  # follow the markers while they're dragged
 		return
 	if _candle:
 		_candle.set_meta("room", room)
@@ -154,3 +209,12 @@ func _draw() -> void:
 		var r := body_height * 0.06
 		draw_line(p - Vector2(r, 0.0), p + Vector2(r, 0.0), Color(1.0, 0.85, 0.2), r * 0.15)
 		draw_line(p - Vector2(0.0, r), p + Vector2(0.0, r), Color(1.0, 0.85, 0.2), r * 0.15)
+	if Engine.is_editor_hint() and behaviour == Behaviour.PATROL:
+		# Editor-only patrol route through the Marker2D children.
+		var markers := _patrol_markers()
+		var w := body_height * 0.02
+		for i in markers.size():
+			var a := markers[i].position
+			draw_circle(a, w * 3.0, Color(0.3, 0.8, 1.0))
+			if markers.size() > 1:
+				draw_line(a, markers[(i + 1) % markers.size()].position, Color(0.3, 0.8, 1.0, 0.6), w)

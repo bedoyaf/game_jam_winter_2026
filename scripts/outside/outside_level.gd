@@ -236,6 +236,8 @@ func _process(delta: float) -> void:
 		_check_triggers()
 		_check_hints()
 		var p := player_point()
+		# Behind cover (standing or crouched): no shadow outline showing through it.
+		_player.casts_shadow = not in_cover(Vector2(p.x, CROUCH_POINT))
 		is_lit = is_point_lit(p)
 		if is_lit:
 			for npc in npcs:

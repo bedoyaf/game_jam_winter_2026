@@ -19,7 +19,8 @@ extends CharacterBody2D
 @export var run_frames: Array[Texture2D] = []
 ## Crouched breathing while still (uses breathe_times). Empty = the breathe frames, squashed.
 @export var crouch_breathe_frames: Array[Texture2D] = []
-## Crouch walk cycle, driven by distance like run_frames (two crouched steps per loop).
+## Crouch walk cycle, driven by distance like run_frames (two crouched steps per loop, so use an
+## even count: the first frame and the one halfway through are the footsteps).
 ## Empty = the run frames, squashed. With crouch art the sprite isn't squashed.
 @export var crouch_frames: Array[Texture2D] = []
 ## Seconds each breathe frame is held (matched by index; cycles if shorter).
@@ -50,12 +51,25 @@ const FOOTSTEP_VARIANTS := {"snow": 6, "wood": 5}
 const FOOTSTEP_DB := {"snow": 0.0, "wood": -7.0}
 ## Snow puffs in flight at once (one per footstep; each lives ~0.5 s).
 const SNOW_PUFFS := 3
+## Frames are shrunk this much before their shadow outline is traced (faster; shadows don't need detail).
+const TRACE_DOWNSCALE := 4
+## How far (shrunk pixels) the traced outline may stray from the art; higher = fewer points.
+const TRACE_EPSILON := 2.0
+
+## Shadow outline per frame, traced from its alpha: texture -> [facing right, facing left].
+## Static so a scene reload doesn't trace again (assumes one feet_pixel/sprite_scale for all players).
+static var _outlines := {}
 
 var is_crouching := false
 ## 1 = facing right, -1 = facing left (the frames face right; mirrored for left).
 var facing := 1
 ## Which footstep set plays: a key of FOOTSTEP_VARIANTS (content/sfx/footsteps/<surface>_NN).
 var footstep_surface := "snow"
+## False = no shadow (the level turns it off while the player hides in cover).
+var casts_shadow := true:
+	set(v):
+		casts_shadow = v
+		_occluder.visible = v
 
 var _step_phase := 0.0  # steps walked since starting to move: footsteps on whole numbers, run frames in between
 
@@ -77,6 +91,7 @@ var _puff_speed := Vector2.ZERO
 
 func _ready() -> void:
 	_shape.shape = _shape.shape.duplicate()  # own copy, so resizing doesn't affect other instances
+	_trace_frames()
 	_set_height(stand_height)
 	_puff_amount = _snow_kick.amount
 	_puff_speed = Vector2(_snow_kick.initial_velocity_min, _snow_kick.initial_velocity_max)
@@ -182,22 +197,76 @@ func _animate(delta: float) -> void:
 	_sprite.texture = tex
 	# Mirror for facing left; keep the feet on the origin either way.
 	_sprite.flip_h = facing < 0
+	var outline: Array = _outlines.get(tex, [])
+	if not outline.is_empty():
+		_occluder.occluder = outline[0 if facing > 0 else 1]
 	var feet_x := tex.get_width() - feet_pixel.x if facing < 0 else feet_pixel.x
 	_sprite.offset = Vector2(-feet_x, -feet_pixel.y)
 
 
 func _set_height(h: float) -> void:
-	var w: float = _shape.shape.size.x
 	_shape.shape.size.y = h
 	_shape.position.y = -h * 0.5
 	# Without crouch art, squash the sprite (feet stay planted); the crouch frames are drawn crouched.
 	var squash := 1.0 if not crouch_frames.is_empty() else h / stand_height
 	_sprite.scale = Vector2(sprite_scale, sprite_scale * squash)
-	var occ := OccluderPolygon2D.new()  # casts the player's shadow
-	occ.polygon = PackedVector2Array([
-		Vector2(-w * 0.5, 0), Vector2(-w * 0.5, -h), Vector2(w * 0.5, -h), Vector2(w * 0.5, 0)])
-	occ.cull_mode = OccluderPolygon2D.CULL_CLOCKWISE  # only far edges cast, so the player stays lit
-	_occluder.occluder = occ
+	_occluder.scale.y = squash  # the outline is traced from the frame, so squash it with the sprite
+
+
+## Traces the shadow outline of every frame once (cached across players and reloads).
+func _trace_frames() -> void:
+	var frames: Array = []
+	for list: Array in [breathe_frames, run_frames, crouch_breathe_frames, crouch_frames, [look_back_texture]]:
+		frames.append_array(list)
+	for tex: Texture2D in frames:
+		if tex and not _outlines.has(tex):
+			_outlines[tex] = _trace(tex)
+
+
+## The largest opaque area of a frame as [facing right, facing left] occluders, in player space
+## (feet at the origin). Empty if the image can't be read; the occluder in player.tscn stays then.
+func _trace(tex: Texture2D) -> Array:
+	var img := tex.get_image()
+	if img == null:
+		return []
+	if img.is_compressed():
+		img.decompress()
+	img.resize(maxi(1, img.get_width() / TRACE_DOWNSCALE), maxi(1, img.get_height() / TRACE_DOWNSCALE))
+	var bits := BitMap.new()
+	bits.create_from_image_alpha(img, 0.5)
+	var best := PackedVector2Array()
+	for poly: PackedVector2Array in bits.opaque_to_polygons(Rect2i(Vector2i.ZERO, img.get_size()), TRACE_EPSILON):
+		if _area(poly) > _area(best):
+			best = poly
+	if best.size() < 3:
+		return []
+	var px := Vector2(tex.get_size()) / Vector2(img.get_size())
+	var right := PackedVector2Array()
+	for q in best:
+		right.append((q * px - feet_pixel) * sprite_scale)
+	# Wind it like this box: with CULL_CLOCKWISE only the far edges cast, so the player stays lit.
+	var box := PackedVector2Array([Vector2(-1, 0), Vector2(-1, -1), Vector2(1, -1), Vector2(1, 0)])
+	if Geometry2D.is_polygon_clockwise(right) != Geometry2D.is_polygon_clockwise(box):
+		right.reverse()
+	# Mirrored copy for facing left, reversed so the winding (and so the culling) stays the same.
+	var left := PackedVector2Array()
+	for i in range(right.size() - 1, -1, -1):
+		left.append(Vector2(-right[i].x, right[i].y))
+	return [_occluder_polygon(right), _occluder_polygon(left)]
+
+
+static func _occluder_polygon(points: PackedVector2Array) -> OccluderPolygon2D:
+	var occ := OccluderPolygon2D.new()
+	occ.polygon = points
+	occ.cull_mode = OccluderPolygon2D.CULL_CLOCKWISE
+	return occ
+
+
+static func _area(p: PackedVector2Array) -> float:
+	var a := 0.0
+	for i in p.size():
+		a += p[i].cross(p[(i + 1) % p.size()])
+	return absf(a) * 0.5
 
 
 func _can_stand() -> bool:

@@ -23,6 +23,11 @@ const BEAM_REACH := 1060.0
 	set(v): throw = v; _apply()
 ## Seconds the shadow writhes on the screen.
 @export var shadow_time := 2.5
+## Art for the shadow, drawn for a projector facing right: it stretches from the beam toward the
+## screen as it grows. Empty = the code-drawn placeholder tentacle.
+@export var shadow_texture: Texture2D
+## Height of shadow_texture on the screen, world units.
+@export var shadow_height := 1400.0
 
 ## Read it; change it with set_on() or toggle().
 var on := true
@@ -30,7 +35,7 @@ var on := true
 var _shadow_left := 0.0
 
 @onready var _beam: LightSource = %Beam
-@onready var _lens: Control = %Lens
+@onready var _art: Node2D = %Art  ## placeholder look, drawn facing right; swap its children for sprites
 @onready var _screen: Node2D = %Screen
 @onready var _switch: TentacleTarget = %Switch
 @onready var _beam_target: TentacleTarget = %BeamTarget
@@ -83,7 +88,7 @@ func _apply() -> void:
 	if not is_node_ready():
 		return
 	var lens := Vector2(LENS.x * facing, LENS.y)
-	_lens.position = lens - _lens.size * 0.5
+	_art.scale.x = facing
 	_beam.position = lens
 	_beam.rotation = -PI * 0.5 * facing  # spot lights point down: -90° aims right
 	_beam.light_range = throw + 300.0
@@ -100,6 +105,12 @@ func _draw_shadow() -> void:
 	var t := Time.get_ticks_msec() / 1000.0
 	var grow := clampf((shadow_time - _shadow_left) / 0.6, 0.0, 1.0)  # reaches the screen in 0.6 s
 	var c := Color(0.0, 0.0, 0.0, 0.9 * clampf(_shadow_left / 0.5, 0.0, 1.0))  # fades out at the end
+	if shadow_texture:
+		_shadow.draw_set_transform(a, 0.0, Vector2(facing, 1.0))
+		var length := absf(b.x - a.x) * grow
+		_shadow.draw_texture_rect(shadow_texture, Rect2(0.0, -shadow_height * 0.5, length, shadow_height), false, Color(1, 1, 1, c.a))
+		_shadow.draw_set_transform(Vector2.ZERO)
+		return
 	const N := 24
 	var prev := a
 	for i in range(1, N + 1):
