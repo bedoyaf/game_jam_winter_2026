@@ -115,7 +115,7 @@ func _build_street() -> void:
 	_porch.toggled.connect(_on_porch_toggled)
 	add_interact(DOOR_X, "Sneak inside", _teleport.bind("front"), _not_flag.bind("book_taken"))
 	_window_man.active = false
-	if not State.flag("book_taken"):
+	if not State.flag("entered_house"):  # once you were inside, he stops watching the street
 		_window_man.run([
 			{"wait": 2.0},
 			{"show": OLD_MAN_WINDOW_X},
@@ -162,6 +162,7 @@ func _give_book() -> void:
 	State.set_flag("has_book", false)
 	State.set_flag("has_comic")
 	State.set_flag("gave_book")
+	AudioManager.play_sfx("objects/book_give")
 	_dialogue.play("give_book")
 
 
@@ -222,6 +223,7 @@ func _on_radio() -> void:
 func _radio_off() -> void:
 	_radio_busy = false
 	_dialogue.play("radio_off")
+	_dialogue.resume("overhear")  # paused by "radio" (act1.json); continues after "There. Quiet."
 
 
 ## The trap: snuffing the floor lamp doesn't help, he just turns it back on.
@@ -235,6 +237,7 @@ func _on_floor_lamp(on: bool) -> void:
 		{"face": 1},
 		{"wait": 1.0},
 		{"call": _floor_lamp.set_on.bind(true)},
+		{"call": _dialogue.resume.bind("overhear")},  # paused by "floor_lamp_fuses"
 		{"walk": CHAIR_X},
 		{"face": -1},
 	])
@@ -244,6 +247,7 @@ func _take_book() -> void:
 	State.set_flag("book_taken")
 	State.set_flag("has_book")
 	_book.visible = false
+	AudioManager.play_sfx("objects/book_take")
 	_dialogue.play("book_missed")
 	_study_man.run([
 		{"wait": 3.0},
@@ -266,6 +270,8 @@ func _take_book() -> void:
 
 func _open_window() -> void:
 	State.set_flag("window_open")
+	AudioManager.play_sfx("objects/window_latch")
+	AudioManager.play_sfx("objects/creak_02", -4.0)
 	_dialogue.play("window_open")
 
 
@@ -319,6 +325,7 @@ func _spawn_at(id: String) -> void:
 	_player.global_position = (_spawns.get_node(id) as Node2D).global_position
 	_player.velocity = Vector2.ZERO
 	_snow.enabled = _player.global_position.x < HOUSE - 500.0 * S  # no snow indoors
+	_player.footstep_surface = "snow" if _snow.enabled else "wood"
 	_camera.reset_smoothing()
 
 
@@ -326,6 +333,11 @@ func _spawn_at(id: String) -> void:
 func _teleport(id: String) -> void:
 	_freeze()
 	_dialogue.stop()  # don't carry street talk into the house (and back)
+	if id == "front":
+		State.set_flag("entered_house")  # saved with the "front" checkpoint
+		_window_man.run([])  # he's inside now: no more window checks
+		_window_man.active = false
+	AudioManager.play_sfx("objects/creak_01" if id == "side_yard" else "objects/door_open")
 	var tw := create_tween()
 	tw.tween_property(_fade, "color:a", 1.0, 0.25)
 	tw.tween_callback(_spawn_at.bind(id))
@@ -349,6 +361,7 @@ func _reach_checkpoint(id: String) -> void:
 		return
 	State.save_checkpoint(id)
 	_flash_time = 1.5
+	AudioManager.play_sfx("ui/checkpoint", -8.0, 0.0)
 
 
 # ---------------------------------------------------------------- light & detection
@@ -402,7 +415,7 @@ func npc_sees(npc: Node2D, p: Vector2) -> bool:
 
 func _process(delta: float) -> void:
 	_flash_time -= delta
-	_tentacle.enabled = not _frozen
+	_tentacle.enabled = not _frozen and absf(_player.velocity.x) < 1.0  # stand still to use it; walking pulls it back
 	if not _frozen:
 		_tentacle.position.y = TENTACLE_CROUCH_Y if _player.is_crouching else TENTACLE_Y
 		_check_triggers()
@@ -469,6 +482,7 @@ func _nearest_interact() -> Dictionary:
 
 func _caught(npc: Node2D) -> void:
 	_freeze()
+	AudioManager.play_sfx("stings/caught_%02d" % randi_range(1, 3), 0.0, 0.0)
 	_dialogue.play("caught_" + str(npc.npc_name).to_snake_case())
 	_big_label.text = "CAUGHT"
 	await get_tree().create_timer(1.4).timeout

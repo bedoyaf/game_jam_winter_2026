@@ -4,6 +4,14 @@
 [ext_resource type="Texture2D" path="res://content/sprites/outside/player/player_right_facing1.png" id="2_breathe1"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/player/player_right_facing2.png" id="3_breathe2"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/player/player_looking_back_left.png" id="4_lookback"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/player/player_right_running1.png" id="5_run1"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/player/player_right_running2.png" id="6_run2"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/player/player_right_running3.png" id="7_run3"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/player/player_right_running4.png" id="8_run4"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/player/player_right_running5.png" id="9_run5"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/player/player_right_running6.png" id="10_run6"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/player/player_right_running7.png" id="11_run7"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/player/player_right_running8.png" id="12_run8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(240, 990)
@@ -12,6 +20,7 @@ size = Vector2(240, 990)
 script = ExtResource("1")
 breathe_frames = Array[Texture2D]([ExtResource("2_breathe1"), ExtResource("3_breathe2")])
 look_back_texture = ExtResource("4_lookback")
+run_frames = Array[Texture2D]([ExtResource("5_run1"), ExtResource("6_run2"), ExtResource("7_run3"), ExtResource("8_run4"), ExtResource("9_run5"), ExtResource("10_run6"), ExtResource("11_run7"), ExtResource("12_run8")])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1469278648]
 position = Vector2(0, -495)

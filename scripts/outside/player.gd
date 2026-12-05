@@ -12,8 +12,11 @@ extends CharacterBody2D
 
 @export_group("Look")
 ## Idle breathing: loops through these while standing still (exhale, inhale).
-## The first frame is also used while walking and crouching.
+## The first frame is also used while crouching still (and moving, if there are no run frames).
 @export var breathe_frames: Array[Texture2D] = []
+## Run cycle (two steps) while moving. Driven by distance, in sync with the footsteps:
+## the first frame and the one halfway through are the ones where a foot lands.
+@export var run_frames: Array[Texture2D] = []
 ## Seconds each breathe frame is held (matched by index; cycles if shorter).
 @export var breathe_times: PackedFloat32Array = [1.6, 1.1]
 ## Shown after standing still for `look_back_after` seconds, for `look_back_time` seconds.
@@ -25,9 +28,24 @@ extends CharacterBody2D
 ## Pixel of the frames where the feet touch the ground (all frames share it).
 @export var feet_pixel := Vector2(777.0, 2034.0)
 
+@export_group("Sound")
+## World units walked between footsteps (standing / crouched).
+@export var stride := 1000.0
+@export var crouch_stride := 640.0
+## Crouched steps are this much quieter (dB).
+@export var crouch_step_db := -8.0
+
+const FOOTSTEP_VARIANTS := {"snow": 6, "wood": 5}
+## Volume (dB) per surface: the wooden floor is louder in the files than snow.
+const FOOTSTEP_DB := {"snow": 0.0, "wood": -7.0}
+
 var is_crouching := false
 ## 1 = facing right, -1 = facing left (the frames face right; mirrored for left).
 var facing := 1
+## Which footstep set plays: a key of FOOTSTEP_VARIANTS (content/sfx/footsteps/<surface>_NN).
+var footstep_surface := "snow"
+
+var _step_phase := 0.0  # steps walked since starting to move: footsteps on whole numbers, run frames in between
 
 var _idle_time := 0.0
 var _frame := 0
@@ -52,6 +70,7 @@ func _physics_process(delta: float) -> void:
 	if wants_crouch != is_crouching and (wants_crouch or _can_stand()):
 		is_crouching = wants_crouch
 		_set_height(crouch_height if is_crouching else stand_height)
+		AudioManager.play_sfx("player/cloth_%02d" % randi_range(1, 3), -6.0)
 
 	var dir := Input.get_axis("move_left", "move_right")
 	var speed := crouch_speed if is_crouching else walk_speed
@@ -62,6 +81,23 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0.0, friction * delta)
 
 	move_and_slide()
+	_footsteps(delta)
+
+
+## One footstep every `stride` units walked on the floor; the first comes half a stride in.
+func _footsteps(delta: float) -> void:
+	if not is_on_floor() or absf(velocity.x) < 1.0:
+		_step_phase = 0.0
+		return
+	var step_len := crouch_stride if is_crouching else stride
+	if _step_phase == 0.0:
+		_step_phase = 0.5
+	var before := floorf(_step_phase)
+	_step_phase += absf(velocity.x) * delta / step_len
+	if floorf(_step_phase) > before:
+		var n: int = FOOTSTEP_VARIANTS.get(footstep_surface, 1)
+		var db: float = FOOTSTEP_DB.get(footstep_surface, 0.0) + (crouch_step_db if is_crouching else 0.0)
+		AudioManager.play_sfx("footsteps/%s_%02d" % [footstep_surface, randi_range(1, n)], db)
 
 
 func _process(delta: float) -> void:
@@ -73,7 +109,11 @@ func _animate(delta: float) -> void:
 	if breathe_frames.is_empty():
 		return
 	var tex: Texture2D = breathe_frames[0]
-	if absf(velocity.x) > 1.0 or is_crouching:
+	var moving := absf(velocity.x) > 1.0
+	if moving and not run_frames.is_empty():
+		var n := run_frames.size()
+		tex = run_frames[int(_step_phase * n * 0.5) % n]
+	if moving or is_crouching:
 		_idle_time = 0.0
 		_frame = 0
 		_frame_time = 0.0

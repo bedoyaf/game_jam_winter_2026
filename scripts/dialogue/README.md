@@ -28,6 +28,9 @@ dialogue.play("overhear")
 - **`"once": true`:** plays to the end only once. "Heard" is written to `memory` only when the **last line finishes**, so a conversation cut off by getting caught plays again.
 - **Checkpoints:** while a `once` talk plays, its current line is stored in `memory["dialogue_resume"]`. If `memory` is your checkpointed flags, a checkpoint saved mid-conversation resumes it from that line after a reload.
 - **`stop()`** cuts everything (use it when teleporting to another area).
+- **One topic at a time per character.** A cut talk normally resumes right after the event. When that would make a character jump between topics, say so in the JSON of the conversation that cuts in:
+  - `"ends": [ids]`: when this starts, those stop for good (playing, queued or paused). A `once` one counts as heard, so it never plays again. Example: `book_missed` ends `overhear` (the old man leaves for the study); `flicker_1` ends `girl_awake` (no more sheep once she noticed you).
+  - `"pauses": [ids]`: when this starts, those wait at their current line until the game calls `resume(id)`; then they play after whatever is playing or queued. Example: `radio` pauses `overhear`; level_book calls `resume("overhear")` after `radio_off`, when the doctor is back.
 
 ## JSON format (`content/dialogue/<act>.json`)
 
@@ -37,6 +40,8 @@ dialogue.play("overhear")
   "overhear": {
     "priority": "talk",
     "once": true,
+    "ends": [],
+    "pauses": [],
     "lines": [
       ["Old man", "Twelve years he slept at my feet."],
       ["Doctor", "He'll come home, Walter.", 2.5],
@@ -58,6 +63,7 @@ A line is `[who, text]` or `[who, text, seconds]`. Without seconds, a line stays
 | `load_file(path)` | Replace all conversations |
 | `add_speaker(who, node, offset)` | Bubble anchor for a speaker name: a `Node2D` (Vector2 local offset) or a `Node3D` (Vector3 world offset). Several nodes allowed; the first visible on-screen one wins |
 | `play(id) -> bool` | Play by id; false if dropped |
+| `resume(id)` | Continue a conversation held by another one's `"pauses"` |
 | `stop()` | Cut everything |
 | `has_heard(id)`, `is_playing(id = "")` | Queries |
 | `signal line_started(id, index, who, text)`, `finished(id)`, `interrupted(id)` | |

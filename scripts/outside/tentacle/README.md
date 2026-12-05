@@ -2,7 +2,7 @@
 
 Owner: **jakub**
 
-The player's shadow tentacle (see `doc/design_jakub.md`). Aim with the mouse: a `TentacleTarget` within range is highlighted on hover. Clicking extends the tentacle, activates the target, then retracts. Clicking empty space whiffs toward the mouse.
+The player's shadow tentacle (see `doc/design_jakub.md`). Aim with the mouse: a `TentacleTarget` within range is highlighted on hover. Clicking makes the tentacle creep out along an upward arc (slow start, a small overshoot), grab and tug the target, which activates on the tug, then whip back. Clicking empty space whiffs toward the mouse. The whole use takes about 1.5 s.
 
 Range is the only limit; there's no cooldown or energy. The planned darkness rule will go into `Tentacle.can_reach()`.
 
@@ -13,11 +13,12 @@ Instance it as a child of the player, at the point the tentacle should come out 
 | Export | Default | Meaning |
 |---|---|---|
 | `reach` | 160 | Max distance (px) to a target |
-| `enabled` | true | When false, no highlight and clicks are ignored |
+| `enabled` | true | When false, no highlight, clicks are ignored, and a reach in progress pulls back without activating (level_book sets it false while the player walks) |
 | `action` | `tentacle` | Input action that fires it (left mouse in `project.godot`) |
-| `extend_time` / `retract_time` | 0.12 / 0.18 | Animation speed (s) |
+| `extend_time` / `grab_time` / `retract_time` | 0.8 / 0.3 / 0.45 | Seconds to creep out, to hold and tug (the target activates at the end), to whip back |
 | `show_reach` | false | Draw the reach circle |
 | `segments`, `wave_amplitude`, `wave_speed` | | Look of the wavy line |
+| `arc` / `overshoot` | 0.25 / 0.06 | How much the path bows upward / pokes past the target (fractions of the distance) |
 
 **Signals:** `used(target: TentacleTarget)`, `missed()`
 
@@ -51,4 +52,5 @@ The Tentacle finds targets through the `tentacle_targets` group, which they join
 
 ## Test
 
-`sandbox/jakub/tentacle_test.tscn`
+- Interactive: `sandbox/jakub/tentacle_test.tscn`
+- Headless: `sandbox/jakub/tentacle_selftest/tentacle_selftest.tscn` (timing, cancel, and walking in level_book)

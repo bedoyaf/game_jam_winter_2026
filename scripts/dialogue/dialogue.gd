@@ -18,6 +18,9 @@ extends CanvasLayer
 ##   event - reaction to something that just happened. Cuts anything immediately. A cut talk
 ##           resumes afterwards from the line it was on.
 ## "once": true conversations play to the end only once; that is remembered in `memory`.
+## A conversation can also stop others when it starts (so one character never jumps between topics):
+##   "ends": [ids]   - those stop for good (a "once" one counts as heard and won't play again).
+##   "pauses": [ids] - those wait, keeping their line, until the game calls resume(id).
 ## See scripts/dialogue/README.md for the JSON format.
 
 ## Emitted when a line appears.
@@ -58,6 +61,7 @@ var _data := {}            # id -> {priority, once, lines: [[who, text, time]]}
 var _speakers := {}        # who -> [[Node2D, offset], ...]
 var _current := {}         # {id, index, priority, once}
 var _queue: Array = []     # [{id, index}]
+var _paused := {}          # id -> line index, held by "pauses" until resume(id)
 var _line_time := 0.0
 var _gap_time := 0.0
 
@@ -92,6 +96,8 @@ func load_file(path: String) -> void:
 		_data[id] = {
 			"priority": Priority.get(str(conv.get("priority", "talk")).to_upper(), Priority.TALK),
 			"once": bool(conv.get("once", false)),
+			"ends": PackedStringArray(conv.get("ends", [])),
+			"pauses": PackedStringArray(conv.get("pauses", [])),
 			"lines": lines,
 		}
 
@@ -110,7 +116,7 @@ func add_speaker(who: String, node: Node, offset: Variant = null) -> void:
 
 
 ## Plays a conversation by id. Returns false if it was dropped (unknown id, already heard,
-## already playing/queued, or a bark that can't play right now).
+## already playing/queued/paused, or a bark that can't play right now).
 func play(id: String) -> bool:
 	if not _data.has(id):
 		push_warning("Dialogue: unknown conversation '%s'" % id)
@@ -118,7 +124,7 @@ func play(id: String) -> bool:
 	var conv: Dictionary = _data[id]
 	if conv["once"] and has_heard(id):
 		return false
-	if _current.get("id", "") == id or _queue.any(func(q: Dictionary) -> bool: return q["id"] == id):
+	if _current.get("id", "") == id or _paused.has(id) 			or _queue.any(func(q: Dictionary) -> bool: return q["id"] == id):
 		return false
 	var priority: int = conv["priority"]
 	var busy := not _current.is_empty()
@@ -145,9 +151,18 @@ func stop() -> void:
 		interrupted.emit(_current["id"])
 	_current = {}
 	_queue.clear()
+	_paused.clear()
 	memory.erase(RESUME_KEY)
 	_bubble.hide()
 	_subtitle.hide()
+
+
+## Continues a conversation held by another one's "pauses", from the line it was on.
+## It plays after whatever is playing or queued now. Does nothing if `id` isn't paused.
+func resume(id: String) -> void:
+	if _paused.has(id):
+		_queue.append({"id": id, "index": _paused[id]})
+		_paused.erase(id)
 
 
 func has_heard(id: String) -> bool:
@@ -181,6 +196,10 @@ func _process(delta: float) -> void:
 
 
 func _start(id: String, index: int) -> void:
+	for other: String in _data[id]["ends"]:
+		_end(other)
+	for other: String in _data[id]["pauses"]:
+		_pause(other)
 	_current = {"id": id, "index": index, "priority": _data[id]["priority"], "once": _data[id]["once"]}
 	_show_line()
 
@@ -222,6 +241,33 @@ func _cut_current() -> void:
 	_current = {}
 
 
+## Stops `id` for good (playing, queued or paused). A "once" conversation counts as heard.
+func _end(id: String) -> void:
+	_paused.erase(id)
+	_queue = _queue.filter(func(q: Dictionary) -> bool: return q["id"] != id)
+	if _current.get("id", "") == id:
+		interrupted.emit(id)
+		_current = {}
+	if _data.has(id) and _data[id]["once"]:
+		memory[MEMORY_PREFIX + id] = true
+	if str(memory.get(RESUME_KEY, "")).begins_with(id + ":"):
+		memory.erase(RESUME_KEY)
+
+
+## Holds `id` (playing or queued) at its current line until resume(id).
+func _pause(id: String) -> void:
+	if _current.get("id", "") == id:
+		_paused[id] = _current["index"]
+		interrupted.emit(id)
+		_current = {}
+		return
+	for i in _queue.size():
+		if _queue[i]["id"] == id:
+			_paused[id] = _queue[i]["index"]
+			_queue.remove_at(i)
+			return
+
+
 func _resume_from_memory() -> void:
 	var entry := str(memory.get(RESUME_KEY, ""))
 	var cut := entry.rfind(":")
@@ -229,7 +275,7 @@ func _resume_from_memory() -> void:
 		return
 	var id := entry.left(cut)
 	var index := int(entry.substr(cut + 1))
-	if not _data.has(id) or has_heard(id) or is_playing(id):
+	if not _data.has(id) or has_heard(id) or is_playing(id) or _paused.has(id):
 		return
 	index = clampi(index, 0, _data[id]["lines"].size() - 1)
 	if _current.is_empty():

@@ -28,6 +28,7 @@ func set_on(on: bool) -> void:
 
 func toggle() -> void:
 	enabled = not enabled
+	AudioManager.play_sfx("objects/lamp_switch_%02d" % randi_range(1, 2), -4.0)
 	toggled.emit(enabled)
 
 
