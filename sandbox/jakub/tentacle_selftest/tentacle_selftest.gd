@@ -1,6 +1,7 @@
 extends Node2D
 ## Headless check of the tentacle: it creeps out slowly, tugs, and only then activates;
-## disabling it mid-reach pulls it back without activating; in level_book walking disables it.
+## disabling it mid-reach pulls it back without activating; in level_book walking disables it;
+## the street lamp can be switched by the tentacle.
 ## Run: godot --headless --path . res://sandbox/jakub/tentacle_selftest/tentacle_selftest.tscn
 ## Add --shot=<folder> (windowed, not headless) to save frames of the reach as PNGs.
 
@@ -63,6 +64,21 @@ func _ready() -> void:
 	Input.action_release("move_right")
 	await _wait(0.4)
 	_check("level: usable again after stopping", lt.enabled)
+
+	# 4. Street lamp: the tentacle can reach it from the street and switch it off and on.
+	var street_lamp: Lamp = level.get_node("Street/StreetLamp")
+	var lamp_target: TentacleTarget = street_lamp.get_node("%TentacleTarget")
+	var player: CharacterBody2D = level.get_node("%Player")
+	player.global_position.x = street_lamp.global_position.x + 1500.0
+	await _wait(0.1)
+	_check("street lamp reachable from the street", lt.can_reach(lamp_target))
+	var was_on := street_lamp.enabled
+	lamp_target.activate()
+	await _wait(0.1)
+	_check("tentacle switches the street lamp off", was_on and not street_lamp.enabled and not street_lamp.get_node("%Bulb").visible)
+	lamp_target.activate()
+	await _wait(0.1)
+	_check("...and back on", street_lamp.enabled)
 
 	print("TENTACLE SELFTEST DONE")
 	get_tree().quit()

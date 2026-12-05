@@ -51,14 +51,14 @@ shader_parameter/sky_top = 0.01
 shader_parameter/sky_horizon = 0.06
 shader_parameter/exposure = 1.4
 shader_parameter/ground_depth_falloff = 448.0
-shader_parameter/light_count = 4
-shader_parameter/light_a = PackedVector4Array(0.5897167, 0.2067208, 0, 1, 0.59497905, 0.19143511, 0, 1, 0.87564045, 0.271685, 0, 1, 0.82301646, 0.26121432, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_b = PackedVector4Array(1.5, 495, 173.25, 7, 1.2, 4596.4287, 1608.75, 7, 1.5, 2298.2144, 804.375, 7, 1.1259193, 2828.5715, 990, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_c = PackedVector4Array(-2, -3, 1, 0.05, -2, -3, 1, 0.04, -2, -3, 1, 0.05, -2, -3, 1, 0.04, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_d = PackedVector4Array(0.3, 60, 0.08, 300, 0, 128, 0.05, 400, 0.3, 60, 0.08, 300, 0.5, 50, 0.1, 424.2857, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_e = PackedVector4Array(1, 0.8, 0.55, 0, 1, 0.9, 0.75, 0, 1, 0.95, 0.85, 0, 1, 0.75, 0.45, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/ground_uv_y = 0.34429209167559427
-shader_parameter/px_per_unit = 0.03341855
+shader_parameter/light_count = 3
+shader_parameter/light_a = PackedVector4Array(0.77526796, 0.37715474, 0, 1, 0.9341255, 0.41449812, 0, 1, 0.8179866, 0.42730156, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_b = PackedVector4Array(1.5, 7071.4287, 2475, 7, 1.5, 4596.4287, 1608.75, 7, 1.1523656, 2121.4285, 742.5, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_c = PackedVector4Array(-2, -3, 1, 0.05, -2, -3, 1, 0.05, -2, -3, 1, 0.04, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_d = PackedVector4Array(0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0.5, 50, 0.1, 318.2143, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_e = PackedVector4Array(1, 0.93, 0.8, 0, 1, 0.93, 0.8, 0, 1, 0.75, 0.45, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/ground_uv_y = 0.4945195895522388
+shader_parameter/px_per_unit = 0.064698316
 
 [node name="LevelBook" type="Node2D" unique_id=326504557]
 script = ExtResource("1_qv1r4")
@@ -111,7 +111,7 @@ offset_right = 4684.8213
 mouse_filter = 2
 color = Color(0.25, 0.25, 0.25, 1)
 
-[node name="StreetLamp" parent="Street" instance=ExtResource("13_streetlamp")]
+[node name="StreetLamp" parent="Street" unique_id=325766431 instance=ExtResource("13_streetlamp")]
 position = Vector2(5650, -1920)
 
 [node name="GirlHouse" type="ColorRect" parent="Street" unique_id=876716873]
@@ -204,11 +204,12 @@ script = ExtResource("4_43npj")
 npc_name = "Old man"
 facing = 0
 body_height = 1237.5
-hidden_below = 556.9
 view_range = 5657.142857142857
 speed = 17.678571428571427
 texture = ExtResource("5_2x6xc")
+hidden_below = 556.9
 candle_radius = 2828.5714285714284
+light_position = Vector2(47.175, -1113.75)
 
 [node name="Fence" type="ColorRect" parent="Street" unique_id=841062687]
 offset_left = 27932.143
@@ -448,6 +449,7 @@ room = Vector2(70007.14, 76017.86)
 speed = 1060.7142857142856
 texture = ExtResource("5_2x6xc")
 candle_radius = 2121.428571428571
+light_position = Vector2(28.995, -1113.75)
 
 [node name="Spawns" type="Node2D" parent="." unique_id=664906197]
 unique_name_in_owner = true
@@ -497,7 +499,7 @@ width = 141.42857
 unique_name_in_owner = true
 z_index = 99
 z_as_relative = false
-position = Vector2(4583.537, -8283.773)
+position = Vector2(60215.906, -8513.799)
 script = ExtResource("9_i3l5y")
 
 [node name="Lighting" type="Node2D" parent="." unique_id=543153445]

@@ -12,6 +12,11 @@ var _step_frames: Array[String] = []  # sprite frame shown when a footstep start
 var _sprite: Sprite2D
 var _last_sfx := -1
 var _step_pending := false
+var _player: CharacterBody2D
+var _puff_was := {}  # emitter -> was emitting last frame
+var _puffs := 0  # puffs started
+var _puff_ahead := true  # every puff started ahead of the player (walking right)
+var _puff_log: Array[Vector2] = []  # (clumps, max speed) of each puff started
 
 
 func _ready() -> void:
@@ -20,20 +25,36 @@ func _ready() -> void:
 	await get_tree().process_frame
 	var player: CharacterBody2D = level.get_node("%Player")
 	_sprite = player.get_node("Sprite2D")
+	_player = player
 	_check("starts on snow", player.footstep_surface == "snow")
 	Input.action_press("move_right")
 	await _collect(1.5)
+	var steps := _step_frames.size()
+	_check("a snow puff on every footstep (%d puffs, %d steps)" % [_puffs, steps], steps > 0 and absi(_puffs - steps) <= 1)
+	_check("puffs come from the front foot, thrown back", _puff_ahead)
 	Input.action_release("move_right")
+	await _collect(0.8)
+	_check("no snow puffs when standing still", not _any_puff())
 	_check("snow footsteps play while walking", _any("footsteps/snow_"))
 	_check("run cycle plays while walking (6+ of 8 frames seen)",
 			_frames_seen.filter(func(f: String) -> bool: return "running" in f).size() >= 6)
 	_check("footsteps land on run frames 1 or 5", not _step_frames.is_empty() and _step_frames.all(
 			func(f: String) -> bool: return f.ends_with("running1.png") or f.ends_with("running5.png")))
 	print("  step frames: ", _step_frames)
+	var standing: Vector2 = _puff_log[0] if not _puff_log.is_empty() else Vector2.ZERO
 	Input.action_press("crouch")
 	await _collect(0.3)
-	Input.action_release("crouch")
 	_check("cloth plays on crouch", _any("player/cloth_"))
+	var crouch_from := _puff_log.size()
+	Input.action_press("move_right")
+	await _collect(2.0)
+	Input.action_release("move_right")
+	Input.action_release("crouch")
+	var crouched := _puff_log.slice(crouch_from)
+	print("  puffs standing ", standing, " crouched ", crouched)
+	_check("crouched steps kick smaller, slower puffs", not crouched.is_empty() and crouched.all(
+			func(c: Vector2) -> bool: return c.x < standing.x * 0.5 and c.y < standing.y * 0.5))
+	await _collect(0.8)
 	var lamp: Lamp = _find_lamp(level)
 	_check("found a lamp", lamp != null)
 	if lamp:
@@ -45,6 +66,11 @@ func _ready() -> void:
 	level.call("_teleport", "front")
 	await get_tree().create_timer(0.8).timeout
 	_check("indoors uses wood (front door, in the hallway)", player.footstep_surface == "wood")
+	var before := _puffs
+	Input.action_press("move_right")
+	await _collect(0.8)
+	_check("no snow puffs indoors (wood)", _puffs == before)
+	Input.action_release("move_right")
 	_check("old man stops watching once you're inside", window_man.is_idle() and not window_man.active and State.flag("entered_house"))
 	level.call("_teleport", "porch")
 	await get_tree().create_timer(0.8).timeout
@@ -64,6 +90,14 @@ func _collect(seconds: float) -> void:
 		if _step_pending:
 			_step_frames.append(_sprite.texture.resource_path.get_file())
 			_step_pending = false
+		if _player:
+			for puff in _player.get_children():
+				if puff is CPUParticles2D:
+					if puff.emitting and not _puff_was.get(puff, false):
+						_puffs += 1
+						_puff_log.append(Vector2(puff.amount, puff.initial_velocity_max))
+						_puff_ahead = _puff_ahead and puff.position.x > 0.0 and puff.direction.x < 0.0
+					_puff_was[puff] = puff.emitting
 		if AudioManager._next_sfx != _last_sfx:
 			var started: AudioStreamPlayer = AudioManager._sfx_pool[AudioManager._next_sfx - 1]
 			_step_pending = _last_sfx != -1 and "footsteps/" in started.stream.resource_path
@@ -71,6 +105,13 @@ func _collect(seconds: float) -> void:
 		for p in AudioManager._sfx_pool:
 			if p.playing and p.stream and not _played.has(p.stream.resource_path):
 				_played.append(p.stream.resource_path)
+
+
+func _any_puff() -> bool:
+	for puff in _player.get_children():
+		if puff is CPUParticles2D and puff.emitting:
+			return true
+	return false
 
 
 func _any(part: String) -> bool:

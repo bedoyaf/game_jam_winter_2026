@@ -13,6 +13,22 @@
 [ext_resource type="Texture2D" path="res://content/sprites/outside/player/player_right_running7.png" id="11_run7"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/player/player_right_running8.png" id="12_run8"]
 
+[sub_resource type="Gradient" id="Gradient_snow_dot"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.85, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_snow_dot"]
+gradient = SubResource("Gradient_snow_dot")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_snow_kick"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.92, 0.94, 1, 0.9, 0.92, 0.94, 1, 0)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(240, 990)
 
@@ -39,3 +55,22 @@ scale = Vector2(0.5534, 0.5534)
 texture = ExtResource("2_breathe1")
 centered = false
 offset = Vector2(-777, -2034)
+
+[node name="SnowKick" type="CPUParticles2D" parent="."]
+position = Vector2(0, -20)
+emitting = false
+amount = 7
+lifetime = 0.55
+one_shot = true
+explosiveness = 0.85
+texture = SubResource("GradientTexture2D_snow_dot")
+emission_shape = 3
+emission_rect_extents = Vector2(70, 8)
+direction = Vector2(-1, -1.4)
+spread = 35.0
+gravity = Vector2(0, 3000)
+initial_velocity_min = 350.0
+initial_velocity_max = 800.0
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+color_ramp = SubResource("Gradient_snow_kick")

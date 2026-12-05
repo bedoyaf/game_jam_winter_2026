@@ -35,9 +35,13 @@ signal said(who: String, text: String)
 	set(v): hidden_below = v; queue_redraw()
 
 @export_group("Candle")
-## Range of the candle the NPC carries. 0 = no candle.
+## Range of the light at the NPC's head (candle, lantern): what they see by. 0 = no light.
 @export var candle_radius := 0.0:
-	set(v): candle_radius = v; _update_candle()
+	set(v): candle_radius = v; _update_candle(); queue_redraw()
+## Where the light sits, from the feet, in world units, for the NPC facing right
+## (mirrored when it faces left). The editor shows it as a yellow cross.
+@export var light_position := Vector2(0.0, -891.0):
+	set(v): light_position = v; _update_candle(); queue_redraw()
 
 var _steps: Array = []
 var _queue: Array = []
@@ -83,7 +87,7 @@ func _update_candle() -> void:
 	_candle.falloff_radius = candle_radius * 0.35
 	_candle.glow_size = 50.0
 	_candle.halo_size = candle_radius * 0.15
-	_candle.position = Vector2(facing * body_height * 0.17, -body_height * 0.86)
+	_candle.position = Vector2(light_position.x * (-1.0 if facing < 0 else 1.0), light_position.y)
 	_candle.set_meta("room", room)
 
 
@@ -144,3 +148,9 @@ func _draw() -> void:
 		draw_circle(Vector2(0.0, -body_height + head), head, c)
 		if facing != 0:
 			draw_circle(Vector2(facing * head * 0.5, -body_height + head * 0.8), head * 0.25, Color(0.9, 0.9, 0.9))
+	if Engine.is_editor_hint() and candle_radius > 0.0:
+		# Editor-only marker for light_position.
+		var p := Vector2(light_position.x * (-1.0 if facing < 0 else 1.0), light_position.y)
+		var r := body_height * 0.06
+		draw_line(p - Vector2(r, 0.0), p + Vector2(r, 0.0), Color(1.0, 0.85, 0.2), r * 0.15)
+		draw_line(p - Vector2(0.0, r), p + Vector2(0.0, r), Color(1.0, 0.85, 0.2), r * 0.15)
