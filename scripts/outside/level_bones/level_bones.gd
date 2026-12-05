@@ -7,22 +7,25 @@ extends OutsideLevel
 ## bushes; pass the sleeping guard (his radio wakes him); scare the lookout with the tree's eyes;
 ## scare both projector audiences with a tentacle shadow; take the skull.
 ## Way back: ring the clinic doorbell, the sleepy doctor trades his plastic skull for the real one.
+##
+## Set up in the editor: every NPC node (npc.gd) is found by itself. The doctor's bench is where
+## he stands in the scene and his inspector view_range is how far he sees while sitting. Spots
+## people walk to are the Marker2D nodes under Spots. Extra NPCs with a `behaviour` (e.g. the
+## clinic Patrol) need no code.
 
 const LINES := "res://content/dialogue/act2.json"  ## all act 2 lines
 
 const HATCH_X := 230.0 * S
-const SWITCH_STAND_X := -585.0 * S  ## where the doctor stands to relight his lamp
-const BENCH_X := -1085.0 * S
-const PETE_RUN_X := -3000.0 * S
-const CINEMA_1_RUN_X := -3700.0 * S
-const CINEMA_2_RUN_X := -4700.0 * S
 const SKULL_X := -4600.0 * S  ## dropped behind (left of) projector 2, past the wall
 
-const DOCTOR_VIEW := 700.0 * S
-const DOCTOR_CANDLE := 150.0 * S
-const GUARD_VIEW := 400.0 * S
-const GUARD_FLASHLIGHT := 300.0 * S
-const RUN_SPEED := 2600.0
+@export_group("People")
+## Light radius of the doctor's candle when he walks to the switch.
+@export var doctor_candle := 150.0 * S
+## How far the guard sees once the radio wakes him (asleep he sees nothing).
+@export var guard_view := 400.0 * S
+@export var guard_flashlight := 300.0 * S
+## Speed of people running away.
+@export var run_speed := 2600.0
 
 var _doctor_busy := false
 var _guard_awake := false
@@ -39,14 +42,18 @@ var _next_caught_line := ""
 @onready var _radio: Node2D = %Radio
 @onready var _tree_eyes: Node2D = %TreeEyes
 @onready var _skull: Node2D = %Skull
+@onready var _switch_spot: Marker2D = %SwitchSpot  ## where the doctor stands to relight his lamp
+@onready var _pete_run_to: Marker2D = %PeteRunTo
+@onready var _cinema_1_run_to: Marker2D = %Cinema1RunTo
+@onready var _cinema_2_run_to: Marker2D = %Cinema2RunTo
+@onready var _bench_x: float = _doctor.global_position.x
+@onready var _doctor_view: float = _doctor.view_range
 
 
 func _ready() -> void:
 	lines_file = LINES
-	npcs = [_doctor, _guard, _pete]
-	npcs.append_array(_cinema_1)
-	npcs.append_array(_cinema_2)
-	covers = [_street.clinic_bushes, _street.lookout_graves, %Crates, _street.grave_wall]
+	npcs.assign(get_tree().get_nodes_in_group("npc"))
+	covers.assign(get_tree().get_nodes_in_group("cover"))  # Ctrl+D on a cover keeps its group
 	super()
 
 
@@ -72,15 +79,15 @@ func _build_clinic() -> void:
 		_doctor_sleeps()
 	else:
 		_doctor_sits()
-	add_trigger(BENCH_X - 60.0 * S, BENCH_X + 250.0 * S, _dialogue.play.bind("doctor_sees_skull"), _doctor_can_talk)
-	add_interact(BENCH_X + 40.0 * S, "Give the skull to the doctor", _give_skull, _doctor_can_take_skull)
+	add_trigger(_bench_x - 60.0 * S, _bench_x + 250.0 * S, _dialogue.play.bind("doctor_sees_skull"), _doctor_can_talk)
+	add_interact(_bench_x + 40.0 * S, "Give the skull to the doctor", _give_skull, _doctor_can_take_skull)
 
 
 ## Way there: he sits under his lamp, watching the street.
 func _doctor_sits() -> void:
 	_doctor_busy = false
 	_doctor.candle_radius = 0.0
-	_doctor.view_range = DOCTOR_VIEW
+	_doctor.view_range = _doctor_view
 	_doctor.facing = 1
 	_doctor.run([{"wait": 3.0}, {"say": "doctor_sad"}, {"wait": 9.0}], true)
 
@@ -95,13 +102,13 @@ func _on_light_switch() -> void:
 	_doctor.run([
 		{"say": "doctor_dark"},
 		{"wait": 1.2},
-		{"call": func() -> void: _doctor.candle_radius = DOCTOR_CANDLE},
-		{"walk": SWITCH_STAND_X},
+		{"call": func() -> void: _doctor.candle_radius = doctor_candle},
+		{"walk": _switch_spot.global_position.x},
 		{"face": 1},
 		{"wait": 1.5},
 		{"call": _relight},
 		{"wait": 0.5},
-		{"walk": BENCH_X},
+		{"walk": _bench_x},
 		{"face": 1},
 		{"call": _doctor_sits},
 	])
@@ -118,7 +125,7 @@ func _doctor_sleeps() -> void:
 	_doctor_busy = false
 	_doctor.candle_radius = 0.0
 	_doctor.view_range = 0.0
-	_doctor.global_position.x = BENCH_X
+	_doctor.global_position.x = _bench_x
 	_doctor.facing = 1
 	_doctor.run([{"wait": 2.0}, {"say": "doctor_snore"}, {"wait": 6.0}], true)
 
@@ -137,7 +144,7 @@ func _on_doorbell() -> void:
 func _doctor_wakes() -> void:
 	_doctor.candle_radius = 0.0
 	_doctor.view_range = 0.0
-	_doctor.global_position.x = BENCH_X
+	_doctor.global_position.x = _bench_x
 	_doctor.facing = 1
 	_doctor.run([])
 
@@ -186,8 +193,8 @@ func _on_radio() -> void:
 
 
 func _guard_wakes() -> void:
-	_guard.view_range = GUARD_VIEW
-	_guard.candle_radius = GUARD_FLASHLIGHT
+	_guard.view_range = guard_view
+	_guard.candle_radius = guard_flashlight
 	_guard.facing = 0  # both ways
 
 
@@ -201,7 +208,7 @@ func _on_tree_eyes() -> void:
 		return
 	State.set_flag("pete_fled")
 	_dialogue.play("pete_scared")
-	_flee([_pete], PETE_RUN_X, 1.2)
+	_flee([_pete], _pete_run_to.global_position.x, 1.2)
 
 
 # ---------------------------------------------------------------- graveyard cinemas, skull (beats 4-6)
@@ -239,7 +246,7 @@ func _on_shadow(n: int) -> void:
 		return
 	State.set_flag("cinema_%d_fled" % n)
 	_dialogue.play("shadow_%d" % n)
-	_flee(kids, CINEMA_1_RUN_X if n == 1 else CINEMA_2_RUN_X, 1.0)
+	_flee(kids, (_cinema_1_run_to if n == 1 else _cinema_2_run_to).global_position.x, 1.0)
 	if n == 2:
 		_skull.visible = true  # Max drops it
 
@@ -263,7 +270,7 @@ func _flee(people: Array[Node2D], x: float, delay: float) -> void:
 	for i in people.size():
 		var who := people[i]
 		who.view_range = 0.0
-		who.speed = RUN_SPEED
+		who.speed = run_speed
 		who.run([{"wait": delay + 0.3 * i}, {"walk": x - signf(x - who.global_position.x) * 60.0 * S * i}, {"hide": true}])
 
 
@@ -305,6 +312,11 @@ func _carried_item() -> String:
 	if State.flag("has_plastic_skull"):
 		return "plastic skull"
 	return "nothing"
+
+
+## More lenient than the base rule: an NPC has to see you for its `notice_time` first.
+func npc_sees(npc: Node2D, p: Vector2) -> bool:
+	return npc.notices(super(npc, p))
 
 
 func _caught_line(npc: Node2D) -> String:

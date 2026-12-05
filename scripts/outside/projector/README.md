@@ -32,4 +32,7 @@ Instance `scenes/outside/projector/projector.tscn` with its origin on the floor.
 
 Dependencies: `LightSource`, `TentacleTarget`, `Unlit` (the shadow draws above the lighting), `AudioManager`.
 
-Art: the box, reels, stand and screen are grey `ColorRect`s, and the shadow is drawn in code. Replace them with drawn sprites (see `sandbox/jakub/art_list.md`).
+Art (placeholders, swap freely; no code depends on them):
+- **Projector body:** children of `Art`, drawn **facing right** (lens at `LENS` = 300, -920). `Art` is mirrored for `facing = -1`. Delete the grey `ColorRect`s and drop in a `Sprite2D`.
+- **Screen:** children of `Screen/ScreenArt` (the screen's origin is on the floor under the middle of the sheet).
+- **Shadow:** set `shadow_texture` (drawn facing right, stretched from the beam toward the screen, `shadow_height` tall). Empty = the code-drawn tentacle.

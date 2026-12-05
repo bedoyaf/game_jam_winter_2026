@@ -13,7 +13,7 @@ Open `scenes/outside/level_book/level_book.tscn` and press **F6**. A/D walk · S
 | File | What |
 |---|---|
 | `level_book.gd` | Act 1's story beats (extends `OutsideLevel`, which has the lit check, NPC vision → caught, checkpoints, triggers, interacts, HUD) |
-| `npc.gd` | NPC that runs step lists (`walk`, `wait`, `say`, `face`, `hide`, `show`, `call`); draws a sprite or a grey box; optional candle light |
+| `npc.gd` | NPC that runs step lists (`walk`, `wait`, `say`, `face`, `hide`, `show`, `call`); draws a sprite or a grey box; optional candle light. Inspector `behaviour`: STAND, or PATROL between its Marker2D children (`patrol_wait` s at each; the editor draws the route). `start_behaviour()` resumes it after a scripted `run()`. Every NPC joins group `npc` |
 | `level_book_state.gd` | Static flags/spawn/checkpoint that survive the reload after getting caught (no autoload); shared by all acts, reset when a different act starts |
 
 ## Rules

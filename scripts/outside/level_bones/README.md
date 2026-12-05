@@ -23,9 +23,13 @@ Checkpoints (spawns): `start`, `clinic`, `gate`, `cinema`, `wall`.
 
 ## Where things are
 - **Town (shared by all acts), `scenes/outside/street/street.tscn`:** clinic, its lamp, switch, doorbell, bushes; booth and booth lamp; gate, fence, gravestones, tree; graveyard lamps; gravestone and wall covers.
-- **This scene:** the people (`npc.gd`, grey boxes), the guard's radio, the tree's eyes, the crates, both projectors (`scenes/outside/projector/`), the skull, spawns, bounds.
+- **This scene:** the people (`npc.gd`, grey boxes; all found through group `npc`, so a new NPC needs no code; `Patrol` walks between its two markers in front of the clinic), the guard's radio, the tree's eyes, the crates, both projectors (`scenes/outside/projector/`), the skull, spawns, bounds.
 - **Lines:** `content/dialogue/act2.json` (drafted by Claude; rewrite if the jam rules count writing).
 - **Flags:** `pete_fled`, `cinema_1_fled`, `cinema_2_fled`, `skull_taken`, `has_skull`, `doctor_awake`, `gave_skull`, `has_plastic_skull`.
 
 ## Placeholders
 No doorbell, radio or kid sounds yet (it uses the lamp click and a creak). All people, props and the tentacle shadow are grey boxes or code-drawn until there's art (`sandbox/jakub/art_list.md`).
+
+**Tuning in the editor:** covers are any Control in group `cover` (Ctrl+D a cover and the copy works too). NPCs catch you only after seeing you lit for their `notice_time` (0.6 s). The doctor's bench = where his node stands; his sitting view = his `view_range`. Walk-to spots are Marker2Ds under `Spots` (`SwitchSpot`, `PeteRunTo`, `Cinema1RunTo`, `Cinema2RunTo`). Candle, guard view/flashlight and run speed are exports on the `LevelBones` root. Trigger x ranges are still constants in `level_bones.gd`.
+
+**Swapping art:** NPCs: set `texture` (+ `figure_rect`). Covers: keep the rect (it is the hiding area), set its color alpha to 0 and add a sprite child. Projector: see `scripts/outside/projector/README.md`. Radio, tree eyes, skull: replace the ColorRect children of those nodes.
