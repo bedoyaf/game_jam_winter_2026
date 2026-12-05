@@ -5,7 +5,7 @@ Owner: **filip** (player, lighting, snow, lamps, NPCs). `outside_level.gd` added
 | File / folder | What |
 |---|---|
 | `outside_level.gd` | `OutsideLevel`: the stealth rules every act level shares (below) |
-| `player.gd` | The outside player: walk, crouch, animations, footsteps, snow puffs |
+| `player.gd` | The outside player: walk, crouch, animations, footsteps, snow puffs; camera look-ahead (`look_ahead` = fraction of the screen width it leads in the walking direction, `look_ahead_speed`) |
 | `light_source.gd`, `outside_lighting.gd`, `unlit.gd`, `snow.gd` | Lighting, snow, things drawn at full brightness |
 | `lamp/`, `park_lamp/`, `tentacle/`, `projector/`, `animated_npc/` | Prefabs (each has a README). `animated_npc/`: `npc.gd` + sprite animation (idle, move, the old man's shaky gait) |
 | `street/` | The town street, shared by every act |

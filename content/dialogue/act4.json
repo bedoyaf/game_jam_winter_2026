@@ -67,6 +67,11 @@
 		]
 	},
 
+	"talk_first": {
+		"priority": "event",
+		"lines": [["", "(A giggle behind the chest. You can't leave without talking to her.)"]]
+	},
+
 	"_beat_5": "Home base. She wins for the first time and gives you her doll.",
 	"girl_wins": {
 		"priority": "event",

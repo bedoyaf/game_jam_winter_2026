@@ -19,10 +19,10 @@ extends Node2D
 @onready var clinic_lamp: Lamp = %ClinicLamp
 ## The switch at the far end of the clinic lamp's light (tentacle target).
 @onready var light_switch: TentacleTarget = %LightSwitch
-## The clinic's electric doorbell (tentacle target).
-@onready var doorbell: TentacleTarget = %DoorbellTarget
 ## Cover between the light switch and the doctor's bench.
 @onready var clinic_bushes: Control = %ClinicBushes
+## The empty chair outside the clinic (act 2 hides it: its doctor brings his own).
+@onready var bench: Control = %Bench
 ## Gravestones to hide behind, right of the first graveyard lamp.
 @onready var lookout_graves: Control = %LookoutGraves
 ## Low graveyard wall to crawl along (the second lamp above it lights over it: ignores_cover).
@@ -39,3 +39,6 @@ extends Node2D
 @onready var gate_button: TentacleTarget = %GateButtonTarget
 ## The park's lamps, west to east (ParkLamp0 is the lit one by the entrance).
 @onready var park_lamps: Array[ParkLamp] = [%ParkLamp0, %ParkLamp1, %ParkLamp2, %ParkLamp3, %ParkLamp4, %ParkLamp5, %ParkLamp6]
+## The bush under the trap lamp (act 3). The act 1/4 house interiors overlap the park and it draws
+## above their walls, so those acts hide it.
+@onready var trap_bush: CanvasItem = %TrapBush

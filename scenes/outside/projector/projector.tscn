@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://scripts/outside/light_source.gd" id="2_light"]
 [ext_resource type="Script" path="res://scripts/outside/unlit.gd" id="3_unlit"]
 [ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle_target.tscn" id="4_target"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/projector.png" id="5_projector"]
 
 [node name="Projector" type="Node2D"]
 script = ExtResource("1_projector")
@@ -14,7 +15,7 @@ scale = Vector2(-1, 1)
 
 [node name="Legs" type="ColorRect" parent="Art"]
 offset_left = -60.0
-offset_top = -740.0
+offset_top = -800.0
 offset_right = 60.0
 mouse_filter = 2
 color = Color(0.18, 0.18, 0.19, 1)
@@ -26,37 +27,14 @@ offset_right = 300.0
 mouse_filter = 2
 color = Color(0.18, 0.18, 0.19, 1)
 
-[node name="Box" type="ColorRect" parent="Art"]
-offset_left = -270.0
-offset_top = -1100.0
-offset_right = 270.0
-offset_bottom = -740.0
-mouse_filter = 2
-color = Color(0.26, 0.26, 0.28, 1)
-
-[node name="ReelBack" type="ColorRect" parent="Art"]
-offset_left = -250.0
-offset_top = -1420.0
-offset_right = -30.0
-offset_bottom = -1200.0
-mouse_filter = 2
-color = Color(0.22, 0.22, 0.24, 1)
-
-[node name="ReelFront" type="ColorRect" parent="Art"]
-offset_left = 30.0
-offset_top = -1420.0
-offset_right = 250.0
-offset_bottom = -1200.0
-mouse_filter = 2
-color = Color(0.22, 0.22, 0.24, 1)
-
-[node name="Lens" type="ColorRect" parent="Art"]
-offset_left = 270.0
-offset_top = -980.0
-offset_right = 330.0
-offset_bottom = -860.0
-mouse_filter = 2
-color = Color(0.55, 0.6, 0.65, 1)
+[node name="Body" type="Sprite2D" parent="Art"]
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("5_projector")
+centered = false
+offset = Vector2(-474.5, -1977.7)
+region_enabled = true
+region_rect = Rect2(580, 470, 1120, 560)
+flip_h = true
 
 [node name="Beam" type="Node2D" parent="."]
 unique_name_in_owner = true

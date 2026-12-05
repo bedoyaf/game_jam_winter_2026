@@ -17,19 +17,19 @@ Test: `godot --headless --path . res://sandbox/jakub/bones_test/bones_selftest.t
 | 5 | Cinema 2, −4450…−3900 | Projector faces right, Max, Ivy and Sam face you. The lamp at the screen lights over the wall (`ignores_cover`). | Switch the lamp off (stand at about −3800, out of their sight), crawl along the wall (standing up in the beam = caught), reach into the beam behind them. |
 | 6 | −4600 | Max drops the skull behind the projector, past the wall. | `[E] Take the skull`. |
 
-**Way back:** the kids are gone, the guard still sleeps, and the doctor dozed off on his bench. **Good deed:** ring the clinic doorbell (−1183) with the tentacle, walk up to him, and when he has asked about the skull, `[E] Give the skull to the doctor`. You get his plastic skull. Deliver at the hatch.
+**Way back:** the kids are gone, the guard still sleeps, and the doctor dozed off on his bench in the dark (his lamp is off). The racket wakes the **guard** for good: the sleeping `Guard` hides, his radio goes dark and stops working, and he patrols the graveyard gate as the `Watchman` node (its `PointA`/`PointB` markers) with a flashlight, grumbling about kids; slip past behind him or crouch in the new `GateBushes`. **Good deed:** switch his lamp on with the tentacle (the light switch), walk up to him, and when he has asked about the skull, `[E] Give the skull to the doctor`. You get his plastic skull. Deliver at the hatch.
 
 Checkpoints (spawns): `start`, `clinic`, `gate`, `cinema`, `wall`.
 
 ## Where things are
-- **Town (shared by all acts), `scenes/outside/street/street.tscn`:** clinic, its lamp, switch, doorbell, bushes; booth and booth lamp; gate, fence, gravestones, tree; graveyard lamps; gravestone and wall covers.
+- **Town (shared by all acts), `scenes/outside/street/street.tscn`:** clinic, its lamp, switch, bushes; booth and booth lamp; gate, fence, gravestones, tree; graveyard lamps; gravestone and wall covers.
 - **This scene:** the people (`npc.gd`, grey boxes; all found through group `npc`, so a new NPC needs no code; `Patrol` walks between its two markers in front of the clinic), the guard's radio, the tree's eyes, the crates, both projectors (`scenes/outside/projector/`), the skull, spawns, bounds.
 - **Lines:** `content/dialogue/act2.json` (drafted by Claude; rewrite if the jam rules count writing).
 - **Flags:** `pete_fled`, `cinema_1_fled`, `cinema_2_fled`, `skull_taken`, `has_skull`, `doctor_awake`, `gave_skull`, `has_plastic_skull`.
 
 ## Placeholders
-No doorbell, radio or kid sounds yet (it uses the lamp click and a creak). Art in: the kids (`animated_npc.gd`, bouncing idle: Pete/Ben/Max = `child3`, Lucy/Ivy = `child2`, Sam = `child1`) and the radio (`Radio/Art`). The doctor, guard, patrol, tree eyes, skull and tentacle shadow are still grey boxes or code-drawn (`sandbox/jakub/art_list.md`).
+No radio or kid sounds yet (it uses the lamp click and a creak). Art in: the doctor (`animated_npc.gd`, idle `doctor_idle1–9`), the kids (`animated_npc.gd`, bouncing idle: Pete/Ben/Max = `child3`, Lucy/Ivy = `child2`, Sam = `child1`) and the radio (`Radio/Art`). The guard, patrol, tree eyes, skull and tentacle shadow are still grey boxes or code-drawn (`sandbox/jakub/art_list.md`).
 
-**Tuning in the editor:** covers are any Control in group `cover` (Ctrl+D a cover and the copy works too). NPCs catch you only after seeing you lit for their `notice_time` (0.6 s). The doctor's bench = where his node stands; his sitting view = his `view_range`. Walk-to spots are Marker2Ds under `Spots` (`SwitchSpot`, `PeteRunTo`, `Cinema1RunTo`, `Cinema2RunTo`). Candle, guard view/flashlight and run speed are exports on the `LevelBones` root. Trigger x ranges are still constants in `level_bones.gd`.
+**Tuning in the editor:** covers are any Control in group `cover` (Ctrl+D a cover and the copy works too). NPCs catch you only after seeing you lit for their `notice_time` (0.6 s). The doctor's bench = where his node stands; his sitting view = his `view_range`. The doctor's walk-to spot is the `Spots/SwitchSpot` Marker2D. Kids who flee run off into the distance: they shrink with their feet on the ground, play their frames fast and fade out (`vanish_time`, `vanish_scale`, `vanish_fps`; `vanish_rise` lifts them toward the horizon, 0 = planted). Candle, guard view/flashlight and the vanish settings are exports on the `LevelBones` root. Trigger x ranges are still constants in `level_bones.gd`.
 
 **Swapping art:** NPCs: set `texture` (+ `figure_rect`). Covers: keep the rect (it is the hiding area), set its color alpha to 0 and add a sprite child. Projector: see `scripts/outside/projector/README.md`. Radio, tree eyes, skull: replace the ColorRect children of those nodes.

@@ -31,6 +31,10 @@
 		"priority": "event",
 		"lines": [["???", "(something in the bush blows the lamp out)"]]
 	},
+	"trap_eyes_burnt": {
+		"priority": "event",
+		"lines": [["???", "(a hiss: the eyes shrink from the flame and are gone)"]]
+	},
 
 	"_beat_2": "Buddy at the far end. From now on every lamp dies fast.",
 	"buddy_found": {
@@ -67,8 +71,8 @@
 			["", "(You got a plush dog.)"]
 		]
 	},
-	"old_man_nobody": {
+	"candle_left": {
 		"priority": "event",
-		"lines": [["Old man", "Hm? A boy, this late? …You haven't seen my Buddy, have you?"]]
+		"lines": [["", "(I leave the candle where I found it.)"]]
 	}
 }

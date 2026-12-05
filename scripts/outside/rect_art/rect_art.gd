@@ -1,0 +1,55 @@
+@tool
+class_name RectArt
+extends Node2D
+## Draws a sprite over its parent Control's rect (a ColorRect placeholder: bush, gravestone...).
+## The drawn part of `texture` is scaled to the rect's height (keeping its shape), stands on the
+## rect's bottom edge, and repeats across the width until the rect is covered. Make the parent
+## ColorRect transparent; it keeps its size, groups and role (e.g. cover). See README.md.
+
+## The drawing. Only its non-transparent part is used, so big empty canvases are fine.
+@export var texture: Texture2D:
+	set(v): texture = v; queue_redraw()
+## Height of the art relative to the rect's height (1 = exactly the rect).
+@export_range(0.1, 3.0, 0.05) var height_scale := 1.0:
+	set(v): height_scale = v; queue_redraw()
+## Off = one copy, centred, even if the rect is wider (a single armchair).
+@export var repeat := true:
+	set(v): repeat = v; queue_redraw()
+## Mirror every other copy, so a row doesn't look copy-pasted.
+@export var flip_alternate := true:
+	set(v): flip_alternate = v; queue_redraw()
+
+static var _used := {}  # texture path -> drawn rect, measured once
+
+
+func _ready() -> void:
+	var parent := get_parent() as Control
+	if parent and not parent.resized.is_connected(queue_redraw):
+		parent.resized.connect(queue_redraw)
+
+
+func _draw() -> void:
+	var parent := get_parent() as Control
+	if texture == null or parent == null:
+		return
+	var region := _drawn_rect(texture)
+	var size := parent.size
+	var h := size.y * height_scale
+	var w := region.size.x * h / region.size.y
+	var n := maxi(1, ceili(size.x / w - 0.05)) if repeat else 1
+	var step := 0.0 if n == 1 else (size.x - w) / float(n - 1)
+	var x0 := (size.x - w) * 0.5 if n == 1 else 0.0
+	for i in n:
+		var flip := flip_alternate and i % 2 == 1
+		var rect := Rect2(x0 + step * i, size.y - h, w, h)
+		if flip:  # a negative width mirrors the drawing
+			rect = Rect2(rect.position.x + w, rect.position.y, -w, h)
+		draw_texture_rect_region(texture, rect, region)
+
+
+static func _drawn_rect(tex: Texture2D) -> Rect2:
+	var key := tex.resource_path
+	if not _used.has(key):
+		var img := tex.get_image()
+		_used[key] = Rect2(img.get_used_rect()) if img else Rect2(Vector2.ZERO, tex.get_size())
+	return _used[key]

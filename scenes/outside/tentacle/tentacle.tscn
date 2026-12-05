@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bjnbe40y7s3u3"]
 
 [ext_resource type="Script" uid="uid://2201oj0lekrv" path="res://scripts/outside/tentacle/tentacle.gd" id="1_tentacle"]
 
@@ -6,15 +6,18 @@
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.25), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[node name="Tentacle" type="Node2D"]
+[node name="Tentacle" type="Node2D" unique_id=11048028]
+rotation = -0.00011398845
 script = ExtResource("1_tentacle")
+segments = 20
 
-[node name="Line" type="Line2D" parent="."]
+[node name="Line" type="Line2D" parent="." unique_id=1580584867]
 unique_name_in_owner = true
 visible = false
 width = 8.0
 width_curve = SubResource("Curve_taper")
 default_color = Color(0, 0, 0, 1)
+texture_mode = 2
 joint_mode = 2
 begin_cap_mode = 2
 end_cap_mode = 2

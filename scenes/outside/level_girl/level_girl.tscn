@@ -22,6 +22,8 @@
 [ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/little_girl/little_girl_6.png" id="16_little_girl_6"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/closet.png" id="17_closet"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/drawer.png" id="17_drawer"]
+[ext_resource type="Script" path="res://scripts/outside/rect_art/rect_art.gd" id="29_rect_art"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/chair.png" id="30_chair"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(159107.143, 7071.4287)
@@ -392,7 +394,7 @@ offset_top = -1166.786
 offset_right = 14496.429
 offset_bottom = -707.143
 mouse_filter = 2
-color = Color(0.22, 0.27, 0.18, 1)
+color = Color(0.22, 0.27, 0.18, 0)
 
 [node name="Armchair" type="ColorRect" parent="House"]
 unique_name_in_owner = true
@@ -401,7 +403,13 @@ offset_left = 13082.143
 offset_top = -707.143
 offset_right = 14496.429
 mouse_filter = 2
-color = Color(0.3, 0.35, 0.25, 1)
+color = Color(0.3, 0.35, 0.25, 0)
+
+[node name="Art" type="Node2D" parent="House/Armchair"]
+script = ExtResource("29_rect_art")
+texture = ExtResource("30_chair")
+height_scale = 1.65
+repeat = false
 
 [node name="Counter" type="ColorRect" parent="House"]
 offset_left = 15822.321
@@ -770,26 +778,33 @@ color = Color(0.5, 0.56, 0.72, 1)
 
 [node name="Moonlight" type="Node2D" parent="Attic"]
 position = Vector2(10960.714, -2121.429)
+rotation = 1.0123
 script = ExtResource("4_light")
+type = 1
 color = Color(0.6, 0.7, 1, 1)
-energy = 0.7
-light_range = 5833.929
-falloff_radius = 1944.643
-fog = 0.06
+energy = 1.6
+light_range = 7500.0
+falloff_radius = 3000.0
+inner_angle = 10.0
+outer_angle = 24.0
+leak = 0.08
+fog = 0.3
+glow = 0.0
+halo = 0.05
 
 [node name="Girl" type="Node2D" parent="."]
 unique_name_in_owner = true
 z_index = 1
 texture_filter = 4
-position = Vector2(94403.571, 0)
+position = Vector2(95464.286, 0)
 script = ExtResource("15_anim")
 npc_name = "Girl"
 facing = -1
 body_height = 618.75
 view_range = 0.0
 speed = 0.0
-active = false
-idle_frames = Array[Texture2D]([ExtResource("16_little_girl1")])
+idle_frames = Array[Texture2D]([ExtResource("16_little_girl1"), ExtResource("16_little_girl2"), ExtResource("16_little_girl3"), ExtResource("16_little_girl4"), ExtResource("16_little_girl_5"), ExtResource("16_little_girl_6")])
+idle_fps = 4.0
 move_frames = Array[Texture2D]([ExtResource("16_little_girl1"), ExtResource("16_little_girl2"), ExtResource("16_little_girl3"), ExtResource("16_little_girl4"), ExtResource("16_little_girl_5"), ExtResource("16_little_girl_6")])
 move_fps = 10.0
 
@@ -827,7 +842,7 @@ friction = 40000.0
 crouch_height = 565.7142857142857
 
 [node name="Camera2D" parent="Player" index="1"]
-offset = Vector2(0, -2651.7856)
+offset = Vector2(0, -1620)
 
 [node name="Tentacle" parent="Player" instance=ExtResource("8_tentacle")]
 unique_name_in_owner = true

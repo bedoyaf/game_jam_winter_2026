@@ -1,0 +1,12 @@
+{
+	"_speakers": {
+		"Tester": {"color": "#ffb0c0", "size": 34}
+	},
+	"walk_hi": {"lines": [["", "Walked in."]]},
+	"key_talk": {
+		"advance": "key",
+		"once": true,
+		"lines": [["Tester", "First [i]line[/i]."], ["Tester", "Second line."]]
+	},
+	"needs_flag": {"lines": [["", "Only with a flag."]]}
+}

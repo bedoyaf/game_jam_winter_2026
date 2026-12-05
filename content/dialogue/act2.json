@@ -122,16 +122,31 @@
 		"lines": [["", "(You took the skull.)"]]
 	},
 
-	"_beat_7": "Way back: the doctor dozed off. The doorbell wakes him; he trades his plastic skull for the real one.",
+	"_beat_7": "Way back: the doctor dozed off in the dark. Switching his lamp on wakes him; he trades his plastic skull for the real one.",
 	"doctor_snore": {
 		"priority": "bark",
 		"lines": [["Doctor", "(snores)"]]
 	},
-	"doorbell": {
+	"watchman_arrives": {
+		"priority": "event",
+		"once": true,
+		"lines": [
+			["Guard", "Who's making a racket out there? Kids again?"],
+			["Guard", "Damn kids, messing up my graveyard every night…"]
+		]
+	},
+	"watchman_grumble_1": {
+		"priority": "bark",
+		"lines": [["Guard", "Knocked-over flowers, films on the graves… damn kids."]]
+	},
+	"watchman_grumble_2": {
+		"priority": "bark",
+		"lines": [["Guard", "If I catch one of them, their parents will hear about it."]]
+	},
+	"doctor_woken": {
 		"priority": "event",
 		"lines": [
-			["", "(Ding-dong.)"],
-			["Doctor", "Hm…? At this hour?"]
+			["Doctor", "Hm…? Who turned the light on?"]
 		]
 	},
 	"doctor_sees_skull": {

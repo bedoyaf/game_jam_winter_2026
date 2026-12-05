@@ -19,6 +19,17 @@ Instance it as a child of the player, at the point the tentacle should come out 
 | `show_reach` | false | Draw the reach circle |
 | `segments`, `wave_amplitude`, `wave_speed` | | Look of the wavy line |
 | `arc` / `overshoot` | 0.25 / 0.06 | How much the path bows upward / pokes past the target (fractions of the distance) |
+| `body_texture` | none | The body strip (base left, end right), stretched along the tentacle in its own colours; empty = plain black line |
+| `tip_texture` | none | The tentacle's end, drawn pointing right; its left-middle sits on the end of the line and turns with it |
+| `tip_size` | 1.0 | Tip height as a multiple of `Line`'s Width (levels set Width, so the tip scales with them) |
+| `tip_overlap` | 0 | Tip image pixels that slide back over the body to hide the seam |
+| `editor_preview` | false | Show a sample tentacle in the editor (always shown while `tentacle.tscn` itself is open); `preview_goal` = where it reaches, as a fraction of `reach` |
+
+**Art (two images, in `content/sprites/outside/tentacle/`):**
+1. **Body:** one horizontal strip, base on the left, end on the right, transparent background (e.g. 1024×128). Open `tentacle.tscn`, select the `Tentacle` root, and drag it into **Art → Body Texture**: it is stretched along the whole tentacle at any length, in its own colours. Thickness is `Line`'s **Width**; flatten `Line`'s **Width Curve** if the drawing tapers by itself.
+2. **Tip:** pointing right, transparent background. Drag it into **Art → Tip Texture**, then tune `tip_size` / `tip_overlap`.
+
+The editor preview wiggles live, so you can adjust while watching. Each level only overrides `Line`'s Width (and `reach`, `wave_amplitude`), so the art set in `tentacle.tscn` shows in every level.
 
 **Signals:** `used(target: TentacleTarget)`, `missed()`
 

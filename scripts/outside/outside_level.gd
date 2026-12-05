@@ -58,10 +58,12 @@ func _ready() -> void:
 	if State.level != scene_file_path:  # a fresh start of this act, not a reload after being caught
 		State.reset()
 		State.level = scene_file_path
+	AudioManager.play_music("background_music")  # ambient for every 2D act; keeps playing across reloads
 	_build_ui()
 	_debug.draw.connect(_draw_debug)
 	_build_dialogue()
 	_build_level()
+	_build_dialogue_triggers()
 	_spawn_at(State.spawn if _spawns.has_node(State.spawn) else "start")
 
 
@@ -105,6 +107,36 @@ func _build_dialogue() -> void:
 	for npc in npcs:
 		_dialogue.add_speaker(npc.npc_name, npc, Vector2(0.0, -npc.body_height * 1.1))
 		npc.said.connect(func(_who: String, id: String) -> void: _dialogue.play(id))
+
+
+## Wires every DialogueTrigger under this level (scripts/dialogue_trigger/README.md).
+func _build_dialogue_triggers() -> void:
+	for node in get_tree().get_nodes_in_group(DialogueTrigger.GROUP):
+		var t := node as DialogueTrigger
+		if t == null or not is_ancestor_of(t) or t.dialogue_id.is_empty():
+			continue
+		if t.speaker and not t.speaker_name.is_empty():
+			_dialogue.add_speaker(t.speaker_name, t.speaker, Vector2(0.0, -t.bubble_height))
+		var x := t.global_position.x
+		var play := _dialogue.play.bind(t.dialogue_id)
+		if t.mode == DialogueTrigger.Mode.WALK_IN:
+			add_trigger(x - t.half_width, x + t.half_width, play, _trigger_allowed.bind(t))
+		else:
+			add_interact(x, t.prompt, play, _trigger_allowed.bind(t, true))
+		if not t.sets_flag.is_empty():
+			_dialogue.finished.connect(func(id: String) -> void:
+				if id == t.dialogue_id:
+					State.set_flag(t.sets_flag))
+
+
+func _trigger_allowed(t: DialogueTrigger, interact := false) -> bool:
+	if not t.requires_flag.is_empty() and not State.flag(t.requires_flag):
+		return false
+	if not t.blocked_by_flag.is_empty() and State.flag(t.blocked_by_flag):
+		return false
+	if interact:  # no prompt while it's playing or once it can't play again
+		return _dialogue.can_play(t.dialogue_id) and not _dialogue.is_playing(t.dialogue_id)
+	return true
 
 
 # ---------------------------------------------------------------- conditions

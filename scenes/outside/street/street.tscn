@@ -3,12 +3,47 @@
 [ext_resource type="Script" uid="uid://cabbktek3qfwo" path="res://scripts/outside/street/street.gd" id="1_street"]
 [ext_resource type="PackedScene" path="res://scenes/outside/lamp/lamp.tscn" id="2_tj1cq"]
 [ext_resource type="Script" uid="uid://bp4lde1ocqimy" path="res://scripts/outside/light_source.gd" id="3_ju0i2"]
+[ext_resource type="PackedScene" path="res://scenes/parallax_trees/parallax_trees_outside.tscn" id="7_ubcdo"]
+[ext_resource type="Script" uid="uid://cfyorfpbnk7r0" path="res://scripts/parallax_trees/parallax_tree_layer.gd" id="8_0pajq"]
 [ext_resource type="PackedScene" path="res://scenes/outside/objects/street_lamp.tscn" id="13_streetlamp"]
 [ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle_target.tscn" id="20_target"]
 [ext_resource type="PackedScene" path="res://scenes/outside/park_lamp/park_lamp.tscn" id="21_park_lamp"]
+[ext_resource type="Script" path="res://scripts/outside/rect_art/rect_art.gd" id="29_rect_art"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/bush.png" id="30_bush"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/tombstone.png" id="31_tomb"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/chair.png" id="32_chair"]
+
+[sub_resource type="Resource" id="Resource_rds30"]
+script = ExtResource("8_0pajq")
+color = Color(0.2, 0.21, 0.25, 1)
+tree_count = 55
+spacing_jitter = 1.0
+height_min = 2300.0
+height_max = 2900.0
+
+[sub_resource type="Resource" id="Resource_t068a"]
+script = ExtResource("8_0pajq")
+color = Color(0.045610547, 0.045610413, 0.06423175, 1)
+scroll_scale = 0.35
+tree_count = 27
+height_min = 2200.0
+height_max = 2900.0
+
+[sub_resource type="Resource" id="Resource_nnr1g"]
+script = ExtResource("8_0pajq")
+color = Color(0, 0, 0, 1)
+scroll_scale = 0.6
+tree_count = 10
+spacing_jitter = 0.83
+height_min = 2600.0
+height_max = 3200.0
 
 [node name="Street" type="Node2D" unique_id=852088313]
 script = ExtResource("1_street")
+
+[node name="ParallaxTreesOutside" parent="." unique_id=781223445 instance=ExtResource("7_ubcdo")]
+position = Vector2(-17, -5)
+layers = Array[ExtResource("8_0pajq")]([SubResource("Resource_rds30"), SubResource("Resource_t068a"), SubResource("Resource_nnr1g")])
 
 [node name="Ground" type="ColorRect" parent="." unique_id=2089144347]
 offset_left = -91928.57
@@ -44,7 +79,7 @@ offset_right = 12021.429
 mouse_filter = 2
 color = Color(0.48, 0.44, 0.4, 1)
 
-[node name="GirlDoor" type="ColorRect" parent="."]
+[node name="GirlDoor" type="ColorRect" parent="." unique_id=2110649160]
 offset_left = 7071.429
 offset_top = -1414.286
 offset_right = 7778.571
@@ -172,41 +207,33 @@ offset_right = -21072.857
 mouse_filter = 2
 color = Color(0.25, 0.21, 0.17, 1)
 
-[node name="Doorbell" type="ColorRect" parent="." unique_id=1458865153]
-offset_left = -20984.465
-offset_top = -1043.036
-offset_right = -20843.035
-offset_bottom = -866.25
-mouse_filter = 2
-color = Color(0.6, 0.55, 0.3, 1)
-
-[node name="DoorbellTarget" parent="." unique_id=775631816 instance=ExtResource("20_target")]
-unique_name_in_owner = true
-z_index = 101
-z_as_relative = false
-position = Vector2(-20913.75, -954.643)
-hover_radius = 250.0
-
 [node name="ClinicLamp" parent="." unique_id=964750659 instance=ExtResource("2_tj1cq")]
 unique_name_in_owner = true
 position = Vector2(-20507.143, -2033.036)
-rotation = -1.3264
+rotation = -0.92657655
 scale = Vector2(0.6, 0.6)
 tentacle_usable = false
 type = 1
 color = Color(1, 0.85, 0.6, 1)
 energy = 1.4
-light_range = 8060.714
+light_range = 8700.0
 falloff_radius = 7425.0
-inner_angle = 7.0
-outer_angle = 14.0
+inner_angle = 7.714
+outer_angle = 30.429
 
 [node name="Bench" type="ColorRect" parent="." unique_id=515138801]
+unique_name_in_owner = true
 offset_left = -19623.215
 offset_top = -388.929
 offset_right = -18739.285
 mouse_filter = 2
-color = Color(0.22, 0.2, 0.18, 1)
+color = Color(0.22, 0.2, 0.18, 0)
+
+[node name="Art" type="Node2D" parent="Bench"]
+script = ExtResource("29_rect_art")
+texture = ExtResource("32_chair")
+height_scale = 1.9
+repeat = false
 
 [node name="ClinicBushes" type="ColorRect" parent="." unique_id=1235303524 groups=["cover"]]
 unique_name_in_owner = true
@@ -216,7 +243,11 @@ offset_top = -707.0
 offset_right = -16641.145
 offset_bottom = 0.14300537
 mouse_filter = 2
-color = Color(0.14, 0.18, 0.14, 1)
+color = Color(0.14, 0.18, 0.14, 0)
+
+[node name="Art" type="Node2D" parent="ClinicBushes"]
+script = ExtResource("29_rect_art")
+texture = ExtResource("30_bush")
 
 [node name="ClinicBushes2" type="ColorRect" parent="." unique_id=697269566 groups=["cover"]]
 unique_name_in_owner = true
@@ -226,7 +257,11 @@ offset_top = -716.0
 offset_right = -6785.1445
 offset_bottom = -8.856995
 mouse_filter = 2
-color = Color(0.14, 0.18, 0.14, 1)
+color = Color(0.14, 0.18, 0.14, 0)
+
+[node name="Art" type="Node2D" parent="ClinicBushes2"]
+script = ExtResource("29_rect_art")
+texture = ExtResource("30_bush")
 
 [node name="SwitchPole" type="ColorRect" parent="." unique_id=2058030090]
 offset_left = -15248.0
@@ -333,7 +368,12 @@ offset_left = -52505.355
 offset_top = -495.0
 offset_right = -52151.785
 mouse_filter = 2
-color = Color(0.24, 0.24, 0.25, 1)
+color = Color(0.24, 0.24, 0.25, 0)
+
+[node name="Art" type="Node2D" parent="Gravestone1"]
+script = ExtResource("29_rect_art")
+texture = ExtResource("31_tomb")
+height_scale = 1.4
 
 [node name="Gravestone2" type="ColorRect" parent="." unique_id=114271940]
 z_index = -1
@@ -341,7 +381,12 @@ offset_left = -54273.215
 offset_top = -388.929
 offset_right = -53919.645
 mouse_filter = 2
-color = Color(0.24, 0.24, 0.25, 1)
+color = Color(0.24, 0.24, 0.25, 0)
+
+[node name="Art" type="Node2D" parent="Gravestone2"]
+script = ExtResource("29_rect_art")
+texture = ExtResource("31_tomb")
+height_scale = 1.4
 
 [node name="Gravestone3" type="ColorRect" parent="." unique_id=432825128]
 z_index = -1
@@ -349,7 +394,12 @@ offset_left = -62405.355
 offset_top = -495.0
 offset_right = -62051.785
 mouse_filter = 2
-color = Color(0.24, 0.24, 0.25, 1)
+color = Color(0.24, 0.24, 0.25, 0)
+
+[node name="Art" type="Node2D" parent="Gravestone3"]
+script = ExtResource("29_rect_art")
+texture = ExtResource("31_tomb")
+height_scale = 1.4
 
 [node name="Gravestone4" type="ColorRect" parent="." unique_id=1184495929]
 z_index = -1
@@ -357,7 +407,12 @@ offset_left = -63289.285
 offset_top = -388.929
 offset_right = -62935.715
 mouse_filter = 2
-color = Color(0.24, 0.24, 0.25, 1)
+color = Color(0.24, 0.24, 0.25, 0)
+
+[node name="Art" type="Node2D" parent="Gravestone4"]
+script = ExtResource("29_rect_art")
+texture = ExtResource("31_tomb")
+height_scale = 1.4
 
 [node name="Gravestone5" type="ColorRect" parent="." unique_id=81793909]
 z_index = -1
@@ -365,7 +420,12 @@ offset_left = -81851.79
 offset_top = -495.0
 offset_right = -81498.21
 mouse_filter = 2
-color = Color(0.24, 0.24, 0.25, 1)
+color = Color(0.24, 0.24, 0.25, 0)
+
+[node name="Art" type="Node2D" parent="Gravestone5"]
+script = ExtResource("29_rect_art")
+texture = ExtResource("31_tomb")
+height_scale = 1.4
 
 [node name="Gravestone6" type="ColorRect" parent="." unique_id=1472308046]
 z_index = -1
@@ -373,7 +433,12 @@ offset_left = -83089.29
 offset_top = -388.929
 offset_right = -82735.71
 mouse_filter = 2
-color = Color(0.24, 0.24, 0.25, 1)
+color = Color(0.24, 0.24, 0.25, 0)
+
+[node name="Art" type="Node2D" parent="Gravestone6"]
+script = ExtResource("29_rect_art")
+texture = ExtResource("31_tomb")
+height_scale = 1.4
 
 [node name="Tree" type="ColorRect" parent="." unique_id=578447736]
 offset_left = -45522.32
@@ -408,7 +473,11 @@ offset_left = -43312.5
 offset_top = -671.786
 offset_right = -41544.645
 mouse_filter = 2
-color = Color(0.24, 0.24, 0.25, 1)
+color = Color(0.24, 0.24, 0.25, 0)
+
+[node name="Art" type="Node2D" parent="LookoutGraves"]
+script = ExtResource("29_rect_art")
+texture = ExtResource("31_tomb")
 
 [node name="GraveLamp2Pole" type="ColorRect" parent="." unique_id=1787630906]
 offset_left = -69547.5
@@ -576,12 +645,17 @@ color = Color(0.1, 0.11, 0.1, 1)
 polygon = PackedVector2Array(80525.89, -4702.5, 80423.37, -4028.22, 79902.195, -3600.289, 79383.54, -3123.825, 78715.08, -3352.463, 78026.06, -3452.113, 77720.516, -4075.153, 77514.48, -4702.5, 77628.055, -5374.373, 78141.76, -5807.812, 78663.26, -6279.591, 79331.125, -6051.535, 80022.54, -5955.61, 80321.164, -5327.56)
 
 [node name="TrapBush" type="ColorRect" parent="Park" unique_id=913374814]
+unique_name_in_owner = true
 z_index = 2
 offset_left = 69565.18
 offset_top = -671.786
 offset_right = 71156.25
 mouse_filter = 2
-color = Color(0.13, 0.17, 0.13, 1)
+color = Color(0.13, 0.17, 0.13, 0)
+
+[node name="Art" type="Node2D" parent="Park/TrapBush"]
+script = ExtResource("29_rect_art")
+texture = ExtResource("30_bush")
 
 [node name="ParkLamp0" parent="Park" unique_id=1178805653 instance=ExtResource("21_park_lamp")]
 unique_name_in_owner = true
@@ -645,18 +719,18 @@ color = Color(1, 0.92, 0.6, 1)
 light_range = 2475.0
 falloff_radius = 1060.714
 
-[node name="TownEdge" type="Node2D" parent="."]
+[node name="TownEdge" type="Node2D" parent="." unique_id=1279052461]
 z_index = -1
 position = Vector2(36417, 0)
 
-[node name="Post" type="ColorRect" parent="TownEdge"]
+[node name="Post" type="ColorRect" parent="TownEdge" unique_id=1351406902]
 offset_left = -50.0
 offset_top = -1900.0
 offset_right = 50.0
 mouse_filter = 2
 color = Color(0.22, 0.18, 0.14, 1)
 
-[node name="Board" type="ColorRect" parent="TownEdge"]
+[node name="Board" type="ColorRect" parent="TownEdge" unique_id=117221780]
 offset_left = -1250.0
 offset_top = -3200.0
 offset_right = 1250.0
@@ -664,24 +738,24 @@ offset_bottom = -1800.0
 mouse_filter = 2
 color = Color(0.3, 0.25, 0.2, 1)
 
-[node name="Text" type="Label" parent="TownEdge/Board"]
+[node name="Text" type="Label" parent="TownEdge/Board" unique_id=1279414844]
+layout_mode = 0
 offset_left = 40.0
 offset_top = 60.0
 offset_right = 2460.0
 offset_bottom = 760.0
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.9, 0.85, 0.75, 1)
 theme_override_font_sizes/font_size = 300
 text = "EDGE OF TOWN"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Night" type="Label" parent="TownEdge/Board"]
+[node name="Night" type="Label" parent="TownEdge/Board" unique_id=1563305725]
+layout_mode = 0
 offset_left = 40.0
 offset_top = 780.0
 offset_right = 2460.0
 offset_bottom = 1340.0
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.85, 0.3, 0.25, 1)
 theme_override_font_sizes/font_size = 220
 text = "forbidden at night"

@@ -12,9 +12,14 @@ signal went_out
 @export var burn_time := 0.0
 ## Seconds of flickering before it goes out.
 @export var die_time := 2.5
-## Pole length below the bulb (world units): tall street lamp or low garden lamp.
+## Torch length below the flame (world units): tall torch or low garden torch. The torch
+## sprite scales so its stick reaches exactly this far down.
 @export var pole_height := 1900.0:
 	set(v): pole_height = v; _apply()
+
+## In the torch images (torch1-4, torch_extenguished): the flame's centre is at y 350 (the node's
+## origin) and the stick ends at y 1430.
+const TORCH_FLAME_TO_FOOT := 1430.0 - 350.0
 
 ## Set by the level: the player holds a flame, so the tentacle can light this lamp.
 var can_light := false
@@ -22,7 +27,7 @@ var can_light := false
 var _burn_left := 0.0
 var _dying := 0.0
 
-@onready var _pole: Control = %Pole
+@onready var _stick: Sprite2D = %Stick  # the extinguished torch, shown while it's out
 
 
 func _ready() -> void:
@@ -72,6 +77,7 @@ func is_dying() -> bool:
 
 func _process(delta: float) -> void:
 	super(delta)
+	_stick.visible = not enabled  # Lamp shows the burning torch (%Bulb) while enabled
 	if Engine.is_editor_hint():
 		return
 	_target.enabled = can_light and not enabled
@@ -93,4 +99,6 @@ func _process(delta: float) -> void:
 func _apply() -> void:
 	if not is_node_ready():
 		return
-	_pole.offset_bottom = pole_height
+	var s := Vector2.ONE * (pole_height / TORCH_FLAME_TO_FOOT)
+	_stick.scale = s
+	(%Bulb as Node2D).scale = s

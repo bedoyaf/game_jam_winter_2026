@@ -1,0 +1,24 @@
+# RectArt: a drawing over a ColorRect placeholder
+
+Owner: **filip**. Script: `rect_art.gd` (`class_name RectArt`, `@tool`, so it shows in the editor).
+
+Puts art on a placeholder rect without changing what the rect does (cover group, size, script references).
+
+## Use
+1. Make the placeholder `ColorRect` transparent (color alpha 0). It keeps its size, groups and role.
+2. Add a `Node2D` child with `rect_art.gd` and set `texture`.
+
+The drawn part of the texture (its opaque pixels, so a big empty canvas is fine) is scaled to the rect's height, keeping its shape. It stands on the rect's bottom edge and repeats across the width until the rect is covered. Resize the rect and the art follows.
+
+| Export | Default | What |
+|---|---|---|
+| `texture` | none | The drawing |
+| `height_scale` | 1.0 | Art height relative to the rect (1.4 = taller than the rect) |
+| `repeat` | true | Off = one copy, centred (an armchair) |
+| `flip_alternate` | true | Mirror every other copy, so a row doesn't look copy-pasted |
+
+No signals or methods. No dependencies.
+
+## Used by
+- `street.tscn`: `ClinicBushes`, `ClinicBushes2`, `Park/TrapBush` (bush), `Gravestone1–6` (tombstone, ×1.4), `LookoutGraves` (tombstone), `Bench` (chair, ×1.9; act 2 hides it, the doctor brings his own).
+- Act 2 `GateBushes` (bush). Act 4 `House/Armchair` (chair, ×1.65, the hiding spot).

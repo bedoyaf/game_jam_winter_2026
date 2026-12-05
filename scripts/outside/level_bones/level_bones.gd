@@ -6,7 +6,7 @@ extends OutsideLevel
 ## Way there: switch off the clinic lamp so the doctor walks to relight it, slip past him from the
 ## bushes; pass the sleeping guard (his radio wakes him); scare the lookout with the tree's eyes;
 ## scare both projector audiences with a tentacle shadow; take the skull.
-## Way back: ring the clinic doorbell, the sleepy doctor trades his plastic skull for the real one.
+## Way back: the doctor sleeps in the dark; switch his lamp on to wake him, he trades his plastic skull for the real one.
 ##
 ## Set up in the editor: every NPC node (npc.gd) is found by itself. The doctor's bench is where
 ## he stands in the scene and his inspector view_range is how far he sees while sitting. Spots
@@ -24,8 +24,13 @@ const SKULL_X := -4600.0 * S  ## dropped behind (left of) projector 2, past the 
 ## How far the guard sees once the radio wakes him (asleep he sees nothing).
 @export var guard_view := 400.0 * S
 @export var guard_flashlight := 300.0 * S
-## Speed of people running away.
-@export var run_speed := 2600.0
+## Kids running off run away from the camera: seconds until they're gone, how small they get,
+## and how fast their run cycle plays. Their feet stay on the ground line while they shrink;
+## `vanish_rise` (world units, at the end) lifts them toward the horizon instead (0 = planted).
+@export var vanish_time := 1.4
+@export var vanish_scale := 0.3
+@export var vanish_fps := 14.0
+@export var vanish_rise := 0.0
 
 var _doctor_busy := false
 var _guard_awake := false
@@ -34,6 +39,7 @@ var _next_caught_line := ""
 @onready var _street: Street = %Street
 @onready var _doctor: Node2D = %Doctor
 @onready var _guard: Node2D = %Guard
+@onready var _watchman: Node2D = %Watchman  ## patrols the graveyard gate once the skull is taken
 @onready var _pete: Node2D = %Pete
 @onready var _cinema_1: Array[Node2D] = [%Ben, %Lucy]
 @onready var _cinema_2: Array[Node2D] = [%Max, %Ivy, %Sam]
@@ -43,9 +49,6 @@ var _next_caught_line := ""
 @onready var _tree_eyes: Node2D = %TreeEyes
 @onready var _skull: Node2D = %Skull
 @onready var _switch_spot: Marker2D = %SwitchSpot  ## where the doctor stands to relight his lamp
-@onready var _pete_run_to: Marker2D = %PeteRunTo
-@onready var _cinema_1_run_to: Marker2D = %Cinema1RunTo
-@onready var _cinema_2_run_to: Marker2D = %Cinema2RunTo
 @onready var _bench_x: float = _doctor.global_position.x
 @onready var _doctor_view: float = _doctor.view_range
 
@@ -71,7 +74,7 @@ func _build_level() -> void:
 
 func _build_clinic() -> void:
 	_street.light_switch.activated.connect(_on_light_switch)
-	_street.doorbell.activated.connect(_on_doorbell)
+	_street.bench.visible = false  # the doctor draws his own chair (sitting frames + seat)
 	_street.clinic_lamp.set_on(true)
 	if State.flag("doctor_awake"):
 		_doctor_wakes()
@@ -86,6 +89,7 @@ func _build_clinic() -> void:
 ## Way there: he sits under his lamp, watching the street.
 func _doctor_sits() -> void:
 	_doctor_busy = false
+	_doctor.sleeping = false
 	_doctor.candle_radius = 0.0
 	_doctor.view_range = _doctor_view
 	_doctor.facing = 1
@@ -93,8 +97,13 @@ func _doctor_sits() -> void:
 
 
 ## The light switch: he gets up with a candle, walks to the switch and relights his lamp.
+## On the way back he sleeps in the dark: switching his lamp on wakes him.
 func _on_light_switch() -> void:
-	if State.flag("skull_taken") or _doctor_busy or not _street.clinic_lamp.enabled:
+	if State.flag("skull_taken"):
+		if not State.flag("doctor_awake"):
+			_wake_doctor()
+		return
+	if _doctor_busy or not _street.clinic_lamp.enabled:
 		return
 	_doctor_busy = true
 	_street.clinic_lamp.set_on(false)
@@ -120,9 +129,11 @@ func _relight() -> void:
 	_dialogue.play("doctor_relit")
 
 
-## Way back: asleep on his bench (sees nothing).
+## Way back: asleep on his bench in the dark, his lamp off (sees nothing).
 func _doctor_sleeps() -> void:
 	_doctor_busy = false
+	_doctor.sleeping = true
+	_street.clinic_lamp.set_on(false)
 	_doctor.candle_radius = 0.0
 	_doctor.view_range = 0.0
 	_doctor.global_position.x = _bench_x
@@ -130,18 +141,18 @@ func _doctor_sleeps() -> void:
 	_doctor.run([{"wait": 2.0}, {"say": "doctor_snore"}, {"wait": 6.0}], true)
 
 
-## The good deed starts with a signal, like the girl's lamp in act 1.
-func _on_doorbell() -> void:
-	AudioManager.play_sfx("objects/lamp_switch_01", 0.0)  # TODO: a real doorbell sound
-	if not State.flag("skull_taken") or State.flag("doctor_awake"):
-		return
+## The good deed starts with a signal, like the girl's lamp in act 1: the light shines on him.
+func _wake_doctor() -> void:
 	State.set_flag("doctor_awake")
-	_dialogue.play("doorbell")
+	_street.clinic_lamp.set_on(true)
+	AudioManager.play_sfx("objects/lamp_switch_%02d" % randi_range(1, 2), -4.0)
+	_dialogue.play("doctor_woken")
 	_doctor_wakes()
 
 
 ## Awake and friendly: he only wants to talk.
 func _doctor_wakes() -> void:
+	_doctor.sleeping = false
 	_doctor.candle_radius = 0.0
 	_doctor.view_range = 0.0
 	_doctor.global_position.x = _bench_x
@@ -163,6 +174,8 @@ func _build_graveyard() -> void:
 	(%RadioTarget as TentacleTarget).activated.connect(_on_radio)
 	_guard_sleeps()
 	(%EyesTarget as TentacleTarget).activated.connect(_on_tree_eyes)
+	if State.flag("skull_taken"):
+		_watchman_patrols()
 	if State.flag("pete_fled"):
 		_pete.active = false
 	else:
@@ -179,7 +192,7 @@ func _guard_sleeps() -> void:
 
 ## The lesson: not everything should be touched. The radio wakes him and he looks around.
 func _on_radio() -> void:
-	if _guard_awake:
+	if _guard_awake or State.flag("skull_taken"):
 		return
 	_guard_awake = true
 	_dialogue.play("radio_on")
@@ -198,6 +211,35 @@ func _guard_wakes() -> void:
 	_guard.facing = 0  # both ways
 
 
+## Way back: the racket woke the guard for good. He leaves his booth (the sleeping Guard node hides,
+## the Watchman node takes over; same "Guard" speaker), switches his radio off and walks between
+## the Watchman's PointA/PointB markers by the gate with a flashlight, grumbling; slip past behind
+## him, or crouch in the GateBushes.
+func _watchman_patrols() -> void:
+	_guard.active = false
+	_guard.run([])
+	_radio_off()
+	_watchman.active = true
+	var xs: Array[float] = []
+	for m in _watchman.get_children():
+		if m is Marker2D:
+			xs.append(m.global_position.x)
+	if xs.size() < 2:
+		push_warning("Watchman needs two Marker2D children (PointA, PointB)")
+		return
+	_watchman.run([
+		{"walk": xs[0]}, {"wait": 1.5}, {"say": "watchman_grumble_1"},
+		{"walk": xs[1]}, {"wait": 1.5}, {"say": "watchman_grumble_2"},
+	], true)
+
+
+## The radio's red light goes dark and the tentacle can't use it any more.
+func _radio_off() -> void:
+	(%RadioTarget as TentacleTarget).enabled = false
+	(%DotShine as LightSource).enabled = false
+	%DotUnlit.visible = false
+
+
 ## The tree's eyes open: the lookout drops everything and runs.
 func _on_tree_eyes() -> void:
 	AudioManager.play_sfx("objects/creak_03")
@@ -208,7 +250,7 @@ func _on_tree_eyes() -> void:
 		return
 	State.set_flag("pete_fled")
 	_dialogue.play("pete_scared")
-	_flee([_pete], _pete_run_to.global_position.x, 1.2)
+	_flee([_pete], 1.2)
 
 
 # ---------------------------------------------------------------- graveyard cinemas, skull (beats 4-6)
@@ -246,7 +288,7 @@ func _on_shadow(n: int) -> void:
 		return
 	State.set_flag("cinema_%d_fled" % n)
 	_dialogue.play("shadow_%d" % n)
-	_flee(kids, (_cinema_1_run_to if n == 1 else _cinema_2_run_to).global_position.x, 1.0)
+	_flee(kids, 1.0)
 	if n == 2:
 		_skull.visible = true  # Max drops it
 
@@ -263,15 +305,38 @@ func _take_skull() -> void:
 	AudioManager.play_sfx("objects/book_take")
 	_dialogue.play("skull_taken")
 	_doctor_sleeps()  # far away by now: he dozes off on his bench
+	_watchman_patrols()
+	get_tree().create_timer(5.0).timeout.connect(_dialogue.play.bind("watchman_arrives"))  # after the skull line
 
 
-## Running away: they stop watching, run to `x` one after another and disappear.
-func _flee(people: Array[Node2D], x: float, delay: float) -> void:
+## Running away: they stop watching and, one after another, run off into the distance (away from
+## the camera, at 90 degrees to the street): they shrink on the spot, feet on the ground, and fade.
+func _flee(people: Array[Node2D], delay: float) -> void:
 	for i in people.size():
 		var who := people[i]
 		who.view_range = 0.0
-		who.speed = run_speed
-		who.run([{"wait": delay + 0.3 * i}, {"walk": x - signf(x - who.global_position.x) * 60.0 * S * i}, {"hide": true}])
+		who.run([{"wait": delay + 0.3 * i}, {"call": _walk_away.bind(who)}])
+
+
+func _walk_away(who: Node2D) -> void:
+	# Their frames are a bounce/run cycle: a quick patter while they go (they don't move in x).
+	who.idle_fps = vanish_fps
+	who.move_fps = vanish_fps
+	var tw := create_tween().set_parallel()
+	# Running off at a steady pace looks like shrinking fast at first, then slower (perspective).
+	tw.tween_method(_set_distance.bind(who, who.position.y), 1.0, vanish_scale, vanish_time) \
+			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	# Gone quickly once small: fade over the second half.
+	tw.tween_property(who, "modulate:a", 0.0, vanish_time * 0.5).set_delay(vanish_time * 0.5) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	tw.chain().tween_callback(func() -> void: who.active = false)
+
+
+## How far off a fleeing kid is, as their scale: the node's origin is the feet, so they shrink
+## standing on the ground (plus `vanish_rise` toward the horizon, if set).
+func _set_distance(s: float, who: Node2D, ground_y: float) -> void:
+	who.scale = Vector2.ONE * s
+	who.position.y = ground_y - vanish_rise * (1.0 - s) / (1.0 - vanish_scale)
 
 
 # ---------------------------------------------------------------- end

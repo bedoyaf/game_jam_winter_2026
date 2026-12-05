@@ -10,6 +10,10 @@ extends "res://scripts/outside/level_book/npc.gd"
 ##   average speed, so routes take as long as before.
 ## Frames drawn on the same canvas size share one figure rect (their union), so they line up the way
 ## the artist drew them; a frame on another canvas (e.g. a front-facing still) gets its own.
+## - Sitting: with `sit_frames`, standing still on his seat (where the node starts) loops them
+##   (`sleep_frames` while `sleeping`). They're drawn whole and never mirrored (a front view with
+##   the chair in the drawing), on the same canvas as the standing frames. `seat_texture` is the
+##   empty chair, drawn on the seat while he's up.
 
 @export_group("Animation")
 @export var idle_frames: Array[Texture2D] = []
@@ -21,7 +25,28 @@ extends "res://scripts/outside/level_book/npc.gd"
 @export var tremble_time := 0.45  ## seconds trembling in place between steps
 @export var step_time := 0.22  ## seconds of one step forward
 
+@export_group("Sitting")
+## Frames while he sits on his seat (the node's start x). Empty = he never sits.
+@export var sit_frames: Array[Texture2D] = []
+@export var sit_fps := 1.5
+## Frames while `sleeping` is on and he's on his seat. Empty = the sit frames.
+@export var sleep_frames: Array[Texture2D] = []
+@export var sleep_fps := 1.0
+## The empty seat, drawn on the seat while he's up (same canvas as the sit frames).
+@export var seat_texture: Texture2D
+## Part of the sit/seat images to draw (canvas px), to leave out stray specks. Empty = all of it.
+@export var sit_region := Rect2()
+
+## Set by the level: the sleep frames instead of the sit frames while on the seat.
+var sleeping := false
+
+const SEAT_TOLERANCE := 30.0  # world units from the seat that still count as on it
+var _seat_x := 0.0
+var _seat: Node2D  # draws the empty seat; a sibling, so it stays when he walks or hides
+var _on_seat := false
+
 var _rects := {}  # canvas size -> union of the frames' opaque rects
+static var _used_cache := {}  # image path -> its opaque rect
 var _avg_speed := 0.0
 var _anim_time := 0.0
 var _last_x := 0.0
@@ -39,6 +64,15 @@ func _ready() -> void:
 	var first: Array[Texture2D] = idle_frames if not idle_frames.is_empty() else gait_frames
 	if not first.is_empty():
 		_show(first[0])
+	if Engine.is_editor_hint() or sit_frames.is_empty():
+		return
+	_seat_x = global_position.x
+	if seat_texture:
+		_seat = Node2D.new()
+		_seat.texture_filter = texture_filter
+		_seat.draw.connect(_draw_seat)
+		add_sibling.call_deferred(_seat)  # not owned, so never saved
+		_place_seat.call_deferred()
 
 
 func _process(delta: float) -> void:
@@ -60,7 +94,18 @@ func _process(delta: float) -> void:
 	_last_x = global_position.x
 	if walking and gait_frames.size() >= 4:
 		return  # _gait picked the frame
-	if (walking or _moving_for > 0.0) and not move_frames.is_empty():
+	var moving := walking or _moving_for > 0.0
+	var seated := not sit_frames.is_empty() and not moving and absf(global_position.x - _seat_x) < SEAT_TOLERANCE
+	if seated != _on_seat:
+		_on_seat = seated
+		if _seat:
+			_seat.visible = not seated  # the sit frames have the chair in them
+		queue_redraw()
+	if seated:
+		var frames := sleep_frames if sleeping and not sleep_frames.is_empty() else sit_frames
+		var fps := sleep_fps if sleeping and not sleep_frames.is_empty() else sit_fps
+		_show(frames[int(_anim_time * fps) % frames.size()])
+	elif moving and not move_frames.is_empty():
 		_show(move_frames[int(_anim_time * move_fps) % move_frames.size()])
 	elif not idle_frames.is_empty():
 		_show(idle_frames[int(_anim_time * idle_fps) % idle_frames.size()])
@@ -93,6 +138,50 @@ func _show(tex: Texture2D) -> void:
 		figure_rect = _rects[key]
 
 
+## A frame's opaque rect, measured once per image for the whole game (reading big images is slow,
+## and levels reload every time you're caught).
+static func _used_rect(tex: Texture2D) -> Rect2:
+	var key := tex.resource_path
+	if not _used_cache.has(key):
+		var img := tex.get_image()
+		if img and img.is_compressed():
+			img.decompress()
+		_used_cache[key] = Rect2(img.get_used_rect()) if img else Rect2()
+	return _used_cache[key]
+
+
+func _draw() -> void:
+	if not _on_seat or texture == null:
+		super()
+		return
+	var src := _sit_src(texture)
+	draw_texture_rect_region(texture, _canvas_to_local(src), src)
+
+
+## The empty seat, in the seat node's own space (it stands where he sits).
+func _draw_seat() -> void:
+	var src := _sit_src(seat_texture)
+	_seat.draw_texture_rect_region(seat_texture, _canvas_to_local(src), src)
+
+
+func _place_seat() -> void:
+	get_parent().move_child(_seat, get_index())  # just behind him
+	_seat.global_position = Vector2(_seat_x, global_position.y)
+	_seat.z_index = z_index
+	_seat.z_as_relative = z_as_relative
+
+
+func _sit_src(tex: Texture2D) -> Rect2:
+	return sit_region if sit_region.has_area() else Rect2(Vector2.ZERO, tex.get_size())
+
+
+## A rect on the frames' canvas -> local space, placed the way the standing frames are (unmirrored).
+func _canvas_to_local(r: Rect2) -> Rect2:
+	var s := body_height / figure_rect.size.y
+	var anchor := Vector2(figure_rect.position.x + figure_rect.size.x * 0.5, figure_rect.end.y)
+	return Rect2((r.position - anchor) * s, r.size * s)
+
+
 func _build_rects() -> void:
 	var all: Array[Texture2D] = []
 	all.append_array(idle_frames)
@@ -101,11 +190,8 @@ func _build_rects() -> void:
 	for tex in all:
 		if tex == null:
 			continue
-		var img := tex.get_image()
-		if img == null:
+		var used := _used_rect(tex)
+		if not used.has_area():
 			continue
-		if img.is_compressed():
-			img.decompress()
-		var used := img.get_used_rect()
 		var key := tex.get_size()
 		_rects[key] = (_rects[key] as Rect2).merge(Rect2(used)) if _rects.has(key) else Rect2(used)

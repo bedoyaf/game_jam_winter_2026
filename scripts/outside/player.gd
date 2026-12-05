@@ -44,6 +44,13 @@ extends CharacterBody2D
 ## Crouched puffs keep this fraction of the SnowKick clumps and of their speed (sneaking kicks less snow).
 @export_range(0.0, 1.0) var crouch_puff := 0.3
 
+@export_group("Camera")
+## The camera leads this far ahead in the direction you last walked, as a fraction of the visible
+## screen width (so it works at any zoom). 0 = centred on the player.
+@export_range(0.0, 0.5) var look_ahead := 0.12
+## How fast the camera swings over when you turn around (higher = snappier).
+@export var look_ahead_speed := 1.2
+
 @export_group("Sound")
 ## World units walked between footsteps (standing / crouched).
 @export var stride := 1000.0
@@ -85,6 +92,7 @@ var _frame_time := 0.0
 @onready var _shape: CollisionShape2D = $CollisionShape2D
 @onready var _sprite: Sprite2D = $Sprite2D
 @onready var _occluder: LightOccluder2D = $LightOccluder2D
+@onready var _camera := get_node_or_null("Camera2D") as Camera2D
 ## A puff of snow on every footstep on snow. Tweak the look on the SnowKick node;
 ## it is copied into a small pool so puffs can overlap.
 @onready var _snow_kick: CPUParticles2D = $SnowKick
@@ -165,6 +173,16 @@ func _snow_puff() -> void:
 
 func _process(delta: float) -> void:
 	_animate(delta)
+	_look_ahead(delta)
+
+
+## Slides the camera (its position, not its offset: level_dog shakes the offset) toward the side
+## you face, so you see more of what's ahead.
+func _look_ahead(delta: float) -> void:
+	if _camera == null:
+		return
+	var target := facing * look_ahead * get_viewport_rect().size.x / _camera.zoom.x
+	_camera.position.x = lerpf(_camera.position.x, target, 1.0 - exp(-look_ahead_speed * delta))
 
 
 ## Breathing while still (standing or crouched); after standing a while, a look back over the shoulder.
