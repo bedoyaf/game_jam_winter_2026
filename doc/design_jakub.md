@@ -139,12 +139,12 @@ The ending depends on how many fakes you gave the bogeyman. **Still open to chan
 | Task | Notes | Owner |
 |---|---|---|
 | Player controller | Walk, crouch, slide (maybe), ladders (maybe), no jump | Filip |
-| Tentacle | Range, mouse aim, `TentacleTarget` component; later the darkness rule. Jakub built a range-only prototype (`scripts/tentacle/`) | Filip |
+| Tentacle | Range, mouse aim, `TentacleTarget` component; later the darkness rule. Jakub built a range-only prototype (`scripts/outside/tentacle/`) | Filip |
 | Light prefabs | Switchable lamp, NPC flashlight/lantern cone, "is this point lit?" check, shadow-casting pushables, fuse box, timed lights (clouds, swinging lamp, headlights) | Filip |
 | NPC patrol and detection | Patrol path, sees the player in light, caught → restart | Filip |
 | Follower | Replays the player's path with a delay (Buddy, the girl); Buddy avoids light | Filip |
 | One-item inventory and giving | Pick up, give to an NPC, receive the fake | Filip |
-| Dialogue and barks | Short overheard lines, window conversations | Filip (Jakub writes the lines) |
+| Dialogue and barks | Dialogue prefab (`scripts/dialogue/README.md`): bubbles/subtitles, priorities, checkpoint-safe; lines per act in `content/dialogue/<act>.json` | Jakub |
 | Checkpoints | Restart at the last checkpoint when caught | Filip |
 | Bogeyman basement (3D) | Demands, take items, count fakes | Martin |
 | Endings | 3 endings based on the fake count | Martin / Filip |

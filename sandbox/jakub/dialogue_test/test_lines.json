@@ -1,0 +1,10 @@
+{
+	"_comment": "Lines for dialogue_selftest / dialogue_test (sandbox only).",
+	"bark": {"priority": "bark", "lines": [["A", "Bark line."]]},
+	"bark_far": {"priority": "bark", "lines": [["Far", "You can't see me."]]},
+	"talk1": {"once": true, "lines": [["A", "Talk one, line one."], ["B", "Talk one, line two."], ["A", "Talk one, line three."]]},
+	"talk2": {"lines": [["B", "Talk two."]]},
+	"event": {"priority": "event", "lines": [["B", "Event!"]]},
+	"narration": {"lines": [["", "(Narration goes to the subtitle.)"]]},
+	"long": {"lines": [["A", "This is a much longer line that should wrap onto more than one line inside its bubble."]]}
+}

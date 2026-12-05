@@ -1,0 +1,158 @@
+{
+	"_comment": "Act 1 street + house lines (jakub). Format: scripts/dialogue/README.md. Tone: sparse and eerie, short lines, subtext over exposition. Ids are used by scripts/outside/level_book/level_book.gd. The bogeyman's lines belong to the 3D basement scene (Martin), not here.",
+
+	"hint_crouch": {
+		"once": true,
+		"lines": [["", "(Hold S to crouch. Crouch inside the hedge to hide.)"]]
+	},
+	"hint_tentacle": {
+		"once": true,
+		"lines": [["", "(Left click the lamp. Your tentacle can put it out.)"]]
+	},
+
+	"_beat_1": "Girl's window, on the way there. Sets up the good deed and the 'shadow'.",
+	"girl_way_there": {
+		"once": true,
+		"lines": [
+			["Mother", "The rain ruined it, sweetheart. No story tonight."],
+			["Girl", "Then make one up."],
+			["Mother", "Not tonight. Eyes closed."],
+			["Girl", "…Mom. Someone's under my window."],
+			["Mother", "There's nobody there. Sleep."]
+		]
+	},
+
+	"_beat_2": "The old man at his front window, looking for his dog (foreshadows act 3: the whistle).",
+	"window_buddy": {
+		"priority": "bark",
+		"lines": [["Old man", "Buddy…?"]]
+	},
+	"window_whistle": {
+		"priority": "bark",
+		"lines": [
+			["Old man", "(whistles)"],
+			["Old man", "You always came when I whistled."]
+		]
+	},
+
+	"_beat_3": "Porch lamp switched off by the tentacle.",
+	"porch_bulb": {
+		"priority": "event",
+		"lines": [["Old man", "That bulb again…"]]
+	},
+
+	"_beat_4": "Hallway. The old man (kitchen, off-screen) and the doctor (living room). Foreshadows act 2 (skeleton, graveyard) and act 3 (Buddy).",
+	"overhear": {
+		"once": true,
+		"lines": [
+			["Old man", "Twelve years he slept at my feet."],
+			["Old man", "Then one night the gate was open."],
+			["Doctor", "He'll come home, Walter. They do."],
+			["Old man", "And your students? Still the plastic one?"],
+			["Doctor", "Mr. Bones. Half his ribs are gone. They laugh at him."],
+			["Old man", "Then find them a real one."],
+			["Doctor", "Where? Dig one up?"]
+		]
+	},
+
+	"_beat_5": "Living room: the radio lure and the floor lamp trap.",
+	"radio": {
+		"priority": "event",
+		"lines": [
+			["Radio", "KSSHH… —evening news— …KSHH"],
+			["Doctor", "Walter! Your radio again."]
+		]
+	},
+	"radio_off": {
+		"lines": [["Doctor", "There. Quiet."]]
+	},
+	"floor_lamp_fuses": {
+		"priority": "event",
+		"lines": [["Doctor", "Fuses. Always the fuses."]]
+	},
+
+	"_beat_6": "Study: the old man notices the book is gone, blames himself, opens the window.",
+	"book_missed": {
+		"priority": "event",
+		"lines": [["Old man", "Doctor? Were you in the study?"]]
+	},
+	"study_gone": {
+		"priority": "event",
+		"lines": [["Old man", "Martha's book…"]]
+	},
+	"study_doubt": {
+		"priority": "event",
+		"lines": [
+			["Old man", "…I must have moved it."],
+			["Old man", "I move everything, lately."]
+		]
+	},
+	"study_stuffy": {
+		"priority": "event",
+		"lines": [["Old man", "Stuffy in here."]]
+	},
+	"window_open": {
+		"priority": "event",
+		"lines": [["", "(The window is open.)"]]
+	},
+
+	"_beat_8": "Girl's window on the way back: dark until you flicker her bedside lamp 3 times.",
+	"girl_awake": {
+		"once": true,
+		"lines": [
+			["Girl", "…ninety-nine sheep…"],
+			["Girl", "…a hundred sheep…"],
+			["Girl", "…still awake."]
+		]
+	},
+	"flicker_1": {
+		"priority": "event",
+		"lines": [["Girl", "…Mom?"]]
+	},
+	"flicker_2": {
+		"priority": "event",
+		"lines": [["Girl", "Who's there?"]]
+	},
+	"flicker_3": {
+		"priority": "event",
+		"once": true,
+		"lines": [
+			["", "(The window creaks open.)"],
+			["Girl", "…Are you the shadow?"]
+		]
+	},
+	"girl_sees_book": {
+		"once": true,
+		"lines": [
+			["Girl", "You're not a shadow. You're just a kid."],
+			["Girl", "…Is that a book?"],
+			["Girl", "Please. I can't sleep without a story."]
+		]
+	},
+	"girl_sees_you": {
+		"once": true,
+		"lines": [
+			["Girl", "You're not a shadow. You're just a kid."],
+			["Girl", "Go home. It's late."]
+		]
+	},
+	"give_book": {
+		"priority": "event",
+		"once": true,
+		"lines": [
+			["Girl", "…Thank you."],
+			["Girl", "Here. It's only pictures. I'm too old for it."],
+			["", "(You got her comic.)"]
+		]
+	},
+
+	"_caught": "Played as caught_<npc name in snake_case> when an NPC catches you.",
+	"caught_old_man": {
+		"priority": "event",
+		"lines": [["Old man", "Who's there?!"]]
+	},
+	"caught_doctor": {
+		"priority": "event",
+		"lines": [["Doctor", "Hey! Who are you?!"]]
+	}
+}

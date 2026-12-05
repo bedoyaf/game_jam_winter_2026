@@ -41,4 +41,4 @@ All positions and timings are constants at the top of `street.gd` and `house.gd`
 
 - **Input actions** (`proto_*`) are created in code at runtime, so the prototype doesn't need to change `project.godot`.
 
-Uses the tentacle prototype from `scenes/tentacle/`.
+Uses the tentacle prototype from `scenes/outside/tentacle/`.
