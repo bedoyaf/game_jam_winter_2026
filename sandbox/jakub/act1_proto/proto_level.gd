@@ -7,8 +7,8 @@ extends Node2D
 
 const State = preload("res://sandbox/jakub/act1_proto/proto_state.gd")
 const NpcScript = preload("res://sandbox/jakub/act1_proto/proto_npc.gd")
-const TentacleScene = preload("res://scenes/tentacle/tentacle.tscn")
-const TargetScene = preload("res://scenes/tentacle/tentacle_target.tscn")
+const TentacleScene = preload("res://scenes/outside/tentacle/tentacle.tscn")
+const TargetScene = preload("res://scenes/outside/tentacle/tentacle_target.tscn")
 const START_SCENE := "res://sandbox/jakub/act1_proto/street.tscn"
 
 const WALK_SPEED := 170.0

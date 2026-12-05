@@ -1,0 +1,513 @@
+[gd_scene format=4 uid="uid://xxlmjs8yhmu"]
+
+[ext_resource type="Script" uid="uid://b1g8m6kamyjyp" path="res://scripts/outside/level_book/level_book.gd" id="1_qv1r4"]
+[ext_resource type="PackedScene" path="res://scenes/outside/lamp/lamp.tscn" id="2_tj1cq"]
+[ext_resource type="Script" uid="uid://bp4lde1ocqimy" path="res://scripts/outside/light_source.gd" id="3_ju0i2"]
+[ext_resource type="Script" uid="uid://cjaw3pg5mtpok" path="res://scripts/outside/level_book/npc.gd" id="4_43npj"]
+[ext_resource type="Texture2D" uid="uid://dkfqkufdjj1bn" path="res://content/sprites/outside/npcs/old_man/front_facing.png" id="5_2x6xc"]
+[ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle_target.tscn" id="6_kpfwo"]
+[ext_resource type="PackedScene" uid="uid://maxfp3guegwf" path="res://scenes/outside/player.tscn" id="7_a3h5o"]
+[ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle.tscn" id="8_fafag"]
+[ext_resource type="Script" uid="uid://cx41adyk00prn" path="res://scripts/outside/snow.gd" id="9_i3l5y"]
+[ext_resource type="Shader" uid="uid://go62g1g0n18j" path="res://content/shaders/outside_lighting.gdshader" id="10_asiyc"]
+[ext_resource type="Script" uid="uid://e4bkgprr5e5b" path="res://scripts/outside/outside_lighting.gd" id="11_vpcv3"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="12_w17xy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sta6x"]
+size = Vector2(116678.57, 7071.4287)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_161hu"]
+size = Vector2(883.9286, 10607.143)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nceow"]
+size = Vector2(883.9286, 10607.143)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a8qhr"]
+size = Vector2(883.9286, 10607.143)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_in066"]
+size = Vector2(883.9286, 10607.143)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_8wtuh"]
+polygon = PackedVector2Array(-707.1429, -4596.4287, 23689.285, -4596.4287, 23689.285, -4066.0715, -707.1429, -4066.0715)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_dt782"]
+polygon = PackedVector2Array(-707.1429, -4596.4287, 353.57144, -4596.4287, 353.57144, 0, -707.1429, 0)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_nvcdr"]
+polygon = PackedVector2Array(6983.0356, -4596.4287, 7159.822, -4596.4287, 7159.822, 0, 6983.0356, 0)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_dacjh"]
+polygon = PackedVector2Array(16883.035, -4596.4287, 17059.822, -4596.4287, 17059.822, 0, 16883.035, 0)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_2y7fi"]
+polygon = PackedVector2Array(22982.143, -4596.4287, 23689.285, -4596.4287, 23689.285, 0, 22982.143, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nygq4"]
+shader = ExtResource("10_asiyc")
+shader_parameter/ambient = 0.14
+shader_parameter/sky_top = 0.01
+shader_parameter/sky_horizon = 0.06
+shader_parameter/exposure = 1.4
+shader_parameter/ground_depth_falloff = 448.0
+shader_parameter/light_count = 4
+shader_parameter/light_a = PackedVector4Array(0.5897167, 0.2067208, 0, 1, 0.59497905, 0.19143511, 0, 1, 0.87564045, 0.271685, 0, 1, 0.82301646, 0.26121432, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_b = PackedVector4Array(1.5, 495, 173.25, 7, 1.2, 4596.4287, 1608.75, 7, 1.5, 2298.2144, 804.375, 7, 1.1259193, 2828.5715, 990, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_c = PackedVector4Array(-2, -3, 1, 0.05, -2, -3, 1, 0.04, -2, -3, 1, 0.05, -2, -3, 1, 0.04, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_d = PackedVector4Array(0.3, 60, 0.08, 300, 0, 128, 0.05, 400, 0.3, 60, 0.08, 300, 0.5, 50, 0.1, 424.2857, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_e = PackedVector4Array(1, 0.8, 0.55, 0, 1, 0.9, 0.75, 0, 1, 0.95, 0.85, 0, 1, 0.75, 0.45, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/ground_uv_y = 0.34429209167559427
+shader_parameter/px_per_unit = 0.03341855
+
+[node name="LevelBook" type="Node2D" unique_id=326504557]
+script = ExtResource("1_qv1r4")
+
+[node name="Sky" type="ColorRect" parent="." unique_id=762630772]
+z_index = -100
+offset_left = -26517.857
+offset_top = -35357.145
+offset_right = 47732.14
+offset_bottom = 176.78516
+mouse_filter = 2
+color = Color(0, 0, 0.003921569, 1)
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=620389307]
+
+[node name="Shape" type="CollisionShape2D" parent="Floor" unique_id=1054018175]
+position = Vector2(22982.143, 3535.7144)
+shape = SubResource("RectangleShape2D_sta6x")
+
+[node name="Street" type="Node2D" parent="." unique_id=1430630693]
+
+[node name="Ground" type="ColorRect" parent="Street" unique_id=563677522]
+offset_left = -26517.857
+offset_right = 47732.14
+offset_bottom = 7071.4287
+mouse_filter = 2
+color = Color(0.32, 0.33, 0.35, 1)
+
+[node name="Bounds" type="StaticBody2D" parent="Street" unique_id=649378361]
+
+[node name="Left" type="CollisionShape2D" parent="Street/Bounds" unique_id=1524995738]
+position = Vector2(498.75003, -5303.5713)
+shape = SubResource("RectangleShape2D_161hu")
+
+[node name="Right" type="CollisionShape2D" parent="Street/Bounds" unique_id=68778262]
+position = Vector2(34504.82, -5303.5713)
+shape = SubResource("RectangleShape2D_nceow")
+
+[node name="YourHouse" type="ColorRect" parent="Street" unique_id=145871226]
+offset_left = -3535.7144
+offset_top = -4596.4287
+offset_right = 4596.4287
+mouse_filter = 2
+color = Color(0.42, 0.4, 0.38, 1)
+
+[node name="Hatch" type="ColorRect" parent="Street" unique_id=40772703]
+offset_left = 3447.3215
+offset_top = -247.5
+offset_right = 4684.8213
+mouse_filter = 2
+color = Color(0.25, 0.25, 0.25, 1)
+
+[node name="GirlHouse" type="ColorRect" parent="Street" unique_id=876716873]
+offset_left = 6717.8574
+offset_top = -5303.5713
+offset_right = 12021.429
+mouse_filter = 2
+color = Color(0.48, 0.44, 0.4, 1)
+
+[node name="GirlWindow" type="ColorRect" parent="Street" unique_id=1470638473]
+offset_left = 8839.286
+offset_top = -4066.0715
+offset_right = 9900.0
+offset_bottom = -3005.3572
+mouse_filter = 2
+color = Color(0.3, 0.3, 0.3, 1)
+
+[node name="Bedside" parent="Street" unique_id=372467502 instance=ExtResource("2_tj1cq")]
+unique_name_in_owner = true
+position = Vector2(9104.465, -3182.1428)
+scale = Vector2(0.6, 0.6)
+color = Color(1, 0.8, 0.55, 1)
+light_range = 494.99999999999994
+falloff_radius = 173.24999999999997
+metadata/room = Vector2(8839.286, 9900)
+
+[node name="GirlWindowLight" type="Node2D" parent="Street" unique_id=1794539017]
+unique_name_in_owner = true
+position = Vector2(9369.643, -3535.7144)
+script = ExtResource("3_ju0i2")
+color = Color(1, 0.9, 0.75, 1)
+energy = 1.2
+light_range = 4596.428571428571
+falloff_radius = 1608.7499999999995
+fog = 0.04
+glow = 0.0
+halo = 0.05
+halo_size = 400.0
+
+[node name="BrokenStreetlamp" type="ColorRect" parent="Street" unique_id=1964900164]
+offset_left = 14142.857
+offset_top = -3358.9287
+offset_right = 14266.607
+mouse_filter = 2
+color = Color(0.18, 0.18, 0.18, 1)
+
+[node name="OldManHouse" type="ColorRect" parent="Street" unique_id=1346103569]
+offset_left = 18739.285
+offset_top = -5303.5713
+offset_right = 26871.428
+mouse_filter = 2
+color = Color(0.46, 0.42, 0.37, 1)
+
+[node name="OldManWindow" type="ColorRect" parent="Street" unique_id=1299572808]
+offset_left = 20241.965
+offset_top = -2563.3928
+offset_right = 21479.465
+offset_bottom = -1237.5
+mouse_filter = 2
+color = Color(0.28, 0.27, 0.25, 1)
+
+[node name="Door" type="ColorRect" parent="Street" unique_id=853367822]
+offset_left = 23742.322
+offset_top = -1502.6786
+offset_right = 24520.18
+mouse_filter = 2
+color = Color(0.25, 0.21, 0.17, 1)
+
+[node name="Hedge" type="ColorRect" parent="Street" unique_id=2077357729]
+unique_name_in_owner = true
+z_index = 2
+offset_left = 16794.643
+offset_top = -707.1429
+offset_right = 22275.0
+mouse_filter = 2
+color = Color(0.16, 0.2, 0.16, 1)
+
+[node name="Porch" parent="Street" unique_id=675564494 instance=ExtResource("2_tj1cq")]
+unique_name_in_owner = true
+position = Vector2(23512.5, -1679.4644)
+color = Color(1, 0.95, 0.85, 1)
+light_range = 2298.2142857142853
+falloff_radius = 804.3749999999998
+
+[node name="WindowMan" type="Node2D" parent="Street" unique_id=13452363]
+unique_name_in_owner = true
+texture_filter = 4
+position = Vector2(20860.715, -1237.5)
+script = ExtResource("4_43npj")
+npc_name = "Old man"
+facing = 0
+body_height = 795.5357142857142
+view_range = 5657.142857142857
+speed = 17.678571428571427
+texture = ExtResource("5_2x6xc")
+candle_radius = 2828.5714285714284
+
+[node name="Fence" type="ColorRect" parent="Street" unique_id=841062687]
+offset_left = 27932.143
+offset_top = -1060.7144
+offset_right = 32528.57
+offset_bottom = -919.28577
+mouse_filter = 2
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="LostDogPoster" type="ColorRect" parent="Street" unique_id=1095790353]
+offset_left = 29876.787
+offset_top = -1025.3572
+offset_right = 30513.215
+offset_bottom = -318.2143
+mouse_filter = 2
+color = Color(0.85, 0.85, 0.82, 1)
+
+[node name="House" type="Node2D" parent="." unique_id=1070871802]
+position = Vector2(53035.715, 0)
+
+[node name="Void" type="ColorRect" parent="House" unique_id=511738105]
+offset_left = -10607.143
+offset_top = -26517.857
+offset_right = 35357.14
+mouse_filter = 2
+color = Color(0.06, 0.06, 0.06, 1)
+
+[node name="Floor" type="ColorRect" parent="House" unique_id=1401390922]
+offset_left = -10607.143
+offset_right = 35357.14
+offset_bottom = 7071.4287
+mouse_filter = 2
+color = Color(0.22, 0.2, 0.18, 1)
+
+[node name="Wallpaper" type="ColorRect" parent="House" unique_id=1802799009]
+offset_left = -707.1429
+offset_top = -4596.4287
+offset_right = 23689.287
+mouse_filter = 2
+color = Color(0.5, 0.5, 0.52, 1)
+
+[node name="Bounds" type="StaticBody2D" parent="House" unique_id=443923543]
+
+[node name="Left" type="CollisionShape2D" parent="House/Bounds" unique_id=1571254509]
+position = Vector2(-31.60713, -5303.5713)
+shape = SubResource("RectangleShape2D_a8qhr")
+
+[node name="Right" type="CollisionShape2D" parent="House/Bounds" unique_id=1075266263]
+position = Vector2(23367.32, -5303.5713)
+shape = SubResource("RectangleShape2D_in066")
+
+[node name="Ceiling" type="ColorRect" parent="House" unique_id=1094863852]
+offset_left = -707.1429
+offset_top = -4596.4287
+offset_right = 23689.287
+offset_bottom = -4066.0715
+mouse_filter = 2
+color = Color(0.18, 0.18, 0.18, 1)
+
+[node name="CeilingOccluder" type="LightOccluder2D" parent="House" unique_id=1542818523]
+occluder = SubResource("OccluderPolygon2D_8wtuh")
+
+[node name="LeftWall" type="ColorRect" parent="House" unique_id=2132063536]
+offset_left = -707.1429
+offset_top = -4596.4287
+offset_right = 353.57147
+mouse_filter = 2
+color = Color(0.18, 0.18, 0.18, 1)
+
+[node name="LeftWallOccluder" type="LightOccluder2D" parent="House" unique_id=297288118]
+occluder = SubResource("OccluderPolygon2D_dt782")
+
+[node name="WallHallLiving" type="ColorRect" parent="House" unique_id=1916144434]
+offset_left = 6983.0356
+offset_top = -4596.4287
+offset_right = 7159.8213
+offset_bottom = -1767.8572
+mouse_filter = 2
+color = Color(0.18, 0.18, 0.18, 1)
+
+[node name="WallHallLivingOccluder" type="LightOccluder2D" parent="House" unique_id=754595981]
+occluder = SubResource("OccluderPolygon2D_nvcdr")
+
+[node name="WallLivingStudy" type="ColorRect" parent="House" unique_id=489919589]
+offset_left = 16883.035
+offset_top = -4596.4287
+offset_right = 17059.82
+offset_bottom = -1767.8572
+mouse_filter = 2
+color = Color(0.18, 0.18, 0.18, 1)
+
+[node name="WallLivingStudyOccluder" type="LightOccluder2D" parent="House" unique_id=1922851561]
+occluder = SubResource("OccluderPolygon2D_dacjh")
+
+[node name="RightWall" type="ColorRect" parent="House" unique_id=1644256796]
+offset_left = 22982.143
+offset_top = -4596.4287
+offset_right = 23689.285
+mouse_filter = 2
+color = Color(0.18, 0.18, 0.18, 1)
+
+[node name="RightWallOccluder" type="LightOccluder2D" parent="House" unique_id=958205041]
+occluder = SubResource("OccluderPolygon2D_2y7fi")
+
+[node name="StudyWindow" type="ColorRect" parent="House" unique_id=1536408118]
+offset_left = 23017.5
+offset_top = -2651.7856
+offset_right = 23653.928
+offset_bottom = -1237.4999
+mouse_filter = 2
+color = Color(0.3, 0.32, 0.34, 1)
+
+[node name="FrontDoor" type="ColorRect" parent="House" unique_id=1926305753]
+offset_left = 353.57144
+offset_top = -1591.0714
+offset_right = 883.9286
+mouse_filter = 2
+color = Color(0.25, 0.21, 0.17, 1)
+
+[node name="HallWindow" type="ColorRect" parent="House" unique_id=1708054722]
+offset_left = 1060.7144
+offset_top = -2651.7856
+offset_right = 2121.4287
+offset_bottom = -1414.2856
+mouse_filter = 2
+color = Color(0.3, 0.32, 0.34, 1)
+
+[node name="KitchenBackDoor" type="ColorRect" parent="House" unique_id=519844504]
+offset_left = 4950.0
+offset_top = -1591.0714
+offset_right = 5657.143
+mouse_filter = 2
+color = Color(0.2, 0.2, 0.21, 1)
+
+[node name="KitchenDoorway" type="ColorRect" parent="House" unique_id=1837671342]
+offset_left = 10165.179
+offset_top = -1944.643
+offset_right = 11049.107
+mouse_filter = 2
+color = Color(0.12, 0.12, 0.13, 1)
+
+[node name="Radio" type="Node2D" parent="House" unique_id=1532963349]
+position = Vector2(10607.143, -1060.7144)
+
+[node name="Box" type="ColorRect" parent="House/Radio" unique_id=1051818680]
+offset_left = -265.1786
+offset_top = -176.78572
+offset_right = 265.1786
+offset_bottom = 176.78572
+mouse_filter = 2
+color = Color(0.35, 0.3, 0.25, 1)
+
+[node name="RadioTarget" parent="House/Radio" unique_id=999472263 instance=ExtResource("6_kpfwo")]
+unique_name_in_owner = true
+z_index = 101
+z_as_relative = false
+hover_radius = 425.0
+
+[node name="FloorLampPole" type="ColorRect" parent="House" unique_id=1233727822]
+offset_left = 15875.357
+offset_top = -1856.25
+offset_right = 15946.071
+mouse_filter = 2
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="FloorLamp" parent="House" unique_id=1526782898 instance=ExtResource("2_tj1cq")]
+unique_name_in_owner = true
+position = Vector2(15910.715, -1944.643)
+color = Color(1, 0.93, 0.8, 1)
+light_range = 7071.428571428571
+falloff_radius = 2474.9999999999995
+metadata/room = Vector2(60107.145, 70007.14)
+
+[node name="Armchair" type="ColorRect" parent="House" unique_id=565445555]
+offset_left = 14850.0
+offset_top = -795.5357
+offset_right = 15733.929
+mouse_filter = 2
+color = Color(0.3, 0.24, 0.22, 1)
+
+[node name="Doctor" type="Node2D" parent="House" unique_id=1811968926]
+unique_name_in_owner = true
+texture_filter = 4
+position = Vector2(15203.571, 0)
+script = ExtResource("4_43npj")
+npc_name = "Doctor"
+body_height = 883.9285714285713
+view_range = 9192.85714285714
+room = Vector2(60107.145, 70007.14)
+speed = 1414.2857142857142
+
+[node name="Bookshelf" type="ColorRect" parent="House" unique_id=1178987195]
+offset_left = 17501.785
+offset_top = -3005.3572
+offset_right = 18385.713
+mouse_filter = 2
+color = Color(0.32, 0.26, 0.2, 1)
+
+[node name="Book" type="ColorRect" parent="House" unique_id=1118794541]
+unique_name_in_owner = true
+offset_left = 17855.357
+offset_top = -1944.643
+offset_right = 18032.143
+offset_bottom = -1555.7144
+mouse_filter = 2
+color = Color(0.9, 0.88, 0.8, 1)
+
+[node name="Desk" type="ColorRect" parent="House" unique_id=1699664701]
+unique_name_in_owner = true
+z_index = 2
+offset_left = 19623.215
+offset_top = -795.5357
+offset_right = 21391.072
+mouse_filter = 2
+color = Color(0.28, 0.22, 0.17, 1)
+
+[node name="DeskLamp" parent="House" unique_id=1122355081 instance=ExtResource("2_tj1cq")]
+unique_name_in_owner = true
+position = Vector2(20949.107, -1325.8928)
+scale = Vector2(0.7, 0.7)
+color = Color(1, 0.93, 0.8, 1)
+light_range = 4596.428571428571
+falloff_radius = 1608.7499999999995
+metadata/room = Vector2(70007.14, 76017.86)
+metadata/ignores_cover = true
+
+[node name="StudyMan" type="Node2D" parent="House" unique_id=531167047]
+unique_name_in_owner = true
+texture_filter = 4
+position = Vector2(17236.607, 0)
+script = ExtResource("4_43npj")
+npc_name = "Old man"
+facing = 1
+body_height = 1237.5
+view_range = 5303.571428571428
+room = Vector2(70007.14, 76017.86)
+speed = 1060.7142857142856
+texture = ExtResource("5_2x6xc")
+candle_radius = 2121.428571428571
+
+[node name="Spawns" type="Node2D" parent="." unique_id=664906197]
+unique_name_in_owner = true
+
+[node name="start" type="Marker2D" parent="Spawns" unique_id=185911286]
+position = Vector2(4066.0715, 0)
+
+[node name="porch" type="Marker2D" parent="Spawns" unique_id=956339869]
+position = Vector2(25987.5, 0)
+
+[node name="side_yard" type="Marker2D" parent="Spawns" unique_id=2109252963]
+position = Vector2(28992.857, 0)
+
+[node name="front" type="Marker2D" parent="Spawns" unique_id=1404372748]
+position = Vector2(54096.43, 0)
+
+[node name="living_room" type="Marker2D" parent="Spawns" unique_id=1380280238]
+position = Vector2(60637.5, 0)
+
+[node name="study" type="Marker2D" parent="Spawns" unique_id=1280251323]
+position = Vector2(70449.11, 0)
+
+[node name="Player" parent="." unique_id=2041972681 instance=ExtResource("7_a3h5o")]
+unique_name_in_owner = true
+position = Vector2(4066.0715, 0)
+walk_speed = 3005.3571428571427
+crouch_speed = 1414.2857142857142
+acceleration = 30000.0
+friction = 40000.0
+crouch_height = 565.7142857142857
+
+[node name="Camera2D" parent="Player" index="1" unique_id=1343506123]
+offset = Vector2(0, -2651.7856)
+zoom = Vector2(0.07, 0.07)
+
+[node name="Tentacle" parent="Player" unique_id=618115600 instance=ExtResource("8_fafag")]
+unique_name_in_owner = true
+z_index = 101
+z_as_relative = false
+position = Vector2(0, -707.1429)
+reach = 2828.5714285714284
+wave_amplitude = 106.07142857142856
+
+[node name="Line" parent="Player/Tentacle" index="0"]
+width = 141.42857
+
+[node name="Snow" type="Node2D" parent="." unique_id=451559525]
+unique_name_in_owner = true
+z_index = 99
+z_as_relative = false
+position = Vector2(4583.537, -8283.773)
+script = ExtResource("9_i3l5y")
+
+[node name="Lighting" type="Node2D" parent="." unique_id=543153445]
+z_index = 100
+material = SubResource("ShaderMaterial_nygq4")
+script = ExtResource("11_vpcv3")
+
+[node name="Debug" type="Node2D" parent="." unique_id=1308937299]
+unique_name_in_owner = true
+z_index = 101
+z_as_relative = false
+
+[node name="PauseMenu" parent="." unique_id=1506855861 instance=ExtResource("12_w17xy")]
+visible = false
+
+[editable path="Player"]
+[editable path="Player/Tentacle"]

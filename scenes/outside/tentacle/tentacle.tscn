@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/tentacle/tentacle.gd" id="1_tentacle"]
+[ext_resource type="Script" uid="uid://2201oj0lekrv" path="res://scripts/outside/tentacle/tentacle.gd" id="1_tentacle"]
 
 [sub_resource type="Curve" id="Curve_taper"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.25), 0.0, 0.0, 0, 0]

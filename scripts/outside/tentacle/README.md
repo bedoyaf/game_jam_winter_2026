@@ -6,7 +6,7 @@ The player's shadow tentacle (see `doc/design_jakub.md`). Aim with the mouse: a 
 
 Range is the only limit; there's no cooldown or energy. The planned darkness rule will go into `Tentacle.can_reach()`.
 
-## Tentacle: `scenes/tentacle/tentacle.tscn`
+## Tentacle: `scenes/outside/tentacle/tentacle.tscn`
 
 Instance it as a child of the player, at the point the tentacle should come out of.
 
@@ -23,7 +23,7 @@ Instance it as a child of the player, at the point the tentacle should come out 
 
 **Methods:** `can_reach(target) -> bool`, `is_busy() -> bool`
 
-## TentacleTarget: `scenes/tentacle/tentacle_target.tscn`
+## TentacleTarget: `scenes/outside/tentacle/tentacle_target.tscn`
 
 Drop-in component. Add it as a child of anything the tentacle can use (lamp, radio, TV), then react to its signal in your prefab:
 

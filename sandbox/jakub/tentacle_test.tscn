@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://sandbox/jakub/tentacle_test.gd" id="1_test"]
-[ext_resource type="PackedScene" path="res://scenes/tentacle/tentacle.tscn" id="2_tentacle"]
-[ext_resource type="PackedScene" path="res://scenes/tentacle/tentacle_target.tscn" id="3_target"]
+[ext_resource type="Script" uid="uid://ba4qwxqruvkm2" path="res://sandbox/jakub/tentacle_test.gd" id="1_test"]
+[ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle.tscn" id="2_tentacle"]
+[ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle_target.tscn" id="3_target"]
 
 [node name="TentacleTest" type="Node2D"]
 script = ExtResource("1_test")
