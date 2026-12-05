@@ -22,7 +22,6 @@ Don't override properties of the street's nodes in a level: an override sticks, 
 | `hedge: Control` | Cover for hiding while crouched |
 | `clinic_lamp: Lamp` | The doctor's lamp on the clinic wall, a spot aimed right down the street (act 2) |
 | `light_switch: TentacleTarget` | Switch at the far end of the clinic lamp's light |
-| `doorbell: TentacleTarget` | The clinic's electric doorbell |
 | `clinic_bushes`, `lookout_graves`, `grave_wall: Control` | Covers in the west end |
 | `grave_lamp_1`, `grave_lamp_2: Lamp` | Graveyard lamps (the second has `ignores_cover`: it lights over the wall) |
 | `garden_gate: CanvasItem` | The old man's garden gate, hidden = open (act 3) |

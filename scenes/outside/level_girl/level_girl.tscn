@@ -770,26 +770,33 @@ color = Color(0.5, 0.56, 0.72, 1)
 
 [node name="Moonlight" type="Node2D" parent="Attic"]
 position = Vector2(10960.714, -2121.429)
+rotation = 1.0123
 script = ExtResource("4_light")
+type = 1
 color = Color(0.6, 0.7, 1, 1)
-energy = 0.7
-light_range = 5833.929
-falloff_radius = 1944.643
-fog = 0.06
+energy = 1.6
+light_range = 7500.0
+falloff_radius = 3000.0
+inner_angle = 10.0
+outer_angle = 24.0
+leak = 0.08
+fog = 0.3
+glow = 0.0
+halo = 0.05
 
 [node name="Girl" type="Node2D" parent="."]
 unique_name_in_owner = true
 z_index = 1
 texture_filter = 4
-position = Vector2(94403.571, 0)
+position = Vector2(95464.286, 0)
 script = ExtResource("15_anim")
 npc_name = "Girl"
 facing = -1
 body_height = 618.75
 view_range = 0.0
 speed = 0.0
-active = false
-idle_frames = Array[Texture2D]([ExtResource("16_little_girl1")])
+idle_frames = Array[Texture2D]([ExtResource("16_little_girl1"), ExtResource("16_little_girl2"), ExtResource("16_little_girl3"), ExtResource("16_little_girl4"), ExtResource("16_little_girl_5"), ExtResource("16_little_girl_6")])
+idle_fps = 4.0
 move_frames = Array[Texture2D]([ExtResource("16_little_girl1"), ExtResource("16_little_girl2"), ExtResource("16_little_girl3"), ExtResource("16_little_girl4"), ExtResource("16_little_girl_5"), ExtResource("16_little_girl_6")])
 move_fps = 10.0
 
@@ -827,7 +834,7 @@ friction = 40000.0
 crouch_height = 565.7142857142857
 
 [node name="Camera2D" parent="Player" index="1"]
-offset = Vector2(0, -2651.7856)
+offset = Vector2(0, -1620)
 
 [node name="Tentacle" parent="Player" instance=ExtResource("8_tentacle")]
 unique_name_in_owner = true

@@ -6,7 +6,7 @@ extends OutsideLevel
 ## eyes open) and at full the bogeymen eat you. Take the candle at the entrance and light the park
 ## lamps with the tentacle (ParkLamp: orange ones burn down, yellow ones hold, one is a trap).
 ## Find Buddy at the far end: he follows you, and from then on every lamp dies fast.
-## Good deed: lock Buddy in the old man's garden (gate button) and ring the doorbell: plush dog.
+## Good deed: lock Buddy in the old man's garden (gate button): he comes out with the plush dog.
 
 const LINES := "res://content/dialogue/act3.json"  ## all act 3 lines
 
@@ -23,15 +23,15 @@ const DOG_X := 4400.0 * S
 const DARK_TIME := 9.0  ## seconds in the dark before you're eaten, on the way there
 const DARK_TIME_BACK := 12.0  ## ...and once Buddy follows you (easier: the way back is long)
 const FOREST_SPEED := 0.6  ## walking speed in the park, times the normal speed
-const DARK_SHAKE := 220.0  ## screen shake at a full dark meter (world units); grows with the meter
-const HAUNT_SHAKE := 25.0  ## constant tiny tremble on the way out of the park with Buddy
+const DARK_SHAKE := 90.0  ## screen shake at a full dark meter (world units); grows with the meter
+const HAUNT_SHAKE := 10.0  ## constant tiny tremble on the way out of the park with Buddy
 const HAUNT_EYES := 4  ## eyes always watching on the way out of the park with Buddy
 const GATE_CLOSED_W := 120.0  ## the closed gate is a thin bar at its park end; open, it swings wide
 const GATE_SWING := 0.5  ## seconds to swing open or shut
 ## The way back: after finding Buddy the park lamps go out one by one, far end first (toward town).
 const SHUTOFF_DELAY := 8.0  ## seconds after finding Buddy before the first lamp goes
 const SHUTOFF_INTERVAL := 9.0  ## seconds between lamps going out
-const SHAKE_STRENGTH := 180.0  ## screen shake when Buddy is found (world units)
+const SHAKE_STRENGTH := 80.0  ## screen shake when Buddy is found (world units)
 const SHAKE_TIME := 0.8
 const FOLLOW_GAP := 70.0 * S
 const DOG_SPEED := 3300.0
@@ -58,6 +58,7 @@ var _gate_tween: Tween
 @onready var _candle: Node2D = %Candle
 @onready var _hand_flame: Node2D = %HandFlame
 @onready var _trap_eyes: Node2D = %TrapEyes
+@onready var _trap_target: TentacleTarget = %TrapEyesTarget  ## burn the eyes: the trap lamp holds
 @onready var _torch: ParkLamp = %Torch  ## unlit practice torch by the sign, still in the safe town
 @onready var _plush: Sprite2D = %Plush  ## the plush dog in the old man's hands at his door
 @onready var _held_plush: Sprite2D = %HeldPlush  ## ...and in yours until you deliver it
@@ -116,6 +117,8 @@ func _process(delta: float) -> void:
 	if _frozen:
 		return
 	var in_park := _player.global_position.x > PARK_X
+	if not in_park and State.flag("dog_found") and State.flag("has_candle"):
+		_leave_candle()
 	var k := FOREST_SPEED if in_park else 1.0  # wading through the forest
 	_player.walk_speed = _speeds.x * k
 	_player.crouch_speed = _speeds.y * k
@@ -178,6 +181,11 @@ func _build_park() -> void:
 	_torch.can_light = State.flag("has_candle")
 	lamps[5].toggled.connect(func(_on: bool) -> void: _trap_lit_at = Time.get_ticks_msec() / 1000.0)
 	lamps[5].went_out.connect(_on_trap_out)
+	_trap_target.activated.connect(_burn_trap_eyes)
+	if State.flag("trap_eyes_burnt"):
+		_trap_eyes.visible = false
+		lamps[5].burn_time = 0.0
+	_trap_target.enabled = State.flag("has_candle") and not State.flag("trap_eyes_burnt")
 	var lamp_id: int = SPAWN_LAMPS.get(State.spawn, -1)
 	if lamp_id >= 0:
 		lamps[lamp_id].light(false)
@@ -203,6 +211,7 @@ func _take_candle() -> void:
 	for lamp in _street.park_lamps:
 		lamp.can_light = true
 	_torch.can_light = true
+	_trap_target.enabled = not State.flag("trap_eyes_burnt")
 	AudioManager.play_sfx("objects/book_take")
 	_dialogue.play("hint_light")
 
@@ -213,6 +222,30 @@ func _on_trap_out() -> void:
 		var tw := create_tween()
 		tw.tween_property(_trap_eyes, "scale", Vector2(1.8, 1.8), 0.12)
 		tw.tween_property(_trap_eyes, "scale", Vector2.ONE, 0.5)
+
+
+## The eyes under the trap lamp blow it out. Burn them with the candle (tentacle) and that lamp
+## holds like a steady one.
+func _burn_trap_eyes() -> void:
+	State.set_flag("trap_eyes_burnt")
+	_trap_target.enabled = false
+	_street.park_lamps[5].burn_time = 0.0
+	AudioManager.play_sfx("objects/creak_03", -4.0)
+	_dialogue.play("trap_eyes_burnt")
+	var tw := create_tween()
+	tw.tween_property(_trap_eyes, "scale", Vector2(1.5, 0.2), 0.25)
+	tw.tween_property(_trap_eyes, "modulate:a", 0.0, 0.3)
+	tw.tween_callback(func() -> void: _trap_eyes.visible = false)
+
+
+## On the way out with Buddy the candle stays at the park entrance where you found it.
+func _leave_candle() -> void:
+	State.set_flag("has_candle", false)
+	_hand_flame.visible = false
+	_candle.visible = true
+	_trap_target.enabled = false
+	AudioManager.play_sfx("objects/book_take")
+	_dialogue.play("candle_left")
 
 
 func _find_dog() -> void:
@@ -290,7 +323,8 @@ func _build_garden() -> void:
 	_gate_block.global_position = Vector2(gate.get_global_rect().end.x - shape.size.x * 0.5, -1500.0)
 	_set_gate(State.flag("gate_open"), false)  # the courtyard starts shut
 	_old_man.active = false
-	add_interact(DOOR_X, "Ring the doorbell", _ring, _not_flag.bind("gave_dog"))
+	if State.flag("dog_locked") and not State.flag("gave_dog"):
+		_old_man_thanks.call_deferred()  # restarted between locking Buddy in and the thanks
 
 
 ## The button on the house wall opens and closes the gate (it starts closed).
@@ -337,18 +371,6 @@ func _set_gate(open: bool, swing: bool) -> void:
 func _in_garden(x: float) -> bool:
 	return x >= GARDEN_X0 and x <= GARDEN_X1
 
-
-func _ring() -> void:
-	AudioManager.play_sfx("objects/lamp_switch_01")  # TODO: a real doorbell sound
-	if _old_man.active:
-		return
-	if State.flag("dog_locked"):
-		_old_man_thanks()
-	else:
-		_old_man.global_position.x = DOOR_X
-		_old_man.facing = 1 if _player.global_position.x >= DOOR_X else -1  # he looks at the boy
-		_dialogue.play("old_man_nobody")
-		_old_man.run([{"show": DOOR_X}, {"wait": 5.0}, {"hide": true}])
 
 
 ## Buddy is home: the old man comes out, thanks you and hands you the plush dog.

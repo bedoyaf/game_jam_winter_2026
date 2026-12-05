@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/dog/dog_right_running3.png" id="17_run3"]
 [ext_resource type="Texture2D" path="res://content/sprites/inside/items/plushie_dog.png" id="18_plush"]
 [ext_resource type="PackedScene" path="res://scenes/outside/park_lamp/park_lamp.tscn" id="19_torch"]
+[ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle_target.tscn" id="20_target"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(99000.0, 7071.4287)
@@ -170,6 +171,12 @@ offset_bottom = 16.0
 mouse_filter = 2
 color = Color(0.95, 0.85, 0.5, 1)
 
+[node name="TrapEyesTarget" parent="TrapEyes" instance=ExtResource("20_target")]
+unique_name_in_owner = true
+z_index = 101
+z_as_relative = false
+hover_radius = 400.0
+
 [node name="Spawns" type="Node2D" parent="."]
 unique_name_in_owner = true
 
@@ -195,7 +202,7 @@ friction = 40000.0
 crouch_height = 565.7142857142857
 
 [node name="Camera2D" parent="Player" index="1"]
-offset = Vector2(0, -2651.7856)
+offset = Vector2(0, -1620)
 
 [node name="Tentacle" parent="Player" instance=ExtResource("8_tentacle")]
 unique_name_in_owner = true

@@ -4,7 +4,7 @@ extends OutsideLevel
 ##
 ## Dad (hall + living room) and Mom (kitchen) walk back and forth and CHECK every hiding spot on
 ## their way, so you can't wait in one until they pass. Switch a room's lamp off (they go and relight
-## it) or switch on the TV / kettle (they go and look) to slip past. In the attic the girl joins you
+## it) or switch on the TV / kettle (they go and look) to slip past. In the attic the girl (waiting by the chest) joins you
 ## and replays your moves a second behind you. Good deed: get her to home base (the front door) unseen.
 ## Or take her out of the window to the hatch. Coming in the front door with her = caught.
 
@@ -50,7 +50,6 @@ var _girl_crouching := false
 @onready var _kitchen_lamp: Lamp = %KitchenLamp
 @onready var _tv_screen: CanvasItem = %TVScreen
 @onready var _steam: CanvasItem = %Steam
-@onready var _chest_lid: CanvasItem = %ChestLid
 
 
 func _ready() -> void:
@@ -73,11 +72,9 @@ func _build_level() -> void:
 	add_checkpoint("nook")
 	add_interact(LADDER_X, "Climb up to the attic", _teleport.bind("attic", "objects/creak_02"))
 	# attic
-	add_interact(HATCH_DOWN_X, "Climb down the ladder", _teleport.bind("nook", "objects/creak_02"))
-	add_interact(CHEST_X, "Whisper: \"I know the way to home base\"", _find_girl, _not_flag.bind("girl_found"))
-	add_interact(WINDOW_X, "Climb out of the window", _leave_by_window)
-	_chest_lid.visible = not State.flag("girl_found")
-	_girl.active = State.flag("girl_found")
+	add_interact(HATCH_DOWN_X, "Climb down the ladder", _attic_exit.bind(_teleport.bind("nook", "objects/creak_02")))
+	add_interact(CHEST_X, "Whisper: \"I can help you win\"", _find_girl, _not_flag.bind("girl_found"))
+	add_interact(WINDOW_X, "Climb out of the window", _attic_exit.bind(_leave_by_window))
 	if State.flag("won"):
 		_girl.global_position.x = HOME_BASE_X - 60.0 * S
 
@@ -233,8 +230,6 @@ func _check_spot(s: Dictionary, spot: Control) -> void:
 
 func _find_girl() -> void:
 	State.set_flag("girl_found")
-	_chest_lid.visible = false
-	_girl.active = true
 	_reset_trail()
 	AudioManager.play_sfx("objects/creak_01", -4.0)
 	_dialogue.play("girl_found")
@@ -291,6 +286,14 @@ func _found_girl(npc: Node2D) -> void:
 
 func _may_leave_by_door() -> bool:
 	return not _girl_following()
+
+
+## The attic's ladder and window stay shut until you've spoken with her.
+func _attic_exit(action: Callable) -> void:
+	if not State.flag("girl_found"):
+		_dialogue.play("talk_first")
+		return
+	action.call()
 
 
 func _leave_by_window() -> void:

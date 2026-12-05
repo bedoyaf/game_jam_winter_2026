@@ -16,9 +16,25 @@ const MAX_LIGHTS := 16  ## must match MAX_LIGHTS in outside_lighting.gdshader
 @export var sdf_scale: Viewport.SDFScale = Viewport.SDF_SCALE_100_PERCENT
 
 
+const AIR_SHADER := preload("res://content/shaders/outside_lighting_air.gdshader")
+## The air pass (the lights' glow over the sky) draws after the parallax trees (z 101), so the
+## glow sits in front of them. See content/shaders/outside_lighting_air.gdshader.
+const AIR_Z := 102
+
+var _air: Node2D
+
+
 func _ready() -> void:
 	if not Engine.is_editor_hint():
 		get_viewport().sdf_scale = sdf_scale
+	_air = Node2D.new()
+	_air.z_as_relative = false
+	_air.z_index = AIR_Z
+	var air_mat := ShaderMaterial.new()
+	air_mat.shader = AIR_SHADER
+	_air.material = air_mat
+	_air.draw.connect(_draw_air)
+	add_child(_air)  # not owned, so never saved into the scene
 
 
 func _process(_delta: float) -> void:
@@ -68,6 +84,11 @@ func _process(_delta: float) -> void:
 	mat.set_shader_parameter("light_e", e)
 	mat.set_shader_parameter("ground_uv_y", (to_screen * Vector2(0.0, ground_y)).y / size.y)
 	queue_redraw()
+	if _air:
+		var air_mat := _air.material as ShaderMaterial
+		for u in mat.shader.get_shader_uniform_list():  # same lights and look as the main pass
+			air_mat.set_shader_parameter(u.name, mat.get_shader_parameter(u.name))
+		_air.queue_redraw()
 
 
 func _draw() -> void:
@@ -76,6 +97,13 @@ func _draw() -> void:
 	var visible_world := _world_to_screen(vp).affine_inverse() * vp.get_visible_rect()
 	draw_set_transform_matrix(get_global_transform().affine_inverse())
 	draw_rect(visible_world.grow(2.0), Color.WHITE)
+
+
+func _draw_air() -> void:
+	var vp := get_viewport()
+	var visible_world := _world_to_screen(vp).affine_inverse() * vp.get_visible_rect()
+	_air.draw_set_transform_matrix(_air.get_global_transform().affine_inverse())
+	_air.draw_rect(visible_world.grow(2.0), Color.WHITE)
 
 
 # The editor pans/zooms with global_canvas_transform, a game camera with canvas_transform.

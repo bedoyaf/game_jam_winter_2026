@@ -9,9 +9,11 @@ Branch: filip1
 - scenes/outside/, scripts/outside/, content/shaders/outside_lighting.gdshader, content/shaders/snow_particle.gdshader
 - scenes/outside/level_book/, scripts/outside/level_book/, scenes/outside/lamp/, scripts/outside/lamp/
 - scenes/outside/level_bones/, scripts/outside/level_bones/ (handed over by Jakub)
+- scenes/dialogue_trigger/, scripts/dialogue_trigger/, sandbox/filip/dialogue_trigger_test/
 
 ## Prefabs I made (name → README)
 - Lamp → scripts/outside/lamp/README.md (tentacle-switchable LightSource)
+- DialogueTrigger → scripts/dialogue_trigger/README.md (place a JSON conversation in a level, walk-in or E, flags)
 
 ## Done
 - Outside test scene: SDF soft-shadow lighting (LightSource, Unlit), particle snow, player walk/crouch
@@ -19,6 +21,8 @@ Branch: filip1
 - Merged origin/jakub into filip1 (project.godot: kept both input action sets)
 - level_book: act 1 street + old man's house from Jakub's prototype, real player/lights/tentacle (scripts/outside/level_book/README.md)
 - project.godot: added `interact` action (E, W, Up, pad A)
+- Camera: offset (0, -1620) in player.tscn + all 4 acts (ground at 80% of the screen, 20% underground); street parallax trees heights x0.6; radio red dot lights (act 1 new `DotShine`, act 2 bigger), harmless
+- Fixed outside_lighting.gdshaderinc: `return` in fragment() broke the shader (now skips the light loop for sky)
 
 ## Requests to teammates
 - jakub: tentacle prefab moved to scenes/outside/tentacle + scripts/outside/tentacle (by filip); fixed the 2 preload paths in your act1_proto/proto_level.gd to match.
@@ -29,8 +33,18 @@ Branch: filip1
 - jakub (approved by Filip): act 3 round 2: closed gate is solid (StaticBody2D built from GardenGate in level_dog.gd); locking Buddy in makes the old man come out (new line `old_man_commotion` in act3.json) and hand over the plush; sign says "forbidden at night"; trial `%Torch` past the sign; park walk x0.6; DARK_TIME 9 / back 12; dark meter shakes the camera + red heartbeat.
 - jakub (approved by Filip): act 3 round 3: GardenGate is now always visible in act 3 (thin bar closed, swings wide open via position/size tween); %Torch is an unlit ParkLamp before the sign; bigger TownEdge sign; haunting eyes + tremble on the way out.
 - jakub: player.gd: traced shadow hugs the sprite (`shadow_grow` 0; grown = bright halo, shrunk = dark rim, checked with rendered frames), outside_lighting sets the viewport SDF to 100% (`sdf_scale`); trace copies the image (it was resizing the texture's cached Image). Buddy body_height now 516. Lamps (and ParkLamps) emit dust motes (`dust`, `dust_amount`, global `Lamp.all_dust`).
+- martin: outside lighting now has an air pass (z 102, `outside_lighting_air.gdshader`, body shared in `outside_lighting.gdshaderinc`): the lights' glow over the sky is drawn after ParallaxTrees (z 101), so trees no longer cover the lamp glow. A FOREGROUND forest (z 102) would tie with it; 103 would keep it above.
+- jakub: act 2 doorbell removed (street.tscn nodes + `street.doorbell`); the sleeping doctor sits in the dark and the light switch wakes him (`doctor_woken` line in act2.json replaces `doorbell`). bones_selftest step 7 uses the doorbell.
+- jakub: act 2 way back has the guard patrolling the graveyard gate (sleeping `Guard` hides, `Watchman` node with npc_name Guard takes over, radio off; `GateBushes` cover; act2.json lines `watchman_*`).
+- jakub: tentacle is now @tool with image art: Line texture (Stretch) + `tip_texture` placed on the end, live editor preview in tentacle.tscn (README "Art").
+- jakub: act 3: shake toned down, doorbell removed (old man comes out on locking Buddy in), trap lamp eyes burnable (`TrapEyesTarget`, flag `trap_eyes_burnt`), candle left at the entrance on the way out; act3.json `trap_eyes_burnt`, `candle_left` (removed `old_man_nobody`).
 - jakub: bones_selftest fails its first checks (light at -560·S, switch reach) and loops: its x positions predate the current street layout (switch ~-861·S). Not caused by the act 2 rework; same result with Patrol disabled.
 
+- jakub (approved by Filip): dialogue upgrades: `_speakers` styles (color/size) + BBCode lines (Bubble/Subtitle are RichTextLabels now, italic/bold FontVariations), `"advance": "key"` (E continues, input consumed; `continue_action`/`continue_hint`), new `can_play()`, `is_waiting_for_key()`. outside_level.gd: `_build_dialogue_triggers()` (one call in `_ready`) wires DialogueTrigger nodes. dialogue_selftest 36/36. README updated.
+- jakub: dog_selftest is stale: it reads `ORANGE_BURN_BACK`, which level_dog.gd no longer has (removed in 7e907fe).
+- jakub + martin (asked by Filip): camera offset -1620 also in level_dog/level_girl (level_dog's shake keeps working, it reads the offset at start); ParallaxTreesOutside layer heights in street.tscn x0.6 (far 1620–4800, middle 600–3900, near 3000–5400).
+- jakub (approved by Filip): act 4 attic round 2: ladder down + window refuse until `girl_found` (`_attic_exit`, new narration `talk_first` in act4.json); `Attic/Moonlight` is now a SPOT beam from the window onto the girl (rotation 58°, fog 0.3).
+- jakub (approved by Filip): act 4 attic: %Girl is visible + animated by the chest from the start (idle = little_girl1–6 at 4 fps, x = attic 400 px, `active` no longer toggled, chest lid stays shut, `_chest_lid` removed); prompt "Whisper: \"I can help you win\"". girl_selftest 33/33. README updated.
 - jakub (approved by Filip): level_girl.tscn art only: %Girl -> animated_npc.gd (little_girl frames), coat rail boxes hidden + closet sprite on %Coats (rect kept, alpha 0), drawer prop in the living room. Also added 2 lines to animated_npc README and the Placeholders line in level_girl README.
 
 ## Doc deviations / open questions

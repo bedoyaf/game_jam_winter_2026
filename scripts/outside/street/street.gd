@@ -19,8 +19,6 @@ extends Node2D
 @onready var clinic_lamp: Lamp = %ClinicLamp
 ## The switch at the far end of the clinic lamp's light (tentacle target).
 @onready var light_switch: TentacleTarget = %LightSwitch
-## The clinic's electric doorbell (tentacle target).
-@onready var doorbell: TentacleTarget = %DoorbellTarget
 ## Cover between the light switch and the doctor's bench.
 @onready var clinic_bushes: Control = %ClinicBushes
 ## Gravestones to hide behind, right of the first graveyard lamp.

@@ -1,3 +1,4 @@
+@tool
 extends Node2D
 ## The player's shadow tentacle. Aim with the mouse, press the "tentacle" action to use.
 ##
@@ -8,6 +9,10 @@ extends Node2D
 ## nothing hovered whiffs toward the mouse.
 ## Setting `enabled` to false (e.g. while the player walks) pulls a reaching
 ## tentacle back without using the target.
+##
+## Art: the body is the `Line` node's texture (one horizontal strip, base left, tip end right,
+## Texture Mode = Stretch, Default Color white); the end is `tip_texture` (pointing right), placed
+## and turned on the end of the line. Open tentacle.tscn to see a live preview in the editor.
 
 ## Emitted when the tentacle tugs a target (right after target.activate()).
 signal used(target: TentacleTarget)
@@ -40,6 +45,24 @@ enum State { IDLE, EXTENDING, GRABBING, RETRACTING }
 ## How far past the target the tip pokes before settling (fraction of the distance).
 @export var overshoot := 0.06
 
+@export_group("Art")
+## The tentacle body: one horizontal strip, base on the left, end on the right. Stretched along
+## the whole tentacle at any length, shown in its own colours. Empty = the plain black line.
+@export var body_texture: Texture2D
+## The tentacle's end (claw, hand...), drawn pointing right; its left-middle sits on the end of the
+## line and it turns with it. Empty = no tip.
+@export var tip_texture: Texture2D
+## Tip height as a multiple of the line's Width (so it scales with the tentacle in every level).
+@export var tip_size := 1.0
+## How many of the tip image's pixels slide back over the body, to hide the seam.
+@export var tip_overlap := 0.0
+
+@export_group("Editor preview")
+## Show a sample tentacle in the editor. Always on while tentacle.tscn itself is open.
+@export var editor_preview := false
+## Where the preview reaches to, as a fraction of `reach` (x right, y down).
+@export var preview_goal := Vector2(0.75, -0.3)
+
 var _state := State.IDLE
 var _hovered: TentacleTarget
 var _goal_target: TentacleTarget
@@ -49,15 +72,21 @@ var _length := 0.0 # how much of the path is out: 0 = retracted, 1 = at the goal
 var _retract_from := 1.0
 var _time := 0.0
 var _base_width := 1.0
+var _tip: Sprite2D  # generated, never saved: on the Line in game, on the preview line in the editor
+var _preview: Line2D  # editor only: a copy of Line's look, so the real Line is never modified
 
 @onready var _line: Line2D = %Line
 
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
 	if not InputMap.has_action(action):
 		push_warning("Tentacle: input action '%s' is missing from the Input Map." % action)
 	_base_width = _line.width
 	_line.visible = false
+	_apply_body(_line)
+	_tip = _make_tip(_line)
 
 
 ## True if the target is close enough to use. The darkness rule will go here too.
@@ -77,12 +106,15 @@ func is_busy() -> bool:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(action):
+	if not Engine.is_editor_hint() and event.is_action_pressed(action):
 		_fire()
 
 
 func _process(delta: float) -> void:
 	_time += delta
+	if Engine.is_editor_hint():
+		_update_preview()
+		return
 	_set_hovered(_find_hovered() if enabled and _state == State.IDLE else null)
 	if not enabled and (_state == State.EXTENDING or _state == State.GRABBING):
 		_goal_target = null
@@ -188,14 +220,7 @@ func _set_hovered(target: TentacleTarget) -> void:
 		_hovered.highlighted = true
 
 
-## The visible part (0.._length) of an upward-bowing curve to the goal, with a travelling
-## wave that is strongest mid-length (the tip stays on the curve so it lands precisely).
 func _update_line() -> void:
-	var goal := to_local(_tip_goal)
-	var up := goal.orthogonal().normalized()
-	if up.y > 0.0:
-		up = -up
-	var control := goal * 0.5 + up * goal.length() * arc
 	# Searching wiggle while reaching, calmer once it holds on.
 	var wiggle := 1.0
 	match _state:
@@ -205,16 +230,77 @@ func _update_line() -> void:
 			wiggle = 0.4
 		State.RETRACTING:
 			wiggle = 0.8
-	var points := PackedVector2Array()
-	for i in segments + 1:
-		var u := float(i) / segments
-		var t := u * _length
-		var p := (1.0 - t) * (1.0 - t) * Vector2.ZERO + 2.0 * (1.0 - t) * t * control + t * t * goal
-		var wave := sin(u * PI) * sin(_time * wave_speed - u * 6.0) * wave_amplitude * wiggle
-		points.append(p + up * wave)
-	_line.points = points
 	# Thin while it creeps out, a squeeze pulse while it grabs.
 	var width := lerpf(0.55, 1.0, clampf(_length, 0.0, 1.0))
 	if _state == State.GRABBING:
 		width *= 1.0 + 0.25 * sin(PI * _phase)
-	_line.width = _base_width * width
+	_shape(_line, _tip, to_local(_tip_goal), _length, wiggle, _base_width * width)
+
+
+## Sets `line` to the visible part (0..length) of an upward-bowing curve to `goal` (local), with a
+## travelling wave that is strongest mid-length (the tip stays on the curve so it lands precisely),
+## and puts `tip` on its end.
+func _shape(line: Line2D, tip: Sprite2D, goal: Vector2, length: float, wiggle: float, width: float) -> void:
+	var up := goal.orthogonal().normalized()
+	if up.y > 0.0:
+		up = -up
+	var control := goal * 0.5 + up * goal.length() * arc
+	var points := PackedVector2Array()
+	for i in segments + 1:
+		var u := float(i) / segments
+		var t := u * length
+		var p := (1.0 - t) * (1.0 - t) * Vector2.ZERO + 2.0 * (1.0 - t) * t * control + t * t * goal
+		var wave := sin(u * PI) * sin(_time * wave_speed - u * 6.0) * wave_amplitude * wiggle
+		points.append(p + up * wave)
+	line.points = points
+	line.width = width
+	_place_tip(tip, points, width)
+
+
+func _make_tip(parent: Node) -> Sprite2D:
+	var tip := Sprite2D.new()
+	tip.centered = false
+	parent.add_child(tip)  # not owned, so never saved into the scene
+	return tip
+
+
+func _place_tip(tip: Sprite2D, points: PackedVector2Array, width: float) -> void:
+	tip.texture = tip_texture
+	tip.visible = tip_texture != null and points.size() >= 2
+	if not tip.visible:
+		return
+	var h := float(tip_texture.get_height())
+	var end := points[points.size() - 1]
+	tip.position = end
+	tip.rotation = (end - points[points.size() - 2]).angle()
+	tip.offset = Vector2(-tip_overlap, -h * 0.5)
+	tip.scale = Vector2.ONE * (width * tip_size / maxf(h, 1.0))
+
+
+# ---------------------------------------------------------------- editor preview
+
+func _update_preview() -> void:
+	var wanted := editor_preview or (is_inside_tree() and get_tree().edited_scene_root == self)
+	if not wanted or _line == null:
+		if _preview:
+			_preview.queue_free()
+			_preview = null
+		return
+	if _preview == null:
+		_preview = Line2D.new()
+		add_child(_preview)  # not owned, so never saved into the scene
+		_tip = _make_tip(_preview)
+	for prop in ["texture", "texture_mode", "texture_filter", "texture_repeat", "width_curve",
+			"default_color", "gradient", "joint_mode", "begin_cap_mode", "end_cap_mode",
+			"antialiased", "material", "modulate", "self_modulate"]:
+		_preview.set(prop, _line.get(prop))
+	_apply_body(_preview)
+	_shape(_preview, _tip, preview_goal * reach, 1.0, 1.0, _line.width)
+	queue_redraw()
+
+
+func _apply_body(line: Line2D) -> void:
+	if body_texture:
+		line.texture = body_texture
+		line.texture_mode = Line2D.LINE_TEXTURE_STRETCH
+		line.default_color = Color.WHITE

@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://b1g8m6kamyjyp" path="res://scripts/outside/level_book/level_book.gd" id="1_qv1r4"]
 [ext_resource type="PackedScene" path="res://scenes/outside/lamp/lamp.tscn" id="2_tj1cq"]
-[ext_resource type="Script" uid="uid://bp4lde1ocqimy" path="res://scripts/outside/light_source.gd" id="3_ju0i2"]
 [ext_resource type="Script" uid="uid://cjaw3pg5mtpok" path="res://scripts/outside/level_book/npc.gd" id="4_43npj"]
 [ext_resource type="Texture2D" uid="uid://dkfqkufdjj1bn" path="res://content/sprites/outside/npcs/old_man/front_facing.png" id="5_2x6xc"]
 [ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle_target.tscn" id="6_kpfwo"]
@@ -12,22 +11,24 @@
 [ext_resource type="Shader" uid="uid://go62g1g0n18j" path="res://content/shaders/outside_lighting.gdshader" id="10_asiyc"]
 [ext_resource type="Script" uid="uid://e4bkgprr5e5b" path="res://scripts/outside/outside_lighting.gd" id="11_vpcv3"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="12_w17xy"]
-[ext_resource type="PackedScene" path="res://scenes/outside/street/street.tscn" id="14_street"]
-[ext_resource type="Script" path="res://scripts/outside/animated_npc/animated_npc.gd" id="15_anim"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/old_man/right_walking1.png" id="16_om1"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/old_man/right_walking2.png" id="16_om2"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/old_man/right_walking3.png" id="16_om3"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/old_man/right_walking4.png" id="16_om4"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/radio.png" id="17_radio"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_idle1.png" id="18_doc1"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_idle2.png" id="18_doc2"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_idle3.png" id="18_doc3"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_idle4.png" id="18_doc4"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_idle5.png" id="18_doc5"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_idle6.png" id="18_doc6"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_idle7.png" id="18_doc7"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_idle8.png" id="18_doc8"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/doctor/doctor_idle9.png" id="18_doc9"]
+[ext_resource type="PackedScene" uid="uid://jxopqcynmyd2" path="res://scenes/outside/street/street.tscn" id="14_street"]
+[ext_resource type="Script" uid="uid://datjhr7fiig5x" path="res://scripts/outside/animated_npc/animated_npc.gd" id="15_anim"]
+[ext_resource type="Texture2D" uid="uid://dmvnvew0gfkc" path="res://content/sprites/outside/npcs/old_man/right_walking1.png" id="16_om1"]
+[ext_resource type="Texture2D" uid="uid://duuihxk6g8ib7" path="res://content/sprites/outside/npcs/old_man/right_walking2.png" id="16_om2"]
+[ext_resource type="Texture2D" uid="uid://cgq2w01fl8mfb" path="res://content/sprites/outside/npcs/old_man/right_walking3.png" id="16_om3"]
+[ext_resource type="Texture2D" uid="uid://c6gwno2lyebj7" path="res://content/sprites/outside/npcs/old_man/right_walking4.png" id="16_om4"]
+[ext_resource type="Texture2D" uid="uid://pco0rqbkku4s" path="res://content/sprites/outside/objects/inside_house/radio.png" id="17_radio"]
+[ext_resource type="Texture2D" uid="uid://b8pqu8ykgtha7" path="res://content/sprites/outside/npcs/doctor/doctor_idle1.png" id="18_doc1"]
+[ext_resource type="Texture2D" uid="uid://cg2vu5ueml17n" path="res://content/sprites/outside/npcs/doctor/doctor_idle2.png" id="18_doc2"]
+[ext_resource type="Texture2D" uid="uid://btgx46naupu7g" path="res://content/sprites/outside/npcs/doctor/doctor_idle3.png" id="18_doc3"]
+[ext_resource type="Texture2D" uid="uid://c216o35tvqd7" path="res://content/sprites/outside/npcs/doctor/doctor_idle4.png" id="18_doc4"]
+[ext_resource type="Texture2D" uid="uid://bqyr3rau81kms" path="res://content/sprites/outside/npcs/doctor/doctor_idle5.png" id="18_doc5"]
+[ext_resource type="Texture2D" uid="uid://duchrk2fouw3p" path="res://content/sprites/outside/npcs/doctor/doctor_idle6.png" id="18_doc6"]
+[ext_resource type="Texture2D" uid="uid://bh2otmbaibqlc" path="res://content/sprites/outside/npcs/doctor/doctor_idle7.png" id="18_doc7"]
+[ext_resource type="Texture2D" uid="uid://cnnqa6sonpic5" path="res://content/sprites/outside/npcs/doctor/doctor_idle8.png" id="18_doc8"]
+[ext_resource type="Texture2D" uid="uid://5cq7txfcw0wu" path="res://content/sprites/outside/npcs/doctor/doctor_idle9.png" id="18_doc9"]
+[ext_resource type="Script" uid="uid://bonrw8omy46wj" path="res://scripts/outside/unlit.gd" id="19_unlit"]
+[ext_resource type="Script" path="res://scripts/outside/light_source.gd" id="20_light"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sta6x"]
 size = Vector2(116678.57, 7071.4287)
@@ -66,14 +67,14 @@ shader_parameter/sky_top = 0.01
 shader_parameter/sky_horizon = 0.06
 shader_parameter/exposure = 1.4
 shader_parameter/ground_depth_falloff = 448.0
-shader_parameter/light_count = 3
-shader_parameter/light_a = PackedVector4Array(0.77526796, 0.37715474, 0, 1, 0.9341255, 0.41449812, 0, 1, 0.8179866, 0.42730156, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_b = PackedVector4Array(1.5, 7071.4287, 2475, 7, 1.5, 4596.4287, 1608.75, 7, 1.1523656, 2121.4285, 742.5, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_c = PackedVector4Array(-2, -3, 1, 0.05, -2, -3, 1, 0.05, -2, -3, 1, 0.04, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_d = PackedVector4Array(0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0.5, 50, 0.1, 318.2143, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_e = PackedVector4Array(1, 0.93, 0.8, 0, 1, 0.93, 0.8, 0, 1, 0.75, 0.45, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/ground_uv_y = 0.4945195895522388
-shader_parameter/px_per_unit = 0.064698316
+shader_parameter/light_count = 1
+shader_parameter/light_a = PackedVector4Array(2.2725074, -0.17734766, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_b = PackedVector4Array(1.5, 7071.4287, 2475, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_c = PackedVector4Array(-2, -3, 1, 0.05, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_d = PackedVector4Array(0.3, 60, 0.08, 300, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_e = PackedVector4Array(1, 0.93, 0.8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/ground_uv_y = 0.8954883528522647
+shader_parameter/px_per_unit = 0.5831341
 
 [node name="LevelBook" type="Node2D" unique_id=326504557]
 script = ExtResource("1_qv1r4")
@@ -93,7 +94,7 @@ color = Color(0, 0, 0.003921569, 1)
 position = Vector2(22982.143, 3535.7144)
 shape = SubResource("RectangleShape2D_sta6x")
 
-[node name="Street" parent="." instance=ExtResource("14_street")]
+[node name="Street" parent="." unique_id=96992910 instance=ExtResource("14_street")]
 unique_name_in_owner = true
 
 [node name="WindowMan" type="Node2D" parent="." unique_id=13452363]
@@ -248,9 +249,35 @@ color = Color(0.12, 0.12, 0.13, 1)
 [node name="Radio" type="Node2D" parent="House" unique_id=1532963349]
 position = Vector2(10607.143, -1060.7144)
 
-[node name="Art" type="Sprite2D" parent="House/Radio"]
+[node name="Art" type="Sprite2D" parent="House/Radio" unique_id=332751573]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("17_radio")
+
+[node name="DotUnlit" type="Node2D" parent="House/Radio" unique_id=514882856]
+z_index = 101
+z_as_relative = false
+script = ExtResource("19_unlit")
+
+[node name="Dot" type="Polygon2D" parent="House/Radio/DotUnlit" unique_id=1107612265]
+position = Vector2(-255.25, -257)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("17_radio")
+polygon = PackedVector2Array(933, 526, 931.2, 535.2, 926, 543, 918.2, 548.2, 909, 550, 899.8, 548.2, 892, 543, 886.78125, 535.4287, 885, 526, 886.8, 516.8, 892, 509, 899.8, 503.8, 909, 502, 918.2, 503.8, 926, 509, 931.2, 516.8)
+uv = PackedVector2Array(933, 526, 931.2, 535.2, 926, 543, 918.2, 548.2, 909, 550, 899.8, 548.2, 892, 543, 886.8, 535.2, 885, 526, 886.8, 516.8, 892, 509, 899.8, 503.8, 909, 502, 918.2, 503.8, 926, 509, 931.2, 516.8)
+
+[node name="DotShine" type="Node2D" parent="House/Radio"]
+position = Vector2(199.25, 6)
+script = ExtResource("20_light")
+color = Color(1, 0.08, 0.05, 1)
+light_range = 2500.0
+falloff_radius = 500.0
+casts_shadows = false
+fog = 0.12
+glow = 2.0
+glow_size = 80.0
+halo = 0.5
+halo_size = 500.0
+metadata/harmless = true
 
 [node name="RadioTarget" parent="House/Radio" unique_id=999472263 instance=ExtResource("6_kpfwo")]
 unique_name_in_owner = true
@@ -285,13 +312,15 @@ unique_name_in_owner = true
 texture_filter = 4
 position = Vector2(15203.571, 0)
 script = ExtResource("15_anim")
+idle_frames = Array[Texture2D]([ExtResource("18_doc1"), ExtResource("18_doc2"), ExtResource("18_doc3"), ExtResource("18_doc4"), ExtResource("18_doc5"), ExtResource("18_doc6"), ExtResource("18_doc7"), ExtResource("18_doc8"), ExtResource("18_doc9")])
+idle_fps = 6.0
 npc_name = "Doctor"
 body_height = 883.9285714285713
 view_range = 9192.85714285714
 room = Vector2(60107.145, 70007.14)
 speed = 1414.2857142857142
-idle_frames = Array[Texture2D]([ExtResource("18_doc1"), ExtResource("18_doc2"), ExtResource("18_doc3"), ExtResource("18_doc4"), ExtResource("18_doc5"), ExtResource("18_doc6"), ExtResource("18_doc7"), ExtResource("18_doc8"), ExtResource("18_doc9")])
-idle_fps = 6.0
+texture = ExtResource("18_doc1")
+figure_rect = Rect2(439, 239, 684, 1791)
 
 [node name="Bookshelf" type="ColorRect" parent="House" unique_id=1178987195]
 offset_left = 17501.785
@@ -333,6 +362,8 @@ unique_name_in_owner = true
 texture_filter = 4
 position = Vector2(17236.607, 0)
 script = ExtResource("15_anim")
+idle_frames = Array[Texture2D]([ExtResource("16_om1"), ExtResource("16_om2")])
+gait_frames = Array[Texture2D]([ExtResource("16_om1"), ExtResource("16_om2"), ExtResource("16_om3"), ExtResource("16_om4")])
 npc_name = "Old man"
 facing = 1
 body_height = 1237.5
@@ -342,8 +373,6 @@ speed = 1060.7142857142856
 texture = ExtResource("16_om1")
 candle_radius = 2121.428571428571
 light_position = Vector2(28.995, -1113.75)
-idle_frames = Array[Texture2D]([ExtResource("16_om1"), ExtResource("16_om2")])
-gait_frames = Array[Texture2D]([ExtResource("16_om1"), ExtResource("16_om2"), ExtResource("16_om3"), ExtResource("16_om4")])
 
 [node name="Spawns" type="Node2D" parent="." unique_id=664906197]
 unique_name_in_owner = true
@@ -376,7 +405,7 @@ friction = 40000.0
 crouch_height = 565.7142857142857
 
 [node name="Camera2D" parent="Player" index="1" unique_id=1343506123]
-offset = Vector2(0, -2651.7856)
+offset = Vector2(0, -1620)
 
 [node name="Tentacle" parent="Player" unique_id=618115600 instance=ExtResource("8_fafag")]
 unique_name_in_owner = true
@@ -393,7 +422,7 @@ width = 141.42857
 unique_name_in_owner = true
 z_index = 99
 z_as_relative = false
-position = Vector2(60215.906, -8513.799)
+position = Vector2(63827.703, -1943.1792)
 script = ExtResource("9_i3l5y")
 
 [node name="Lighting" type="Node2D" parent="." unique_id=543153445]
