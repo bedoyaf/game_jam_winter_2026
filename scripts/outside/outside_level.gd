@@ -5,6 +5,7 @@ extends Node2D
 ##
 ## CAUGHT = the player is lit AND an NPC sees them. Lit = inside an enabled light's range, inside
 ## its room (metadata "room"), and not crouched in cover (unless the light has "ignores_cover").
+## Lights with metadata "harmless" (a candle in your hand) only look lit; they never make you lit.
 ## Positions are prototype px × S (S = player sprite height / prototype player height).
 ##
 ## A level extends this: in its _ready() it sets `lines_file`, `npcs` and `covers`, then calls
@@ -194,7 +195,7 @@ func in_cover(p: Vector2) -> bool:
 func is_point_lit(p: Vector2) -> bool:
 	for node in get_tree().get_nodes_in_group("light"):
 		var l := node as LightSource
-		if l == null or not l.enabled or not l.is_visible_in_tree():
+		if l == null or not l.enabled or not l.is_visible_in_tree() or l.get_meta("harmless", false):
 			continue
 		var room: Vector2 = l.get_meta("room", NO_ROOM)
 		if p.x < room.x or p.x > room.y:

@@ -31,3 +31,11 @@ extends Node2D
 @onready var grave_lamp_1: Lamp = %GraveLamp1
 ## Graveyard lamp above the wall.
 @onready var grave_lamp_2: Lamp = %GraveLamp2
+
+# ---- east end (act 3): the old man's garden and the park
+## The old man's garden gate at the end of his fence (shown = closed).
+@onready var garden_gate: CanvasItem = %GardenGate
+## The gate's button on the old man's house wall (tentacle target).
+@onready var gate_button: TentacleTarget = %GateButtonTarget
+## The park's lamps, west to east (ParkLamp0 is the lit one by the entrance).
+@onready var park_lamps: Array[ParkLamp] = [%ParkLamp0, %ParkLamp1, %ParkLamp2, %ParkLamp3, %ParkLamp4, %ParkLamp5, %ParkLamp6]

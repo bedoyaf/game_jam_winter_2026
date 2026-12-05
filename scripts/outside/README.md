@@ -7,14 +7,15 @@ Owner: **filip** (player, lighting, snow, lamps, NPCs). `outside_level.gd` added
 | `outside_level.gd` | `OutsideLevel`: the stealth rules every act level shares (below) |
 | `player.gd` | The outside player: walk, crouch, animations, footsteps, snow puffs |
 | `light_source.gd`, `outside_lighting.gd`, `unlit.gd`, `snow.gd` | Lighting, snow, things drawn at full brightness |
-| `lamp/`, `tentacle/`, `projector/` | Prefabs (each has a README) |
+| `lamp/`, `park_lamp/`, `tentacle/`, `projector/` | Prefabs (each has a README) |
 | `street/` | The town street, shared by every act |
 | `level_book/` | Act 1. `npc.gd` and `level_book_state.gd` (the state of every act) live here too |
 | `level_bones/` | Act 2 |
+| `level_dog/` | Act 3 |
 
 ## OutsideLevel (`outside_level.gd`)
 
-The base script of every act level. **Caught** = the player is lit **and** an active NPC sees them (within `view_range`, facing them, inside its `room`). **Lit** = inside an enabled `LightSource`'s range (and spot cone) and its `room` metadata, and not crouched in cover, unless the light has `ignores_cover` metadata. Getting caught reloads the scene at the last checkpoint with the flags from that moment.
+The base script of every act level. **Caught** = the player is lit **and** an active NPC sees them (within `view_range`, facing them, inside its `room`). **Lit** = inside an enabled `LightSource`'s range (and spot cone) and its `room` metadata, and not crouched in cover, unless the light has `ignores_cover` metadata. Lights with `harmless` metadata (the act 3 candle) only look lit. Getting caught reloads the scene at the last checkpoint with the flags from that moment.
 
 A level script `extends OutsideLevel`. In `_ready()` it sets `lines_file`, `npcs` and `covers`, then calls `super()`. It overrides `_build_level()` to set up its beats with:
 

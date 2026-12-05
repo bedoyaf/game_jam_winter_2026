@@ -5,13 +5,14 @@
 [ext_resource type="Script" path="res://scripts/outside/light_source.gd" id="3_ju0i2"]
 [ext_resource type="PackedScene" path="res://scenes/outside/objects/street_lamp.tscn" id="13_streetlamp"]
 [ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle_target.tscn" id="20_target"]
+[ext_resource type="PackedScene" path="res://scenes/outside/park_lamp/park_lamp.tscn" id="21_park_lamp"]
 
 [node name="Street" type="Node2D"]
 script = ExtResource("1_street")
 
 [node name="Ground" type="ColorRect" parent="."]
 offset_left = -91928.571
-offset_right = 47732.14
+offset_right = 93696.429
 offset_bottom = 7071.4287
 mouse_filter = 2
 color = Color(0.32, 0.33, 0.35, 1)
@@ -116,7 +117,7 @@ light_range = 2298.2142857142853
 falloff_radius = 804.3749999999998
 
 [node name="Fence" type="ColorRect" parent="."]
-offset_left = 27932.143
+offset_left = 26871.428
 offset_top = -1060.7144
 offset_right = 32528.57
 offset_bottom = -919.28577
@@ -411,3 +412,213 @@ offset_top = -530.357
 offset_right = -68239.286
 mouse_filter = 2
 color = Color(0.24, 0.24, 0.25, 1)
+
+[node name="GatePost" type="ColorRect" parent="."]
+offset_left = 32528.571
+offset_top = -1237.5
+offset_right = 32670.0
+mouse_filter = 2
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="GardenGate" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+z_index = -1
+offset_left = 31680.0
+offset_top = -990.0
+offset_right = 32528.571
+offset_bottom = -106.071
+mouse_filter = 2
+color = Color(0.17, 0.17, 0.17, 1)
+
+[node name="Kennel" type="ColorRect" parent="."]
+z_index = -1
+offset_left = 30672.321
+offset_top = -459.643
+offset_right = 31379.464
+mouse_filter = 2
+color = Color(0.3, 0.25, 0.2, 1)
+
+[node name="KennelDoor" type="ColorRect" parent="."]
+z_index = -1
+offset_left = 30902.143
+offset_top = -282.857
+offset_right = 31149.643
+mouse_filter = 2
+color = Color(0.08, 0.08, 0.08, 1)
+
+[node name="GateButton" type="ColorRect" parent="."]
+offset_left = 26871.429
+offset_top = -671.786
+offset_right = 27012.857
+offset_bottom = -495.0
+mouse_filter = 2
+color = Color(0.85, 0.5, 0.2, 1)
+
+[node name="GateButtonTarget" parent="." instance=ExtResource("20_target")]
+unique_name_in_owner = true
+z_index = 101
+z_as_relative = false
+position = Vector2(26942.143, -583.393)
+hover_radius = 250.0
+
+[node name="Park" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Trunk1" type="ColorRect" parent="Park"]
+offset_left = 38061.964
+offset_top = -3358.929
+offset_right = 38309.464
+mouse_filter = 2
+color = Color(0.1, 0.11, 0.1, 1)
+
+[node name="Crown1" type="Polygon2D" parent="Park"]
+color = Color(0.1, 0.11, 0.1, 1)
+polygon = PackedVector2Array(39511.607, -4154.464, 39421.146, -3559.512, 38961.289, -3181.925, 38503.646, -2761.516, 37913.829, -2963.255, 37305.876, -3051.182, 37036.274, -3600.923, 36854.473, -4154.464, 36954.691, -4747.294, 37407.958, -5129.739, 37868.102, -5546.015, 38457.398, -5344.789, 39067.469, -5260.15, 39330.965, -4705.988)
+
+[node name="Trunk2" type="ColorRect" parent="Park"]
+offset_left = 41951.25
+offset_top = -4066.071
+offset_right = 42198.75
+mouse_filter = 2
+color = Color(0.1, 0.11, 0.1, 1)
+
+[node name="Crown2" type="Polygon2D" parent="Park"]
+color = Color(0.1, 0.11, 0.1, 1)
+polygon = PackedVector2Array(43666.071, -5020.714, 43557.518, -4306.771, 43005.689, -3853.667, 42456.518, -3349.176, 41748.737, -3591.263, 41019.194, -3696.775, 40695.672, -4356.465, 40477.51, -5020.714, 40597.772, -5732.11, 41141.693, -6191.044, 41693.865, -6690.575, 42401.021, -6449.104, 43133.106, -6347.537, 43449.301, -5682.543)
+
+[node name="Trunk3" type="ColorRect" parent="Park"]
+offset_left = 47961.964
+offset_top = -3182.143
+offset_right = 48209.464
+mouse_filter = 2
+color = Color(0.1, 0.11, 0.1, 1)
+
+[node name="Crown3" type="Polygon2D" parent="Park"]
+color = Color(0.1, 0.11, 0.1, 1)
+polygon = PackedVector2Array(49323.214, -3924.643, 49238.784, -3369.354, 48809.584, -3016.939, 48382.45, -2624.558, 47831.954, -2812.847, 47264.532, -2894.912, 47012.903, -3408.004, 46843.222, -3924.643, 46936.759, -4477.95, 47359.809, -4834.899, 47789.276, -5223.424, 48339.286, -5035.613, 48908.685, -4956.616, 49154.615, -4439.398)
+
+[node name="Trunk4" type="ColorRect" parent="Park"]
+offset_left = 54326.25
+offset_top = -3889.286
+offset_right = 54573.75
+mouse_filter = 2
+color = Color(0.1, 0.11, 0.1, 1)
+
+[node name="Crown4" type="Polygon2D" parent="Park"]
+color = Color(0.1, 0.11, 0.1, 1)
+polygon = PackedVector2Array(55952.679, -4790.893, 55850.156, -4116.613, 55328.984, -3688.681, 54810.322, -3212.218, 54141.863, -3440.856, 53452.85, -3540.506, 53147.301, -4163.546, 52941.26, -4790.893, 53054.84, -5462.766, 53568.543, -5896.204, 54090.039, -6367.984, 54757.908, -6139.928, 55449.322, -6044.003, 55747.951, -5415.953)
+
+[node name="Trunk5" type="ColorRect" parent="Park"]
+offset_left = 61397.679
+offset_top = -3535.714
+offset_right = 61645.179
+mouse_filter = 2
+color = Color(0.1, 0.11, 0.1, 1)
+
+[node name="Crown5" type="Polygon2D" parent="Park"]
+color = Color(0.1, 0.11, 0.1, 1)
+polygon = PackedVector2Array(62935.714, -4384.286, 62839.222, -3749.67, 62348.708, -3346.91, 61860.555, -2898.474, 61231.417, -3113.662, 60582.934, -3207.451, 60295.359, -3793.842, 60101.438, -4384.286, 60208.337, -5016.637, 60691.822, -5424.579, 61182.642, -5868.606, 61811.225, -5653.966, 62461.967, -5563.684, 62743.029, -4972.578)
+
+[node name="Trunk6" type="ColorRect" parent="Park"]
+offset_left = 68115.536
+offset_top = -4154.464
+offset_right = 68363.036
+mouse_filter = 2
+color = Color(0.1, 0.11, 0.1, 1)
+
+[node name="Crown6" type="Polygon2D" parent="Park"]
+color = Color(0.1, 0.11, 0.1, 1)
+polygon = PackedVector2Array(69830.357, -5109.107, 69721.804, -4395.164, 69169.975, -3942.06, 68620.803, -3437.569, 67913.023, -3679.656, 67183.479, -3785.168, 66859.957, -4444.858, 66641.796, -5109.107, 66762.058, -5820.503, 67305.979, -6279.437, 67858.151, -6778.968, 68565.306, -6537.497, 69297.391, -6435.93, 69613.586, -5770.935)
+
+[node name="Trunk7" type="ColorRect" parent="Park"]
+offset_left = 72711.964
+offset_top = -3270.536
+offset_right = 72959.464
+mouse_filter = 2
+color = Color(0.1, 0.11, 0.1, 1)
+
+[node name="Crown7" type="Polygon2D" parent="Park"]
+color = Color(0.1, 0.11, 0.1, 1)
+polygon = PackedVector2Array(74108.571, -4034.25, 74021.729, -3463.096, 73580.266, -3100.612, 73140.928, -2697.02, 72574.704, -2890.689, 71991.069, -2975.099, 71732.252, -3502.85, 71557.723, -4034.25, 71653.932, -4603.366, 72089.069, -4970.514, 72530.806, -5370.139, 73096.531, -5176.962, 73682.199, -5095.708, 73935.155, -4563.713)
+
+[node name="Trunk8" type="ColorRect" parent="Park"]
+offset_left = 78899.464
+offset_top = -3800.893
+offset_right = 79146.964
+mouse_filter = 2
+color = Color(0.1, 0.11, 0.1, 1)
+
+[node name="Crown8" type="Polygon2D" parent="Park"]
+color = Color(0.1, 0.11, 0.1, 1)
+polygon = PackedVector2Array(80525.893, -4702.5, 80423.37, -4028.22, 79902.199, -3600.289, 79383.536, -3123.825, 78715.077, -3352.463, 78026.064, -3452.113, 77720.515, -4075.153, 77514.474, -4702.5, 77628.055, -5374.373, 78141.758, -5807.812, 78663.254, -6279.591, 79331.123, -6051.535, 80022.536, -5955.61, 80321.165, -5327.56)
+
+[node name="TrapBush" type="ColorRect" parent="Park"]
+z_index = 2
+offset_left = 69565.179
+offset_top = -671.786
+offset_right = 71156.25
+mouse_filter = 2
+color = Color(0.13, 0.17, 0.13, 1)
+
+[node name="ParkLamp0" parent="Park" instance=ExtResource("21_park_lamp")]
+unique_name_in_owner = true
+position = Vector2(35180.357, -795.536)
+color = Color(1, 0.92, 0.6, 1)
+light_range = 2475.0
+falloff_radius = 1060.714
+pole_height = 795.536
+enabled = true
+
+[node name="ParkLamp1" parent="Park" instance=ExtResource("21_park_lamp")]
+unique_name_in_owner = true
+position = Vector2(44196.429, -1944.643)
+color = Color(1, 0.6, 0.25, 1)
+light_range = 3535.714
+falloff_radius = 1502.679
+pole_height = 1944.643
+burn_time = 7.0
+
+[node name="ParkLamp2" parent="Park" instance=ExtResource("21_park_lamp")]
+unique_name_in_owner = true
+position = Vector2(52151.786, -1944.643)
+color = Color(1, 0.6, 0.25, 1)
+light_range = 3535.714
+falloff_radius = 1502.679
+pole_height = 1944.643
+burn_time = 7.0
+
+[node name="ParkLamp3" parent="Park" instance=ExtResource("21_park_lamp")]
+unique_name_in_owner = true
+position = Vector2(58692.857, -795.536)
+color = Color(1, 0.92, 0.6, 1)
+light_range = 2475.0
+falloff_radius = 1060.714
+pole_height = 795.536
+
+[node name="ParkLamp4" parent="Park" instance=ExtResource("21_park_lamp")]
+unique_name_in_owner = true
+position = Vector2(65410.714, -1944.643)
+color = Color(1, 0.6, 0.25, 1)
+light_range = 3535.714
+falloff_radius = 1502.679
+pole_height = 1944.643
+burn_time = 7.0
+
+[node name="ParkLamp5" parent="Park" instance=ExtResource("21_park_lamp")]
+unique_name_in_owner = true
+position = Vector2(70360.714, -1944.643)
+color = Color(1, 0.6, 0.25, 1)
+light_range = 3535.714
+falloff_radius = 1502.679
+pole_height = 1944.643
+burn_time = 0.4
+die_time = 0.3
+
+[node name="ParkLamp6" parent="Park" instance=ExtResource("21_park_lamp")]
+unique_name_in_owner = true
+position = Vector2(76017.857, -795.536)
+color = Color(1, 0.92, 0.6, 1)
+light_range = 2475.0
+falloff_radius = 1060.714
+pole_height = 795.536

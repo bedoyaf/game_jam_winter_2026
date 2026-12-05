@@ -1,0 +1,188 @@
+extends Node
+## Headless playthrough of act 3 (level_dog): candle, lamps, the dark, Buddy, the gate, the plush dog.
+## Run: godot --headless --path . res://sandbox/jakub/dog_test/dog_selftest.tscn
+## Prints the dark gaps between lamps (seconds in the dark incl. the tentacle) for tuning.
+
+const LEVEL := preload("res://scenes/outside/level_dog/level_dog.tscn")
+const State := preload("res://scripts/outside/level_book/level_book_state.gd")
+const S := 990.0 / 56.0
+const WALK := 170.0  ## proto px / s
+const TENTACLE_TIME := 1.1  ## stop, reach out, light
+
+var _level: OutsideLevel
+var _player: CharacterBody2D
+var _fails := 0
+
+
+func _ready() -> void:
+	State.reset()
+	_level = LEVEL.instantiate()
+	add_child(_level)
+	await get_tree().process_frame
+	_player = _level.get_node("%Player")
+	var street: Street = _level.get_node("%Street")
+	var lamps := street.park_lamps
+	var dog: Node2D = _level.get_node("%Buddy")
+	_check("starts at the hatch", absf(_player.global_position.x - 230.0 * S) < 1.0)
+	_check("the entrance lamp burns, the rest are dark", lamps[0].enabled and not lamps[1].enabled and not lamps[6].enabled)
+
+	# 1. The candle.
+	_check("without the candle the lamps won't light", not lamps[1].can_light)
+	_target(lamps[1]).activate()
+	_check("...and the tentacle does nothing", not lamps[1].enabled)
+	_place(2010)
+	await _wait(0.2)
+	_check("take-the-candle prompt", str(_level._nearest_interact().get("prompt", "")) == "Take the candle")
+	_interact()
+	_check("you hold the candle", State.flag("has_candle") and lamps[1].can_light and _level.get_node("%HandFlame").visible)
+	_check("the candle's own light doesn't count as lit", not _level.is_point_lit(Vector2(2300.0 * S, OutsideLevel.STAND_POINT)))
+
+	# 2. The dark meter.
+	_place(2300)
+	await _wait(1.5)
+	_check("in the dark the meter fills", _level._dark > 0.3 and not _level._frozen)
+	_place(1990)
+	await _wait(1.0)
+	_check("back in the light it drains", _level._dark < 0.15)
+
+	# 3. Lamp spacing: every dark gap fits the meter.
+	for pair in [[0, 1], [1, 2], [2, 3], [3, 4], [4, 6]]:
+		var t := _gap(lamps, pair[0], pair[1])
+		_check("way there: lamp %d -> %d in the dark %.1f s (< %.1f)" % [pair[0], pair[1], t, _level.DARK_TIME], t < _level.DARK_TIME)
+	for pair in [[6, 4], [4, 3], [3, 2], [2, 1], [1, 0]]:
+		var t := _gap(lamps, pair[0], pair[1])
+		_check("way back: lamp %d -> %d in the dark %.1f s (< %.1f)" % [pair[0], pair[1], t, _level.DARK_TIME_BACK], t < _level.DARK_TIME_BACK)
+	for l in lamps:
+		l.enabled = false
+	lamps[0].light(false)
+
+	# 4. Lighting and burning down.
+	_place(1900)
+	_target(lamps[1]).activate()
+	_target(lamps[3]).activate()
+	_check("the tentacle lights a lamp", lamps[1].enabled and lamps[3].enabled)
+	await _wait(7.3)
+	_check("an orange lamp flickers after a while", lamps[1].is_dying())
+	await _wait(2.6)
+	_check("...and goes out", not lamps[1].enabled)
+	_check("a yellow lamp holds", lamps[3].enabled and not lamps[3].is_dying())
+	var heard: Array[String] = []
+	_level._dialogue.line_started.connect(func(id: String, _i: int, _w: String, _t: String) -> void: heard.append(id))
+	_target(lamps[5]).activate()
+	await _wait(1.0)
+	_check("the trap lamp is blown out at once", not lamps[5].enabled and "lamp_trap" in heard)
+
+	# 5. Buddy.
+	_place(4400)
+	await _wait(0.2)
+	_check("found Buddy", State.flag("dog_found"))
+	_check("now every lamp dies fast",
+			lamps[1].burn_time == _level.ORANGE_BURN_BACK and lamps[3].burn_time >= 5.0 and lamps[3].burn_time <= 11.0)
+	_check("even the lit yellow lamp is dying soon", lamps[3]._burn_left <= 11.0)
+	_place(1900)  # outside the park, safe from the dark
+	dog.global_position.x = 2300.0 * S
+	await _wait(0.1)
+	_place(1600)
+	await _wait(3.5)
+	_check("Buddy follows you", absf(dog.global_position.x - _player.global_position.x) <= _level.FOLLOW_GAP + 1.0)
+	_check("Buddy shows in the inventory", "Buddy" in _level._carried_item())
+
+	# 6. The gate.
+	var button: TentacleTarget = street.gate_button
+	_check("the gate button is in reach from the garden", _reaches(1600, button))
+	_place(1300)
+	await _wait(2.0)
+	_check("Buddy left the garden with you", not _level._in_garden(dog.global_position.x))
+	button.activate()
+	_check("gate closed with Buddy outside: nothing", State.flag("gate_closed") and not State.flag("dog_locked") and street.garden_gate.visible)
+	button.activate()
+	_check("gate open again", not State.flag("gate_closed") and not street.garden_gate.visible)
+	_place(1600)
+	await _wait(1.5)
+	button.activate()
+	_check("gate closed with Buddy in the garden: he's home", State.flag("dog_locked") and street.garden_gate.visible)
+	_place(1000)
+	await _wait(2.5)
+	_check("Buddy stays at his kennel (%.0f vs %.0f)" % [dog.global_position.x / S, _level.KENNEL_X / S],
+			absf(dog.global_position.x - _level.KENNEL_X) < 1.0)
+
+	# 7. The old man.
+	_place(1365)
+	await _wait(0.2)
+	_check("ring prompt", str(_level._nearest_interact().get("prompt", "")) == "Ring the doorbell")
+	_interact()
+	_check("the old man gives you the plush dog", State.flag("gave_dog") and State.flag("has_plushie"))
+	await _wait(1.0)
+	_check("he stands at his door", _level.get_node("%OldMan").visible)
+	_place(230)
+	await _wait(0.3)
+	_check("deliver prompt", str(_level._nearest_interact().get("prompt", "")) == "Give the bogeyman what you carry")
+	_interact()
+	_check("delivered at the hatch: act over", _level._ended and "PLUSH DOG" in _level._big_label.text)
+
+	# 8. Respawning at a park checkpoint lights its lamp; too long in the dark: eaten (last: it reloads).
+	State.reset()
+	State.level = LEVEL.resource_path
+	State.set_flag("has_candle")
+	State.save_checkpoint("middle")
+	_level.queue_free()
+	await get_tree().process_frame
+	_level = LEVEL.instantiate()
+	add_child(_level)
+	await get_tree().process_frame
+	_player = _level.get_node("%Player")
+	_check("respawn at the middle checkpoint", absf(_player.global_position.x - 3320.0 * S) < 1.0)
+	_check("...under its lit lamp", (_level.get_node("%Street") as Street).park_lamps[3].enabled and not _level._frozen)
+	_place(2400)
+	await _wait(4.3)
+	_check("left in the dark you're eaten", _level._frozen and _level._big_label.text == "EATEN")
+	print("DOG SELFTEST DONE (%d failed)" % _fails)
+	get_tree().quit()
+
+
+## Seconds in the dark going from lamp a (lit) to lamp b: walk from a's last lit point to where b
+## is in reach, plus the time to light it.
+func _gap(lamps: Array[ParkLamp], a: int, b: int) -> float:
+	for l in lamps:
+		l.enabled = false
+	lamps[a].enabled = true
+	var d := signf(lamps[b].global_position.x - lamps[a].global_position.x)
+	var x := lamps[a].global_position.x / S
+	while _level.is_point_lit(Vector2(x * S, OutsideLevel.STAND_POINT)):
+		x += d * 2.0
+	var last_lit := x - d * 2.0
+	while not _reaches(x, _target(lamps[b])) and (x - lamps[b].global_position.x / S) * d < 0.0:
+		x += d * 2.0
+	return maxf(0.0, (x - last_lit) * d) / WALK + TENTACLE_TIME
+
+
+func _target(lamp: ParkLamp) -> TentacleTarget:
+	return lamp.get_node("%TentacleTarget")
+
+
+func _check(name: String, ok: bool) -> void:
+	if not ok:
+		_fails += 1
+	print(("PASS " if ok else "FAIL ") + name)
+
+
+func _place(x: float) -> void:
+	Input.action_release("crouch")
+	_player.global_position = Vector2(x * S, 0.0)
+	_player.velocity = Vector2.ZERO
+
+
+func _wait(seconds: float) -> void:
+	await get_tree().create_timer(seconds).timeout
+
+
+func _reaches(x: float, target: TentacleTarget) -> bool:
+	var tentacle: Node2D = _level.get_node("%Tentacle")
+	return Vector2(x * S, OutsideLevel.TENTACLE_Y).distance_to(target.global_position) <= tentacle.reach
+
+
+func _interact() -> void:
+	var ev := InputEventAction.new()
+	ev.action = "interact"
+	ev.pressed = true
+	_level._unhandled_input(ev)
