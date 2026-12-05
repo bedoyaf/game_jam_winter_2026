@@ -57,7 +57,7 @@ metadata/_custom_type_script = "uid://lxsoutuur4jb"
 [sub_resource type="Resource" id="Meeting_1"]
 script = ExtResource("2_meet")
 title = "Meeting 1: exposition"
-before = PackedStringArray("WHO COMES HERE? [suspicious]", "...", "OH, I KNOW WHO YOU ARE [/suspicious]", "I KNOW WHY YOU SEEK ME", "YOUR SISTER.", "FEAR NOT, FOR SHE IS WITH ME.", "I COULD GIVE HER BACK TO YOU...", "BUT FOR THIS GENEROSITY I REQUIRE SOMETHING IN RETURN", "BRING ME A BOOK FROM THE OLD MAN\'S HOUSE. DON\'T ASK QUESTIONS.", "SERVE ME WELL AND YOUR SISTER SURVIVES.")
+before = PackedStringArray("WHO COMES HERE? [suspicious]", "...", "OH, I KNOW WHO YOU ARE [/suspicious]", "I KNOW WHY YOU SEEK ME", "YOUR SISTER.", "FOR SHE IS WITH ME", "I COULD GIVE HER BACK TO YOU", "BUT I WANT SOMETHING IN RETURN", "BRING ME A BOOK", "FROM THE OLD MAN\'S HOUSE", "SERVE ME WELL...", "AND YOUR SISTER SURVIVES")
 if_real = PackedStringArray()
 if_fake = PackedStringArray()
 after = PackedStringArray()
@@ -68,8 +68,8 @@ title = "Meeting 2: book -> skeleton"
 item_real = "book"
 item_fake = "newspaper"
 before = PackedStringArray()
-if_real = PackedStringArray("YOU\'VE DONE WELL, HUMAN [pleased]", "THERE IS PLENTY OF SOUL IN THIS BOOK TO SUCK OUT...\n[grow_tentacles]", "A VERITABLE FEAST. [grow_tentacles] [/pleased]")
-if_fake = PackedStringArray("STRANGE... STRANGE. [suspicious]", "IS THIS WHAT CHILDREN READ THESE DAYS???", "THERE IS BARELY ANY SOUL IN THIS BOOK TO SUCK OUT OF.\n[lose_tentacles]", "GRRR... I SUPPOSE WE CAN MAKE IT WORK... [/suspicious]")
+if_real = PackedStringArray("YOU DID WELL [pleased]", "SO MUCH SOUL IN THIS BOOK\n[grow_tentacles]", "A FEAST FOR A GOD. [grow_tentacles] [/pleased]")
+if_fake = PackedStringArray("STRANGE... [suspicious]", "STRANGE.", "IS THIS WHAT CHILDREN READ THESE DAYS???", "THERE IS BARELY ANY SOUL IN THIS BOOK TO SUCK OUT OF.\n[lose_tentacles]", "GRRR... I SUPPOSE WE CAN MAKE IT WORK... [/suspicious]")
 after = PackedStringArray("BUT A SOUL MUST BE GIVEN A PLACE TO RESIDE.", "THERE\'S AN OLD GRAVE NEAR THE DOCTOR\'S HOUSE", "LEGEND HAS IT THAT HE PERFORMED HORRIBLE EXPERIMENTS ON LIVING HUMANS...", "NO ONE WILL NOTICE IF HIS SKULL... DISAPPEARS", "DISAPPEARS.", "BRING ME HIS SKULL, AND I WILL SPARE YOUR SISTER\'S LIFE.")
 
 [sub_resource type="Resource" id="Meeting_3"]

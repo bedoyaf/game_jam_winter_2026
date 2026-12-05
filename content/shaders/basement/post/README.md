@@ -1,6 +1,6 @@
-# cellar_demo/post — full-screen shaders (sandbox)
+# basement post-processing — full-screen shaders (sandbox)
 
-**Owner:** martin. These are five `canvas_item` shaders that read the screen (`hint_screen_texture`). `cellar_demo.gd` runs them in this order, each on a full-screen `ColorRect` with a `BackBufferCopy` before it, on a `CanvasLayer` under the dialog UI. Each pass has an on/off export and its own settings in the Inspector group **Post-processing**. All of them can be changed while the game runs. **P** in game switches all passes off and on.
+**Owner:** martin. These are five `canvas_item` shaders that read the screen (`hint_screen_texture`). `scripts/basement/basement.gd` runs them in this order, each on a full-screen `ColorRect` with a `BackBufferCopy` before it, on a `CanvasLayer` under the dialog UI. Each pass has an on/off export and its own settings in the Inspector group **Post-processing**. All of them can be changed while the game runs. **P** in game switches all passes off and on.
 
 1. `post_grade`: cold, muted grade. Desaturation, white balance, split toning, contrast, faded blacks.
 2. `post_silhouette`: crushed blacks and foggy highlights, toward the town's style (dark silhouettes against light and fog, per `doc/design_jakub.md`).

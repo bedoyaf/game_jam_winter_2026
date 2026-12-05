@@ -345,6 +345,7 @@ func _deliver() -> void:
 		text += "Her parents are still searching the house.\n(fakes: 0 / 1)"
 	if not fake:
 		_girl.active = false
+	Story.deliver(4, not fake)  # martin: remember real/fake for the basement
 	_end(text)
 
 

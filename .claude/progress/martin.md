@@ -3,17 +3,21 @@
 Branch: martin
 
 ## Now
-- Cellar + shoggoth ATMOSPHERE DEMO (sandbox, Martin builds the real scene by hand).
+- 2D↔3D connected: acts deliver real/fake to the story state, the basement plays the matching meeting and leads to the next act.
 - ParallaxTrees prefab done; needs adding to the outside scenes by their owners.
 
 ## Claimed (files & scenes I'm editing — teammates don't touch)
-- sandbox/martin/** (cellar_demo)
+- sandbox/martin/**
+- scenes/basement/, scripts/basement/, content/shaders/basement/ (the basement, promoted from the sandbox cellar demo)
+- scripts/story/ (story state across acts + basement)
 - content/models/cellar/**, content/sprites/cellar/**, content/cellar/**
 - scripts/shoggoth_monologue/ (monologue data + logic), sandbox/martin/monologue_test/
 - scenes/parallax_trees/, scripts/parallax_trees/ (ParallaxTrees prefab), sandbox/martin/parallax_test/
 - The 3D cellar / shoggoth phase of the game
 
 ## Prefabs I made (name → README)
+- Basement (the 3D cellar + shoggoth) → scripts/basement/README.md
+- Story state (static, no autoload): deliveries, next meeting, actions → scripts/story/README.md
 - Shoggoth monologue: 5 meetings, real/fake branches, 3 endings by fake count; emotions/actions via [tag] in bubbles (Resources, edit in Inspector) → scripts/shoggoth_monologue/README.md
 - ParallaxTrees: parallax forest of Martin's hand-drawn tree sprites (random size/flip), background behind everything / foreground, per-layer blur + colour, never lit by outside lights → scripts/parallax_trees/README.md (procedural generator removed: not allowed in the jam)
 
@@ -27,12 +31,15 @@ Branch: martin
 - cellar_demo: handwritten shoggoth line (H, J switches lettering: script / capitals) extracted from Martin's scans; glow/halo/soft-edge shader with fade + write-in transition
 - monologue_test: text-only playtest scene for the whole monologue (real/fake picks, jumps, endings)
 - cellar_demo: 5 toggleable screen shaders (grade, silhouette, paint, vignette, grain) aimed at the doc's Limbo-like style; P bypasses all
-- Waiting on: chandelier frame model
+- Story hand-off: Story.deliver() in each act, OutsideLevel end screen → basement, basement door → next act / main menu after the ending (2026-12-05)
+- Waiting on: chandelier frame model, eye models
 
 ## Requests to teammates
+- **Filip: I edited your files (approved by Martin), minimal, marked `# martin`:** `outside_level.gd` preloads `Story`; the end screen now says "Press interact to go down to the basement" and interact loads the basement (was: replay the act). Each act's `_deliver()` (`level_book`, `level_bones`, `level_dog`, `level_girl`) has one line `Story.deliver(<act>, not fake)` before `_end(text)`. The placeholder delivery texts are still yours to cut/keep.
+- Team: starting the real game flow (main menu Play / main scene) should call `Story.reset()` + `Story.go_to_basement()` (meeting 1 → act 1). Not wired; needs a team decision.
 - Filip / Jakub: if you want the background forest, instance scenes/parallax_trees/parallax_trees.tscn behind everything in your outside/street scenes (I don't touch your scenes).
 - Someone: merge `main` into `dev` — dev is missing the "Prepare repo for Claude" commits.
 
 ## Doc deviations / open questions
-- Hand-off into the basement (doc/act1_impl_jakub.md §6) still undecided. Demo uses: 2D scene calls `SceneManager.change_scene(<cellar scene>)`; cellar returns via `exit_scene` export.
+- Hand-off (doc/act1_impl_jakub.md §6) decided with Martin: static story state scripts/story/story_state.gd (no autoload), see its README.
 - Cellar demo adds missing input actions at runtime (move_forward/back, cycle_*, debug_shoggoth); `interact` now comes from project.godot (E, W, Up), so W also advances dialog / leaves at the door.

@@ -2,7 +2,7 @@ extends Node3D
 ## Cellar + shoggoth ATMOSPHERE DEMO (Martin's sandbox, throwaway).
 ##
 ## The whole cellar is built in code in _ready() from the @export values below,
-## so cellar_demo.tscn is just this script. Tweak the exports in the Inspector,
+## so basement.tscn is just this script. Tweak the exports in the Inspector,
 ## then press F6 (changes apply on the next run, not live in the editor).
 ## Floor, walls, ceiling, stair treads, landing, door and the broken planks use
 ## `plank_model`, stretched to fit. Everything else is still placeholder
@@ -27,30 +27,31 @@ enum CandleState { LIT, BLOWING, OUT, LIGHTING }
 enum TentacleStyle { SLIMY_BLACK, PALE_FLESH, OILY, BRUISED, BIOLUMINESCENT }
 enum LightKind { CHANDELIER, LANDING, ROOM }
 
+const Story := preload("res://scripts/story/story_state.gd")
 const WALL := 0.3  # wall thickness
 const BOARD := 0.05  # plank thickness
-const WOOD_SHADER := preload("res://sandbox/martin/cellar_demo/wood.gdshader")
-const FLAME_SHADER := preload("res://sandbox/martin/cellar_demo/candle_flame.gdshader")
-const TENTACLE_SHADER := preload("res://sandbox/martin/cellar_demo/tentacle_skin.gdshader")
-const HANDWRITING_SHADER := preload("res://sandbox/martin/cellar_demo/handwriting.gdshader")
+const WOOD_SHADER := preload("res://content/shaders/basement/wood.gdshader")
+const FLAME_SHADER := preload("res://content/shaders/basement/candle_flame.gdshader")
+const TENTACLE_SHADER := preload("res://content/shaders/basement/tentacle_skin.gdshader")
+const HANDWRITING_SHADER := preload("res://content/shaders/basement/handwriting.gdshader")
 ## Full-screen passes, applied in this order (each reads the previous one's
 ## result). "toggle" and the "params" values are export names; params map
 ## shader uniform -> export.
 const POST_PASSES := [
-	{"shader": preload("res://sandbox/martin/cellar_demo/post/post_grade.gdshader"), "toggle": "post_grade", "params": {
+	{"shader": preload("res://content/shaders/basement/post/post_grade.gdshader"), "toggle": "post_grade", "params": {
 		"saturation": "grade_saturation", "temperature": "grade_temperature", "shadow_tint": "grade_shadow_tint",
 		"highlight_tint": "grade_highlight_tint", "tint_strength": "grade_tint_strength",
 		"contrast": "grade_contrast", "lift": "grade_lift"}},
-	{"shader": preload("res://sandbox/martin/cellar_demo/post/post_silhouette.gdshader"), "toggle": "post_silhouette", "params": {
+	{"shader": preload("res://content/shaders/basement/post/post_silhouette.gdshader"), "toggle": "post_silhouette", "params": {
 		"black_point": "silhouette_black", "white_point": "silhouette_white", "monochrome": "silhouette_monochrome",
 		"fog_color": "silhouette_fog_color", "fog_amount": "silhouette_fog"}},
-	{"shader": preload("res://sandbox/martin/cellar_demo/post/post_paint.gdshader"), "toggle": "post_paint", "params": {
+	{"shader": preload("res://content/shaders/basement/post/post_paint.gdshader"), "toggle": "post_paint", "params": {
 		"levels": "paint_levels", "dither": "paint_dither", "ink": "paint_ink",
 		"ink_threshold": "paint_ink_threshold", "ink_width": "paint_ink_width"}},
-	{"shader": preload("res://sandbox/martin/cellar_demo/post/post_vignette.gdshader"), "toggle": "post_vignette", "params": {
+	{"shader": preload("res://content/shaders/basement/post/post_vignette.gdshader"), "toggle": "post_vignette", "params": {
 		"strength": "vignette_strength", "softness": "vignette_softness", "edge_blur": "vignette_edge_blur",
 		"haze": "vignette_haze", "aberration": "vignette_aberration"}},
-	{"shader": preload("res://sandbox/martin/cellar_demo/post/post_grain.gdshader"), "toggle": "post_grain", "params": {
+	{"shader": preload("res://content/shaders/basement/post/post_grain.gdshader"), "toggle": "post_grain", "params": {
 		"amount": "grain_amount", "size": "grain_size", "fps": "grain_fps", "shadow_bias": "grain_shadow_bias",
 		"color_grain": "grain_color", "flicker": "grain_flicker", "scratches": "grain_scratches", "dust": "grain_dust"}},
 ]
@@ -330,9 +331,14 @@ const WOOD_STYLES := {
 @export_range(0.1, 4.0, 0.1, "suffix:s") var gaze_turn_time := 1.2
 
 @export_group("Story")
-@export_file("*.tscn") var exit_scene := "res://sandbox/martin/cellar_demo/door_2d.tscn"
+## Where the door leads. Empty = follow the story: the act this meeting demanded
+## the item for, or the main menu after the ending (scripts/story/story_state.gd).
+@export_file("*.tscn") var exit_scene := ""
 
 @export_group("Monologue (playtest)")
+## These playtest settings are used when the basement is started on its own
+## (F6). Reached through the game, the story state (scripts/story/story_state.gd)
+## decides the meeting, the items and the past actions instead.
 ## All the shoggoth's lines: open the .tres to edit or add bubbles.
 @export var monologue: ShoggothMonologue = preload("res://content/cellar/shoggoth_monologue.tres")
 ## Which meeting plays when you approach the pit.
@@ -423,7 +429,11 @@ var _type_tween: Tween
 
 
 func _ready() -> void:
-	Settings.set_fullscreen(true)
+	if Story.active:  # reached through the game: the story decides what happens
+		meeting = Story.meeting
+		past_actions = Story.actions
+	else:
+		Settings.set_fullscreen(true)  # standalone playtest only; in the game Settings decides
 	_rng.seed = 2026  # same layout every run
 	_hw = room_width / 2.0
 	_hd = room_depth / 2.0
@@ -630,6 +640,8 @@ func _toggle_debug_shoggoth() -> void:
 ## the meeting has an item), then the branch + `after` (or the ending).
 func _start_dialog() -> void:
 	var brought: Array[bool] = [true, brought_real_book, brought_real_skeleton, brought_real_dog, brought_real_girl]
+	if Story.active:
+		brought = Story.brought_real
 	_sequence = monologue.sequence(meeting - 1, brought)
 	var info: String = _sequence.title
 	if _sequence.item != "":
@@ -731,6 +743,13 @@ func _leave() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if exit_scene != "":
 		SceneManager.change_scene(exit_scene)
+		return
+	# Follow the story: the act this meeting demanded the item for, or the menu after the ending.
+	Story.meeting = meeting
+	var next := Story.next_scene()
+	if next == Story.AFTER_ENDING:
+		Story.reset()
+	SceneManager.change_scene(next)
 
 
 ## A gust from the pit: candles nearest the pit (the chandelier first) gutter
@@ -797,6 +816,8 @@ func start_effect(tag: String, instant := false) -> void:
 	_effects.append({"effect": e, "w": 1.0 if instant else 0.0, "target": 1.0})
 	if e.permanent and not instant:
 		action_taken.emit(tag)  # once per copy, so the game remembers how many
+		if Story.active:
+			Story.actions.append(tag)  # shown again from the start of later meetings
 
 
 ## Ends every copy of an emotion ([/tag]); actions can't be ended.

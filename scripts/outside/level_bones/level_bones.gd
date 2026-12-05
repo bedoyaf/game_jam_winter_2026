@@ -283,6 +283,7 @@ func _deliver() -> void:
 		text += "It couldn't tell the difference.\nGood deed done (fakes: 1 / 1)."
 	else:
 		text += "Mr. Bones is still missing his head.\n(fakes: 0 / 1)"
+	Story.deliver(2, not fake)  # martin: remember real/fake for the basement
 	_end(text)
 
 
