@@ -61,6 +61,7 @@ Branch: filip1
 - jakub + martin (asked by Filip): music: `AudioManager.play_music("background_music")` in OutsideLevel._ready (all 2D acts), `play_music("creepy_music")` in basement.gd _ready. Crossfades between them on scene change.
 - jakub (asked by Filip): level_bones.tscn: Ben and Lucy back to facing -1 (backs to the player). 416669c set them to 1 with the new art, so they saw you on the crates and cinema 1 couldn't be passed. If the kid art now looks the wrong way, it needs an art-only flip (npc.gd mirrors the texture by `facing`).
 - all: player.gd camera look-ahead: the Camera2D's position.x slides toward the facing side (`look_ahead` 0.12 of screen width). It moves the node, not `offset`, so level_dog's shake is unaffected.
+- all: new `res://default_bus_layout.tres` (Master, Music, SFX) so the buses exist at startup; fix attempt for the silent web build (web sample playback may not see buses AudioManager creates at runtime). AudioManager._ensure_bus now finds them and does nothing.
 
 ## Doc deviations / open questions
 - Street and house are one scene (level_book.tscn); the house interior sits to the right of the street and doors teleport. Same flow and spawns as the doc.
