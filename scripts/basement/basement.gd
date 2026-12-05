@@ -188,7 +188,16 @@ const WOOD_STYLES := {
 
 @export_group("Shoggoth")
 @export var eye_color := Color(1.0, 0.75, 0.1)
+## How strongly the eyes glow, the same for every colour: colours with more light
+## in them, like yellow, get less emission than pure ones like red. 4.06 is the
+## old glow of the red "suspicious" eyes. Doesn't change the pit light on the
+## surroundings.
+@export_range(0.0, 12.0, 0.01) var eye_glow := 4.06
 @export_range(0, 60) var pit_eye_count := 16
+## Martin's eye: objects "Eyeball" (gets the glowing eye colour) and "Slit"
+## (gets black), 1 m radius, the slit on the -Z side (Blender +Y). Used for the
+## pit eyes and the tentacle eyes. Empty = a code-built sphere eye.
+@export var eye_model: PackedScene = preload("res://content/models/cellar/eye.glb")
 @export_range(0, 40) var floor_tentacle_count := 12
 @export_range(0, 20) var pit_tentacle_count := 7
 @export_range(0.5, 5.0, 0.1, "suffix:m") var floor_tentacle_length := 2.1
@@ -330,6 +339,17 @@ const WOOD_STYLES := {
 @export_range(0.0, 5.0, 0.1, "suffix:m") var gaze_depth := 0.6
 @export_range(0.1, 4.0, 0.1, "suffix:s") var gaze_turn_time := 1.2
 
+@export_group("Sound")
+## The shoggoth's looping sound channels, mixed by mood
+## (scripts/shoggoth_sound/README.md). Its "asleep" mood plays until the
+## shoggoth wakes; emotions whose tag matches a sound mood fade it in and out
+## with the effect. Empty = no shoggoth sound.
+@export var soundscape_scene: PackedScene = preload("res://scenes/shoggoth_sound/shoggoth_soundscape.tscn")
+## Seconds for the sound to go from asleep to awake when the shoggoth wakes.
+@export_range(0.1, 10.0, 0.1, "suffix:s") var sound_wake_time := 3.0
+## Seconds for the sound to settle back to asleep when it calms down.
+@export_range(0.1, 10.0, 0.1, "suffix:s") var sound_sleep_time := 5.0
+
 @export_group("Debug")
 ## Enables the debug keys (F3 H J T Y P 1-9). F6 toggles it while running.
 @export var debug_keys := false
@@ -376,6 +396,7 @@ var _handwriting: TextureRect
 var _handwriting_mat: ShaderMaterial
 var _handwriting_shown := false  # H toggles this; the reveal follows it over handwriting_fade_time
 var _handwriting_reveal := 0.0
+var _sound: Node  # the soundscape (shoggoth_soundscape.gd), or null
 var _effects: Array[Dictionary] = []  # one per started copy: {effect: ShoggothEffect, w: 0..1 strength, target: 0 or 1}
 var _fx := {}  # the combined effect values this frame, see _update_effects()
 var _base_tentacles := 0  # tentacles shown with no effects; the rest are the reserve
@@ -457,6 +478,10 @@ func _ready() -> void:
 	_stairs_z0 = -_hd - step_count * step_run
 	_door_z = _stairs_z0 - landing_depth
 	_ensure_actions()
+	if soundscape_scene:
+		_sound = soundscape_scene.instantiate()
+		add_child(_sound)
+		_sound.set_mood_weight("asleep", 1.0)
 	_build_environment()
 	_build_room()
 	_build_floor()
@@ -622,6 +647,8 @@ func _gaze_into_pit() -> void:
 
 ## Candles blown out, eyes open, tentacles emerge.
 func _awaken() -> void:
+	if _sound:
+		_sound.fade_mood("asleep", 0.0, sound_wake_time)
 	# Don't sprout a tentacle right inside the player.
 	var p := _player.global_position
 	for tent in _tentacles:
@@ -640,6 +667,8 @@ func _awaken() -> void:
 
 ## Eyes close, tentacles pulled back one by one, candles relight.
 func _calm_down() -> void:
+	if _sound:
+		_sound.fade_mood("asleep", 1.0, sound_sleep_time)
 	_shake = 1.2
 	create_tween().tween_property(self, "_eye_amt", 0.0, 1.2)
 	_retreat_tentacles()  # not awaited: runs alongside the relight below
@@ -897,11 +926,26 @@ func _update_effects(delta: float) -> void:
 		fx.speed += e.tentacle_speed * w
 		fx.rumble = maxf(fx.rumble, e.rumble * w)
 	_effects = _effects.filter(func(entry: Dictionary) -> bool: return entry.w > 0.0 or entry.target > 0.0)
+	if _sound:
+		_update_sound_moods()
 	fx.thickness = maxf(fx.thickness, 0.1)
 	fx.speed = maxf(fx.speed, 0.05)
 	_fx = fx
 	_eye_mat.albedo_color = fx.eye_color
 	_eye_mat.emission = fx.eye_color
+	_eye_mat.emission_energy_multiplier = _eye_energy(fx.eye_color)
+
+
+## Sound moods follow the effects with the same tag, at the same strength
+## (copies of one tag add up, capped at 1). "asleep" is left to wake/calm.
+func _update_sound_moods() -> void:
+	var weights := {}
+	for entry in _effects:
+		var tag: String = (entry.effect as ShoggothEffect).tag
+		weights[tag] = minf(weights.get(tag, 0.0) + smoothstep(0.0, 1.0, entry.w), 1.0)
+	for m: ShoggothSoundMood in _sound.moods:
+		if m.tag != "asleep":
+			_sound.set_mood_weight(m.tag, weights.get(m.tag, 0.0))
 
 
 ## Per candle: brightness `level` from its state (calm flicker, wind, relight),
@@ -1198,9 +1242,7 @@ func _update_eyes() -> void:
 		ball.visible = amt > 0.001
 		if not ball.visible:
 			continue
-		var blink := 0.08 if fmod(_time + e.phase, e.period) < 0.14 else 1.0
-		var s := size * smoothstep(0.0, 1.0, amt)
-		ball.scale = Vector3(s, s * blink, s)
+		ball.scale = Vector3.ONE * size * smoothstep(0.0, 1.0, amt)
 		if pivot.global_position.distance_squared_to(cam_pos) > 0.01:
 			pivot.look_at(cam_pos)
 
@@ -1748,7 +1790,7 @@ func _build_pit() -> void:
 	_eye_mat.albedo_color = eye_color
 	_eye_mat.emission_enabled = true
 	_eye_mat.emission = eye_color
-	_eye_mat.emission_energy_multiplier = 4.0
+	_eye_mat.emission_energy_multiplier = _eye_energy(eye_color)
 
 	# Base eyes, then a hidden reserve that effects can open (eye_count).
 	var reserve := ceili(pit_eye_count * eye_reserve)
@@ -1772,17 +1814,32 @@ func _build_pit() -> void:
 	_eye_order = base_order + reserve_order
 
 
+## Emission strength that gives `color` the brightness `eye_glow`.
+func _eye_energy(color: Color) -> float:
+	var c := color.srgb_to_linear()
+	return eye_glow / maxf(c.r + c.g + c.b, 0.05)
+
+
 func _add_eye(pos: Vector3, size: float, delay: float, tentacle: int) -> void:
 	var pivot := Node3D.new()  # turns to face the camera
 	pivot.position = pos
 	add_child(pivot)
-	var ball := _mesh(_sphere, Vector3.ZERO, _eye_mat, pivot)  # scaled for size, blink
+	var ball: Node3D  # scaled for size; -Z faces the camera
+	if eye_model:
+		ball = eye_model.instantiate() as Node3D
+		pivot.add_child(ball)
+		(ball.get_node("Eyeball") as MeshInstance3D).material_override = _eye_mat
+		(ball.get_node("Slit") as MeshInstance3D).material_override = _black
+	else:
+		ball = _mesh(_sphere, Vector3.ZERO, _eye_mat, pivot)
+		var pupil := _mesh(_sphere, Vector3(0, 0, -0.93), _black, ball)  # vertical slit
+		pupil.scale = Vector3(0.16, 0.75, 0.12)
 	ball.visible = false
-	var pupil := _mesh(_sphere, Vector3(0, 0, -0.93), _black, ball)  # vertical slit, -Z faces the camera
-	pupil.scale = Vector3(0.16, 0.75, 0.12)
+	_rng.randf()  # two draws that used to time the blinking; kept so the seeded layout stays the same
+	_rng.randf()
 	_eyes.append({
 		"pivot": pivot, "ball": ball, "size": size, "delay": delay, "tentacle": tentacle, "pos": pos,
-		"phase": _rng.randf_range(0.0, 10.0), "period": _rng.randf_range(2.5, 6.0), "presence": 1.0,
+		"presence": 1.0,
 	})
 
 

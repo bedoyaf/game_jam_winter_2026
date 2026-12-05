@@ -11,6 +11,7 @@ fade_in = 1.5
 eye_shake = 0.15
 eye_size = 0.8
 eye_count = -0.4
+change_eye_color = true
 tentacle_speed = -0.6
 
 [sub_resource type="Resource" id="Effect_pleased"]
