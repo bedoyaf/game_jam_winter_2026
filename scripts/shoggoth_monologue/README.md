@@ -71,7 +71,7 @@ Example effects: `suspicious`, `pleased`, `anger` and `grow_tentacles` (an actio
 
 **Fast, text only:** `sandbox/martin/monologue_test/monologue_test.tscn` (F6). Click through every meeting, pick real or fake at each hand-over, jump between meetings and see which ending you reach, with effect tags shown as notes. No animations.
 
-**In the cellar:** `sandbox/martin/cellar_demo/cellar_demo.tscn`, Inspector group **Monologue (playtest)**:
+**In the basement:** `scenes/basement/basement.tscn` (F6), Inspector group **Monologue (playtest)**, used when it's started on its own; in the game, `scripts/story/story_state.gd` decides:
 - `meeting` (1–5) picks which meeting plays when you reach the pit.
 - `brought_real_book`, `brought_real_skeleton`, `brought_real_dog` and `brought_real_girl` choose real or fake for each item; at meeting 5 they also decide the ending.
 - `past_actions` lists actions from earlier meetings (for example `grow_tentacles`), already in place at the start.

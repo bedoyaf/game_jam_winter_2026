@@ -3,7 +3,7 @@ extends Node2D
 ## Walk with the arrow keys; at the cellar door an "Enter" button appears,
 ## which loads the 3D cellar demo through SceneManager.
 
-@export_file("*.tscn") var cellar_scene := "res://sandbox/martin/cellar_demo/cellar_demo.tscn"
+@export_file("*.tscn") var cellar_scene := "res://scenes/basement/basement.tscn"
 @export var speed := 260.0
 
 var _x := 160.0

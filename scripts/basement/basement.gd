@@ -2,7 +2,7 @@ extends Node3D
 ## Cellar + shoggoth ATMOSPHERE DEMO (Martin's sandbox, throwaway).
 ##
 ## The whole cellar is built in code in _ready() from the @export values below,
-## so cellar_demo.tscn is just this script. Tweak the exports in the Inspector,
+## so basement.tscn is just this script. Tweak the exports in the Inspector,
 ## then press F6 (changes apply on the next run, not live in the editor).
 ## Floor, walls, ceiling, stair treads, landing, door and the broken planks use
 ## `plank_model`, stretched to fit. Everything else is still placeholder
@@ -27,30 +27,31 @@ enum CandleState { LIT, BLOWING, OUT, LIGHTING }
 enum TentacleStyle { SLIMY_BLACK, PALE_FLESH, OILY, BRUISED, BIOLUMINESCENT }
 enum LightKind { CHANDELIER, LANDING, ROOM }
 
+const Story := preload("res://scripts/story/story_state.gd")
 const WALL := 0.3  # wall thickness
 const BOARD := 0.05  # plank thickness
-const WOOD_SHADER := preload("res://sandbox/martin/cellar_demo/wood.gdshader")
-const FLAME_SHADER := preload("res://sandbox/martin/cellar_demo/candle_flame.gdshader")
-const TENTACLE_SHADER := preload("res://sandbox/martin/cellar_demo/tentacle_skin.gdshader")
-const HANDWRITING_SHADER := preload("res://sandbox/martin/cellar_demo/handwriting.gdshader")
+const WOOD_SHADER := preload("res://content/shaders/basement/wood.gdshader")
+const FLAME_SHADER := preload("res://content/shaders/basement/candle_flame.gdshader")
+const TENTACLE_SHADER := preload("res://content/shaders/basement/tentacle_skin.gdshader")
+const HANDWRITING_SHADER := preload("res://content/shaders/basement/handwriting.gdshader")
 ## Full-screen passes, applied in this order (each reads the previous one's
 ## result). "toggle" and the "params" values are export names; params map
 ## shader uniform -> export.
 const POST_PASSES := [
-	{"shader": preload("res://sandbox/martin/cellar_demo/post/post_grade.gdshader"), "toggle": "post_grade", "params": {
+	{"shader": preload("res://content/shaders/basement/post/post_grade.gdshader"), "toggle": "post_grade", "params": {
 		"saturation": "grade_saturation", "temperature": "grade_temperature", "shadow_tint": "grade_shadow_tint",
 		"highlight_tint": "grade_highlight_tint", "tint_strength": "grade_tint_strength",
 		"contrast": "grade_contrast", "lift": "grade_lift"}},
-	{"shader": preload("res://sandbox/martin/cellar_demo/post/post_silhouette.gdshader"), "toggle": "post_silhouette", "params": {
+	{"shader": preload("res://content/shaders/basement/post/post_silhouette.gdshader"), "toggle": "post_silhouette", "params": {
 		"black_point": "silhouette_black", "white_point": "silhouette_white", "monochrome": "silhouette_monochrome",
 		"fog_color": "silhouette_fog_color", "fog_amount": "silhouette_fog"}},
-	{"shader": preload("res://sandbox/martin/cellar_demo/post/post_paint.gdshader"), "toggle": "post_paint", "params": {
+	{"shader": preload("res://content/shaders/basement/post/post_paint.gdshader"), "toggle": "post_paint", "params": {
 		"levels": "paint_levels", "dither": "paint_dither", "ink": "paint_ink",
 		"ink_threshold": "paint_ink_threshold", "ink_width": "paint_ink_width"}},
-	{"shader": preload("res://sandbox/martin/cellar_demo/post/post_vignette.gdshader"), "toggle": "post_vignette", "params": {
+	{"shader": preload("res://content/shaders/basement/post/post_vignette.gdshader"), "toggle": "post_vignette", "params": {
 		"strength": "vignette_strength", "softness": "vignette_softness", "edge_blur": "vignette_edge_blur",
 		"haze": "vignette_haze", "aberration": "vignette_aberration"}},
-	{"shader": preload("res://sandbox/martin/cellar_demo/post/post_grain.gdshader"), "toggle": "post_grain", "params": {
+	{"shader": preload("res://content/shaders/basement/post/post_grain.gdshader"), "toggle": "post_grain", "params": {
 		"amount": "grain_amount", "size": "grain_size", "fps": "grain_fps", "shadow_bias": "grain_shadow_bias",
 		"color_grain": "grain_color", "flicker": "grain_flicker", "scratches": "grain_scratches", "dust": "grain_dust"}},
 ]
@@ -329,10 +330,24 @@ const WOOD_STYLES := {
 @export_range(0.0, 5.0, 0.1, "suffix:m") var gaze_depth := 0.6
 @export_range(0.1, 4.0, 0.1, "suffix:s") var gaze_turn_time := 1.2
 
+@export_group("Debug")
+## Enables the debug keys (F3 H J T Y P 1-9). F6 toggles it while running.
+@export var debug_keys := false
+
 @export_group("Story")
-@export_file("*.tscn") var exit_scene := "res://sandbox/martin/cellar_demo/door_2d.tscn"
+## Where the door leads. Empty = follow the story: the act this meeting demanded
+## the item for, or the main menu after the ending (scripts/story/story_state.gd).
+@export_file("*.tscn") var exit_scene := ""
 
 @export_group("Monologue (playtest)")
+## The settings below marked "playtest" are used only while `playtest` is on and
+## the game runs from the editor. Otherwise the story state
+## (scripts/story/story_state.gd) decides the meeting, the items and the past
+## actions; started directly (F5/F6 or an exported build) that is meeting 1.
+## Use the playtest settings (meeting, brought_real_*, past_actions) instead of
+## the story when the game starts here. Editor runs only; exported builds always
+## play the story.
+@export var playtest := false
 ## All the shoggoth's lines: open the .tres to edit or add bubbles.
 @export var monologue: ShoggothMonologue = preload("res://content/cellar/shoggoth_monologue.tres")
 ## Which meeting plays when you approach the pit.
@@ -423,7 +438,14 @@ var _type_tween: Tween
 
 
 func _ready() -> void:
-	Settings.set_fullscreen(true)
+	if not Story.active and not (playtest and OS.has_feature("editor")):
+		Story.reset()  # the game starts here: meeting 1 of the story
+		Story.active = true
+	if Story.active:  # reached through the game: the story decides what happens
+		meeting = Story.meeting
+		past_actions = Story.actions
+	else:
+		Settings.set_fullscreen(true)  # standalone playtest only; in the game Settings decides
 	_rng.seed = 2026  # same layout every run
 	_hw = room_width / 2.0
 	_hd = room_depth / 2.0
@@ -452,7 +474,7 @@ func _ready() -> void:
 		start_effect(tag, true)
 	_update_effects(0.0)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	_show_prompt("WASD to move, mouse to look, T to change the wood", 5.0)
+	_show_prompt("WASD to move, mouse to look", 5.0)
 
 
 func _process(delta: float) -> void:
@@ -505,38 +527,11 @@ func _physics_process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	var click := event as InputEventMouseButton
 	var is_click := click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT
-	if event.is_action_pressed("cycle_wood"):
-		wood_style = ((wood_style + 1) % WoodStyle.size()) as WoodStyle
+	if event.is_action_pressed("toggle_debug"):
+		debug_keys = not debug_keys
+		_show_prompt("Debug keys %s   [F6]" % ("ON: F3 H J T Y P 1-9" if debug_keys else "OFF"), 2.5)
 		return
-	if event.is_action_pressed("toggle_handwriting"):
-		_handwriting_shown = not _handwriting_shown
-		return
-	if event.is_action_pressed("cycle_handwriting") and not handwriting_styles.is_empty():
-		handwriting_style = (handwriting_style + 1) % handwriting_styles.size()
-		var path := handwriting_styles[handwriting_style].resource_path.get_file()
-		_show_prompt("Handwriting %d/%d: %s   [J] next" % [handwriting_style + 1, handwriting_styles.size(), path], 2.5)
-		return
-	if event.is_action_pressed("toggle_post"):
-		_post_bypass = not _post_bypass
-		_show_prompt("Post-processing %s   [P]" % ("OFF" if _post_bypass else "ON"), 2.0)
-		return
-	for n in range(1, 10):  # 1-9: start/end the monologue's effects in list order, for tuning
-		if event.is_action_pressed("test_effect_%d" % n) and monologue and n <= monologue.effects.size():
-			var e := monologue.effects[n - 1]
-			# Emotions toggle; actions add one more copy per press.
-			var on := effect_stacks(e.tag) > 0
-			if on and not e.permanent:
-				end_effect(e.tag)
-			else:
-				start_effect(e.tag)
-			var state := "off" if on and not e.permanent else "on ×%d" % effect_stacks(e.tag)
-			_show_prompt("Effect %d [%s]: %s" % [n, e.tag, state], 2.0)
-			return
-	if event.is_action_pressed("debug_shoggoth"):
-		_toggle_debug_shoggoth()
-		return
-	if event.is_action_pressed("cycle_tentacle_skin"):
-		tentacle_style = ((tentacle_style + 1) % TentacleStyle.size()) as TentacleStyle
+	if debug_keys and _debug_input(event):
 		return
 	if _state == State.DIALOG:
 		if is_click or event.is_action_pressed("ui_accept") or event.is_action_pressed("interact"):
@@ -554,6 +549,44 @@ func _unhandled_input(event: InputEvent) -> void:
 		_head.rotation.x = clampf(_head.rotation.x - motion.relative.y * mouse_sensitivity, -1.4, 1.4)
 	elif event.is_action_pressed("interact") and _state == State.CALM and _at_door():
 		_leave()
+
+
+## The debug keys (only while `debug_keys` is on; F6 toggles it). Returns true when the event was used.
+func _debug_input(event: InputEvent) -> bool:
+	if event.is_action_pressed("cycle_wood"):
+		wood_style = ((wood_style + 1) % WoodStyle.size()) as WoodStyle
+		return true
+	if event.is_action_pressed("toggle_handwriting"):
+		_handwriting_shown = not _handwriting_shown
+		return true
+	if event.is_action_pressed("cycle_handwriting") and not handwriting_styles.is_empty():
+		handwriting_style = (handwriting_style + 1) % handwriting_styles.size()
+		var path := handwriting_styles[handwriting_style].resource_path.get_file()
+		_show_prompt("Handwriting %d/%d: %s   [J] next" % [handwriting_style + 1, handwriting_styles.size(), path], 2.5)
+		return true
+	if event.is_action_pressed("toggle_post"):
+		_post_bypass = not _post_bypass
+		_show_prompt("Post-processing %s   [P]" % ("OFF" if _post_bypass else "ON"), 2.0)
+		return true
+	for n in range(1, 10):  # 1-9: start/end the monologue's effects in list order, for tuning
+		if event.is_action_pressed("test_effect_%d" % n) and monologue and n <= monologue.effects.size():
+			var e := monologue.effects[n - 1]
+			# Emotions toggle; actions add one more copy per press.
+			var on := effect_stacks(e.tag) > 0
+			if on and not e.permanent:
+				end_effect(e.tag)
+			else:
+				start_effect(e.tag)
+			var state := "off" if on and not e.permanent else "on ×%d" % effect_stacks(e.tag)
+			_show_prompt("Effect %d [%s]: %s" % [n, e.tag, state], 2.0)
+			return true
+	if event.is_action_pressed("debug_shoggoth"):
+		_toggle_debug_shoggoth()
+		return true
+	if event.is_action_pressed("cycle_tentacle_skin"):
+		tentacle_style = ((tentacle_style + 1) % TentacleStyle.size()) as TentacleStyle
+		return true
+	return false
 
 
 # --- story beats -------------------------------------------------------------
@@ -630,6 +663,8 @@ func _toggle_debug_shoggoth() -> void:
 ## the meeting has an item), then the branch + `after` (or the ending).
 func _start_dialog() -> void:
 	var brought: Array[bool] = [true, brought_real_book, brought_real_skeleton, brought_real_dog, brought_real_girl]
+	if Story.active:
+		brought = Story.brought_real
 	_sequence = monologue.sequence(meeting - 1, brought)
 	var info: String = _sequence.title
 	if _sequence.item != "":
@@ -731,6 +766,13 @@ func _leave() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if exit_scene != "":
 		SceneManager.change_scene(exit_scene)
+		return
+	# Follow the story: the act this meeting demanded the item for, or the menu after the ending.
+	Story.meeting = meeting
+	var next := Story.next_scene()
+	if next == Story.AFTER_ENDING:
+		Story.reset()
+	SceneManager.change_scene(next)
 
 
 ## A gust from the pit: candles nearest the pit (the chandelier first) gutter
@@ -797,6 +839,8 @@ func start_effect(tag: String, instant := false) -> void:
 	_effects.append({"effect": e, "w": 1.0 if instant else 0.0, "target": 1.0})
 	if e.permanent and not instant:
 		action_taken.emit(tag)  # once per copy, so the game remembers how many
+		if Story.active:
+			Story.actions.append(tag)  # shown again from the start of later meetings
 
 
 ## Ends every copy of an emotion ([/tag]); actions can't be ended.
@@ -1127,6 +1171,7 @@ func _ensure_actions() -> void:
 		"interact": [KEY_E],
 		"cycle_wood": [KEY_T],
 		"cycle_tentacle_skin": [KEY_Y],
+		"toggle_debug": [KEY_F6],
 		"debug_shoggoth": [KEY_F3],
 		"toggle_post": [KEY_P],
 		"toggle_handwriting": [KEY_H],

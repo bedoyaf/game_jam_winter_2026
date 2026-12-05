@@ -57,7 +57,7 @@ metadata/_custom_type_script = "uid://lxsoutuur4jb"
 [sub_resource type="Resource" id="Meeting_1"]
 script = ExtResource("2_meet")
 title = "Meeting 1: exposition"
-before = PackedStringArray("WHO COMES HERE? [suspicious]", "...", "OH, I KNOW WHO YOU ARE [/suspicious]", "I KNOW WHY YOU SEEK ME", "YOUR SISTER.", "FEAR NOT, FOR SHE IS WITH ME.", "I COULD GIVE HER BACK TO YOU...", "BUT FOR THIS GENEROSITY I REQUIRE SOMETHING IN RETURN", "BRING ME A BOOK FROM THE OLD MAN\'S HOUSE. DON\'T ASK QUESTIONS.", "SERVE ME WELL AND YOUR SISTER SURVIVES.")
+before = PackedStringArray("WHO DARES APPROACH? [suspicious]", "...", "YOU.", "I KNOW YOU [/suspicious]", "I KNOW WHY YOU SEEK ME", "YOUR SISTER...", "IS WITH ME.", "TO GET HER BACK...", "SERVE.", "BRING ME BOOK...", "FROM OLD MAN\'S HOUSE.", "SERVE ME WELL...", "AND SISTER LIVES.")
 if_real = PackedStringArray()
 if_fake = PackedStringArray()
 after = PackedStringArray()
@@ -68,9 +68,9 @@ title = "Meeting 2: book -> skeleton"
 item_real = "book"
 item_fake = "newspaper"
 before = PackedStringArray()
-if_real = PackedStringArray("YOU\'VE DONE WELL, HUMAN [pleased]", "THERE IS PLENTY OF SOUL IN THIS BOOK TO SUCK OUT...\n[grow_tentacles]", "A VERITABLE FEAST. [grow_tentacles] [/pleased]")
-if_fake = PackedStringArray("STRANGE... STRANGE. [suspicious]", "IS THIS WHAT CHILDREN READ THESE DAYS???", "THERE IS BARELY ANY SOUL IN THIS BOOK TO SUCK OUT OF.\n[lose_tentacles]", "GRRR... I SUPPOSE WE CAN MAKE IT WORK... [/suspicious]")
-after = PackedStringArray("BUT A SOUL MUST BE GIVEN A PLACE TO RESIDE.", "THERE\'S AN OLD GRAVE NEAR THE DOCTOR\'S HOUSE", "LEGEND HAS IT THAT HE PERFORMED HORRIBLE EXPERIMENTS ON LIVING HUMANS...", "NO ONE WILL NOTICE IF HIS SKULL... DISAPPEARS", "DISAPPEARS.", "BRING ME HIS SKULL, AND I WILL SPARE YOUR SISTER\'S LIFE.")
+if_real = PackedStringArray("YOU DID WELL [pleased]", "SO MUCH SOUL IN THIS BOOK\n[grow_tentacles]", "A FEAST FOR A GOD. [grow_tentacles] [/pleased]")
+if_fake = PackedStringArray("STRANGE... [suspicious]", "STRANGE.", "NO SOUL...", "IN THIS BOOK.\n[lose_tentacles]", "BUT FOR NOW... [/suspicious]", "IT WILL SERVE.")
+after = PackedStringArray("BUT I SEEK MORE.", "LEAVE... LEAVE AND FETCH", "FROM FIELD OF GRAVES...", "DEAD MAN\'S SKULL.", "BE QUICK...", "SISTER WITHERS...")
 
 [sub_resource type="Resource" id="Meeting_3"]
 script = ExtResource("2_meet")
@@ -78,9 +78,9 @@ title = "Meeting 3: skeleton -> dog"
 item_real = "skeleton"
 item_fake = "fake skeleton"
 before = PackedStringArray()
-if_real = PackedStringArray("A FINE SKULL YOU BROUGHT... [pleased]", "JUST WHAT I NEEDED", "IT WILL SERVE US WELL.", "ITS BONES WILL SOON DANCE ONCE AGAIN\n[/pleased]")
-if_fake = PackedStringArray("WHAT IS THIS? [anger]", "I HOPED HIS SKULL WOULD BE OF FINER QUALITY...\n", "I SUPPOSE TIME CHIPS AWAY AT EVERYTHING IN THE END\n[/anger]", "FOR NOW, IT WILL HAVE TO DO")
-after = PackedStringArray("BUT THE RITUAL IS NOT OVER.", "THERE\'S AN OLD MAN LIVING NEARBY", "HE IS VERY FOND OF HIS HOUND", "DID YOU KNOW THE HOUND TORE APART THE FACE OF A LITTLE GIRL JUST A MONTH AGO?", "HOW HER MOTHER WEPT UPON SEEING HER INNOCENT FACE TURNED INTO A RUIN", "BRING ME THE HOUND AND YOUR SISTER MAY YET LIVE")
+if_real = PackedStringArray("A FINE SKULL... [pleased]", "JUST WHAT I NEED", "IT WILL SERVE WELL.\n[/pleased]")
+if_fake = PackedStringArray("WHAT IS THIS? [anger]", "BAD SKULL", "SO BRITTLE\n[/anger]", "FOR NOW... IT WILL DO.")
+after = PackedStringArray("RITUAL MUST CONTINUE", "SEEK OLD MAN.", "WHO LIVES NEAR", "I CRAVE BLOOD...", "OF HIS BEAST.", "BRING MAN\'S HOUND", "AND SISTER LIVES")
 
 [sub_resource type="Resource" id="Meeting_4"]
 script = ExtResource("2_meet")
@@ -88,24 +88,24 @@ title = "Meeting 4: dog -> girl"
 item_real = "dog"
 item_fake = "fake dog"
 before = PackedStringArray()
-if_real = PackedStringArray("YES--- [pleased]", "YES! [grow_tentacles]", "I TASTE WILDERNESS IN ITS BLOOD", "THE BLOOD WILL SOON FLOW ONCE AGAIN... THOUGH NOW THROUGH HIS VEINS\n\n[/pleased]", "BUT ANIMAL BLOOD WILL NOT SUFFICE")
-if_fake = PackedStringArray("STRANGE... [suspicious]", "I HOPED HIS BLOOD WOULD QUENCH MY THIRST", "YET I FIND MYSELF WEAKER...\n\n[/suspicious]", "I SEE ANIMAL BLOOD WILL NOT SUFFICE.")
-after = PackedStringArray("ONLY A HUMAN LIFE TAKEN CAN PAY FOR A HUMAN LIFE RESTORED", "THERE\'S A YOUNG GIRL. ALICE IS HER NAME", "HER MOTHER DOESN\'T KNOW--", "SHE WILL SUCCUMB TO HEMOPHILIA BEFORE THE MOON TURNS...", "THERE IS NOTHING ANYONE CAN DO FOR HER", "BUT YOUR SISTER MAY YET LIVE", "BRING ALICE TO ME.", "BRING HER.")
+if_real = PackedStringArray("YES--- [pleased]", "YES! [grow_tentacles]", "ITS BLOOD RAN WILD", "NOW IT FLOWS", "THROUGH ANCIENT VEINS", "BUT BEAST\'S BLOOD...\n[/pleased]", "IS NOT ENOUGH.")
+if_fake = PackedStringArray("STRANGE... [suspicious]", "HIS BLOOD", "DOES NOT QUENCH", "ANCIENT THIRST.", "I GROW WEAK...\n\n[/suspicious]", "MERE BEAST\'S BLOOD--", "NOT ENOUGH.")
+after = PackedStringArray("ONLY HUMAN LIFE PAYS...", "FOR ANOTHER\'S LIFE.", "SEEK A GIRL...", "ALICE.", "YOUNG BLOOD...", "HUMAN BLOOD...", "INNOCENT BLOOD.", "BRING ALICE.", "BRING HER TO ME.", "OR SISTER DIES.")
 
 [sub_resource type="Resource" id="Meeting_5"]
 script = ExtResource("2_meet")
 title = "Meeting 5: girl -> ending"
 item_real = "girl"
 item_fake = "doll"
-before = PackedStringArray()
-if_real = PackedStringArray("YOU... YOU BROUGHT THE CHILD.\n[pleased]\n[grow_tentacles]", "I HAVEN\'T TASTED HUMAN BLOOD IN AGES\n[grow_tentacles]", "I CAN SENSE MY POWER RISING...")
-if_fake = PackedStringArray("NEUGGHHH----\n[anger]", "I CAN SENSE THE FALSITY OF YOUR SACRIFICE", "THIS IS NO HUMAN CHILD\n[lose_tentacles]")
+before = PackedStringArray("YES\n[pleased]\n[grow_tentacles]", "GIVE HER HERE")
+if_real = PackedStringArray("THE RITUAL...\n[grow_tentacles]", "AT AN END.", "AND NOW...", "I GROW.")
+if_fake = PackedStringArray("NEUGGHHH----\n[anger]", "I SMELL DECEPTION", "THIS IS NOT...\n[lose_tentacles]", "HUMAN CHILD")
 after = PackedStringArray()
 
 [resource]
 script = ExtResource("1_mono")
 meetings = Array[ExtResource("2_meet")]([SubResource("Meeting_1"), SubResource("Meeting_2"), SubResource("Meeting_3"), SubResource("Meeting_4"), SubResource("Meeting_5")])
 effects = Array[ExtResource("3_fx")]([SubResource("Effect_suspicious"), SubResource("Effect_pleased"), SubResource("Effect_anger"), SubResource("Effect_grow_tentacles"), SubResource("Resource_eu33e")])
-good_ending = PackedStringArray("WHAT HAVE YOU DONE?\n[lose_tentacles]", "WHAT HAVE YOU DONE???", "NO!!! MY PRECIOUS TENTACLES!\n\n[lose_tentacles]\n", "YOU WILL DIE FOR THIS.\n[lose_tentacles]", "YOU---")
-neutral_ending = PackedStringArray("YOU\'VE SERVED YOUR PURPOSE, I SUPPOSE", "BUT SOME OF YOUR SACRIFICES WERE MEANT TO DECEIVE ME", "INSOLENT HUMAN", "FOR YOUR DISHONESTY, YOU WILL NEVER GET YOUR SISTER BACK", "GET LOST IF YOU DON\'T WANT TO JOIN HER SISTER IN DEATH")
-bad_ending = PackedStringArray("NAIVE HUMAN\n[grow_tentacles]", "NO FORCE IN THE UNIVERSE CAN STOP ME NOW\n[grow_tentacles]", "GOODBYE.\n[grow_tentacles]")
+good_ending = PackedStringArray("WHAT HAVE YOU DONE?\n[lose_tentacles]", "WHAT HAVE YOU DONE???", "NO!!!\n\n[lose_tentacles]\n", "FOR THIS--\n[lose_tentacles]", "YOU SHALL DIE", "DIE", "(&%&*^%*(&")
+neutral_ending = PackedStringArray("YOU...", "SERVED YOUR PURPOSE.", "BUT YOU MEANT", "TO DECEIVE.", "SUCH INSOLENCE...", "WARRANTS DEATH.", "LEAVE.", "OR JOIN YOUR SISTER...", "IN DEATH.")
+bad_ending = PackedStringArray("NAIVE HUMAN\n[grow_tentacles]", "NO FORCE...\n[grow_tentacles]", "CAN STOP ME NOW", "NO FORCE.\n[grow_tentacles]")

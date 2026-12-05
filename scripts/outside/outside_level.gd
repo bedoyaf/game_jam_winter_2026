@@ -14,6 +14,8 @@ extends Node2D
 ## per spawn id, "start" included).
 
 const State := preload("res://scripts/outside/level_book/level_book_state.gd")
+## Whole-game story (martin): acts call Story.deliver(act, real) before _end(); see scripts/story/README.md.
+const Story := preload("res://scripts/story/story_state.gd")
 const DialogueScene := preload("res://scenes/dialogue/dialogue.tscn")
 
 const S := 990.0 / 56.0
@@ -207,7 +209,7 @@ func _reach_checkpoint(id: String) -> void:
 func _end(text: String) -> void:
 	_freeze()
 	_ended = true
-	_big_label.text = text + "\n\nPress interact to play again"
+	_big_label.text = text + "\n\nPress interact to go down to the basement"  # martin: was "play again"
 
 
 # ---------------------------------------------------------------- light & detection
@@ -284,7 +286,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if _ended:
 		State.reset()
-		SceneManager.reload_scene()
+		Story.go_to_basement()  # martin: the delivered item goes to the basement (was: replay the act)
 	elif not _frozen:
 		var it := _nearest_interact()
 		if not it.is_empty():
