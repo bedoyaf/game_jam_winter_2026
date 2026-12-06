@@ -87,6 +87,7 @@ const TREE_SHADER := preload("res://scripts/parallax_trees/parallax_trees.gdshad
 var _parallaxes: Array[Parallax2D] = []
 var _materials: Array[ShaderMaterial] = []  # one per layer: colour, blur, sky mask
 var _used_rects := {}  # Texture2D -> Rect2 of its non-transparent pixels
+var _mip_textures := {}  # Texture2D -> the same image with mipmaps, for the cheap blur
 var _rebuild_queued := false
 
 
@@ -167,7 +168,9 @@ func _make_tree(tex: Texture2D, height: float, flip: bool, layer: ParallaxTreeLa
 	var s := height / maxf(used.size.y, 1.0)
 	var pad := ceilf(layer.blur / s) + 2.0  # blur reach, in texture pixels
 	var sprite := Sprite2D.new()
-	sprite.texture = tex
+	sprite.texture = _mipmapped(tex) if layer.blur > 0.0 else tex
+	if layer.blur > 0.0:
+		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS  # the blur reads the shrunk copies
 	sprite.material = mat
 	sprite.centered = false
 	sprite.region_enabled = true  # extends past the image so the blur isn't clipped (no padding below the base)
@@ -184,3 +187,19 @@ func _used_rect(tex: Texture2D) -> Rect2:
 		var img := tex.get_image()
 		_used_rects[tex] = Rect2(img.get_used_rect()) if img else Rect2(Vector2.ZERO, tex.get_size())
 	return _used_rects[tex]
+
+
+## The blur reads shrunk copies of the drawing (mipmaps), built once here: each read then averages
+## a whole patch, so a few reads give the soft disc that would otherwise need many (cheap on weak GPUs).
+func _mipmapped(tex: Texture2D) -> Texture2D:
+	if not _mip_textures.has(tex):
+		var img := tex.get_image()
+		if img == null:
+			_mip_textures[tex] = tex
+		else:
+			if img.is_compressed():
+				img.decompress()
+			if not img.has_mipmaps():
+				img.generate_mipmaps()
+			_mip_textures[tex] = ImageTexture.create_from_image(img)
+	return _mip_textures[tex]

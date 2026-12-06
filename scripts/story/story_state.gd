@@ -22,6 +22,8 @@ const ACTS := [
 const AFTER_ENDING := "res://scenes/main_menu.tscn"
 ## Played the first time you climb out of the basement (after meeting 1), then act 1 (its `next_scene`).  # filip
 const FIRST_EXIT_CUTSCENE := "res://scenes/outside/cutscenes/basement_exit_cutscene.tscn"
+## Off for now (its timeline is still empty): true plays FIRST_EXIT_CUTSCENE before act 1.  # filip
+const PLAY_FIRST_EXIT_CUTSCENE := false
 ## Cutscene played after the last meeting, per ShoggothMonologue.Ending. An ending without one goes
 ## straight to its game over screen. Each cutscene goes on to its game over screen itself (its
 ## `next_scene`), which leads to the menu.
@@ -60,7 +62,7 @@ static func go_to_basement() -> void:
 ## Where to go after the current meeting: the act whose item it demanded, or
 ## the main menu after the last meeting (the ending).
 static func next_scene() -> String:
-	if meeting == 1:
+	if meeting == 1 and PLAY_FIRST_EXIT_CUTSCENE:
 		return FIRST_EXIT_CUTSCENE  # filip: the first way out of the basement plays a cutscene first
 	return ACTS[meeting - 1] if meeting <= ACTS.size() else AFTER_ENDING
 

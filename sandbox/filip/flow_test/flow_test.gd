@@ -23,9 +23,10 @@ func _ready() -> void:
 	_check("intro -> basement meeting 1", b.scene_file_path.ends_with("basement.tscn") and b.meeting == 1 and Story.active)
 	b._leave()  # climb out after meeting 1
 	await _wait(1.5)
-	_check("first basement exit -> exit cutscene", get_tree().current_scene.scene_file_path.ends_with("basement_exit_cutscene.tscn"))
-	get_tree().current_scene.end()
-	await _wait(2.0)
+	if Story.PLAY_FIRST_EXIT_CUTSCENE:
+		_check("first basement exit -> exit cutscene", get_tree().current_scene.scene_file_path.ends_with("basement_exit_cutscene.tscn"))
+		get_tree().current_scene.end()
+		await _wait(2.0)
 	var act1 := get_tree().current_scene
 	_check("exit cutscene -> act 1", act1.scene_file_path.ends_with("level_book.tscn"))
 	var pm := act1.get_node_or_null("PauseMenu")

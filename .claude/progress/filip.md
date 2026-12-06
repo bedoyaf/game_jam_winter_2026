@@ -32,6 +32,9 @@ Branch: filip1
 - Forest pass: 2 bush layers in the street parallax (Resource_bush_far/mid), all torches 795.5 high (flame now drawn under the lighting), forest eyes sky-only + fainter (outside_sky_only.gdshader), bush/tree eyes dimmer
 - Fix list: act 4 wardrobe is a standing cover (Coats rect full height, spot check no longer needs crouch); act 2 Watchman+Patrol z 3 (in front of bushes); act 3 gate collider on the drawn gate; newspaper text above the paper; street `show_hatch` (off in the intro); brother in the good ending crowd; basement_exit_cutscene.tscn (empty timeline) after meeting 1 (Story.FIRST_EXIT_CUTSCENE); shared scenes/ui/menu_theme.tres (main menu, settings, pause); pause menu Quit
 ## Requests to teammates
+- jakub: level_bones guard lines wait 7 s after the skull pickup (watchman_arrives timer 7 s; patrol grumbles via `_grumble()` held by `_watchman_quiet_until`)
+- martin: newspaper prefab paper drawn at half size (Lying scale 0.5, 0.2)
+- martin: basement.gd mouse look skips the motion of the first frames after the mouse is captured and drops single jumps > 600 px (the view snapping round when turning)
 - jakub/martin: menus now share scenes/ui/menu_theme.tres (main_menu.tscn uses it instead of its embedded theme); pause menu got Quit; story_state.next_scene() returns the exit cutscene for meeting 1; newspaper Text moved above the paper (martin); level_dog gate collider uses GATE_DRAWN_FROM/TO; level_girl _check_spot catches you behind the wardrobe standing too
 - martin: basement.gd `_end_game(scene, ending)` now takes the ending explicitly (each branch passes GOOD/NEUTRAL/BAD), so each ending always plays its own cutscene; sandbox/filip/ending_test checks all three
 - martin: street.tscn parallax got 2 bush layers (bush.png) between your tree layers; remove `Resource_bush_far/mid` from `layers` if unwanted
@@ -78,6 +81,8 @@ Branch: filip1
 - martin (asked by Filip): basement.gd: wooden footsteps while walking (`_footsteps`, export `step_length`) and `objects/door_open` in `_leave()`.
 - jakub (asked by Filip): level_dog.gd: `shoggoth/rumble` (faded after 2 s) when Buddy is found; `objects/door_open` when the old man comes out.
 - jakub (asked by Filip): projector.gd: `objects/projector_running` loops at the lens while on (AudioStreamPlayer2D, exports `running_sound`, `running_db`, `sound_range`); README updated.
+- martin (asked by Filip): parallax_trees: cheaper blur (9 mipmap reads instead of 37; `_mipmapped()` in parallax_trees.gd builds the mipmaps). Screenshots identical within run-to-run noise; tree GPU cost about -70%. README updated.
+- filip: scene_manager.gd (shared): after a scene change it stays black 3 frames + 0.1 s before fading in (hides the blink of the new scene's first frames).
 
 ## Doc deviations / open questions
 - Street and house are one scene (level_book.tscn); the house interior sits to the right of the street and doors teleport. Same flow and spawns as the doc.

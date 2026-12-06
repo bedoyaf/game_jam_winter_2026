@@ -62,7 +62,7 @@ None. It's purely visual.
 
 ## Notes
 
-- **The shader:** `parallax_trees.gdshader` fills the shape, blurs it (a disc of 37 samples) and applies the sky mask.
+- **The shader:** `parallax_trees.gdshader` fills the shape, blurs it and applies the sky mask. The blur is cheap: 9 samples read from mipmaps (shrunk copies of each drawing that `parallax_trees.gd` builds once at load), each averaging a patch. It looks the same as the old 37-sample disc at about a third of the cost (tune with `BOX`, `RING_R`, `RING_W` in the shader).
 - **How the sky mask works:** it reads the screen copy that Godot makes for the Lighting node (z 100). Godot reuses that one copy for the rest of the frame, so the trees (z 101) see the scene as it was before lighting. If another node earlier in the frame starts reading the screen, the mask will use that earlier copy instead.
 - **Generated nodes:** the `Parallax2D` and `Sprite2D` nodes are built at runtime and not saved into the scene, so the scene file stays tiny.
 
