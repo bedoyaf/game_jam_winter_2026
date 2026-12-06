@@ -5,6 +5,9 @@ Branch: jakub
 Role: puzzle and sequence design + dialogue (see team table in `doc/design_jakub.md`)
 
 ## Now
+- **Main menu done** (task split: Jakub = main menu + dialogues, Martin = playtesting, Filip = prologue): "She will be ok..." over the town at night (Street prefab, sputtering street lamp, snow, ambient music + quiet whispers); each button press sends the tentacle in from off-screen and the action runs on its tug. Added `Tentacle.reach_to(target)` (additive). Test: `sandbox/jakub/menu_test/`. Next: dialogues
+- **Dialogue pass:** local editor for `content/dialogue/*.json`: `python sandbox/jakub/dialogue_editor/serve.py` -> http://localhost:8765 (README there); `/basement` edits the shoggoth monologue (`content/cellar/shoggoth_monologue.tres`, Martin's file: tell him before saving over his edits)
+- **Basement `[slash]`** (asked by Jakub, in Martin's files, small): screen-event tag = red flash + slash sound + jolt; meeting 1 between "... A PIECE OF ME." and "NOW INSIDE YOU.". `basement.gd` (`_slash()`, `_red`), `shoggoth_monologue.gd` (`SCREEN_TAGS`, validate skips them), README; sound `content/sfx/stings/slash.ogg` (Kenney CC0). Test: `sandbox/jakub/slash_test/`
 - **Act 4 (level_girl) built as grey boxes** from Jakub's act 4 sketch: hide and seek in the girl's house, Dad + Mom check every hiding spot, lamps/TV/kettle lure them, escort her from the attic to home base (she replays you 1 s behind), or out the window to the hatch. `scenes/outside/level_girl/` (README has the beats); 33-check playthrough test passes. Next: hands-on playtest of the timing, sounds (TV, kettle), art
 - **Sprites wired in:** `AnimatedNpc` (npc.gd + idle/move/shaky-gait frames): the old man (act 1 study, act 3 door: tremble, step, tremble), Buddy (sitting/running), the plush dog in the old man's hands then yours (act 3). Tests pass
 - Act 3 (level_dog) built from Jakub's act 3 sketch; **Filip polished it** (gate starts closed, lamps go out one by one after Buddy, no doorbell). `scenes/outside/level_dog/` (README has the beats); 54-check playthrough test passes. Next: hands-on playtest of the lamp timing, dog sounds
@@ -21,6 +24,7 @@ Role: puzzle and sequence design + dialogue (see team table in `doc/design_jakub
 - `scenes/outside/level_girl/`, `scripts/outside/level_girl/`, `content/dialogue/act4.json` (act 4)
 - `scenes/outside/projector/`, `scripts/outside/projector/`, `scripts/outside/outside_level.gd`
 - `scripts/outside/animated_npc/`
+- `scenes/main_menu.tscn`, `scripts/ui/main_menu.gd` (main menu; keeps Martin's Play -> story start)
 
 ## Prefabs I made (name → README)
 - Dialogue (bubbles/subtitles, priorities, checkpoint-safe, lines in JSON) → [scripts/dialogue/README.md](../../scripts/dialogue/README.md)
@@ -42,6 +46,7 @@ Role: puzzle and sequence design + dialogue (see team table in `doc/design_jakub
 - Act 2 grey-box level `scenes/outside/level_bones/` + Projector prefab + `OutsideLevel` base; handed to Filip
 
 ## Requests to teammates
+- **Martin:** heads-up, Jakub edited the monster lines in `shoggoth_monologue.tres` (via `sandbox/jakub/dialogue_editor/`, `/basement`) and added a small `[slash]` screen tag to `basement.gd` + `shoggoth_monologue.gd` (marked `# jakub`). Merge carefully with your dialogue edits.
 - **Everyone: `project.godot` now sets a project-wide font** (GUI → Theme → Custom Font = IM Fell English, `content/fonts/storybook/`). All UI text uses it; spare typewriter fonts are in `content/fonts/typewriter/`. See `content/fonts/CREDITS.md`
 - **Filip: I edited your `scripts/outside/level_book/level_book.gd`** (approved by Jakub) to use the Dialogue prefab: `say(who, text)` and the subtitle label are gone; lines are ids in `content/dialogue/act1.json`; NPC `{"say": ...}` steps now take ids; `heard_talk` flag removed (dialogue `once` handles it); `_dialogue.stop()` on teleport. Behaviour otherwise unchanged.
 - Filip: new act levels can use the Dialogue prefab the same way (`_build_dialogue()` in level_book.gd is the example)

@@ -459,6 +459,8 @@ var _lines := PackedStringArray()  # the bubbles being shown now
 var _before_item := true  # true while showing the bubbles before the hand-over
 var _sequence := {}  # from ShoggothMonologue.sequence()
 var _type_tween: Tween
+var _red: ColorRect  # the [slash] flash, over everything  # jakub
+var _slashing := false  # a [slash] is playing: clicks don't advance the dialog
 
 
 func _ready() -> void:
@@ -734,7 +736,10 @@ func _show_line() -> void:
 	for tag: String in parsed.ends:
 		end_effect(tag)
 	for tag: String in parsed.starts:
-		start_effect(tag)
+		if tag not in ShoggothMonologue.SCREEN_TAGS:
+			start_effect(tag)
+	if "slash" in parsed.starts:
+		await _slash()
 	var text: String = parsed.text
 	if text == "":
 		_line += 1
@@ -753,6 +758,8 @@ func _show_line() -> void:
 
 
 func _advance_dialog() -> void:
+	if _slashing:
+		return
 	if _type_tween and _type_tween.is_running():
 		_type_tween.kill()
 		_text.visible_ratio = 1.0
@@ -782,6 +789,26 @@ func _on_sacrifice() -> void:
 	sacrificed.emit(_sequence.item)
 	_shake = 0.5
 	_play_lines(_sequence.after, false)
+
+
+## [slash]: the shoggoth strikes the player. The box hides, the screen flashes red with a cut
+## sound and a jolt, then the dialog goes on with the next bubble.  # jakub
+func _slash() -> void:
+	_slashing = true
+	_panel.hide()
+	AudioManager.play_sfx("stings/slash", 0.0, 0.0)
+	AudioManager.play_sfx("stings/scare_01", -6.0, 0.0)
+	_shake = 1.5
+	_red.color.a = 0.0
+	_red.show()
+	var tween := create_tween()
+	tween.tween_property(_red, "color:a", 0.85, 0.05)
+	tween.tween_interval(0.35)
+	tween.tween_property(_red, "color:a", 0.0, 1.0)
+	await tween.finished
+	_red.hide()
+	await _wait(0.3)
+	_slashing = false
 
 
 func _finish_meeting() -> void:
@@ -2149,3 +2176,13 @@ func _build_ui() -> void:
 	_prompt.add_theme_font_size_override("font_size", 22)
 	_prompt.add_theme_color_override("font_color", Color(0.9, 0.85, 0.7))
 	ui.add_child(_prompt)
+
+	var top := CanvasLayer.new()  # above the post-processing and the handwriting
+	top.layer = 10
+	add_child(top)
+	_red = ColorRect.new()
+	_red.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_red.color = Color(0.55, 0.0, 0.02, 0.0)
+	_red.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_red.hide()
+	top.add_child(_red)

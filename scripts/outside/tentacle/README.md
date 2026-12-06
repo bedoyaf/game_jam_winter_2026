@@ -33,7 +33,7 @@ The editor preview wiggles live, so you can adjust while watching. Each level on
 
 **Signals:** `used(target: TentacleTarget)`, `missed()`
 
-**Methods:** `can_reach(target) -> bool`, `is_busy() -> bool`, `tip_position() -> Vector2` (global; the base when retracted)
+**Methods:** `can_reach(target) -> bool`, `is_busy() -> bool`, `tip_position() -> Vector2` (global; the base when retracted), `reach_to(target) -> bool` (scripted use, e.g. the main menu: reaches and tugs `target` ignoring the mouse and `reach`; false while busy or disabled)
 
 ## TentacleTarget: `scenes/outside/tentacle/tentacle_target.tscn`
 

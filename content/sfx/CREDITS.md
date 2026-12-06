@@ -16,6 +16,7 @@ Play with `AudioManager.play_sfx("footsteps/snow_01")` (path under `content/sfx/
 | `objects/window_latch.ogg` | `metalLatch.ogg` | Kenney: RPG Audio | Kenney | CC0 |
 | `objects/lamp_switch_01–02.ogg` | `switch_002–003.ogg` | [Kenney: Interface Sounds](https://kenney.nl/assets/interface-sounds) | Kenney | CC0 |
 | `ui/click.ogg`, `ui/back.ogg`, `ui/checkpoint.ogg` | `click_001.ogg`, `back_001.ogg`, `confirmation_001.ogg` | Kenney: Interface Sounds | Kenney | CC0 |
+| `stings/slash.ogg` | `knifeSlice.ogg` | [OpenGameArt: 50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) (Kenney: RPG Audio) | Kenney | CC0 |
 | `stings/caught_01–03.ogg`, `stings/scare_01.ogg` | `Bassy 1.wav`, `Mid 3.wav`, `Very Bassy 1.wav`, `High 2.wav` (converted to ogg) | [OpenGameArt: Horror Hit Soundpack 1](https://opengameart.org/content/horror-hit-soundpack-1) | psychhead_ | CC0 |
 | `characters/old_man/act1_beat4_line1–2.ogg` | `act1_beat4_line1–2.m4a` (iPhone, cleaned with `scripts/dialogue/process_voice.sh` + the old-man preset from `scripts/dialogue/README.md`) | Own recording | jakub (voice) | Ours |
 
