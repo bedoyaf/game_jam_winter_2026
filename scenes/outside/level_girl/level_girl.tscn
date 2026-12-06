@@ -113,13 +113,13 @@ shader_parameter/sky_horizon = 0.06
 shader_parameter/exposure = 1.4
 shader_parameter/ground_depth_falloff = 448.0
 shader_parameter/light_count = 3
-shader_parameter/light_a = PackedVector4Array(0.3576511, 0.31924435, 0, 1, 0.69224614, 0.11672465, 0, 1, 0.717931, 0.059991594, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_a = PackedVector4Array(0.39464203, 0.44970575, 0, 1, 0.77575207, 0.32142353, 0, 1, 0.7909499, 0.27890405, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/light_b = PackedVector4Array(1, 4800, 1120, 7, 1.5, 495, 173.25, 7, 1.2, 4596.4287, 1608.75, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/light_c = PackedVector4Array(0.9659258, 0.70710677, 0.04, 0.1, -2, -3, 1, 0.05, -2, -3, 1, 0.04, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/light_d = PackedVector4Array(0.05, 48, 0.1, 240, 0.3, 60, 0.08, 300, 0, 128, 0.05, 400, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/light_e = PackedVector4Array(1, 1, 1, 0, 1, 0.8, 0.55, 0, 1, 0.9, 0.75, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/ground_uv_y = 0.6273218790690104
-shader_parameter/px_per_unit = 0.1116781
+shader_parameter/ground_uv_y = 0.7885910560344828
+shader_parameter/px_per_unit = 0.12284592
 
 [node name="LevelGirl" type="Node2D" unique_id=214052459]
 script = ExtResource("1_level")
@@ -333,13 +333,13 @@ color = Color(0.25, 0.3, 0.36, 1)
 unique_name_in_owner = true
 z_index = 2
 offset_left = 5126.786
-offset_top = -707.143
+offset_top = -2160.0
 offset_right = 6717.857
 mouse_filter = 2
 color = Color(0.28, 0.23, 0.31, 0)
 
 [node name="Closet" type="Sprite2D" parent="House/Coats" unique_id=140897146]
-position = Vector2(5, -1490)
+position = Vector2(5, -37.143)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("17_closet")
 centered = false
@@ -1033,7 +1033,7 @@ width = 141.42857
 unique_name_in_owner = true
 z_index = 99
 z_as_relative = false
-position = Vector2(7119.6543, -4229.5938)
+position = Vector2(6638.8623, -4787.868)
 script = ExtResource("9_snow")
 
 [node name="Lighting" type="Node2D" parent="." unique_id=527639993]
@@ -1050,11 +1050,11 @@ z_as_relative = false
 visible = false
 
 [node name="PosterDogMissing" parent="." unique_id=1625770388 instance=ExtResource("37_0yhqg")]
-position = Vector2(10279, 52)
+position = Vector2(7408, 52)
 after_act = 3
 
 [node name="NewspaperDogSaved" parent="." unique_id=1584997863 instance=ExtResource("38_urujy")]
-position = Vector2(8674, 26)
+position = Vector2(7462, 32)
 text = "NEWS: Local dog celebrates 12th birthday. He's still a good boy."
 after_act = 3
 item_was = 1

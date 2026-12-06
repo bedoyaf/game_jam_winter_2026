@@ -219,7 +219,7 @@ func _check_spot(s: Dictionary, spot: Control) -> void:
 		var lines: Array = s["check_lines"]
 		_dialogue.play(lines.pick_random())
 	var r := spot.get_global_rect()
-	if _player.is_crouching and r.has_point(player_point()):
+	if r.has_point(player_point()):  # filip: crouched, or standing behind the tall wardrobe
 		_caught(s["npc"])
 	elif _girl_following() and _girl_crouching and r.has_point(_girl_point()):
 		_found_girl(s["npc"])

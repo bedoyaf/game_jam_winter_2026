@@ -78,6 +78,14 @@ const _GATE_OPEN := preload("res://content/sprites/outside/objects/outside/fence
 @onready var _hatch_art: RectArt = %HatchArt
 @onready var _gate_art: RectArt = %GateArt
 
+## Off in a cutscene that draws its own hatch (its latch), so the street's isn't a second one.  # filip
+@export var show_hatch := true
+
+
+func _ready() -> void:
+	if not show_hatch:
+		(_hatch_art.get_parent() as CanvasItem).hide()
+
 
 ## World x of the hatch's centre.
 func hatch_x() -> float:

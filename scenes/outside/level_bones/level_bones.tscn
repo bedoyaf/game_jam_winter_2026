@@ -250,6 +250,7 @@ texture = ExtResource("15_girl1")
 figure_rect = Rect2(516, 759, 569, 1277)
 
 [node name="Patrol" type="Node2D" parent="." unique_id=300639712]
+z_index = 3
 unique_name_in_owner = true
 texture_filter = 4
 position = Vector2(-7215, -33)
@@ -276,6 +277,7 @@ position = Vector2(2395, 0)
 gizmo_extents = 300.0
 
 [node name="Watchman" type="Node2D" parent="." unique_id=2004067716]
+z_index = 3
 unique_name_in_owner = true
 visible = false
 texture_filter = 4

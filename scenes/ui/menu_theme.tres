@@ -1,0 +1,70 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://content/fonts/storybook/im_fell_english_regular.ttf" id="1_font"]
+[ext_resource type="FontFile" path="res://content/fonts/storybook/im_fell_english_italic.ttf" id="2_title_font"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBox_empty"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_panel"]
+content_margin_left = 64.0
+content_margin_top = 40.0
+content_margin_right = 64.0
+content_margin_bottom = 40.0
+bg_color = Color(0.02, 0.02, 0.03, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.36, 0.34, 0.3, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_slider"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.28, 0.28, 0.32, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_grabber"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.78, 0.74, 0.66, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_grabber_hl"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(1, 0.92, 0.7, 1)
+
+[resource]
+default_font = ExtResource("1_font")
+Button/colors/font_color = Color(0.78, 0.78, 0.82, 1)
+Button/colors/font_focus_color = Color(1, 0.92, 0.7, 1)
+Button/colors/font_hover_color = Color(1, 0.92, 0.7, 1)
+Button/colors/font_hover_pressed_color = Color(1, 0.92, 0.7, 1)
+Button/colors/font_pressed_color = Color(1, 0.92, 0.7, 1)
+Button/font_sizes/font_size = 44
+Button/styles/focus = SubResource("StyleBox_empty")
+Button/styles/hover = SubResource("StyleBox_empty")
+Button/styles/normal = SubResource("StyleBox_empty")
+Button/styles/pressed = SubResource("StyleBox_empty")
+CheckBox/colors/font_color = Color(0.78, 0.78, 0.82, 1)
+CheckBox/colors/font_focus_color = Color(1, 0.92, 0.7, 1)
+CheckBox/colors/font_hover_color = Color(1, 0.92, 0.7, 1)
+CheckBox/colors/font_hover_pressed_color = Color(1, 0.92, 0.7, 1)
+CheckBox/colors/font_pressed_color = Color(0.78, 0.78, 0.82, 1)
+CheckBox/font_sizes/font_size = 34
+CheckBox/styles/focus = SubResource("StyleBox_empty")
+CheckBox/styles/hover = SubResource("StyleBox_empty")
+CheckBox/styles/hover_pressed = SubResource("StyleBox_empty")
+CheckBox/styles/normal = SubResource("StyleBox_empty")
+CheckBox/styles/pressed = SubResource("StyleBox_empty")
+HSlider/styles/grabber_area = SubResource("StyleBox_grabber")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBox_grabber_hl")
+HSlider/styles/slider = SubResource("StyleBox_slider")
+Label/colors/font_color = Color(0.78, 0.78, 0.82, 1)
+Label/font_sizes/font_size = 30
+MenuTitle/base_type = &"Label"
+MenuTitle/colors/font_color = Color(0.92, 0.9, 0.86, 1)
+MenuTitle/colors/font_shadow_color = Color(0, 0, 0, 0.8)
+MenuTitle/constants/shadow_offset_x = 4
+MenuTitle/constants/shadow_offset_y = 4
+MenuTitle/font_sizes/font_size = 80
+MenuTitle/fonts/font = ExtResource("2_title_font")
+PanelContainer/styles/panel = SubResource("StyleBox_panel")

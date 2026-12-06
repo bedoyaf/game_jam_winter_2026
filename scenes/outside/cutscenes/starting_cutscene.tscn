@@ -378,10 +378,13 @@ tracks/9/path = NodePath(".")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(5.2, 7.6),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(5.2, 7.5, 7.6),
+"transitions": PackedFloat32Array(1, 1, 1),
 "values": [{
 "args": ["shoggoth/whispers_slow", -12.0],
+"method": &"sfx"
+}, {
+"args": ["characters/sister/sister_scream", 0.0],
 "method": &"sfx"
 }, {
 "args": ["stings/scare_01", -4.0],
@@ -435,6 +438,7 @@ position = Vector2(-35357.145, 3535.7144)
 shape = SubResource("RectangleShape2D_floor")
 
 [node name="Street" parent="." unique_id=2076866749 instance=ExtResource("2_r8rvi")]
+show_hatch = false
 unique_name_in_owner = true
 
 [node name="Control" type="Control" parent="." unique_id=559898857]

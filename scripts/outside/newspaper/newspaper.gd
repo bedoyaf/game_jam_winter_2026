@@ -1,7 +1,7 @@
 @tool
 extends Node2D
 ## A newspaper lying on the ground. Stand near it and press E (`interact`):
-## `text` appears under it in white, stays `show_time` seconds, then fades.
+## `text` appears above it in white (over the player's head), stays `show_time` seconds, then fades.
 ## The origin is the ground under the paper. See README.md.
 
 ## Emitted when the player reads it (presses E in range).

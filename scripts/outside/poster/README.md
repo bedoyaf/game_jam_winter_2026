@@ -4,7 +4,7 @@
 
 A paper poster nailed to a small wooden pole, e.g. "MISSING DOG". Placeholder shapes (ColorRects) and typewriter fonts; swap in drawn art later.
 
-**Use:** instance `scenes/outside/poster/poster.tscn` in an outside scene. The origin is where the pole meets the ground (the pole sinks 60 units below it). It's about 1400 units tall, a bit shorter than a street lamp. Show it after an action with `visible`.
+**Use:** instance `scenes/outside/poster/poster.tscn` in an outside scene. The origin is where the pole meets the ground (the pole sinks 60 units below it). It's about 1400 units tall, a bit shorter than a street lamp. Show it after an action with `visible`. Its `z_index` is -1, so the player (z 0) walks in front of it.
 
 **Exports** (both show live in the editor):
 - `headline`: the big line at the top.
