@@ -26,23 +26,6 @@ spacing_jitter = 1.0
 height_min = 2300.0
 height_max = 2900.0
 
-[sub_resource type="Resource" id="Resource_t068a"]
-script = ExtResource("8_0pajq")
-color = Color(0.045610547, 0.045610413, 0.06423175, 1)
-scroll_scale = 0.35
-tree_count = 27
-height_min = 2200.0
-height_max = 2900.0
-
-[sub_resource type="Resource" id="Resource_nnr1g"]
-script = ExtResource("8_0pajq")
-color = Color(0, 0, 0, 1)
-scroll_scale = 0.6
-tree_count = 10
-spacing_jitter = 0.83
-height_min = 2600.0
-height_max = 3200.0
-
 [sub_resource type="Resource" id="Resource_bush_far"]
 script = ExtResource("8_0pajq")
 textures = Array[Texture2D]([ExtResource("30_bush")])
@@ -54,15 +37,31 @@ spacing_jitter = 0.8
 height_min = 500.0
 height_max = 1000.0
 
+[sub_resource type="Resource" id="Resource_t068a"]
+script = ExtResource("8_0pajq")
+color = Color(0.045610547, 0.045610413, 0.06423175, 1)
+scroll_scale = 0.35
+tree_count = 27
+height_min = 2200.0
+height_max = 2900.0
+
 [sub_resource type="Resource" id="Resource_bush_mid"]
 script = ExtResource("8_0pajq")
 textures = Array[Texture2D]([ExtResource("30_bush")])
 color = Color(0.03, 0.03, 0.045, 1)
-scroll_scale = 0.5
 tree_count = 30
 spacing_jitter = 0.7
 height_min = 450.0
 height_max = 850.0
+
+[sub_resource type="Resource" id="Resource_nnr1g"]
+script = ExtResource("8_0pajq")
+color = Color(0, 0, 0, 1)
+scroll_scale = 0.6
+tree_count = 10
+spacing_jitter = 0.83
+height_min = 2600.0
+height_max = 3200.0
 
 [node name="Street" type="Node2D" unique_id=852088313]
 script = ExtResource("1_street")
@@ -583,14 +582,16 @@ color = Color(0.2, 0.2, 0.2, 1)
 [node name="GardenGate" type="ColorRect" parent="." unique_id=1017503885]
 unique_name_in_owner = true
 z_index = -1
-offset_left = 31680.0
-offset_top = -1115.0
-offset_right = 32528.57
+offset_left = 31275.0
+offset_top = -1102.0
+offset_right = 32123.57
+offset_bottom = 13.0
 mouse_filter = 2
 color = Color(0.17, 0.17, 0.17, 0)
 
 [node name="GateArt" type="Node2D" parent="GardenGate" unique_id=1830028491]
 unique_name_in_owner = true
+position = Vector2(379, 13)
 script = ExtResource("29_rect_art")
 texture = ExtResource("37_gate")
 repeat = false
