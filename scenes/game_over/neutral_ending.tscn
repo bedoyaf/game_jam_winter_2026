@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dd7slseqc5wmb"]
 
 [ext_resource type="PackedScene" path="res://scenes/game_over/game_over.tscn" id="1_base"]
 
-[node name="NeutralEnding" instance=ExtResource("1_base")]
+[node name="NeutralEnding" unique_id=1508669334 instance=ExtResource("1_base")]
 title = "NEUTRAL ENDING"
-description = "You ran, and the cellar fell in behind you. You got out, but not everything did. (TODO: the bittersweet choice is still open in doc/design_jakub.md: your sister is lost but the town is safe, or she is saved and the town is gone.)"
+description = "Even though you tried deceiving the beast. It had enough strength to force its will. You might have saved the town, but your sister is lost. Things are far from ok. Maybe if you didn't get any of the things it craved... "
