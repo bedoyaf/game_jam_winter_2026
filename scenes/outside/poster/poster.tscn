@@ -5,6 +5,7 @@
 [ext_resource type="FontFile" uid="uid://snyglsl6urdu" path="res://content/fonts/typewriter/special_elite_regular.ttf" id="3_text"]
 
 [node name="Poster" type="Node2D" unique_id=1625770388]
+z_index = -1
 script = ExtResource("1_script")
 
 [node name="Pole" type="ColorRect" parent="." unique_id=55323716]

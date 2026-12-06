@@ -278,7 +278,7 @@ z_as_relative = false
 visible = false
 
 [node name="NewspaperSkullGivenDoctor" parent="." unique_id=641332527 instance=ExtResource("26_doikx")]
-position = Vector2(8964, 9)
+position = Vector2(6897, 3)
 text = "NEWS: Doctor receives real-life skull as donation:
 
 \"It's crucial to teach anatomy on the real thing\""
@@ -286,10 +286,12 @@ after_act = 2
 item_was = 1
 
 [node name="NewspaperSkullStolen" parent="." unique_id=232005543 instance=ExtResource("26_doikx")]
-position = Vector2(8835, 17)
+position = Vector2(6948, 7)
 text = "NEWS: GRAVE ROBBED
 Skull vanishes from old cemetery.
 Theft or a sign of the supernatural?"
+show_time = 4.0
+fade_time = 0.5
 after_act = 2
 
 [editable path="Player"]
