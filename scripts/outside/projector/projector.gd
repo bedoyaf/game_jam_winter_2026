@@ -28,11 +28,17 @@ const BEAM_REACH := 1060.0
 @export var shadow_texture: Texture2D
 ## Height of shadow_texture on the screen, world units.
 @export var shadow_height := 1400.0
+## Loop played at the projector while it runs (content/sfx/...). Empty = silent.
+@export var running_sound := "objects/projector_running"
+@export_range(-40.0, 12.0, 0.5, "suffix:dB") var running_db := -6.0
+## How far away (world units) you still hear it running; it fades with distance.
+@export var sound_range := 15000.0
 
 ## Read it; change it with set_on() or toggle().
 var on := true
 
 var _shadow_left := 0.0
+var _hum: AudioStreamPlayer2D  # the running loop, in game only
 
 @onready var _beam: LightSource = %Beam
 @onready var _art: Node2D = %Art  ## placeholder look, drawn facing right; swap its children for sprites
@@ -49,6 +55,7 @@ func _ready() -> void:
 	_switch.activated.connect(toggle)
 	_beam_target.activated.connect(_on_beam_touched)
 	_shadow.draw.connect(_draw_shadow)
+	_build_hum()
 	set_on(on)
 
 
@@ -57,6 +64,11 @@ func set_on(value: bool) -> void:
 	on = value
 	_beam.enabled = on
 	_beam_target.enabled = on
+	if _hum:
+		if on and not _hum.playing:
+			_hum.play()
+		elif not on:
+			_hum.stop()
 
 
 func toggle() -> void:
@@ -121,3 +133,25 @@ func _draw_shadow() -> void:
 		_shadow.draw_line(prev, p, c, width)
 		_shadow.draw_circle(p, width * 0.5, c)
 		prev = p
+
+
+## The running loop: positional, at the lens, restarted when it ends (the file needn't be set to loop).
+func _build_hum() -> void:
+	var path := "res://content/sfx/%s" % running_sound
+	var stream: AudioStream = null
+	for ext in [".wav", ".ogg"]:
+		if running_sound != "" and ResourceLoader.exists(path + ext):
+			stream = load(path + ext)
+			break
+	if stream == null:
+		return
+	_hum = AudioStreamPlayer2D.new()
+	_hum.stream = stream
+	_hum.volume_db = running_db
+	_hum.max_distance = sound_range
+	_hum.bus = &"SFX" if AudioServer.get_bus_index(&"SFX") >= 0 else &"Master"
+	_hum.position = Vector2(LENS.x * facing, LENS.y)
+	_hum.finished.connect(func() -> void:
+		if on:
+			_hum.play())
+	add_child(_hum)

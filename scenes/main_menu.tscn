@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle_target.tscn" id="8_target"]
 [ext_resource type="FontFile" path="res://content/fonts/storybook/im_fell_english_italic.ttf" id="9_title_font"]
 [ext_resource type="FontFile" path="res://content/fonts/storybook/im_fell_english_regular.ttf" id="10_font"]
+[ext_resource type="Theme" path="res://scenes/ui/menu_theme.tres" id="11_menu_theme"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lighting"]
 shader = ExtResource("5_shader")
@@ -18,21 +19,6 @@ shader_parameter/sky_top = 0.01
 shader_parameter/sky_horizon = 0.06
 shader_parameter/exposure = 1.4
 shader_parameter/ground_depth_falloff = 448.0
-
-[sub_resource type="StyleBoxEmpty" id="StyleBox_empty"]
-
-[sub_resource type="Theme" id="Theme_menu"]
-default_font = ExtResource("10_font")
-Button/colors/font_color = Color(0.78, 0.78, 0.82, 1)
-Button/colors/font_focus_color = Color(1, 0.92, 0.7, 1)
-Button/colors/font_hover_color = Color(1, 0.92, 0.7, 1)
-Button/colors/font_hover_pressed_color = Color(1, 0.92, 0.7, 1)
-Button/colors/font_pressed_color = Color(1, 0.92, 0.7, 1)
-Button/font_sizes/font_size = 44
-Button/styles/focus = SubResource("StyleBox_empty")
-Button/styles/hover = SubResource("StyleBox_empty")
-Button/styles/normal = SubResource("StyleBox_empty")
-Button/styles/pressed = SubResource("StyleBox_empty")
 
 [node name="MainMenu" type="Node2D"]
 script = ExtResource("1")
@@ -75,7 +61,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme = SubResource("Theme_menu")
+theme = ExtResource("11_menu_theme")
 
 [node name="Title" type="Label" parent="UI/Menu"]
 unique_name_in_owner = true

@@ -156,9 +156,12 @@ tracks/3/path = NodePath(".")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.19999999, 1.9333333, 4.0333333, 6.766667),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.19999999, 1.9333333, 4.0333333, 6.766667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "values": [{
+"args": ["good_ending"],
+"method": &"music"
+}, {
 "args": ["What happened?", "Crowd", 0.0],
 "method": &"say"
 }, {
@@ -247,7 +250,7 @@ color = Color(0.46618116, 0.46618068, 0.4661808, 1)
 [node name="Brother" type="Node2D" parent="." unique_id=2079084791]
 unique_name_in_owner = true
 texture_filter = 4
-position = Vector2(-6000, 0)
+position = Vector2(3700, 0)
 script = ExtResource("3_1itvd")
 idle_frames = Array[Texture2D]([ExtResource("4_salgh"), ExtResource("5_os0qu")])
 idle_fps = 2.0

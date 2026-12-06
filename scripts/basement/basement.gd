@@ -340,6 +340,8 @@ const WOOD_STYLES := {
 
 @export_group("Player")
 @export_range(0.5, 6.0, 0.1, "suffix:m/s") var walk_speed := 2.2
+## Metres walked between wooden footsteps (content/sfx/footsteps/wood_NN, like the outside player indoors).
+@export_range(0.2, 2.0, 0.05, "suffix:m") var step_length := 0.75
 @export_range(1.0, 2.0, 0.05, "suffix:m") var eye_height := 1.6
 @export var mouse_sensitivity := 0.0025
 ## When the shoggoth wakes, the view turns to this point (pit centre, this far
@@ -422,6 +424,7 @@ var _handwriting_reveal := 0.0
 var _sound: Node  # the soundscape (shoggoth_soundscape.gd), or null
 var _rumble_player: AudioStreamPlayer
 var _rumble_level := 0.0  # smoothed 0..1
+var _step_dist := 0.0  # metres walked since the last footstep
 var _effects: Array[Dictionary] = []  # one per started copy: {effect: ShoggothEffect, w: 0..1 strength, target: 0 or 1}
 var _fx := {}  # the combined effect values this frame, see _update_effects()
 var _base_tentacles := 0  # tentacles shown with no effects; the rest are the reserve
@@ -597,6 +600,7 @@ func _physics_process(delta: float) -> void:
 	if not _player.is_on_floor():
 		_player.velocity.y -= 9.8 * delta
 	_player.move_and_slide()
+	_footsteps(delta)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -910,6 +914,7 @@ func _leave() -> void:
 	_state = State.LEAVING
 	_prompt.text = ""
 	exited.emit()
+	AudioManager.play_sfx("objects/door_open")  # out of the house
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if exit_scene != "":
 		SceneManager.change_scene(exit_scene)
@@ -2281,3 +2286,15 @@ func _build_ui() -> void:
 	_red.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_red.hide()
 	top.add_child(_red)
+
+
+## Wooden footsteps while walking on the floor (one of footsteps/wood_01–05 every `step_length` m).
+func _footsteps(delta: float) -> void:
+	var speed := Vector2(_player.velocity.x, _player.velocity.z).length()
+	if speed < 0.1 or not _player.is_on_floor():
+		_step_dist = step_length * 0.6  # the first step comes soon after starting to walk
+		return
+	_step_dist += speed * delta
+	if _step_dist >= step_length:
+		_step_dist = 0.0
+		AudioManager.play_sfx("footsteps/wood_%02d" % randi_range(1, 5), -8.0)

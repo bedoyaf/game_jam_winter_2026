@@ -300,13 +300,13 @@ color = Color(0.25, 0.3, 0.36, 1)
 unique_name_in_owner = true
 z_index = 2
 offset_left = 5126.786
-offset_top = -707.143
+offset_top = -2160.0
 offset_right = 6717.857
 mouse_filter = 2
 color = Color(0.28, 0.23, 0.31, 0)
 
 [node name="Closet" type="Sprite2D" parent="House/Coats" unique_id=140897146]
-position = Vector2(5, -1490)
+position = Vector2(5, -37.143)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("17_closet")
 centered = false

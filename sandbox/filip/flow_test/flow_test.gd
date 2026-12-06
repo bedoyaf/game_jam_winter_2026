@@ -21,6 +21,20 @@ func _ready() -> void:
 	await _wait(2.0)
 	var b := get_tree().current_scene
 	_check("intro -> basement meeting 1", b.scene_file_path.ends_with("basement.tscn") and b.meeting == 1 and Story.active)
+	b._leave()  # climb out after meeting 1
+	await _wait(1.5)
+	_check("first basement exit -> exit cutscene", get_tree().current_scene.scene_file_path.ends_with("basement_exit_cutscene.tscn"))
+	get_tree().current_scene.end()
+	await _wait(2.0)
+	var act1 := get_tree().current_scene
+	_check("exit cutscene -> act 1", act1.scene_file_path.ends_with("level_book.tscn"))
+	var pm := act1.get_node_or_null("PauseMenu")
+	_check("pause menu has Quit", pm != null and pm.get_node_or_null("%Quit") != null)
+	SceneManager.change_scene("res://scenes/outside/level_girl/level_girl.tscn", 0.01)
+	await _wait(1.5)
+	var girl := get_tree().current_scene
+	var coats: Control = girl.get_node("%Coats")
+	_check("standing behind the wardrobe is cover", girl.in_cover(Vector2(coats.get_global_rect().get_center().x, girl.STAND_POINT)))
 	for e in [ShoggothMonologue.Ending.GOOD, ShoggothMonologue.Ending.NEUTRAL, ShoggothMonologue.Ending.BAD]:
 		var want: String = Story.ENDING_CUTSCENES.get(e, Story.AFTER_ENDING)
 		print("ending ", ShoggothMonologue.Ending.keys()[e], " -> ", want.get_file())
