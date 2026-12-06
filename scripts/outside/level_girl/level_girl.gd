@@ -33,6 +33,7 @@ const GIRL_DELAY := 1.0  ## the girl replays your moves this many seconds later
 
 var _searchers: Array[Dictionary] = []
 var _searching := false
+var _counting := false  ## Dad is counting at home base: lures wait until he is done  # martin
 var _girl_found := false  ## the last catch was the girl, not you
 var _cheat := false  ## caught coming in the front door with her
 var _trail: Array = []  # [time, x, crouching] of the player, for the girl's replay
@@ -112,6 +113,7 @@ func _build_searchers() -> void:
 
 func _start_round(counting: bool) -> void:
 	_searching = not State.flag("won")
+	_counting = false
 	for s in _searchers:
 		var npc: Node2D = s["npc"]
 		s["idx"] = 1
@@ -127,6 +129,7 @@ func _start_round(counting: bool) -> void:
 		return
 	_resume(_searchers[1])
 	if counting:
+		_counting = true
 		_dad.facing = -1  # eyes covered, facing the door
 		_dad.view_range = 0.0
 		_dialogue.play("count")
@@ -136,6 +139,7 @@ func _start_round(counting: bool) -> void:
 
 
 func _end_count() -> void:
+	_counting = false
 	_dad.view_range = _searchers[0]["view"]
 	_dialogue.play("home_base_rule")
 	_resume(_searchers[0])
@@ -187,6 +191,8 @@ func _relit(lamp: Lamp) -> void:
 func _on_lamp(on: bool, s: Dictionary, lamp: Lamp) -> void:
 	if on or not _searching:
 		return
+	if _counting and s["npc"] == _dad:
+		return  # martin: don't cut his count short (he'd stay blind); _end_count -> _resume relights it
 	_dialogue.play(s["lamp_line"])
 	_relight(s, lamp)
 
@@ -201,6 +207,8 @@ func _on_thing(s: Dictionary) -> void:
 	else:
 		_steam.visible = true
 		AudioManager.play_sfx("objects/creak_03", -6.0)  # TODO: kettle whistle
+	if _counting and s["npc"] == _dad:
+		return  # martin: he notices it once he's done counting (_end_count -> _resume)
 	_dialogue.play(s["thing_line"])
 	_resume(s)  # relighting a dark lamp comes first (see _resume)
 
@@ -383,6 +391,22 @@ func _process(delta: float) -> void:
 
 func _is_indoors(x: float) -> bool:
 	return x >= HOUSE - 200.0 * S
+
+
+## The parents only see within the room they stand in (hall, middle room, kitchen: the house
+## lamps' rooms), not across the walls between them. Used for you and for the girl.  # martin
+func npc_sees(npc: Node2D, p: Vector2) -> bool:
+	return super(npc, p) and _room_at(npc.global_position.x) == _room_at(p.x)
+
+
+## Which house room x is in: 0 hall, 1 middle room, 2 kitchen, -1 elsewhere.  # martin
+func _room_at(x: float) -> int:
+	var lamps: Array[Lamp] = [_hall_lamp, _living_lamp, _kitchen_lamp]
+	for i in lamps.size():
+		var r: Vector2 = lamps[i].get_meta("room", Vector2.ZERO)
+		if x >= r.x and x <= r.y:
+			return i
+	return -1
 
 
 func _carried_item() -> String:

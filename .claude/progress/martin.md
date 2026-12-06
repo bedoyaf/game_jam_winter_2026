@@ -28,6 +28,7 @@ Branch: martin
 - level_girl: front door + porch spawn follow the house drawing (rect_art `drawn_rect()`, street `girl_door_x()`); new `living` checkpoint (middle room, dark doorway); Dad view_range 6718 → 10000 so he sees across the middle room (tell Filip).
 - level_dog: gate wall on the drawn post (street `garden_gate_bar_x()` via `drawn_rect()`, was ~330 off); garden ends at the gate (`_garden_x1()`), tell Jakub.
 - level_dog: the tentacle grips the candle by its holder (`CANDLE_GRIP`); in hand unchanged.
+- level_girl: parents only see within their own room (`npc_sees` override); fixed Dad staying blind when a lamp/TV was used during his count (`_counting`).
 
 ## Prefabs I made (name → README)
 - Basement (the 3D cellar + shoggoth) → scripts/basement/README.md
