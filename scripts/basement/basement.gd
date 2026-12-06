@@ -489,6 +489,11 @@ var _lines := PackedStringArray()  # the bubbles being shown now
 var _before_item := true  # true while showing the bubbles before the hand-over
 var _sequence := {}  # from ShoggothMonologue.sequence()
 var _type_tween: Tween
+## The monster's recorded voice per bubble text (sandbox/jakub/voice/monster_export.py).  # jakub
+const VOICES_PATH := "res://content/sfx/characters/monster/voices.json"
+var _voices := {}  # bubble text -> sound name under content/sfx/  # jakub
+var _voice: AudioStreamPlayer  # the bubble being spoken now  # jakub
+var _voice_stream: AudioStream  # jakub
 var _red: ColorRect  # the [slash] flash, over everything  # jakub
 var _slashing := false  # a [slash] is playing: clicks don't advance the dialog
 
@@ -814,6 +819,18 @@ func _show_line() -> void:
 		_type_tween.kill()
 	_type_tween = create_tween()
 	_type_tween.tween_property(_text, "visible_ratio", 1.0, 0.04 * text.length())
+	_speak(text)  # jakub
+
+
+## Plays the monster's recording of this bubble, cutting off the previous one.  # jakub
+func _speak(text: String) -> void:
+	if _voices.is_empty() and FileAccess.file_exists(VOICES_PATH):
+		_voices = JSON.parse_string(FileAccess.get_file_as_string(VOICES_PATH))
+	if is_instance_valid(_voice) and _voice.playing and _voice.stream == _voice_stream:  # pooled player: still ours?
+		_voice.stop()
+	var key := " ".join(text.replace("\n", " ").split(" ", false))
+	_voice = AudioManager.play_sfx(_voices[key], 0.0, 0.0) if _voices.has(key) else null
+	_voice_stream = _voice.stream if _voice else null
 
 
 func _advance_dialog() -> void:

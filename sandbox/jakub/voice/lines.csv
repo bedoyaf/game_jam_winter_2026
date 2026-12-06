@@ -1,0 +1,229 @@
+memo,n,who,act,key,line,text,sound
+GI-1,1,Girl,1,girl_way_there,2,Then make one up.,characters/girl/act1_girl_way_there_2
+GI-1,2,Girl,1,girl_way_there,4,…Mom. Someone's under my window.,characters/girl/act1_girl_way_there_4
+GI-1,3,Girl,1,girl_awake,1,…ninety-nine sheep…,characters/girl/act1_girl_awake_1
+GI-1,4,Girl,1,girl_awake,2,…a hundred sheep…,characters/girl/act1_girl_awake_2
+GI-1,5,Girl,1,girl_awake,3,…still awake.,characters/girl/act1_girl_awake_3
+GI-1,6,Girl,1,flicker_1,1,…Mom?,characters/girl/act1_flicker_1_1
+GI-1,7,Girl,1,flicker_2,1,Who's there?,characters/girl/act1_flicker_2_1
+GI-1,8,Girl,1,flicker_3,2,…a-are you the shadow?,characters/girl/act1_flicker_3_2
+GI-1,9,Girl,1,girl_sees_book,1,You're not a shadow. You're just a boy!,characters/girl/act1_girl_sees_book_1
+GI-1,10,Girl,1,girl_sees_book,2,…are those fairy tales?,characters/girl/act1_girl_sees_book_2
+GI-1,11,Girl,1,girl_sees_book,3,Please. I can't sleep without a story.,characters/girl/act1_girl_sees_book_3
+GI-2,1,Girl,1,girl_sees_you,2,Go home. It's late.,characters/girl/act1_girl_sees_you_2
+GI-2,2,Girl,1,give_book,1,…Thank you.,characters/girl/act1_give_book_1
+GI-2,3,Girl,1,give_book,2,Here. It's only pictures. I'm too old for it.,characters/girl/act1_give_book_2
+GI-2,4,Girl,3,girl_hide_seek,1,"…ninety-eight, ninety-nine, a hundred! Ready or not!",characters/girl/act3_girl_hide_seek_1
+GI-2,5,Girl,3,girl_hide_seek,2,I hope they're not hiding in the park like Buddy...,characters/girl/act3_girl_hide_seek_2
+GI-2,6,Girl,4,girl_found_dad,2,Nooo… not again!,characters/girl/act4_girl_found_dad_2
+GI-2,7,Girl,4,girl_found_mom,2,Mooom!,characters/girl/act4_girl_found_mom_2
+GI-2,8,Girl,4,girl_found,1,Eek! ...You're not Daddy.,characters/girl/act4_girl_found_1
+GI-2,9,Girl,4,girl_found,2,Help me get to the front door? I'll follow right behind you.,characters/girl/act4_girl_found_2
+GI-2,10,Girl,4,girl_wins,1,HOME BASE! I WIN! I WIN!,characters/girl/act4_girl_wins_1
+GI-2,11,Girl,4,girl_wins,5,"*whispers* We won! Here, take Dolly. She's yours.",characters/girl/act4_girl_wins_5
+GI-2,12,Girl,cut,good,1,He saved us!,characters/girl/cutscene_good_1
+GI-1,9,Girl,1,girl_sees_you,1,You're not a shadow. You're just a boy!,characters/girl/act1_girl_sees_book_1
+MO-1,1,Mom,1,girl_way_there,1,"The rain ruined it, sweetheart. No story tonight.",characters/mom/act1_girl_way_there_1
+MO-1,2,Mom,1,girl_way_there,3,Not tonight. Eyes closed.,characters/mom/act1_girl_way_there_3
+MO-1,3,Mom,1,girl_way_there,5,There's nobody there. Sleep.,characters/mom/act1_girl_way_there_5
+MO-1,4,Mom,4,home_base_rule,3,I'll look for her in the kitchen.,characters/mom/act4_home_base_rule_3
+MO-1,5,Mom,4,mom_check_1,1,Under the table? ... No.,characters/mom/act4_mom_check_1_1
+MO-1,6,Mom,4,mom_check_2,1,Sweetie?,characters/mom/act4_mom_check_2_1
+MO-1,7,Mom,4,mom_lamp,1,The light! Is that you?,characters/mom/act4_mom_lamp_1
+MO-1,8,Mom,4,mom_kettle,1,Oh! Did I leave the kettle on?,characters/mom/act4_mom_kettle_1
+MO-1,9,Mom,4,caught_mom,1,"Who's there?! Honey, there's a boy in the house!",characters/mom/act4_caught_mom_1
+MO-1,10,Mom,4,girl_found_mom,1,"Found you, sweetie!",characters/mom/act4_girl_found_mom_1
+MO-1,11,Mom,4,girl_wins,3,"...Wait, who's the boy next to her?",characters/mom/act4_girl_wins_3
+DA-1,1,Dad,4,count,1,…seven… eight… nine…,characters/dad/act4_count_1
+DA-1,2,Dad,4,home_base_rule,1,"TEN! Ready or not, here I come!",characters/dad/act4_home_base_rule_1
+DA-1,3,Dad,4,home_base_rule,2,Make it back to the front door before I find you!,characters/dad/act4_home_base_rule_2
+DA-1,4,Dad,4,dad_check_1,1,Behind the coats? …Nope.,characters/dad/act4_dad_check_1_1
+DA-1,5,Dad,4,dad_check_2,1,… not here either.,characters/dad/act4_dad_check_2_1
+DA-1,6,Dad,4,dad_check_3,1,"I can hear you giggling, pumpkin!",characters/dad/act4_dad_check_3_1
+DA-1,7,Dad,4,dad_lamp,1,"Hey! Who switched the light off? Sneaky, sneaky…",characters/dad/act4_dad_lamp_1
+DA-1,8,Dad,4,dad_tv,1,"The TV? Nice try, I'm not falling for that.",characters/dad/act4_dad_tv_1
+DA-1,9,Dad,4,caught_dad,1,Found y— wait. Who are YOU?!,characters/dad/act4_caught_dad_1
+DA-1,10,Dad,4,girl_found_dad,1,"FOUND YOU, pumpkin!",characters/dad/act4_girl_found_dad_1
+DA-1,11,Dad,4,caught_front_door,1,"Ha! Sneaking round the front? Nice try, pumpkin. Back you go!",characters/dad/act4_caught_front_door_1
+DA-1,12,Dad,4,girl_wins,2,What?! Nobody gets past me!,characters/dad/act4_girl_wins_2
+DA-1,13,Dad,4,girl_wins,4,"Are you lost, buddy?",characters/dad/act4_girl_wins_4
+OM-1,1,Old man,1,window_buddy,1,Buddy…?,characters/old_man/act1_window_buddy_1
+OM-1,2,Old man,1,window_whistle,1,*whistles*,characters/old_man/act1_window_whistle_1
+OM-1,3,Old man,1,window_whistle,2,You always came when I whistled...,characters/old_man/act1_window_whistle_2
+OM-1,4,Old man,1,porch_bulb,1,That bulb again…,characters/old_man/act1_porch_bulb_1
+OM-1,5,Old man,1,overhear,1,Twelve years he slept at my feet.,characters/old_man/act1_overhear_1
+OM-1,6,Old man,1,overhear,2,Then one night the gate was open.,characters/old_man/act1_overhear_2
+OM-1,7,Old man,1,overhear,4,... and your students? Was it better today?,characters/old_man/act1_overhear_4
+OM-1,8,Old man,1,overhear,7,Then find them a real one.,characters/old_man/act1_overhear_7
+OM-1,9,Old man,1,book_missed,1,Son? Were you in the study?,characters/old_man/act1_book_missed_1
+OM-2,1,Old man,1,study_gone,1,a book is missing…,characters/old_man/act1_study_gone_1
+OM-2,2,Old man,1,study_doubt,1,…I must have moved it.,characters/old_man/act1_study_doubt_1
+OM-2,3,Old man,1,study_doubt,2,"I move everything, lately.",characters/old_man/act1_study_doubt_2
+OM-2,4,Old man,1,study_stuffy,1,Stuffy in here.,characters/old_man/act1_study_stuffy_1
+OM-2,5,Old man,1,caught_old_man,1,Who's there?!,characters/old_man/act1_caught_old_man_1
+OM-2,6,Old man,3,old_man_commotion,1,What's the commotion outside? Did Buddy return?,characters/old_man/act3_old_man_commotion_1
+OM-2,7,Old man,3,old_man_buddy,1,Buddy?! You're home!,characters/old_man/act3_old_man_buddy_1
+OM-2,8,Old man,3,old_man_buddy,2,"Did you bring him back, lad? Out of that dark park, at this hour?",characters/old_man/act3_old_man_buddy_2
+OM-2,9,Old man,3,old_man_buddy,3,"Thank you. Here, take his old toy. He won't need it now.",characters/old_man/act3_old_man_buddy_3
+DO-1,1,Doctor,1,overhear,3,"Calm down, he'll come home, Walter.",characters/doctor/act1_overhear_3
+DO-1,2,Doctor,1,overhear,5,They broke half of Mr. Bones' ribs.,characters/doctor/act1_overhear_5
+DO-1,3,Doctor,1,overhear,6,They thought it was a joke.,characters/doctor/act1_overhear_6
+DO-1,4,Doctor,1,overhear,8,Where? Dig one up?,characters/doctor/act1_overhear_8
+DO-1,5,Doctor,1,radio,1,Walter! The radio again!,characters/doctor/act1_radio_1
+DO-1,6,Doctor,1,radio_off,1,There. Quiet.,characters/doctor/act1_radio_off_1
+DO-1,7,Doctor,1,floor_lamp_fuses,1,Fuses. Always the fuses.,characters/doctor/act1_floor_lamp_fuses_1
+DO-1,8,Doctor,1,caught_doctor,1,Hey! Who are you?!,characters/doctor/act1_caught_doctor_1
+DO-1,9,Doctor,2,doctor_sad,1,Forty years of students… and Mr. Bones' head finally fell apart.,characters/doctor/act2_doctor_sad_1
+DO-2,1,Doctor,2,doctor_sad,2,How do I teach anatomy with broken plastic?,characters/doctor/act2_doctor_sad_2
+DO-2,2,Doctor,2,doctor_dark,1,What was that?!,characters/doctor/act2_doctor_dark_1
+DO-2,3,Doctor,2,doctor_relit,1,There.,characters/doctor/act2_doctor_relit_1
+DO-2,4,Doctor,2,caught_doctor,1,Who's there? Show yourself!,characters/doctor/act2_caught_doctor_1
+DO-2,5,Doctor,2,doctor_woken,1,Hm…? Who turned the light on?,characters/doctor/act2_doctor_woken_1
+DO-2,6,Doctor,2,doctor_sees_skull,1,…Is that a real skull?,characters/doctor/act2_doctor_sees_skull_1
+DO-2,7,Doctor,2,doctor_sees_skull,2,No. Don't tell me where it's from.,characters/doctor/act2_doctor_sees_skull_2
+DO-2,8,Doctor,2,doctor_sees_skull,3,My students will never laugh again.,characters/doctor/act2_doctor_sees_skull_3
+DO-2,9,Doctor,2,give_skull,1,Here. Take old Mr. Bones' head. A fair trade.,characters/doctor/act2_give_skull_1
+GU-1,1,Guard,2,guard_wake,1,Huh?! Who's there?!,characters/guard/act2_guard_wake_1
+GU-1,2,Guard,2,caught_guard,1,Hey! Out of my graveyard!,characters/guard/act2_caught_guard_1
+GU-1,3,Guard,2,watchman_arrives,1,Who's making a racket out there? Kids again?,characters/guard/act2_watchman_arrives_1
+GU-1,4,Guard,2,watchman_arrives,2,"Damn kids, messing up a sacred ground...",characters/guard/act2_watchman_arrives_2
+GU-1,5,Guard,2,watchman_grumble_1,1,"Knocked-over flowers, films on the graves… damn kids.",characters/guard/act2_watchman_grumble_1_1
+GU-1,6,Guard,2,watchman_grumble_2,1,"If I catch one of them, their parents will hear about it.",characters/guard/act2_watchman_grumble_2_1
+PE-1,1,Pete,2,pete_alone,1,Lookout. Why am I always the lookout?,characters/pete/act2_pete_alone_1
+PE-1,2,Pete,2,pete_alone,2,Nobody comes to a graveyard at night. Except us.,characters/pete/act2_pete_alone_2
+PE-1,3,Pete,2,pete_alone,3,…and whatever lives in those trees.,characters/pete/act2_pete_alone_3
+PE-1,4,Pete,2,pete_scared,1,W-what was that?!,characters/pete/act2_pete_scared_1
+PE-1,5,Pete,2,pete_scared,2,The tree… it LOOKED at me!,characters/pete/act2_pete_scared_2
+PE-1,6,Pete,2,pete_scared,3,Aaaaaaaaa,characters/pete/act2_pete_scared_3
+BE-1,1,Ben,2,cinema_1,1,"Shh, it's starting.",characters/ben/act2_cinema_1_1
+BE-1,2,Ben,2,cinema_1,3,Nothing scares me. Not even this movie.,characters/ben/act2_cinema_1_3
+BE-1,3,Ben,2,shadow_1,2,It's HERE! Run!,characters/ben/act2_shadow_1_2
+LU-1,1,Lucy,2,cinema_1,2,The best location for a horror movie.,characters/lucy/act2_cinema_1_2
+LU-1,2,Lucy,2,projector_off_1,1,Hey! Who turned it off?,characters/lucy/act2_projector_off_1_1
+LU-1,3,Lucy,2,shadow_1,1,What's that on the screen?!,characters/lucy/act2_shadow_1_1
+MA-1,1,Max,2,cinema_2,1,"The skull is the best part. It's real, you know.",characters/max/act2_cinema_2_1
+MA-1,2,Max,2,cinema_2,3,I found it by the old crypt.,characters/max/act2_cinema_2_3
+MA-1,3,Max,2,lamp_2_off,2,Even better. Spookier.,characters/max/act2_lamp_2_off_2
+MA-1,4,Max,2,projector_off_2,1,Hey! Who's back there?,characters/max/act2_projector_off_2_1
+MA-1,5,Max,2,shadow_2,3,Leave it! RUN!,characters/max/act2_shadow_2_3
+IV-1,1,Ivy,2,cinema_2,2,It is not.,characters/ivy/act2_cinema_2_2
+IV-1,2,Ivy,2,lamp_2_off,1,*gasps* Lamp's out.,characters/ivy/act2_lamp_2_off_1
+IV-1,3,Ivy,2,shadow_2,2,"Max, your skull is CURSED!",characters/ivy/act2_shadow_2_2
+SA-1,1,Sam,2,cinema_2,4,Can we just watch the movie?,characters/sam/act2_cinema_2_4
+SA-1,2,Sam,2,shadow_2,1,Something's in the light!,characters/sam/act2_shadow_2_1
+ER-1,1,Eric,cut,start,1,Wait for me!,characters/eric/cutscene_start_1
+ER-1,2,Eric,cut,neutral,1,Bastard!,characters/eric/cutscene_neutral_1
+ER-1,3,Eric,cut,neutral,2,Give her back!,characters/eric/cutscene_neutral_2
+ER-1,4,Eric,cut,neutral,3,You said everything will be fine!,characters/eric/cutscene_neutral_3
+ER-1,5,Eric,cut,bad,1,Noooo,characters/eric/cutscene_bad_1
+ER-1,6,Eric,cut,bad,2,Master release me please,characters/eric/cutscene_bad_2
+SI-1,1,Sister,cut,start,1,You can't catch me!,characters/sister/cutscene_start_1
+SI-1,2,Sister,cut,start,2,"Huh, what is that?",characters/sister/cutscene_start_2
+SI-1,3,Sister,cut,good,1,Everything is fine!,characters/sister/cutscene_good_1
+CR-1,1,Crowd,cut,good,1,What happened?,characters/crowd/cutscene_good_a_1
+CR-1,2,Crowd,cut,good,2,What was all the noise?,characters/crowd/cutscene_good_a_2
+CR-1,3,Crowd,cut,good,3,"(8 s of murmuring: ""is everyone okay?"", ""I heard screaming"", ""go back inside""…)",characters/crowd/cutscene_good_a_3
+CR-2,1,Crowd,cut,good,1,What happened?,characters/crowd/cutscene_good_b_1
+CR-2,2,Crowd,cut,good,2,What was all the noise?,characters/crowd/cutscene_good_b_2
+CR-2,3,Crowd,cut,good,3,"(8 s of murmuring: ""is everyone okay?"", ""I heard screaming"", ""go back inside""…)",characters/crowd/cutscene_good_b_3
+MN-1,1,Monster,monologue,park,1,…closer… closer…,characters/monster/park_1
+MN-1,2,Monster,monologue,park,2,MINE.,characters/monster/park_2
+MN-2,1,Monster,monologue,meeting_1_exposition_before_the_item,1,WHO DARES APPROACH?,characters/monster/meeting_1_exposition_before_the_item_1
+MN-2,2,Monster,monologue,meeting_1_exposition_before_the_item,2,...,characters/monster/meeting_1_exposition_before_the_item_2
+MN-2,3,Monster,monologue,meeting_1_exposition_before_the_item,3,YOU.,characters/monster/meeting_1_exposition_before_the_item_3
+MN-2,4,Monster,monologue,meeting_1_exposition_before_the_item,4,I WAITED FOR YOU,characters/monster/meeting_1_exposition_before_the_item_4
+MN-2,5,Monster,monologue,meeting_1_exposition_before_the_item,5,I KNOW WHY YOU SEEK ME,characters/monster/meeting_1_exposition_before_the_item_5
+MN-2,6,Monster,monologue,meeting_1_exposition_before_the_item,6,YOUR SISTER...,characters/monster/meeting_1_exposition_before_the_item_6
+MN-2,7,Monster,monologue,meeting_1_exposition_before_the_item,7,IS WITH ME.,characters/monster/meeting_1_exposition_before_the_item_7
+MN-2,8,Monster,monologue,meeting_1_exposition_before_the_item,8,TO GET HER BACK...,characters/monster/meeting_1_exposition_before_the_item_8
+MN-2,9,Monster,monologue,meeting_1_exposition_before_the_item,9,SERVE.,characters/monster/meeting_1_exposition_before_the_item_9
+MN-2,10,Monster,monologue,meeting_1_exposition_before_the_item,10,FIRST... A GIFT.,characters/monster/meeting_1_exposition_before_the_item_10
+MN-2,11,Monster,monologue,meeting_1_exposition_before_the_item,11,... A PIECE OF ME.,characters/monster/meeting_1_exposition_before_the_item_11
+MN-2,12,Monster,monologue,meeting_1_exposition_before_the_item,12,NOW INSIDE YOU.,characters/monster/meeting_1_exposition_before_the_item_12
+MN-2,13,Monster,monologue,meeting_1_exposition_before_the_item,13,SERVE ME WELL...,characters/monster/meeting_1_exposition_before_the_item_13
+MN-2,14,Monster,monologue,meeting_1_exposition_before_the_item,14,BRING ME A BOOK OF FAIRY TALES...,characters/monster/meeting_1_exposition_before_the_item_14
+MN-2,15,Monster,monologue,meeting_1_exposition_before_the_item,15,FROM OLD MAN'S HOUSE.,characters/monster/meeting_1_exposition_before_the_item_15
+MN-2,16,Monster,monologue,meeting_1_exposition_before_the_item,16,AND SISTER LIVESSS.,characters/monster/meeting_1_exposition_before_the_item_16
+MN-3,1,Monster,monologue,meeting_2_book_skeleton_right_item,1,YOU DID WELL,characters/monster/meeting_2_book_skeleton_right_item_1
+MN-3,2,Monster,monologue,meeting_2_book_skeleton_right_item,2,SO MUCH SOUL IN THIS BOOK,characters/monster/meeting_2_book_skeleton_right_item_2
+MN-3,3,Monster,monologue,meeting_2_book_skeleton_right_item,3,A FEAST FOR A GOD.,characters/monster/meeting_2_book_skeleton_right_item_3
+MN-3,4,Monster,monologue,meeting_2_book_skeleton_fake_item,1,STRANGE...,characters/monster/meeting_2_book_skeleton_fake_item_1
+MN-3,5,Monster,monologue,meeting_2_book_skeleton_fake_item,2,STRANGE.,characters/monster/meeting_2_book_skeleton_fake_item_2
+MN-3,6,Monster,monologue,meeting_2_book_skeleton_fake_item,3,NO SOUL...,characters/monster/meeting_2_book_skeleton_fake_item_3
+MN-3,7,Monster,monologue,meeting_2_book_skeleton_fake_item,4,IN THIS BOOK.,characters/monster/meeting_2_book_skeleton_fake_item_4
+MN-3,8,Monster,monologue,meeting_2_book_skeleton_fake_item,5,BUT FOR NOW...,characters/monster/meeting_2_book_skeleton_fake_item_5
+MN-3,9,Monster,monologue,meeting_2_book_skeleton_fake_item,6,IT WILL SERVE.,characters/monster/meeting_2_book_skeleton_fake_item_6
+MN-3,10,Monster,monologue,meeting_2_book_skeleton_after_the_item,1,I'M PROTECTING HER,characters/monster/meeting_2_book_skeleton_after_the_item_1
+MN-3,11,Monster,monologue,meeting_2_book_skeleton_after_the_item,2,BUT WE NEED MORE.,characters/monster/meeting_2_book_skeleton_after_the_item_2
+MN-3,12,Monster,monologue,meeting_2_book_skeleton_after_the_item,3,LEAVE... LEAVE AND FETCH,characters/monster/meeting_2_book_skeleton_after_the_item_3
+MN-3,13,Monster,monologue,meeting_2_book_skeleton_after_the_item,4,FROM FIELD OF GRAVES...,characters/monster/meeting_2_book_skeleton_after_the_item_4
+MN-3,14,Monster,monologue,meeting_2_book_skeleton_after_the_item,5,DEAD MAN'S SKULL.,characters/monster/meeting_2_book_skeleton_after_the_item_5
+MN-3,15,Monster,monologue,meeting_2_book_skeleton_after_the_item,6,BE QUICK...,characters/monster/meeting_2_book_skeleton_after_the_item_6
+MN-3,16,Monster,monologue,meeting_2_book_skeleton_after_the_item,7,SISTER WITHERS...,characters/monster/meeting_2_book_skeleton_after_the_item_7
+MN-4,1,Monster,monologue,meeting_3_skeleton_dog_right_item,1,A FINE SKULL...,characters/monster/meeting_3_skeleton_dog_right_item_1
+MN-4,2,Monster,monologue,meeting_3_skeleton_dog_right_item,2,JUST WHAT I NEED,characters/monster/meeting_3_skeleton_dog_right_item_2
+MN-4,3,Monster,monologue,meeting_3_skeleton_dog_right_item,3,IT WILL SERVE WELL.,characters/monster/meeting_3_skeleton_dog_right_item_3
+MN-4,4,Monster,monologue,meeting_3_skeleton_dog_fake_item,1,WHAT IS THIS?,characters/monster/meeting_3_skeleton_dog_fake_item_1
+MN-4,5,Monster,monologue,meeting_3_skeleton_dog_fake_item,2,BAD SKULL,characters/monster/meeting_3_skeleton_dog_fake_item_2
+MN-4,6,Monster,monologue,meeting_3_skeleton_dog_fake_item,3,SO BRITTLE,characters/monster/meeting_3_skeleton_dog_fake_item_3
+MN-4,7,Monster,monologue,meeting_3_skeleton_dog_fake_item,4,FOR NOW... IT WILL DO.,characters/monster/meeting_3_skeleton_dog_fake_item_4
+MN-4,8,Monster,monologue,meeting_3_skeleton_dog_after_the_item,1,RITUAL MUST CONTINUE,characters/monster/meeting_3_skeleton_dog_after_the_item_1
+MN-4,9,Monster,monologue,meeting_3_skeleton_dog_after_the_item,2,SEEK OLD MAN.,characters/monster/meeting_3_skeleton_dog_after_the_item_2
+MN-4,10,Monster,monologue,meeting_3_skeleton_dog_after_the_item,3,WHO LIVES NEAR,characters/monster/meeting_3_skeleton_dog_after_the_item_3
+MN-4,11,Monster,monologue,meeting_3_skeleton_dog_after_the_item,4,I CRAVE BLOOD...,characters/monster/meeting_3_skeleton_dog_after_the_item_4
+MN-4,12,Monster,monologue,meeting_3_skeleton_dog_after_the_item,5,OF HIS BEAST.,characters/monster/meeting_3_skeleton_dog_after_the_item_5
+MN-4,13,Monster,monologue,meeting_3_skeleton_dog_after_the_item,6,BRING MAN'S HOUND,characters/monster/meeting_3_skeleton_dog_after_the_item_6
+MN-4,14,Monster,monologue,meeting_3_skeleton_dog_after_the_item,7,AND YOU WILL SAVE HER,characters/monster/meeting_3_skeleton_dog_after_the_item_7
+MN-5,1,Monster,monologue,meeting_4_dog_girl_right_item,1,YES---,characters/monster/meeting_4_dog_girl_right_item_1
+MN-5,2,Monster,monologue,meeting_4_dog_girl_right_item,2,YES!,characters/monster/meeting_4_dog_girl_right_item_2
+MN-5,3,Monster,monologue,meeting_4_dog_girl_right_item,3,ITS BLOOD RAN WILD,characters/monster/meeting_4_dog_girl_right_item_3
+MN-5,4,Monster,monologue,meeting_4_dog_girl_right_item,4,NOW IT FLOWS,characters/monster/meeting_4_dog_girl_right_item_4
+MN-5,5,Monster,monologue,meeting_4_dog_girl_right_item,5,THROUGH ANCIENT VEINS,characters/monster/meeting_4_dog_girl_right_item_5
+MN-5,6,Monster,monologue,meeting_4_dog_girl_right_item,6,BUT BEAST'S BLOOD...,characters/monster/meeting_4_dog_girl_right_item_6
+MN-5,7,Monster,monologue,meeting_4_dog_girl_right_item,7,IS NOT ENOUGH.,characters/monster/meeting_4_dog_girl_right_item_7
+MN-5,8,Monster,monologue,meeting_4_dog_girl_fake_item,1,STRANGE...,characters/monster/meeting_4_dog_girl_fake_item_1
+MN-5,9,Monster,monologue,meeting_4_dog_girl_fake_item,2,HIS BLOOD,characters/monster/meeting_4_dog_girl_fake_item_2
+MN-5,10,Monster,monologue,meeting_4_dog_girl_fake_item,3,DOES NOT QUENCH,characters/monster/meeting_4_dog_girl_fake_item_3
+MN-5,11,Monster,monologue,meeting_4_dog_girl_fake_item,4,ANCIENT THIRST.,characters/monster/meeting_4_dog_girl_fake_item_4
+MN-5,12,Monster,monologue,meeting_4_dog_girl_fake_item,5,I GROW WEAK...,characters/monster/meeting_4_dog_girl_fake_item_5
+MN-5,13,Monster,monologue,meeting_4_dog_girl_fake_item,6,MERE BEAST'S BLOOD--,characters/monster/meeting_4_dog_girl_fake_item_6
+MN-5,14,Monster,monologue,meeting_4_dog_girl_fake_item,7,NOT ENOUGH.,characters/monster/meeting_4_dog_girl_fake_item_7
+MN-5,15,Monster,monologue,meeting_4_dog_girl_after_the_item,1,ONLY HUMAN LIFE PAYS...,characters/monster/meeting_4_dog_girl_after_the_item_1
+MN-5,16,Monster,monologue,meeting_4_dog_girl_after_the_item,2,FOR ANOTHER'S LIFE.,characters/monster/meeting_4_dog_girl_after_the_item_2
+MN-5,17,Monster,monologue,meeting_4_dog_girl_after_the_item,3,SEEK A GIRL...,characters/monster/meeting_4_dog_girl_after_the_item_3
+MN-5,18,Monster,monologue,meeting_4_dog_girl_after_the_item,4,ALICE.,characters/monster/meeting_4_dog_girl_after_the_item_4
+MN-5,19,Monster,monologue,meeting_4_dog_girl_after_the_item,5,YOUNG BLOOD...,characters/monster/meeting_4_dog_girl_after_the_item_5
+MN-5,20,Monster,monologue,meeting_4_dog_girl_after_the_item,6,HUMAN BLOOD...,characters/monster/meeting_4_dog_girl_after_the_item_6
+MN-5,21,Monster,monologue,meeting_4_dog_girl_after_the_item,7,INNOCENT BLOOD.,characters/monster/meeting_4_dog_girl_after_the_item_7
+MN-5,22,Monster,monologue,meeting_4_dog_girl_after_the_item,8,BRING ALICE.,characters/monster/meeting_4_dog_girl_after_the_item_8
+MN-5,23,Monster,monologue,meeting_4_dog_girl_after_the_item,9,BRING HER TO ME.,characters/monster/meeting_4_dog_girl_after_the_item_9
+MN-5,24,Monster,monologue,meeting_4_dog_girl_after_the_item,10,AND YOUR SISTER WILL BE FINE.,characters/monster/meeting_4_dog_girl_after_the_item_10
+MN-6,1,Monster,monologue,meeting_5_girl_ending_before_the_item,1,YES,characters/monster/meeting_5_girl_ending_before_the_item_1
+MN-6,2,Monster,monologue,meeting_5_girl_ending_before_the_item,2,GIVE HER HERE,characters/monster/meeting_5_girl_ending_before_the_item_2
+MN-6,3,Monster,monologue,meeting_5_girl_ending_right_item,1,THE RITUAL...,characters/monster/meeting_5_girl_ending_right_item_1
+MN-6,4,Monster,monologue,meeting_5_girl_ending_right_item,2,AT AN END.,characters/monster/meeting_5_girl_ending_right_item_2
+MN-6,5,Monster,monologue,meeting_5_girl_ending_right_item,3,AND NOW...,characters/monster/meeting_5_girl_ending_right_item_3
+MN-6,6,Monster,monologue,meeting_5_girl_ending_right_item,4,I GROW.,characters/monster/meeting_5_girl_ending_right_item_4
+MN-6,7,Monster,monologue,meeting_5_girl_ending_fake_item,1,NEUGGHHH----,characters/monster/meeting_5_girl_ending_fake_item_1
+MN-6,8,Monster,monologue,meeting_5_girl_ending_fake_item,2,THIS IS NO...,characters/monster/meeting_5_girl_ending_fake_item_2
+MN-6,9,Monster,monologue,meeting_5_girl_ending_fake_item,3,HUMAN CHILD,characters/monster/meeting_5_girl_ending_fake_item_3
+MN-6,10,Monster,monologue,meeting_5_girl_ending_fake_item,4,YOU FAILED ME!!!,characters/monster/meeting_5_girl_ending_fake_item_4
+MN-6,11,Monster,monologue,meeting_5_girl_ending_fake_item,5,(*&$^&*#,characters/monster/meeting_5_girl_ending_fake_item_5
+MN-7,1,Monster,monologue,good_ending,1,WHAT HAVE YOU DONE?,characters/monster/good_ending_1
+MN-7,2,Monster,monologue,good_ending,2,WHAT HAVE YOU DONE???,characters/monster/good_ending_2
+MN-7,3,Monster,monologue,good_ending,3,NO!!!,characters/monster/good_ending_3
+MN-7,4,Monster,monologue,good_ending,4,FOR THIS--,characters/monster/good_ending_4
+MN-7,5,Monster,monologue,good_ending,5,YOU SHALL DIE,characters/monster/good_ending_5
+MN-7,6,Monster,monologue,good_ending,6,DIE,characters/monster/good_ending_6
+MN-7,7,Monster,monologue,good_ending,7,(&%&*^%*(&,characters/monster/good_ending_7
+MN-7,8,Monster,monologue,neutral_ending,1,YOU MEANT...,characters/monster/neutral_ending_1
+MN-7,9,Monster,monologue,neutral_ending,2,TO DECEIVE ME.,characters/monster/neutral_ending_2
+MN-7,10,Monster,monologue,neutral_ending,3,SUCH INSOLENCE...,characters/monster/neutral_ending_3
+MN-7,11,Monster,monologue,neutral_ending,4,WARRANTS DEATH.,characters/monster/neutral_ending_4
+MN-7,12,Monster,monologue,neutral_ending,5,LEAVE.,characters/monster/neutral_ending_5
+MN-7,13,Monster,monologue,neutral_ending,6,OR JOIN YOUR SISTER...,characters/monster/neutral_ending_6
+MN-7,14,Monster,monologue,neutral_ending,7,IN DEATH.,characters/monster/neutral_ending_7
+MN-7,15,Monster,monologue,bad_ending,1,NAIVE HUMAN,characters/monster/bad_ending_1
+MN-7,16,Monster,monologue,bad_ending,2,NO FORCE...,characters/monster/bad_ending_2
+MN-7,17,Monster,monologue,bad_ending,3,CAN STOP ME NOW,characters/monster/bad_ending_3
+MN-7,18,Monster,monologue,bad_ending,4,NO FORCE.,characters/monster/bad_ending_4

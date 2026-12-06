@@ -21,11 +21,11 @@
 	},
 	"whisper": {
 		"priority": "talk",
-		"lines": [["???", "…closer… closer…"]]
+		"lines": [["???", "…closer… closer…", "characters/monster/park_01"]]
 	},
 	"eaten": {
 		"priority": "event",
-		"lines": [["???", "MINE."]]
+		"lines": [["???", "MINE.", "characters/monster/park_02"]]
 	},
 	"lamp_trap": {
 		"priority": "event",
