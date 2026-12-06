@@ -156,11 +156,14 @@ tracks/3/path = NodePath(".")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.19999999, 1.9333333, 4.0333333, 6.766667),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.05, 0.19999999, 1.9333333, 4.0333333, 6.766667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "values": [{
 "args": ["good_ending"],
 "method": &"music"
+}, {
+"args": ["characters/village_ambience_good_ending", -6.0],
+"method": &"sfx"
 }, {
 "args": ["What happened?", "Crowd", 0.0],
 "method": &"say"

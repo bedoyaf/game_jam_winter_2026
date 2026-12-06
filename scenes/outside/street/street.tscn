@@ -8,25 +8,25 @@
 [ext_resource type="PackedScene" path="res://scenes/outside/objects/street_lamp.tscn" id="13_streetlamp"]
 [ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle_target.tscn" id="20_target"]
 [ext_resource type="PackedScene" path="res://scenes/outside/park_lamp/park_lamp.tscn" id="21_park_lamp"]
-[ext_resource type="Script" path="res://scripts/outside/rect_art/rect_art.gd" id="29_rect_art"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/bush.png" id="30_bush"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/tombstone.png" id="31_tomb"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/chair.png" id="32_chair"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/house_lights_of.png" id="33_house"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/fence.png" id="34_fence"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/dog_house.png" id="35_kennel"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/hatch_closed.png" id="36_hatch"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/fence_gate_closed.png" id="37_gate"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/house_transparent_window.png" id="38_house_window"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/family_house_dark_window.png" id="39_family_house"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/big_house_dark_window.png" id="40_big_house"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/clinic_dark_window.png" id="41_clinic"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/guard_dark_window.png" id="42_guard"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/street_lamp_of.png" id="43_lamp_off"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/street_lamp_on.png" id="44_lamp_on"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/fence_gate_opened.png" id="45_gate_open"]
+[ext_resource type="Script" uid="uid://bnwby63ye2cbs" path="res://scripts/outside/rect_art/rect_art.gd" id="29_rect_art"]
+[ext_resource type="Texture2D" uid="uid://jwfrj4qdwdit" path="res://content/sprites/outside/objects/outside/bush.png" id="30_bush"]
+[ext_resource type="Texture2D" uid="uid://dsk6t2oku7ilv" path="res://content/sprites/outside/objects/outside/tombstone.png" id="31_tomb"]
+[ext_resource type="Texture2D" uid="uid://cnvcp6pb7geve" path="res://content/sprites/outside/objects/outside/chair.png" id="32_chair"]
+[ext_resource type="Texture2D" uid="uid://y6ct6o607loy" path="res://content/sprites/outside/objects/house_lights_of.png" id="33_house"]
+[ext_resource type="Texture2D" uid="uid://4cx1u01uqm2d" path="res://content/sprites/outside/objects/outside/fence.png" id="34_fence"]
+[ext_resource type="Texture2D" uid="uid://b66xxuvwirrcl" path="res://content/sprites/outside/objects/outside/dog_house.png" id="35_kennel"]
+[ext_resource type="Texture2D" uid="uid://cch4b1wi0d770" path="res://content/sprites/outside/objects/outside/hatch_closed.png" id="36_hatch"]
+[ext_resource type="Texture2D" uid="uid://biaj20n3tgipi" path="res://content/sprites/outside/objects/outside/fence_gate_closed.png" id="37_gate"]
+[ext_resource type="Texture2D" uid="uid://b1c58ghvsntfw" path="res://content/sprites/outside/objects/house_transparent_window.png" id="38_house_window"]
+[ext_resource type="Texture2D" uid="uid://cxfbfxmvyy0iw" path="res://content/sprites/outside/objects/family_house_dark_window.png" id="39_family_house"]
+[ext_resource type="Texture2D" uid="uid://bngherx6jvia6" path="res://content/sprites/outside/objects/big_house_dark_window.png" id="40_big_house"]
+[ext_resource type="Texture2D" uid="uid://b0b21ps85ndol" path="res://content/sprites/outside/objects/clinic_dark_window.png" id="41_clinic"]
+[ext_resource type="Texture2D" uid="uid://c1isncmxkk0mr" path="res://content/sprites/outside/objects/guard_dark_window.png" id="42_guard"]
+[ext_resource type="Texture2D" uid="uid://x11jqg76pmbk" path="res://content/sprites/outside/objects/outside/street_lamp_of.png" id="43_lamp_off"]
+[ext_resource type="Texture2D" uid="uid://bdpan4mijspni" path="res://content/sprites/outside/objects/outside/street_lamp_on.png" id="44_lamp_on"]
+[ext_resource type="Texture2D" uid="uid://cljghet2gjxyp" path="res://content/sprites/outside/objects/outside/fence_gate_opened.png" id="45_gate_open"]
 [ext_resource type="PackedScene" path="res://scenes/parallax_trees/parallax_trees.tscn" id="46_fg_trees"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/other/ground.png" id="47_ground"]
+[ext_resource type="Texture2D" uid="uid://b4da6l1xwq3fh" path="res://content/sprites/outside/other/ground.png" id="47_ground"]
 
 [sub_resource type="Resource" id="Resource_rds30"]
 script = ExtResource("8_0pajq")
@@ -92,7 +92,6 @@ color = Color(0, 0, 0, 1)
 scroll_scale = 1.5
 blur = 110.0
 base_y = 1450.0
-tree_count = 12
 spacing_jitter = 0.9
 height_min = 1000.0
 height_max = 1700.0
@@ -115,12 +114,12 @@ script = ExtResource("1_street")
 position = Vector2(-17, -5)
 layers = Array[ExtResource("8_0pajq")]([SubResource("Resource_rds30"), SubResource("Resource_bush_far"), SubResource("Resource_t068a"), SubResource("Resource_bush_mid"), SubResource("Resource_nnr1g")])
 
-[node name="ForegroundBushes" parent="." instance=ExtResource("46_fg_trees")]
+[node name="ForegroundBushes" parent="." unique_id=1097126061 instance=ExtResource("46_fg_trees")]
 layers = Array[ExtResource("8_0pajq")]([SubResource("Resource_fg_bush_far"), SubResource("Resource_fg_bush_near")])
 placement = 1
 forest_seed = 7
 
-[node name="ForegroundLeaves" parent="." instance=ExtResource("46_fg_trees")]
+[node name="ForegroundLeaves" parent="." unique_id=1769665152 instance=ExtResource("46_fg_trees")]
 position = Vector2(0, -4700)
 scale = Vector2(1, -1)
 layers = Array[ExtResource("8_0pajq")]([SubResource("Resource_fg_branches")])
@@ -135,7 +134,7 @@ offset_bottom = 7071.4287
 mouse_filter = 2
 color = Color(0.32, 0.33, 0.35, 1)
 
-[node name="GroundArt" type="ColorRect" parent="."]
+[node name="GroundArt" type="ColorRect" parent="." unique_id=1177011495]
 offset_left = -100000.0
 offset_top = -45.0
 offset_right = 100000.0
@@ -143,7 +142,7 @@ offset_bottom = 3435.0
 mouse_filter = 2
 color = Color(0.32, 0.33, 0.35, 0)
 
-[node name="Art" type="Node2D" parent="GroundArt"]
+[node name="Art" type="Node2D" parent="GroundArt" unique_id=976990422]
 script = ExtResource("29_rect_art")
 texture = ExtResource("47_ground")
 sink = 0.0
@@ -155,12 +154,12 @@ offset_right = 4596.4287
 mouse_filter = 2
 color = Color(0.42, 0.4, 0.38, 0)
 
-[node name="Art" type="Node2D" parent="YourHouse"]
+[node name="Art" type="Node2D" parent="YourHouse" unique_id=1943156574]
 script = ExtResource("29_rect_art")
 texture = ExtResource("40_big_house")
 height_scale = 1.155
-align = 0.65
 repeat = false
+align = 0.65
 
 [node name="Hatch" type="ColorRect" parent="." unique_id=502768435]
 offset_left = 3447.3215
@@ -189,7 +188,7 @@ offset_right = 11696.1
 mouse_filter = 2
 color = Color(0.48, 0.44, 0.4, 0)
 
-[node name="Art" type="Node2D" parent="GirlHouse"]
+[node name="Art" type="Node2D" parent="GirlHouse" unique_id=1381897840]
 script = ExtResource("29_rect_art")
 texture = ExtResource("39_family_house")
 repeat = false
@@ -213,7 +212,7 @@ color = Color(0.3, 0.3, 0.3, 1)
 
 [node name="Bedside" parent="." unique_id=1481585565 instance=ExtResource("2_tj1cq")]
 unique_name_in_owner = true
-position = Vector2(9227.0, -2646.8)
+position = Vector2(9227, -2646.8)
 scale = Vector2(0.6, 0.6)
 color = Color(1, 0.8, 0.55, 1)
 light_range = 494.99999999999994
@@ -262,17 +261,17 @@ offset_bottom = -1237.5
 mouse_filter = 2
 color = Color(0.28, 0.27, 0.25, 1)
 
-[node name="OldManWindowFront" type="ColorRect" parent="."]
+[node name="OldManWindowFront" type="ColorRect" parent="." unique_id=1889096798]
 unique_name_in_owner = true
 z_index = 1
 offset_left = 21817.33
 offset_top = -2230.357
-offset_right = 22764.114
+offset_right = 22764.113
 offset_bottom = -1047.857
 mouse_filter = 2
 color = Color(1, 1, 1, 0)
 
-[node name="Art" type="Node2D" parent="OldManWindowFront"]
+[node name="Art" type="Node2D" parent="OldManWindowFront" unique_id=591447484]
 script = ExtResource("29_rect_art")
 texture = ExtResource("38_house_window")
 sink = 0.0
@@ -312,7 +311,7 @@ offset_right = 22275.0
 mouse_filter = 2
 color = Color(0.16, 0.2, 0.16, 0)
 
-[node name="Art" type="Node2D" parent="Hedge"]
+[node name="Art" type="Node2D" parent="Hedge" unique_id=1180418802]
 script = ExtResource("29_rect_art")
 texture = ExtResource("30_bush")
 
@@ -350,12 +349,12 @@ offset_right = -20683.93
 mouse_filter = 2
 color = Color(0.4, 0.39, 0.4, 0)
 
-[node name="Art" type="Node2D" parent="Clinic"]
+[node name="Art" type="Node2D" parent="Clinic" unique_id=1387197201]
 script = ExtResource("29_rect_art")
 texture = ExtResource("41_clinic")
 height_scale = 1.05
-align = 1.0
 repeat = false
+align = 1.0
 
 [node name="ClinicRoof" type="ColorRect" parent="." unique_id=730298092]
 visible = false
@@ -470,7 +469,7 @@ offset_right = -34296.43
 mouse_filter = 2
 color = Color(0.36, 0.35, 0.33, 0)
 
-[node name="Art" type="Node2D" parent="Booth"]
+[node name="Art" type="Node2D" parent="Booth" unique_id=1540655958]
 script = ExtResource("29_rect_art")
 texture = ExtResource("42_guard")
 height_scale = 1.08
@@ -522,7 +521,7 @@ offset_right = -39865.18
 mouse_filter = 2
 color = Color(0.2, 0.2, 0.2, 1)
 
-[node name="GraveGate" type="ColorRect" parent="."]
+[node name="GraveGate" type="ColorRect" parent="." unique_id=2059773247]
 z_index = -1
 offset_left = -40041.965
 offset_top = -1115.0
@@ -530,7 +529,7 @@ offset_right = -38892.855
 mouse_filter = 2
 color = Color(0.2, 0.2, 0.2, 0)
 
-[node name="Art" type="Node2D" parent="GraveGate"]
+[node name="Art" type="Node2D" parent="GraveGate" unique_id=1531898516]
 script = ExtResource("29_rect_art")
 texture = ExtResource("45_gate_open")
 repeat = false
@@ -546,7 +545,7 @@ offset_bottom = -141.429
 mouse_filter = 2
 color = Color(0.17, 0.17, 0.17, 1)
 
-[node name="GraveFence" type="ColorRect" parent="."]
+[node name="GraveFence" type="ColorRect" parent="." unique_id=1012237721]
 z_index = -1
 offset_left = -83973.21
 offset_top = -1115.0
@@ -554,7 +553,7 @@ offset_right = -40041.965
 mouse_filter = 2
 color = Color(0.2, 0.2, 0.2, 0)
 
-[node name="Art" type="Node2D" parent="GraveFence"]
+[node name="Art" type="Node2D" parent="GraveFence" unique_id=302535558]
 script = ExtResource("29_rect_art")
 texture = ExtResource("34_fence")
 flip_alternate = false
