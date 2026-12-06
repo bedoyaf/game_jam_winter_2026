@@ -6,7 +6,7 @@ Layers of tree silhouettes for the 2D outside scenes, either behind everything o
 
 ## Drawings
 
-- **Format:** a PNG silhouette on a transparent background, any colour (only the shape is used). Currently `sprites/tree1.png`.
+- **Format:** a PNG silhouette on a transparent background, any colour (only the shape is used). Currently `tree1-3.png` in `content/sprites/outside/objects/outside/`.
 - **The base:** the bottom of the drawn shape is placed on the layer's ground line. Transparent margins in the image don't matter, because the code finds the drawn area.
 - **Blur:** goes beyond the image edges, so the drawing can touch them.
 - **Adding more:** add them to `textures` on the `ParallaxTrees` node (shared by all layers), or give a layer its own `textures` list.

@@ -10,7 +10,8 @@
 [ext_resource type="PackedScene" path="res://scenes/outside/park_lamp/park_lamp.tscn" id="21_park_lamp"]
 [ext_resource type="Script" uid="uid://bnwby63ye2cbs" path="res://scripts/outside/rect_art/rect_art.gd" id="29_rect_art"]
 [ext_resource type="Texture2D" uid="uid://jwfrj4qdwdit" path="res://content/sprites/outside/objects/outside/bush.png" id="30_bush"]
-[ext_resource type="Texture2D" uid="uid://dsk6t2oku7ilv" path="res://content/sprites/outside/objects/outside/tombstone.png" id="31_tomb"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/tombstone_lighter.png" id="31_tomb"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/bush4.png" id="56_bush4"]
 [ext_resource type="Texture2D" uid="uid://cnvcp6pb7geve" path="res://content/sprites/outside/objects/outside/chair.png" id="32_chair"]
 [ext_resource type="Texture2D" uid="uid://y6ct6o607loy" path="res://content/sprites/outside/objects/house_lights_of.png" id="33_house"]
 [ext_resource type="Texture2D" uid="uid://4cx1u01uqm2d" path="res://content/sprites/outside/objects/outside/fence.png" id="34_fence"]
@@ -691,7 +692,7 @@ color = Color(0.24, 0.24, 0.25, 0)
 [node name="Art" type="Node2D" parent="Gravestone1" unique_id=1794278640]
 script = ExtResource("29_rect_art")
 texture = ExtResource("31_tomb")
-height_scale = 1.4
+height_scale = 2.5
 
 [node name="Gravestone2" type="ColorRect" parent="." unique_id=114271940]
 z_index = -1
@@ -704,7 +705,7 @@ color = Color(0.24, 0.24, 0.25, 0)
 [node name="Art" type="Node2D" parent="Gravestone2" unique_id=1128339720]
 script = ExtResource("29_rect_art")
 texture = ExtResource("31_tomb")
-height_scale = 1.4
+height_scale = 2.5
 
 [node name="Gravestone3" type="ColorRect" parent="." unique_id=432825128]
 z_index = -1
@@ -717,7 +718,7 @@ color = Color(0.24, 0.24, 0.25, 0)
 [node name="Art" type="Node2D" parent="Gravestone3" unique_id=1132149144]
 script = ExtResource("29_rect_art")
 texture = ExtResource("31_tomb")
-height_scale = 1.4
+height_scale = 2.5
 
 [node name="Gravestone4" type="ColorRect" parent="." unique_id=1184495929]
 z_index = -1
@@ -730,7 +731,7 @@ color = Color(0.24, 0.24, 0.25, 0)
 [node name="Art" type="Node2D" parent="Gravestone4" unique_id=33080606]
 script = ExtResource("29_rect_art")
 texture = ExtResource("31_tomb")
-height_scale = 1.4
+height_scale = 2.5
 
 [node name="Gravestone5" type="ColorRect" parent="." unique_id=81793909]
 z_index = -1
@@ -743,7 +744,7 @@ color = Color(0.24, 0.24, 0.25, 0)
 [node name="Art" type="Node2D" parent="Gravestone5" unique_id=449549863]
 script = ExtResource("29_rect_art")
 texture = ExtResource("31_tomb")
-height_scale = 1.4
+height_scale = 2.5
 
 [node name="Gravestone6" type="ColorRect" parent="." unique_id=1472308046]
 z_index = -1
@@ -756,7 +757,7 @@ color = Color(0.24, 0.24, 0.25, 0)
 [node name="Art" type="Node2D" parent="Gravestone6" unique_id=804399585]
 script = ExtResource("29_rect_art")
 texture = ExtResource("31_tomb")
-height_scale = 1.4
+height_scale = 2.5
 
 [node name="GraveLamp1Pole" type="ColorRect" parent="." unique_id=170538000]
 visible = false
@@ -788,9 +789,17 @@ offset_right = -41544.645
 mouse_filter = 2
 color = Color(0.24, 0.24, 0.25, 0)
 
+[node name="Bush" type="Node2D" parent="LookoutGraves"]
+z_index = -1
+script = ExtResource("29_rect_art")
+texture = ExtResource("56_bush4")
+height_scale = 1.4
+repeat = false
+
 [node name="Art" type="Node2D" parent="LookoutGraves" unique_id=544796642]
 script = ExtResource("29_rect_art")
 texture = ExtResource("31_tomb")
+height_scale = 1.8
 
 [node name="GraveLamp2Pole" type="ColorRect" parent="." unique_id=1787630906]
 visible = false
