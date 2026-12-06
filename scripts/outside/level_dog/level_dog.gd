@@ -13,8 +13,7 @@ const LINES := "res://content/dialogue/act3.json"  ## all act 3 lines
 const HATCH_X := 230.0 * S
 const GIRL_X := 530.0 * S
 const DOOR_X := 1365.0 * S
-const GARDEN_X0 := 1458.0 * S  ## the garden: between the house wall and the gate
-const GARDEN_X1 := 1840.0 * S
+const GARDEN_X0 := 1458.0 * S  ## the garden: between the house wall and the gate (_garden_x1())
 const PARK_X := 2060.0 * S  ## the dark rule starts here
 const CANDLE_X := 2010.0 * S
 const DOG_X := 4400.0 * S
@@ -38,6 +37,9 @@ const SHUTOFF_INTERVAL := 9.0  ## seconds between lamps going out
 const SHAKE_STRENGTH := 80.0  ## screen shake when Buddy is found (world units)
 const SHAKE_TIME := 0.8
 const FOLLOW_GAP := 70.0 * S
+## From the held candle's flame (HandFlame's origin) to the bottom of its holder, where the
+## tentacle grips it (candle.png at the HandFlame/Art scale 0.2).  # martin
+const CANDLE_GRIP := Vector2(2.0, 185.0)
 const DOG_SPEED := 3300.0
 ## Spawn (checkpoint) -> park lamp lit when you respawn there, so you never start in the dark.
 const SPAWN_LAMPS := {"park": 0, "middle": 3, "dog": 6}
@@ -136,7 +138,7 @@ func _process(delta: float) -> void:
 	super(delta)
 	_follow(delta)
 	if State.flag("has_candle") and _tentacle.is_busy():
-		_hand_flame.global_position = _tentacle.tip_position()  # the tentacle carries the flame to the lamp
+		_hand_flame.global_position = _tentacle.tip_position() - CANDLE_GRIP  # the tentacle carries it to the lamp, by the holder  # martin
 	else:
 		_hand_flame.position = Vector2(170.0 * _player.facing, -330.0 if _player.is_crouching else -560.0)
 	_held_plush.position = Vector2(110.0 * _player.facing, -230.0 if _player.is_crouching else -380.0)
@@ -352,7 +354,7 @@ func _build_garden() -> void:
 	_gate_block.global_position = Vector2(_street.garden_gate_bar_x(), -1500.0)  # jakub: on the shut gate's bar
 	_set_gate(State.flag("gate_open"), false)  # the courtyard starts shut
 	# Back in the garden with Buddy, gate still open: the boy weighs the two choices.  # martin
-	add_trigger(GARDEN_X0, GARDEN_X1, _dialogue.play.bind("garden_choice"),
+	add_trigger(GARDEN_X0, _garden_x1(), _dialogue.play.bind("garden_choice"),
 			func() -> bool: return _dog_following() and State.flag("gate_open"))
 	_old_man.active = false
 	if State.flag("dog_locked") and not State.flag("gave_dog"):
@@ -408,8 +410,13 @@ func _kennel_x() -> float:
 	return art.global_position.x + (art.get_parent() as Control).size.x * 0.5
 
 
+## The garden's park end: the shut gate's post, so the garden follows the gate when it's moved.  # martin
+func _garden_x1() -> float:
+	return _street.garden_gate_bar_x()
+
+
 func _in_garden(x: float) -> bool:
-	return x >= GARDEN_X0 and x <= GARDEN_X1
+	return x >= GARDEN_X0 and x <= _garden_x1()
 
 
 

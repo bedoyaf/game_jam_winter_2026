@@ -61,6 +61,23 @@ func _draw() -> void:
 			draw_texture_rect_region(texture, Rect2(x, size.y + sink - h, w, h), src)
 
 
+## Where the (first) copy of the drawing is, in global coordinates. Lets code find a spot in
+## the art, e.g. a door at 70 % of a house's width.  # martin
+func drawn_rect() -> Rect2:
+	var parent := get_parent() as Control
+	if texture == null or parent == null:
+		return Rect2(global_position, Vector2.ZERO)
+	var src := region if region.has_area() else _drawn_rect(texture)
+	var size := parent.size
+	var h := size.y * height_scale
+	var w := src.size.x * h / src.size.y
+	var n := maxi(1, ceili(size.x / w - 0.05)) if repeat else 1
+	var x0 := (size.x - w) * align if n == 1 else 0.0
+	var local := Rect2(x0, size.y + sink - h, w, h)
+	var xf := get_global_transform()
+	return Rect2(xf * local.position, xf.basis_xform(local.size))
+
+
 static func _drawn_rect(tex: Texture2D) -> Rect2:
 	var key := tex.resource_path
 	if not _used.has(key):
