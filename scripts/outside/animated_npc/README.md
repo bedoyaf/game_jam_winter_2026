@@ -8,7 +8,7 @@ On an NPC node, swap the script `npc.gd` for `animated_npc.gd` and fill the **An
 | Export | What |
 |---|---|
 | `idle_frames`, `idle_fps` | Loop while standing |
-| `move_frames`, `move_fps` | Loop while moving (a `walk` step, or a script moving the node, e.g. Buddy following you) |
+| `move_frames`, `move_fps` | Loop while moving (a `walk` step, or a script moving the node, e.g. Fido following you) |
 | `gait_frames` (4: a1, a2, b1, b2), `tremble_fps`, `tremble_time`, `step_time` | A shaky walk: tremble in place on a1/a2, take one step, tremble on b1/b2, step... `speed` stays the **average** speed, so routes take as long as before |
 | `hurry_speed` + `hurry` (var, not exported) | While `hurry` is on, walk steps go at `hurry_speed` and the gait steps without trembling (act 1: the old man rushing from the kitchen to his study) |
 | `sit_frames`, `sit_fps` | **Sitting**: loop while standing still on his seat (the x the node starts at). Front views with the chair in the drawing: drawn whole and never mirrored, placed on the same canvas as the standing frames |
@@ -20,7 +20,7 @@ On an NPC node, swap the script `npc.gd` for `animated_npc.gd` and fill the **An
 
 ## Used by
 - The old man in act 1 (`%StudyMan`) and act 3 (`%OldMan`): idle `right_walking1/2` tremble, gait `right_walking1–4`. The act 1 window man keeps the front-facing still (`npc.gd`).
-- Buddy in act 3: idle `dog_right_sitting1/2` (tail, 3 fps), move `dog_right_running1–3` (12 fps).
+- Fido in act 3: idle `dog_right_sitting1/2` (tail, 3 fps), move `dog_right_running1–3` (12 fps).
 - Act 2 kids (`level_bones`): idle/move = their 4 bounce frames (`child1`–`child3`), 4 fps idle.
 - The girl in act 4 (`level_girl`): idle `little_girl1`, move `little_girl1–6` (10 fps).
 - The doctor in act 1 (`level_book`) and act 2 (`level_bones`): idle `doctor_idle1–9` (6 fps), move `doctor_walk1–6` (9 fps), sit `doctor_sitting`, `1`, `2`, `1` (1.5 fps), sleep `doctor_sitting_sleeping`, `2` (act 2 way back), seat `chair.png`, `sit_region` (150, 450, 1100, 1650).

@@ -23,3 +23,4 @@ func _process(_delta: float) -> void:
 	_shown = k
 	for t in trees:
 		t.set("tint_amount", 1.0 - k)
+		t.visible = k > 0.0  # fully faded out: don't draw it at all (its blur is expensive)  # filip

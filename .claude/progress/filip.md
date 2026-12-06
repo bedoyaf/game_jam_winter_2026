@@ -31,7 +31,9 @@ Branch: filip1
 - Cutscene sounds: tentacle_squatch (from Downloads) on the intro grab; extra sfx tracks in intro, neutral and bad endings
 - Forest pass: 2 bush layers in the street parallax (Resource_bush_far/mid), all torches 795.5 high (flame now drawn under the lighting), forest eyes sky-only + fainter (outside_sky_only.gdshader), bush/tree eyes dimmer
 - Fix list: act 4 wardrobe is a standing cover (Coats rect full height, spot check no longer needs crouch); act 2 Watchman+Patrol z 3 (in front of bushes); act 3 gate collider on the drawn gate; newspaper text above the paper; street `show_hatch` (off in the intro); brother in the good ending crowd; basement_exit_cutscene.tscn (empty timeline) after meeting 1 (Story.FIRST_EXIT_CUTSCENE); shared scenes/ui/menu_theme.tres (main menu, settings, pause); pause menu Quit
+- jakub: projector (act 2) shadow now uses projector_shadow.png, revealed beam→screen at half height (`shadow_scale` 0.5). street.tscn GraveWall lifted 67 (bottom on the ground line: people no longer look like they float in front of it). level_bones.gd: doctor walks the light-switch trip at 75% pace (`doctor_switch_pace`).
 ## Requests to teammates
+- jakub: girl_selftest stands at the old front door (420*S); Martin moved the door to street.girl_door_x(), so 10 checks fail. The door works (checked).
 - jakub: TentacleTarget hover = spiral_tentacle sprite (grows in, slowly spins, pale rim via content/shaders/spiral_rim.gdshader, z 101) instead of the debug ring; new exports highlight_texture/min_size/spin/tween
 - jakub: level_bones guard lines wait 7 s after the skull pickup (watchman_arrives timer 7 s; patrol grumbles via `_grumble()` held by `_watchman_quiet_until`)
 - martin: newspaper prefab paper drawn at half size (Lying scale 0.5, 0.2)
@@ -84,6 +86,7 @@ Branch: filip1
 - jakub (asked by Filip): projector.gd: `objects/projector_running` loops at the lens while on (AudioStreamPlayer2D, exports `running_sound`, `running_db`, `sound_range`); README updated.
 - martin (asked by Filip): parallax_trees: cheaper blur (9 mipmap reads instead of 37; `_mipmapped()` in parallax_trees.gd builds the mipmaps). Screenshots identical within run-to-run noise; tree GPU cost about -70%. README updated.
 - filip: scene_manager.gd (shared): after a scene change it stays black 3 frames + 0.1 s before fading in (hides the blink of the new scene's first frames).
+- jakub (asked by Filip): Buddy renamed to Fido everywhere: node `%Fido` (level_dog.tscn, good ending crowd), dialogue ids `fido_found`, `gate_fido_home`, `old_man_fido`, `window_fido`, level_dog.gd/level_book.gd, poster, READMEs, and your dog/dialogue selftests (all pass).
 
 ## Doc deviations / open questions
 - Street and house are one scene (level_book.tscn); the house interior sits to the right of the street and doors teleport. Same flow and spawns as the doc.

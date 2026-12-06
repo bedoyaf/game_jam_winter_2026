@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://xxlmjs8yhmu"]
 
 [ext_resource type="Script" uid="uid://b1g8m6kamyjyp" path="res://scripts/outside/level_book/level_book.gd" id="1_qv1r4"]
-[ext_resource type="PackedScene" uid="uid://bvu6rigjxxk8e" path="res://scenes/outside/lamp/lamp.tscn" id="2_tj1cq"]
+[ext_resource type="PackedScene" path="res://scenes/outside/lamp/lamp.tscn" id="2_tj1cq"]
 [ext_resource type="Script" uid="uid://cjaw3pg5mtpok" path="res://scripts/outside/level_book/npc.gd" id="4_43npj"]
 [ext_resource type="Texture2D" uid="uid://dkfqkufdjj1bn" path="res://content/sprites/outside/npcs/old_man/front_facing.png" id="5_2x6xc"]
 [ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle_target.tscn" id="6_kpfwo"]
@@ -43,7 +43,7 @@
 [ext_resource type="Texture2D" uid="uid://cnvcp6pb7geve" path="res://content/sprites/outside/objects/outside/chair.png" id="42_seat"]
 [ext_resource type="Script" uid="uid://bqn5xecg7mwul" path="res://scripts/outside/parallax_prop/parallax_prop.gd" id="50_parallax"]
 [ext_resource type="Script" uid="uid://bnwby63ye2cbs" path="res://scripts/outside/rect_art/rect_art.gd" id="51_rect_art"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/table_with_cloth.png" id="52_table"]
+[ext_resource type="Texture2D" uid="uid://uisbp08o6eyn" path="res://content/sprites/outside/objects/inside_house/table_with_cloth.png" id="52_table"]
 [ext_resource type="Texture2D" uid="uid://cbnsuc6rqjcq5" path="res://content/sprites/outside/objects/inside_house/bookcase_full.png" id="53_bookcase_full"]
 [ext_resource type="Texture2D" uid="uid://t8rxl7vl2qm7" path="res://content/sprites/outside/objects/inside_house/bookcase_missing.png" id="54_bookcase_missing"]
 [ext_resource type="Texture2D" uid="uid://d0m3lgfjiktm6" path="res://content/sprites/outside/objects/inside_house/window.png" id="55_window"]
@@ -89,13 +89,13 @@ shader_parameter/sky_horizon = 0.06
 shader_parameter/exposure = 1.4
 shader_parameter/ground_depth_falloff = 448.0
 shader_parameter/light_count = 4
-shader_parameter/light_a = PackedVector4Array(0.73246944, 0.64952725, -0.7833269, 0.62161, 0.3416836, 0.68489325, 0, 1, 0.4622272, 0.61990434, 0, 1, 0.65444463, 0.69509614, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_b = PackedVector4Array(1.6, 6000, 2500, 7, 2.2009592, 90, 18, 0, 1.5, 4200, 2475, 7, 1.5, 4596.4287, 1608.75, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_c = PackedVector4Array(0.9848077, 0.9135454, 0.08, 0.3, -2, -3, 1, 0.045, -2, -3, 1, 0.05, -2, -3, 1, 0.05, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_d = PackedVector4Array(0, 128, 0.05, 960, 0, 80, 0, 36, 0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_e = PackedVector4Array(0.6, 0.7, 1, 0, 1, 0.08, 0.05, 0, 1, 0.93, 0.8, 0, 1, 0.93, 0.8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/ground_uv_y = 0.7619158616706506
-shader_parameter/px_per_unit = 0.07828497
+shader_parameter/light_a = PackedVector4Array(0.36044776, 0.6105058, 0, 1, 0.43631837, 0.5639527, 0, 1, 0.55730104, 0.6178144, 0, 1, 0.46885213, 0.6074176, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_b = PackedVector4Array(2.2154343, 90, 18, 0, 1.5, 4200, 2475, 7, 1.5, 4596.4287, 1608.75, 7, 1.1309708, 2121.4285, 742.5, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_c = PackedVector4Array(-2, -3, 1, 0.045, -2, -3, 1, 0.05, -2, -3, 1, 0.05, -2, -3, 1, 0.04, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_d = PackedVector4Array(0, 80, 0, 36, 0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0.5, 50, 0.1, 318.2143, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_e = PackedVector4Array(1, 0.08, 0.05, 0, 1, 0.93, 0.8, 0, 1, 0.93, 0.8, 0, 1, 0.75, 0.45, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/ground_uv_y = 0.6656790236143677
+shader_parameter/px_per_unit = 0.040436447
 
 [node name="LevelBook" type="Node2D" unique_id=326504557]
 script = ExtResource("1_qv1r4")
@@ -270,11 +270,28 @@ offset_right = 883.9286
 mouse_filter = 2
 color = Color(0.25, 0.21, 0.17, 1)
 
+[node name="HallWindow2" type="ColorRect" parent="House" unique_id=1354285527]
+offset_left = 6065.285
+offset_top = -1805.0
+offset_right = 7066.785
+offset_bottom = -567.5
+scale = Vector2(0.65496063, 0.65496063)
+mouse_filter = 2
+color = Color(0.1, 0.12, 0.17, 1)
+
+[node name="Art" type="Sprite2D" parent="House/HallWindow2" unique_id=1280016691]
+scale = Vector2(3.7372, 3.7372)
+texture = ExtResource("55_window")
+centered = false
+region_enabled = true
+region_rect = Rect2(18, 19, 268, 331)
+
 [node name="HallWindow" type="ColorRect" parent="House" unique_id=1708054722]
-offset_left = 1090.3
-offset_top = -2651.7856
-offset_right = 2091.8
-offset_bottom = -1414.2856
+offset_left = 1073.2844
+offset_top = -1810.0001
+offset_right = 2074.7844
+offset_bottom = -572.5001
+scale = Vector2(0.65496063, 0.65496063)
 mouse_filter = 2
 color = Color(0.1, 0.12, 0.17, 1)
 
@@ -403,10 +420,10 @@ repeat = false
 region = Rect2(11, 37, 1956, 2784)
 
 [node name="StudyCabinet" type="ColorRect" parent="House" unique_id=995485659]
-offset_left = 10000.0
-offset_top = -2500.0
-offset_right = 10717.0
-offset_bottom = -1800.0
+offset_left = 9899.285
+offset_top = -1678.0
+offset_right = 10616.285
+offset_bottom = -978.0
 mouse_filter = 2
 color = Color(0.3, 0.26, 0.22, 0)
 
@@ -418,10 +435,10 @@ repeat = false
 region = Rect2(226, 1000, 597, 583)
 
 [node name="StudyCabinet2" type="ColorRect" parent="House" unique_id=1997627721]
-offset_left = 10717.0
-offset_top = -2500.0
-offset_right = 11434.0
-offset_bottom = -1800.0
+offset_left = 10573.285
+offset_top = -1679.0
+offset_right = 11290.285
+offset_bottom = -979.0
 mouse_filter = 2
 color = Color(0.3, 0.26, 0.22, 0)
 
@@ -587,7 +604,7 @@ width = 141.42857
 unique_name_in_owner = true
 z_index = 99
 z_as_relative = false
-position = Vector2(60036.535, -10753.342)
+position = Vector2(61698.484, -13045.398)
 script = ExtResource("9_i3l5y")
 
 [node name="Lighting" type="Node2D" parent="." unique_id=543153445]

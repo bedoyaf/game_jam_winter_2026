@@ -4,7 +4,7 @@ extends Node2D
 ## Prints PASS/FAIL per check and quits.
 
 const DialogueScene := preload("res://scenes/dialogue/dialogue.tscn")
-const ACT1_IDS := ["hint_crouch", "hint_tentacle", "girl_way_there", "window_buddy",
+const ACT1_IDS := ["hint_crouch", "hint_tentacle", "girl_way_there", "window_fido",
 		"window_whistle", "porch_bulb", "overhear", "radio", "radio_off", "floor_lamp_fuses",
 		"book_missed", "study_gone", "study_doubt", "study_stuffy", "window_open", "girl_awake",
 		"flicker_1", "flicker_2", "flicker_3", "girl_sees_book", "girl_sees_you", "give_book",

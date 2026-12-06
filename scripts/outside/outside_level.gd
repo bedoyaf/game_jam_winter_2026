@@ -229,7 +229,7 @@ func _end(_text: String) -> void:
 # ---------------------------------------------------------------- light & detection
 
 func player_point() -> Vector2:
-	return Vector2(_player.global_position.x, CROUCH_POINT if _player.is_crouching else STAND_POINT)
+	return Vector2(_player.global_position.x, (CROUCH_POINT if _player.is_crouching else STAND_POINT) * _player.size)  # martin: size
 
 
 func in_cover(p: Vector2) -> bool:
@@ -325,12 +325,12 @@ func _process(delta: float) -> void:
 	_flash_time -= delta
 	_tentacle.enabled = not _frozen and absf(_player.velocity.x) < 1.0  # stand still to use it; walking pulls it back
 	if not _frozen:
-		_tentacle.position.y = TENTACLE_CROUCH_Y if _player.is_crouching else TENTACLE_Y
+		_tentacle.position.y = (TENTACLE_CROUCH_Y if _player.is_crouching else TENTACLE_Y) * _player.size  # martin: size
 		_check_triggers()
 		_check_hints()
 		var p := player_point()
 		# Behind cover (standing or crouched): no shadow outline showing through it.
-		var hidden := in_cover(Vector2(p.x, CROUCH_POINT))
+		var hidden := in_cover(Vector2(p.x, CROUCH_POINT * _player.size))  # martin: size
 		_player.casts_shadow = not hidden
 		_tentacle.z_index = TENTACLE_COVER_Z if hidden else _tentacle_z
 		is_lit = is_point_lit(p)

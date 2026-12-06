@@ -26,11 +26,13 @@ const BEAM_REACH := 1060.0
 	set(v): throw = v; _apply()
 ## Seconds the shadow writhes on the screen.
 @export var shadow_time := 2.5
-## Art for the shadow, drawn for a projector facing right: it stretches from the beam toward the
-## screen as it grows. Empty = the code-drawn placeholder tentacle.
+## Art for the shadow, drawn for a projector facing right (left end at the beam). It is uncovered
+## from the beam toward the screen as it grows, never squashed. Empty = the code-drawn tentacle.
 @export var shadow_texture: Texture2D
-## Height of shadow_texture on the screen, world units.
-@export var shadow_height := 1400.0
+## Height of shadow_texture, world units. 0 = from the art's proportions over the full beam.
+@export var shadow_height := 0.0
+## Size of the shadow across the beam: 1 = the art's own proportions, 0.5 = half as tall.
+@export_range(0.1, 2.0, 0.05) var shadow_scale := 0.5
 ## Loop played at the projector while it runs (content/sfx/...). Empty = silent.
 @export var running_sound := "objects/projector_running"
 @export_range(-40.0, 12.0, 0.5, "suffix:dB") var running_db := -6.0
@@ -129,9 +131,13 @@ func _draw_shadow() -> void:
 	var grow := clampf((shadow_time - _shadow_left) / 0.6, 0.0, 1.0)  # reaches the screen in 0.6 s
 	var c := Color(0.0, 0.0, 0.0, 0.9 * clampf(_shadow_left / 0.5, 0.0, 1.0))  # fades out at the end
 	if shadow_texture:
-		_shadow.draw_set_transform(a, 0.0, Vector2(facing, 1.0))
-		var length := absf(b.x - a.x) * grow
-		_shadow.draw_texture_rect(shadow_texture, Rect2(0.0, -shadow_height * 0.5, length, shadow_height), false, Color(1, 1, 1, c.a))
+		var used := _shadow_used(shadow_texture)
+		var full := absf(b.x - a.x)
+		var h := (shadow_height if shadow_height > 0.0 else full * used.size.y / used.size.x) * shadow_scale
+		var bob := sin(t * 3.0) * h * 0.04  # a slow writhe
+		_shadow.draw_set_transform(a + Vector2(0.0, bob), 0.0, Vector2(facing, 1.0))
+		var src := Rect2(used.position, Vector2(used.size.x * grow, used.size.y))
+		_shadow.draw_texture_rect_region(shadow_texture, Rect2(0.0, -h * 0.5, full * grow, h), src, Color(1, 1, 1, c.a))
 		_shadow.draw_set_transform(Vector2.ZERO)
 		return
 	const N := 24
@@ -166,3 +172,12 @@ func _build_hum() -> void:
 		if on:
 			_hum.play())
 	add_child(_hum)
+
+
+static var _used_rects := {}
+
+## The drawn part of the shadow art (its transparent margins cut off), looked up once per texture.
+static func _shadow_used(tex: Texture2D) -> Rect2:
+	if not _used_rects.has(tex):
+		_used_rects[tex] = Rect2(tex.get_image().get_used_rect())
+	return _used_rects[tex]

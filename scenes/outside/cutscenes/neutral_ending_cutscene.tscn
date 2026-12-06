@@ -22,6 +22,8 @@
 [ext_resource type="Script" uid="uid://cx41adyk00prn" path="res://scripts/outside/snow.gd" id="61_cia34"]
 [ext_resource type="Shader" uid="uid://go62g1g0n18j" path="res://content/shaders/outside_lighting.gdshader" id="62_nrx7f"]
 [ext_resource type="Script" uid="uid://e4bkgprr5e5b" path="res://scripts/outside/outside_lighting.gd" id="63_06hn4"]
+[ext_resource type="Script" path="res://scripts/outside/rect_art/rect_art.gd" id="fx_rect_art"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/hatch_closed.png" id="fx_hatch"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(99000, 7071.4287)
@@ -192,6 +194,7 @@ position = Vector2(-35357.145, 3535.7144)
 shape = SubResource("RectangleShape2D_floor")
 
 [node name="Street" parent="." unique_id=2076866749 instance=ExtResource("2_bge6x")]
+show_hatch = false
 unique_name_in_owner = true
 
 [node name="GirlWindowLight" parent="Street" index="10" unique_id=1571615166]
@@ -208,10 +211,16 @@ offset_bottom = 42.0
 [node name="latch" type="ColorRect" parent="Control" unique_id=2007452637]
 layout_mode = 0
 offset_left = -945.0
-offset_top = -166.0
+offset_top = -518.4
 offset_right = -2.0
 offset_bottom = -4.0
-color = Color(0.6814234, 0.6814234, 0.6814234, 1)
+color = Color(0.6814234, 0.6814234, 0.6814234, 0)
+
+[node name="HatchArt" type="Node2D" parent="Control/latch"]
+script = ExtResource("fx_rect_art")
+texture = ExtResource("fx_hatch")
+repeat = false
+region = Rect2(676, 1000, 1100, 600)
 
 [node name="latchground" type="ColorRect" parent="." unique_id=1682290382]
 offset_left = 2006.0

@@ -367,7 +367,8 @@ const WOOD_STYLES := {
 @export_range(-40.0, 12.0, 0.5, "suffix:dB") var rumble_volume_db := 0.0
 
 @export_group("Debug")
-## Enables the debug keys (F3 H J T Y P 1-9). F6 toggles it while running.
+## Enables the debug keys (F3 H J T Y P 1-9) and the meeting info prompt. Only works when the
+## game runs from the Godot editor; exported builds never have them.
 @export var debug_keys := false
 
 @export_group("Story")
@@ -383,28 +384,14 @@ const WOOD_STYLES := {
 @export_file("*.tscn") var neutral_ending_scene := "res://scenes/game_over/neutral_ending.tscn"
 @export_file("*.tscn") var bad_ending_scene := "res://scenes/game_over/bad_ending.tscn"
 
-@export_group("Monologue (playtest)")
-## The settings below marked "playtest" are used only while `playtest` is on and
-## the game runs from the editor. Otherwise the story state
-## (scripts/story/story_state.gd) decides the meeting, the items and the past
-## actions; started directly (F5/F6 or an exported build) that is meeting 1.
-## Use the playtest settings (meeting, brought_real_*, past_actions) instead of
-## the story when the game starts here. Editor runs only; exported builds always
-## play the story.
-@export var playtest := false
+@export_group("Monologue")
 ## All the shoggoth's lines: open the .tres to edit or add bubbles.
 @export var monologue: ShoggothMonologue = preload("res://content/cellar/shoggoth_monologue.tres")
-## Which meeting plays when you approach the pit.
-@export_range(1, 5) var meeting := 2
-## What you brought to each meeting (on = the real thing, off = the fake).
-## The ending at meeting 5 depends on how many fakes these add up to.
-@export var brought_real_book := true
-@export var brought_real_skeleton := true
-@export var brought_real_dog := true
-@export var brought_real_girl := true
-## Actions (permanent effects) that already happened in earlier meetings, by tag,
-## e.g. "grow_tentacles". They are in place from the start.
-@export var past_actions := PackedStringArray()
+
+## The story (scripts/story/story_state.gd) decides the meeting, the items and the past actions;
+## started on its own (F5/F6), the basement plays meeting 1.
+var meeting := 1
+var past_actions := PackedStringArray()
 
 var _state := State.EXPLORE
 var _ending_rumble := 0.0  # neutral ending's shaking, tweened in; joins the effects' rumble
@@ -499,14 +486,11 @@ var _slashing := false  # a [slash] is playing: clicks don't advance the dialog
 
 
 func _ready() -> void:
-	if not Story.active and not (playtest and OS.has_feature("editor")):
+	if not Story.active:
 		Story.reset()  # the game starts here: meeting 1 of the story
 		Story.active = true
-	if Story.active:  # reached through the game: the story decides what happens
-		meeting = Story.meeting
-		past_actions = Story.actions
-	else:
-		Settings.set_fullscreen(true)  # standalone playtest only; in the game Settings decides
+	meeting = Story.meeting  # the story decides what happens
+	past_actions = Story.actions
 	AudioManager.play_music("creepy_music_jakub_remix", 1.0, -6.0)  # jakub: the remix, a bit quieter
 	_rng.seed = 2026  # same layout every run
 	_hw = room_width / 2.0
@@ -621,11 +605,7 @@ func _physics_process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	var click := event as InputEventMouseButton
 	var is_click := click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT
-	if event.is_action_pressed("toggle_debug"):
-		debug_keys = not debug_keys
-		_show_prompt("Debug keys %s   [F6]" % ("ON: F3 H J T Y P 1-9" if debug_keys else "OFF"), 2.5)
-		return
-	if debug_keys and _debug_input(event):
+	if _debug_on() and _debug_input(event):
 		return
 	if _state == State.DIALOG:
 		if is_click or event.is_action_pressed("ui_accept") or event.is_action_pressed("interact"):
@@ -647,7 +627,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		_leave()
 
 
-## The debug keys (only while `debug_keys` is on; F6 toggles it). Returns true when the event was used.
+## Debug keys and info: only with `debug_keys` on AND run from the Godot editor (never in a build).
+func _debug_on() -> bool:
+	return debug_keys and OS.has_feature("editor")
+
+
+## The debug keys (only while _debug_on()). Returns true when the event was used.
 func _debug_input(event: InputEvent) -> bool:
 	if event.is_action_pressed("cycle_wood"):
 		wood_style = ((wood_style + 1) % WoodStyle.size()) as WoodStyle
@@ -762,9 +747,7 @@ func _toggle_debug_shoggoth() -> void:
 ## Plays the selected meeting: `before` bubbles, then the hand-over button (if
 ## the meeting has an item), then the branch + `after` (or the ending).
 func _start_dialog() -> void:
-	var brought: Array[bool] = [true, brought_real_book, brought_real_skeleton, brought_real_dog, brought_real_girl]
-	if Story.active:
-		brought = Story.brought_real
+	var brought: Array[bool] = Story.brought_real
 	_sequence = monologue.sequence(meeting - 1, brought)
 	var info: String = _sequence.title
 	if _sequence.item != "":
@@ -772,7 +755,7 @@ func _start_dialog() -> void:
 	if _sequence.ending != ShoggothMonologue.Ending.NONE:
 		var ending_name: String = ShoggothMonologue.Ending.keys()[_sequence.ending]
 		info += "  ·  fakes %d → %s ending" % [monologue.count_fakes(brought), ending_name.capitalize()]
-	if debug_keys:  # meeting / item / ending info is for testing only (F6 turns the debug keys on)
+	if _debug_on():  # meeting / item / ending info is for testing only
 		_show_prompt(info, 5.0)
 	_state = State.DIALOG
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -1414,7 +1397,6 @@ func _ensure_actions() -> void:
 		"interact": [KEY_E],
 		"cycle_wood": [KEY_T],
 		"cycle_tentacle_skin": [KEY_Y],
-		"toggle_debug": [KEY_F6],
 		"debug_shoggoth": [KEY_F3],
 		"toggle_post": [KEY_P],
 		"toggle_handwriting": [KEY_H],

@@ -25,6 +25,8 @@ const FRONT_Z := 3
 @export_group("People")
 ## Light radius of the doctor's candle when he walks to the switch.
 @export var doctor_candle := 150.0 * S
+## How fast the doctor walks to the light switch and back, compared with his normal walk.
+@export_range(0.3, 1.0, 0.05) var doctor_switch_pace := 0.75
 ## How far the guard sees once the radio wakes him (asleep he sees nothing).
 @export var guard_view := 400.0 * S
 @export var guard_flashlight := 300.0 * S
@@ -61,6 +63,8 @@ var _watchman_quiet_until := 0  # Time msec: no patrol grumbles before this  # f
 @onready var _switch_spot: Marker2D = %SwitchSpot  ## where the doctor stands to relight his lamp
 @onready var _bench_x: float = _doctor.global_position.x
 @onready var _doctor_view: float = _doctor.view_range
+@onready var _doctor_speed: float = _doctor.speed
+@onready var _doctor_fps: float = _doctor.move_fps
 
 
 func _ready() -> void:
@@ -98,6 +102,7 @@ func _build_clinic() -> void:
 
 ## Way there: he sits under his lamp, watching the street.
 func _doctor_sits() -> void:
+	_doctor_pace(1.0)
 	_doctor_busy = false
 	_doctor.sleeping = false
 	_doctor.candle_radius = 0.0
@@ -136,6 +141,7 @@ func _on_light_switch() -> void:
 		{"say": "doctor_dark"},
 		{"wait": 1.2},
 		{"call": func() -> void: _doctor.candle_radius = doctor_candle},
+		{"call": _doctor_pace.bind(doctor_switch_pace)},
 		{"walk": _switch_spot.global_position.x},
 		{"face": 1},
 		{"wait": 1.5},
@@ -428,3 +434,9 @@ func _caught_line(npc: Node2D) -> String:
 func _grumble(id: String) -> void:
 	if Time.get_ticks_msec() >= _watchman_quiet_until:
 		_dialogue.play(id)
+
+
+## Walk speed (and the walk frames with it, so his feet don't slide) as a share of his normal pace.
+func _doctor_pace(pace: float) -> void:
+	_doctor.speed = _doctor_speed * pace
+	_doctor.move_fps = _doctor_fps * pace

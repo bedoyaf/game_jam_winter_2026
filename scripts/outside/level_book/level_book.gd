@@ -93,7 +93,7 @@ func _build_street() -> void:
 			{"wait": 2.0},
 			{"call": _street.set_old_man_lights.bind(true)},
 			{"show": OLD_MAN_WINDOW_X},
-			{"say": "window_buddy"},
+			{"say": "window_fido"},
 			{"wait": 2.5},
 			{"hide": true},
 			{"call": _street.set_old_man_lights.bind(false)},

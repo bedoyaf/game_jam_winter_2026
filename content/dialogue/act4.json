@@ -69,7 +69,7 @@
 	"_beat_3": "Caught. Being found by them restarts the round.",
 	"caught_dad": {
 		"priority": "event",
-		"lines": [["Dad", "Found y— wait. Who are YOU?!"]]
+		"lines": [["Dad", "Found you, wait. Who are YOU?!"]]
 	},
 	"caught_mom": {
 		"priority": "event",
@@ -79,14 +79,14 @@
 		"priority": "event",
 		"lines": [
 			["Dad", "FOUND YOU, pumpkin!"],
-			["Girl", "Nooo… not again!"]
+			["Girl", "Noooo… not again!"]
 		]
 	},
 	"girl_found_mom": {
 		"priority": "event",
 		"lines": [
 			["Mom", "Found you, sweetie!"],
-			["Girl", "Mooom!"]
+			["Girl", "Moooom!"]
 		]
 	},
 	"caught_front_door": {
@@ -98,10 +98,10 @@
 	"girl_found": {
 		"priority": "event",
 		"lines": [
-			["Girl", "Eek! ...You're not Daddy."],
+			["Girl", "Eeek! ...You're not Daddy."],
 			["Girl", "Help me get to the front door? I'll follow right behind you."],
 			["", "(She copies your moves a second behind you. If they spot her, she's found.)"],
-			["", "(There is a window next to you.)"]
+			["", "(There is a window to outside next to you.)"]
 		]
 	},
 	"talk_first": {

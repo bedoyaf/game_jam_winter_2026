@@ -5,8 +5,8 @@ extends OutsideLevel
 ## In the park the dark is the danger: outside lamplight a dark meter fills (the screen darkens,
 ## eyes open) and at full the bogeymen eat you. Take the candle at the entrance and light the park
 ## lamps with the tentacle (ParkLamp: orange ones burn down, yellow ones hold, one is a trap).
-## Find Buddy at the far end: he follows you, and from then on every lamp dies fast.
-## Good deed: lock Buddy in the old man's garden (gate button): he comes out with the plush dog.
+## Find Fido at the far end: he follows you, and from then on every lamp dies fast.
+## Good deed: lock Fido in the old man's garden (gate button): he comes out with the plush dog.
 
 const LINES := "res://content/dialogue/act3.json"  ## all act 3 lines
 
@@ -19,11 +19,11 @@ const CANDLE_X := 2010.0 * S
 const DOG_X := 4400.0 * S
 
 const DARK_TIME := 9.0  ## seconds in the dark before you're eaten, on the way there
-const DARK_TIME_BACK := 12.0  ## ...and once Buddy follows you (easier: the way back is long)
+const DARK_TIME_BACK := 12.0  ## ...and once Fido follows you (easier: the way back is long)
 const FOREST_SPEED := 0.6  ## walking speed in the park, times the normal speed
 const DARK_SHAKE := 90.0  ## screen shake at a full dark meter (world units); grows with the meter
-const HAUNT_SHAKE := 10.0  ## constant tiny tremble on the way out of the park with Buddy
-const HAUNT_EYES := 4  ## eyes always watching on the way out of the park with Buddy
+const HAUNT_SHAKE := 10.0  ## constant tiny tremble on the way out of the park with Fido
+const HAUNT_EYES := 4  ## eyes always watching on the way out of the park with Fido
 const EYES_TEX := preload("res://content/sprites/outside/other/evil_eyes.png")
 const EYES_SHADER := preload("res://content/shaders/outside_sky_only.gdshader")
 const EYES_ALPHA := 0.6  ## the forest eyes are faint: far away in the dark
@@ -31,10 +31,10 @@ const EYES_SIZE := Vector2(190, 88)
 const EYES_REGION := Rect2(731, 449, 987, 457)  ## the drawn pair of eyes in that image
 const GATE_CLOSED_W := 120.0  ## the closed gate is a thin bar at its park end; open, it swings wide
 const GATE_SWING := 0.5  ## seconds to swing open or shut
-## The way back: after finding Buddy the park lamps go out one by one, far end first (toward town).
-const SHUTOFF_DELAY := 8.0  ## seconds after finding Buddy before the first lamp goes
+## The way back: after finding Fido the park lamps go out one by one, far end first (toward town).
+const SHUTOFF_DELAY := 8.0  ## seconds after finding Fido before the first lamp goes
 const SHUTOFF_INTERVAL := 9.0  ## seconds between lamps going out
-const SHAKE_STRENGTH := 80.0  ## screen shake when Buddy is found (world units)
+const SHAKE_STRENGTH := 80.0  ## screen shake when Fido is found (world units)
 const SHAKE_TIME := 0.8
 const FOLLOW_GAP := 70.0 * S
 ## From the held candle's flame (HandFlame's origin) to the bottom of its holder, where the
@@ -62,7 +62,7 @@ var _gate_hinge_x := 0.0  # its right (park) edge, where the closed bar stays
 var _gate_tween: Tween
 
 @onready var _street: Street = %Street
-@onready var _dog: Node2D = %Buddy
+@onready var _dog: Node2D = %Fido
 @onready var _old_man: Node2D = %OldMan
 @onready var _candle: Node2D = %Candle
 @onready var _hand_flame: Node2D = %HandFlame
@@ -79,7 +79,7 @@ func _ready() -> void:
 
 
 func _build_level() -> void:
-	_dialogue.add_speaker("Buddy", _dog, Vector2(0.0, -_dog.body_height * 1.1))
+	_dialogue.add_speaker("Fido", _dog, Vector2(0.0, -_dog.body_height * 1.1))
 	_dialogue.add_speaker("Old man", _old_man, Vector2(0.0, -_old_man.body_height * 1.1))
 	_dialogue.add_speaker("Girl", _street.girl_window_light, Vector2(0.0, -40.0 * S))
 	_cam_base = _camera.offset
@@ -91,7 +91,7 @@ func _build_level() -> void:
 	_build_park()
 	_held_plush.visible = State.flag("has_plushie")
 	_dialogue.line_started.connect(func(id: String, i: int, _w: String, _t: String) -> void:
-		if id == "old_man_buddy" and i == 3:
+		if id == "old_man_fido" and i == 3:
 			_take_plush())
 	for id in ["park", "middle", "dog"]:
 		add_checkpoint(id)
@@ -140,8 +140,8 @@ func _process(delta: float) -> void:
 	if State.flag("has_candle") and _tentacle.is_busy():
 		_hand_flame.global_position = _tentacle.tip_position() - CANDLE_GRIP  # the tentacle carries it to the lamp, by the holder  # martin
 	else:
-		_hand_flame.position = Vector2(170.0 * _player.facing, -330.0 if _player.is_crouching else -560.0)
-	_held_plush.position = Vector2(110.0 * _player.facing, -230.0 if _player.is_crouching else -380.0)
+		_hand_flame.position = Vector2(170.0 * _player.facing, -330.0 if _player.is_crouching else -560.0) * _player.size  # martin: size
+	_held_plush.position = Vector2(110.0 * _player.facing, -230.0 if _player.is_crouching else -380.0) * _player.size  # martin: size
 	_held_plush.flip_h = _player.facing < 0
 	_update_shake(delta)
 	_update_heart()
@@ -177,7 +177,7 @@ func _eaten() -> void:
 
 
 ## Bogeyman eyes opening in the dark around you as the meter fills.
-## On the way back (Buddy found) there are twice as many and they open sooner.
+## On the way back (Fido found) there are twice as many and they open sooner.
 func _draw_eyes() -> void:
 	var back := State.flag("dog_found")
 	var haunted := _haunted()  # some eyes always watch you on the way out, even in the light
@@ -202,7 +202,7 @@ func _draw_eyes() -> void:
 		_eyes.draw_texture_rect_region(EYES_TEX, Rect2(p - EYES_SIZE * 0.5, EYES_SIZE), EYES_REGION, c)
 
 
-# ---------------------------------------------------------------- park: candle, lamps, Buddy
+# ---------------------------------------------------------------- park: candle, lamps, Fido
 
 func _build_park() -> void:
 	var lamps := _street.park_lamps
@@ -268,7 +268,7 @@ func _burn_trap_eyes() -> void:
 	tw.tween_callback(func() -> void: _trap_eyes.visible = false)
 
 
-## On the way out with Buddy the candle stays at the park entrance where you found it.
+## On the way out with Fido the candle stays at the park entrance where you found it.
 func _leave_candle() -> void:
 	State.set_flag("has_candle", false)
 	_hand_flame.visible = false
@@ -281,7 +281,7 @@ func _leave_candle() -> void:
 func _find_dog() -> void:
 	State.set_flag("dog_found")
 	AudioManager.play_sfx("dog/dog_bark%d" % randi_range(1, 5))  # one of the 5 barks, with the "Woof!"
-	_dialogue.play("buddy_found")
+	_dialogue.play("fido_found")
 	_shake(SHAKE_STRENGTH, SHAKE_TIME)
 	_rumble()
 	_start_shutoff()
@@ -306,7 +306,7 @@ func _shake(strength: float, time: float) -> void:
 	_kick_decay = strength / time
 
 
-## On the way out of the park with Buddy (until you leave it): eyes always watch, the screen trembles.
+## On the way out of the park with Fido (until you leave it): eyes always watch, the screen trembles.
 func _haunted() -> bool:
 	return State.flag("dog_found") and not State.flag("gave_dog") and _player.global_position.x > PARK_X
 
@@ -322,7 +322,7 @@ func _dog_following() -> bool:
 	return State.flag("dog_found") and not State.flag("dog_locked") and not State.flag("gave_dog")
 
 
-## Buddy trails you: he runs to within FOLLOW_GAP of you and waits there.
+## Fido trails you: he runs to within FOLLOW_GAP of you and waits there.
 func _follow(delta: float) -> void:
 	if not _dog_following():
 		return
@@ -353,16 +353,16 @@ func _build_garden() -> void:
 	add_child(body)
 	_gate_block.global_position = Vector2(_street.garden_gate_bar_x(), -1500.0)  # jakub: on the shut gate's bar
 	_set_gate(State.flag("gate_open"), false)  # the courtyard starts shut
-	# Back in the garden with Buddy, gate still open: the boy weighs the two choices.  # martin
+	# Back in the garden with Fido, gate still open: the boy weighs the two choices.  # martin
 	add_trigger(GARDEN_X0, _garden_x1(), _dialogue.play.bind("garden_choice"),
 			func() -> bool: return _dog_following() and State.flag("gate_open"))
 	_old_man.active = false
 	if State.flag("dog_locked") and not State.flag("gave_dog"):
-		_old_man_thanks.call_deferred()  # restarted between locking Buddy in and the thanks
+		_old_man_thanks.call_deferred()  # restarted between locking Fido in and the thanks
 
 
 ## The button on the house wall opens and closes the gate (it starts closed).
-## Closed again with Buddy inside: he's home.
+## Closed again with Fido inside: he's home.
 func _on_gate_button() -> void:
 	var closing := State.flag("gate_open")
 	State.set_flag("gate_open", not closing)
@@ -371,7 +371,7 @@ func _on_gate_button() -> void:
 	if closing and _dog_following() and _in_garden(_dog.global_position.x):
 		State.set_flag("dog_locked")
 		_dog.run([{"walk": _kennel_x()}, {"face": 1}])
-		_dialogue.play("gate_buddy_home")
+		_dialogue.play("gate_fido_home")
 		# The neighbour hears it and comes out by himself: that's giving him the dog.
 		_old_man.run([
 			{"wait": 2.5},
@@ -403,7 +403,7 @@ func _set_gate(open: bool, swing: bool) -> void:
 	_gate_tween.tween_property(gate, "size:x", _gate_hinge_x - left, GATE_SWING)
 
 
-## Where Buddy sits when locked in: the middle of the kennel's drawing (street.tscn Kennel/Art,
+## Where Fido sits when locked in: the middle of the kennel's drawing (street.tscn Kennel/Art,
 ## one centred copy across the Kennel rect), so it follows the kennel when it's moved.  # martin
 func _kennel_x() -> float:
 	var art := _street.kennel_art
@@ -420,7 +420,7 @@ func _in_garden(x: float) -> bool:
 
 
 
-## Buddy is home: the old man comes out, thanks you and hands you the plush dog.
+## Fido is home: the old man comes out, thanks you and hands you the plush dog.
 func _old_man_thanks() -> void:
 	if State.flag("gave_dog"):
 		return
@@ -429,7 +429,7 @@ func _old_man_thanks() -> void:
 	_old_man.facing = 1 if _player.global_position.x >= DOOR_X else -1  # he looks at the boy
 	State.set_flag("gave_dog")
 	State.set_flag("has_plushie")
-	_dialogue.play("old_man_buddy")
+	_dialogue.play("old_man_fido")
 	_old_man.run([{"show": DOOR_X}, {"wait": 14.0}, {"call": _take_plush}, {"hide": true}])
 	_plush.global_position = Vector2(DOOR_X + 230.0 * _old_man.facing, -560.0)
 	_plush.flip_h = _old_man.facing < 0
@@ -452,7 +452,7 @@ func _deliver() -> void:
 	if fake:
 		text += "It couldn't tell the difference.\nGood deed done (fakes: 1 / 1)."
 	else:
-		text += "The old man still whistles for Buddy.\n(fakes: 0 / 1)"
+		text += "The old man still whistles for Fido.\n(fakes: 0 / 1)"
 	Story.deliver(3, not fake)  # martin: remember real/fake for the basement
 	_end(text)
 
@@ -468,7 +468,7 @@ func _carried_item() -> String:
 	if State.flag("has_candle"):
 		items.append("candle")
 	if _dog_following():
-		items.append("Buddy (following)")
+		items.append("Fido (following)")
 	if State.flag("has_plushie"):
 		items.append("plush dog")
 	return "nothing" if items.is_empty() else ", ".join(items)
@@ -478,7 +478,7 @@ func _caught_line(npc: Node2D) -> String:
 	return "eaten" if npc == null else super(npc)
 
 
-## Something big moves in the park when you find Buddy: the 16 s shoggoth/rumble, faded out after a few seconds.
+## Something big moves in the park when you find Fido: the 16 s shoggoth/rumble, faded out after a few seconds.
 func _rumble() -> void:
 	var p := AudioManager.play_sfx("shoggoth/rumble", -2.0, 0.0)
 	if not p:

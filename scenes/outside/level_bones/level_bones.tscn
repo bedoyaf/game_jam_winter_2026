@@ -80,14 +80,14 @@ shader_parameter/sky_top = 0.01
 shader_parameter/sky_horizon = 0.06
 shader_parameter/exposure = 1.4
 shader_parameter/ground_depth_falloff = 448.0
-shader_parameter/light_count = 9
-shader_parameter/light_a = PackedVector4Array(0.4421669, 0.60855037, 0, 1, 0.30063674, 0.60870564, 0, 1, 0.47859326, 0.59242636, 0, 1, 0.48004586, 0.58708197, 0, 1, 0.6213963, 0.61388665, 0, 1, 0.1757959, 0.6060427, 0.7995686, 0.6005748, 0.022770753, 0.6048661, 0, 1, 0.73428035, 0.6334966, 0, 1, 0.026320035, 0.6278602, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_b = PackedVector4Array(1, 4800, 1120, 7, 1, 4800, 1120, 7, 1.5, 495, 173.25, 7, 1.2, 4596.4287, 1608.75, 7, 1.5, 2298.2144, 804.375, 7, 1.4, 8700, 7425, 7, 0.3, 1000, 200, 7, 1.4, 2475, 1060.714, 7, 2.1513007, 50, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_c = PackedVector4Array(0.9659258, 0.70710677, 0.04, 0.1, 0.9659258, 0.70710677, 0.04, 0.1, -2, -3, 1, 0.05, -2, -3, 1, 0.04, -2, -3, 1, 0.05, 0.9909504, 0.8622574, 0.04, 0.05, -2, -3, 1, 0.05, -2, -3, 1, 0.06, -2, -3, 1, 0.045, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_d = PackedVector4Array(0.05, 48, 0.1, 240, 0.05, 48, 0.1, 240, 0.3, 60, 0.08, 300, 0, 128, 0.05, 400, 0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0.5, 70, 0.1, 400, 0, 80, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_e = PackedVector4Array(1, 1, 1, 0, 1, 1, 1, 0, 1, 0.8, 0.55, 0, 1, 0.9, 0.75, 0, 1, 0.95, 0.85, 0, 1, 0.85, 0.6, 0, 1, 0.9, 0.7, 0, 1, 0.92, 0.6, 0, 1, 0.08, 0.05, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/ground_uv_y = 0.6511455501344194
-shader_parameter/px_per_unit = 0.017148998
+shader_parameter/light_count = 10
+shader_parameter/light_a = PackedVector4Array(0.96767676, 0.4984149, 0, 1, 0.67330843, 0.4921357, 0.7995686, 0.6005748, 0.3124831, 0.48936138, 0, 1, 0.040802874, 0.413529, 0, 1, 0.96767676, 0.4984149, 0, 1, 0.67330843, 0.4921357, 0.7995686, 0.6005748, 0.3124831, 0.48936138, 0, 1, 0.040802874, 0.413529, 0, 1, 0.3208521, 0.5435803, 0, 1, -0.17865092, 0.5503598, -1, -4.371139e-08, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_b = PackedVector4Array(1, 4800, 1120, 7, 1.4, 8700, 7425, 7, 0.3, 1000, 200, 7, 1.5, 5303.571, 1944.643, 7, 1, 4800, 1120, 7, 1.4, 8700, 7425, 7, 0.3, 1000, 200, 7, 1.5, 5303.571, 1944.643, 7, 2.288492, 50, 10, 0, 2, 8255.357, 5000, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_c = PackedVector4Array(0.9659258, 0.70710677, 0.04, 0.1, 0.9909504, 0.8622574, 0.04, 0.05, -2, -3, 1, 0.05, -2, -3, 1, 0.05, 0.9659258, 0.70710677, 0.04, 0.1, 0.9909504, 0.8622574, 0.04, 0.05, -2, -3, 1, 0.05, -2, -3, 1, 0.05, -2, -3, 1, 0.045, 0.9986295, 0.99254614, 0, 0.25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_d = PackedVector4Array(0.05, 48, 0.1, 240, 0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0.05, 48, 0.1, 240, 0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0, 80, 0, 20, 0.4, 90, 0, 960, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_e = PackedVector4Array(1, 1, 1, 0, 1, 0.85, 0.6, 0, 1, 0.9, 0.7, 0, 1, 0.92, 0.75, 0, 1, 1, 1, 0, 1, 0.85, 0.6, 0, 1, 0.9, 0.7, 0, 1, 0.92, 0.75, 0, 1, 0.08, 0.05, 0, 0.85, 0.9, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/ground_uv_y = 0.5984859491227361
+shader_parameter/px_per_unit = 0.040436447
 
 [node name="LevelBones" type="Node2D" unique_id=355389814]
 script = ExtResource("1_level")
@@ -123,7 +123,7 @@ shape = SubResource("RectangleShape2D_bound")
 [node name="Doctor" type="Node2D" parent="." unique_id=814748720]
 unique_name_in_owner = true
 texture_filter = 4
-position = Vector2(-19181.25, 0)
+position = Vector2(-19187, 72)
 script = ExtResource("13_anim")
 idle_frames = Array[Texture2D]([ExtResource("18_doc1"), ExtResource("18_doc2"), ExtResource("18_doc3"), ExtResource("18_doc4"), ExtResource("18_doc5"), ExtResource("18_doc6"), ExtResource("18_doc7"), ExtResource("18_doc8"), ExtResource("18_doc9")])
 idle_fps = 6.0
@@ -398,12 +398,14 @@ color = Color(0.27, 0.23, 0.18, 1)
 unique_name_in_owner = true
 position = Vector2(-55687.5, 0)
 throw = 7955.357
+shadow_height = 1400.0
 
 [node name="Projector2" parent="." unique_id=1517521030 instance=ExtResource("4_projector")]
 unique_name_in_owner = true
 position = Vector2(-78669.64, 0)
 facing = 1
 throw = 9423.214
+shadow_height = 1400.0
 
 [node name="Skull" type="Node2D" parent="." unique_id=1483749905]
 unique_name_in_owner = true
@@ -471,7 +473,7 @@ width = 141.42857
 unique_name_in_owner = true
 z_index = 99
 z_as_relative = false
-position = Vector2(11329.102, -29670.725)
+position = Vector2(-27724.678, -11760.907)
 script = ExtResource("9_snow")
 
 [node name="Lighting" type="Node2D" parent="." unique_id=1353288105]

@@ -14,7 +14,7 @@ const Story := preload("res://scripts/story/story_state.gd")
 		headline = value
 		_apply()
 ## The smaller text under it, one fact per line.
-@export_multiline var details := "Small black terrier, Buddy\nNO COLLAR\n\nLast seen: Near the park, Dec 12\nAge: 12":
+@export_multiline var details := "Small black terrier, Fido\nNO COLLAR\n\nLast seen: Near the park, Dec 12\nAge: 12":
 	set(value):
 		details = value
 		_apply()
