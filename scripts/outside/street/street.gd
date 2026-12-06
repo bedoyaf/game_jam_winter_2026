@@ -46,6 +46,11 @@ extends Node2D
 @onready var trap_bush: CanvasItem = %TrapBush
 ## The kennel's drawing in the old man's garden (act 3: Buddy sits by it).  # martin
 @onready var kennel_art: Node2D = $Kennel/Art
+## The girl's house drawing (act 4: you go in by its front door, see girl_door_x()).  # martin
+@onready var girl_house_art: RectArt = $GirlHouse/Art
+## Where the front door's middle is across the house drawing (0 = its left edge, 1 = its
+## right edge), measured on family_house_dark_window.png. Update it if the drawing changes.
+const GIRL_DOOR_U := 0.694
 
 
 # ---- the old man's house
@@ -110,9 +115,17 @@ func set_gate_button_shown(on: bool) -> void:
 ## levels' collision: the player stops right in front of it. The drawing is right-aligned in GardenGate.
 func garden_gate_bar_x() -> float:
 	const BAR_X := 1358.0  # the bar's centre on fence_gate_closed.png's canvas
-	var r := (garden_gate as Control).get_global_rect()
-	var k := r.size.y * _gate_art.height_scale / _gate_art.region.size.y
-	return r.end.x - _gate_art.region.size.x * k + (BAR_X - _gate_art.region.position.x) * k
+	# martin: measured on the drawing itself, so the GateArt's own offset (379) counts too;
+	# the old rect-based sum put the wall ~330 units left of the drawn post.
+	var r := _gate_art.drawn_rect()
+	var k := r.size.y / _gate_art.region.size.y
+	return r.position.x + (BAR_X - _gate_art.region.position.x) * k
+
+
+## World x of the girl's front door, read from the house drawing, so it follows the house.  # martin
+func girl_door_x() -> float:
+	var r := girl_house_art.drawn_rect()
+	return r.position.x + r.size.x * GIRL_DOOR_U
 
 
 ## The garden gate's drawing: open or shut (act 3 swings it; the collision is the level's job).
