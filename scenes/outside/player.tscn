@@ -41,6 +41,7 @@ polygon = PackedVector2Array(-76, -213, -48, -498, -47, -569, -85, -678, -89, -7
 
 [node name="Player" type="CharacterBody2D" unique_id=2041972681]
 script = ExtResource("1")
+size = 0.8
 breathe_frames = Array[Texture2D]([ExtResource("2_breathe1"), ExtResource("3_breathe2")])
 run_frames = Array[Texture2D]([ExtResource("5_run1"), ExtResource("6_run2"), ExtResource("7_run3"), ExtResource("8_run4"), ExtResource("9_run5"), ExtResource("10_run6"), ExtResource("11_run7"), ExtResource("12_run8")])
 crouch_breathe_frames = Array[Texture2D]([ExtResource("21_crouch1"), ExtResource("25_crouch5")])

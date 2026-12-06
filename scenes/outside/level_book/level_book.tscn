@@ -270,11 +270,28 @@ offset_right = 883.9286
 mouse_filter = 2
 color = Color(0.25, 0.21, 0.17, 1)
 
+[node name="HallWindow2" type="ColorRect" parent="House" unique_id=1354285527]
+offset_left = 6065.285
+offset_top = -1805.0
+offset_right = 7066.785
+offset_bottom = -567.5
+scale = Vector2(0.65496063, 0.65496063)
+mouse_filter = 2
+color = Color(0.1, 0.12, 0.17, 1)
+
+[node name="Art" type="Sprite2D" parent="House/HallWindow2" unique_id=1280016691]
+scale = Vector2(3.7372, 3.7372)
+texture = ExtResource("55_window")
+centered = false
+region_enabled = true
+region_rect = Rect2(18, 19, 268, 331)
+
 [node name="HallWindow" type="ColorRect" parent="House" unique_id=1708054722]
-offset_left = 1090.3
-offset_top = -2651.7856
-offset_right = 2091.8
-offset_bottom = -1414.2856
+offset_left = 1073.2844
+offset_top = -1810.0001
+offset_right = 2074.7844
+offset_bottom = -572.5001
+scale = Vector2(0.65496063, 0.65496063)
 mouse_filter = 2
 color = Color(0.1, 0.12, 0.17, 1)
 
@@ -403,10 +420,10 @@ repeat = false
 region = Rect2(11, 37, 1956, 2784)
 
 [node name="StudyCabinet" type="ColorRect" parent="House" unique_id=995485659]
-offset_left = 10000.0
-offset_top = -2500.0
-offset_right = 10717.0
-offset_bottom = -1800.0
+offset_left = 9899.285
+offset_top = -1678.0
+offset_right = 10616.285
+offset_bottom = -978.0
 mouse_filter = 2
 color = Color(0.3, 0.26, 0.22, 0)
 
@@ -418,10 +435,10 @@ repeat = false
 region = Rect2(226, 1000, 597, 583)
 
 [node name="StudyCabinet2" type="ColorRect" parent="House" unique_id=1997627721]
-offset_left = 10717.0
-offset_top = -2500.0
-offset_right = 11434.0
-offset_bottom = -1800.0
+offset_left = 10573.285
+offset_top = -1679.0
+offset_right = 11290.285
+offset_bottom = -979.0
 mouse_filter = 2
 color = Color(0.3, 0.26, 0.22, 0)
 

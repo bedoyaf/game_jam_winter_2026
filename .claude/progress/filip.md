@@ -33,6 +33,7 @@ Branch: filip1
 - Fix list: act 4 wardrobe is a standing cover (Coats rect full height, spot check no longer needs crouch); act 2 Watchman+Patrol z 3 (in front of bushes); act 3 gate collider on the drawn gate; newspaper text above the paper; street `show_hatch` (off in the intro); brother in the good ending crowd; basement_exit_cutscene.tscn (empty timeline) after meeting 1 (Story.FIRST_EXIT_CUTSCENE); shared scenes/ui/menu_theme.tres (main menu, settings, pause); pause menu Quit
 - jakub: projector (act 2) shadow now uses projector_shadow.png, revealed beam→screen at half height (`shadow_scale` 0.5). street.tscn GraveWall lifted 67 (bottom on the ground line: people no longer look like they float in front of it). level_bones.gd: doctor walks the light-switch trip at 75% pace (`doctor_switch_pace`).
 ## Requests to teammates
+- jakub: girl_selftest stands at the old front door (420*S); Martin moved the door to street.girl_door_x(), so 10 checks fail. The door works (checked).
 - jakub: TentacleTarget hover = spiral_tentacle sprite (grows in, slowly spins, pale rim via content/shaders/spiral_rim.gdshader, z 101) instead of the debug ring; new exports highlight_texture/min_size/spin/tween
 - jakub: level_bones guard lines wait 7 s after the skull pickup (watchman_arrives timer 7 s; patrol grumbles via `_grumble()` held by `_watchman_quiet_until`)
 - martin: newspaper prefab paper drawn at half size (Lying scale 0.5, 0.2)
