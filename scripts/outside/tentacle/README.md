@@ -18,6 +18,7 @@ Instance it as a child of the player, at the point the tentacle should come out 
 | `extend_time` / `grab_time` / `retract_time` | 0.8 / 0.3 / 0.45 | Seconds to creep out, to hold and tug (the target activates at the end), to whip back |
 | `sound` / `sound_db` | `"shoggoth/tentacle_squatch"` / -4 | Sound (via AudioManager) when it shoots out; faded out once it's back in. Empty = silent |
 | `show_reach` | false | Draw the reach circle |
+| `body` | empty | The player's `Sprite2D`: the tentacle is hidden where it overlaps it, so it comes out from behind the body (`content/shaders/tentacle_behind_body.gdshader`). The acts set it to `../Sprite2D` |
 | `segments`, `wave_amplitude`, `wave_speed` | | Look of the wavy line |
 | `arc` / `overshoot` | 0.25 / 0.06 | How much the path bows upward / pokes past the target (fractions of the distance) |
 | `body_texture` | none | The body strip (base left, end right), stretched along the tentacle in its own colours; empty = plain black line |

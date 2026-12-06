@@ -63,6 +63,12 @@
 [ext_resource type="Texture2D" uid="uid://boyqh02a678no" path="res://content/sprites/outside/npcs/child2/child_girl_other2.png" id="90_crowd37"]
 [ext_resource type="Texture2D" uid="uid://djk4gtreqjbac" path="res://content/sprites/outside/npcs/child2/child_girl_other3.png" id="90_crowd38"]
 [ext_resource type="Texture2D" uid="uid://bjybl6ibe8mw2" path="res://content/sprites/outside/npcs/child2/child_girl_other4.png" id="90_crowd39"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/mom/mom_idle1.png" id="mom_mom_idle1"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/mom/mom_idle2.png" id="mom_mom_idle2"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/mom/mom_right_walking1.png" id="mom_mom_right_walking1"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/mom/mom_right_walking2.png" id="mom_mom_right_walking2"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/mom/mom_right_walking3.png" id="mom_mom_right_walking3"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/mom/mom_right_walking4.png" id="mom_mom_right_walking4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(99000, 7071.4287)
@@ -340,7 +346,11 @@ view_range = 0.0
 [node name="Mom" type="Node2D" parent="Crowd" unique_id=1050983211]
 texture_filter = 4
 position = Vector2(-1440, 0)
-script = ExtResource("90_crowd20")
+script = ExtResource("3_1itvd")
+idle_frames = Array[Texture2D]([ExtResource("mom_mom_idle1"), ExtResource("mom_mom_idle2")])
+idle_fps = 1.5
+move_frames = Array[Texture2D]([ExtResource("mom_mom_right_walking1"), ExtResource("mom_mom_right_walking2"), ExtResource("mom_mom_right_walking3"), ExtResource("mom_mom_right_walking4")])
+move_fps = 8.0
 npc_name = "Mom"
 body_height = 972.321
 view_range = 0.0

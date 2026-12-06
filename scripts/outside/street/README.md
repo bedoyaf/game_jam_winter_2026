@@ -25,6 +25,7 @@ Don't override properties of the street's nodes in a level: an override sticks, 
 | `clinic_bushes`, `lookout_graves`, `grave_wall: Control` | Covers in the west end |
 | `grave_lamp_1`, `grave_lamp_2: Lamp` | Graveyard lamps (the second has `ignores_cover`: it lights over the graveyard bushes, `grave_wall`) |
 | `garden_gate: CanvasItem` | The old man's garden gate, hidden = open (act 3) |
+| `garden_gate_bar_x() -> float` | World x of the shut gate's bar (its drawing is just that bar); put the gate's collision there |
 | `gate_button: TentacleTarget` | Button on the old man's house wall that works the gate |
 | `park_lamps: Array[ParkLamp]` | The 7 park lamps, west to east (`scripts/outside/park_lamp/`); 0 is lit at the entrance, 5 is the trap |
 

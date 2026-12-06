@@ -349,7 +349,7 @@ func _build_garden() -> void:
 	_gate_block.shape = shape
 	body.add_child(_gate_block)
 	add_child(body)
-	_gate_block.global_position = Vector2(gate.get_global_rect().end.x - shape.size.x * 0.5, -1500.0)
+	_gate_block.global_position = Vector2(_street.garden_gate_bar_x(), -1500.0)  # jakub: on the shut gate's bar
 	_set_gate(State.flag("gate_open"), false)  # the courtyard starts shut
 	_old_man.active = false
 	if State.flag("dog_locked") and not State.flag("gave_dog"):

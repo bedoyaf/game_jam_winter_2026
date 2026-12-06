@@ -181,6 +181,7 @@ func _spawn_at(id: String) -> void:
 	_player.global_position = (_spawns.get_node(id) as Node2D).global_position
 	_player.velocity = Vector2.ZERO
 	_snow.enabled = not _is_indoors(_player.global_position.x)
+	get_tree().call_group("outdoor_foreground", "set_visible", _snow.enabled)  # jakub: no street bushes indoors
 	_player.footstep_surface = "snow" if _snow.enabled else "wood"
 	_camera.reset_smoothing()
 

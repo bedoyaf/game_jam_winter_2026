@@ -29,6 +29,10 @@ var _slither: AudioStreamPlayer  # the tentacle's sound while it reaches
 
 
 func _ready() -> void:
+	# The street's foreground bushes go on a layer above the tentacle (but under the buttons), so the
+	# tentacle creeps in from behind them.
+	for fg: Node in get_tree().get_nodes_in_group("outdoor_foreground"):
+		fg.reparent.call_deferred(%ForegroundLayer, false)
 	_bind(%Play, _on_play)
 	_bind(%Settings, %SettingsPanel.show)
 	_bind(%Quit, get_tree().quit)

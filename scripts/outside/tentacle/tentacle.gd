@@ -57,6 +57,10 @@ enum State { IDLE, EXTENDING, GRABBING, RETRACTING }
 ## How many of the tip image's pixels slide back over the body, to hide the seam.
 @export var tip_overlap := 0.0
 
+## The player's body sprite: the tentacle is hidden where it overlaps it, so it comes out from behind
+## the body (the tentacle is drawn above the lighting, the player under it). Empty = always on top.
+@export var body: Sprite2D
+
 @export_group("Sound")
 ## Played (through AudioManager) when the tentacle shoots out; faded out once it's back in.
 ## A name under content/sfx/, empty = silent.
@@ -81,6 +85,7 @@ var _base_width := 1.0
 var _tip: Sprite2D  # generated, never saved: on the Line in game, on the preview line in the editor
 var _preview: Line2D  # editor only: a copy of Line's look, so the real Line is never modified
 var _sound_player: AudioStreamPlayer  # the AudioManager player of the current reach's sound
+var _mask: ShaderMaterial  # hides the tentacle behind `body` (content/shaders/tentacle_behind_body.gdshader)
 
 @onready var _line: Line2D = %Line
 
@@ -94,6 +99,11 @@ func _ready() -> void:
 	_line.visible = false
 	_apply_body(_line)
 	_tip = _make_tip(_line)
+	if body:
+		_mask = ShaderMaterial.new()
+		_mask.shader = preload("res://content/shaders/tentacle_behind_body.gdshader")
+		_line.material = _mask
+		_tip.material = _mask
 
 
 ## True if the target is close enough to use. The darkness rule will go here too.
@@ -142,6 +152,7 @@ func _process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		_update_preview()
 		return
+	_update_mask()
 	_set_hovered(_find_hovered() if enabled and _state == State.IDLE else null)
 	if not enabled and (_state == State.EXTENDING or _state == State.GRABBING):
 		_goal_target = null
@@ -305,6 +316,22 @@ func _shape(line: Line2D, tip: Sprite2D, goal: Vector2, length: float, wiggle: f
 	line.points = points
 	line.width = width
 	_place_tip(tip, points, width)
+
+
+## Feeds the mask the body's current frame and where it is on the canvas.
+func _update_mask() -> void:
+	if _mask == null or not _line.visible:
+		return
+	var inv := body.global_transform.affine_inverse()
+	var r := body.get_rect()
+	_mask.set_shader_parameter("enabled", body.texture != null and body.is_visible_in_tree())
+	_mask.set_shader_parameter("body_tex", body.texture)
+	_mask.set_shader_parameter("inv_x", inv.x)
+	_mask.set_shader_parameter("inv_y", inv.y)
+	_mask.set_shader_parameter("inv_o", inv.origin)
+	_mask.set_shader_parameter("rect_pos", r.position)
+	_mask.set_shader_parameter("rect_size", r.size)
+	_mask.set_shader_parameter("flip_h", body.flip_h)
 
 
 func _make_tip(parent: Node) -> Sprite2D:
