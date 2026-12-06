@@ -14,6 +14,13 @@ uniform float blur = 0.0;
 uniform bool mask_to_sky = false;
 uniform sampler2D screen_tex : hint_screen_texture, filter_nearest;
 
+// Cheap blur tuning: mip patch width and ring, as fractions of the blur radius.
+const float BOX = 0.45;
+const float RING_R = 0.62;  // ring radius
+const float RING_W = 0.8;  // ring weight (centre = 1)
+// Sample directions of the ring (unit circle).
+const vec2 RING_1[8] = vec2[8](vec2(0.9239, 0.3827), vec2(0.3827, 0.9239), vec2(-0.3827, 0.9239), vec2(-0.9239, 0.3827), vec2(-0.9239, -0.3827), vec2(-0.3827, -0.9239), vec2(0.3827, -0.9239), vec2(0.9239, -0.3827));
+
 varying float blur_texels;
 
 void vertex() {
@@ -28,22 +35,23 @@ void fragment() {
 			discard;
 		}
 	}
-	float a = texture(TEXTURE, UV).a;
+	float a;
 	if (blur_texels > 0.5) {
-		// Disc blur: the centre plus three rings of 12 samples.
+		// Disc blur: the centre plus a ring of 8 samples, each read from the
+		// mipmap whose texels are about as wide as the gap between samples, so
+		// every read already averages its patch (parallax_trees.gd builds the
+		// mipmaps). 9 reads that look like the old 37-read disc, at far less cost.
 		vec2 texel = TEXTURE_PIXEL_SIZE * blur_texels;
-		float sum = a;
-		float weight = 1.0;
-		for (int ring = 1; ring <= 3; ring++) {
-			float r = float(ring) / 3.0;
-			float w = 1.0 - r * 0.5;
-			for (int i = 0; i < 12; i++) {
-				float ang = (float(i) + 0.5 * float(ring)) / 12.0 * 6.2831853;
-				sum += texture(TEXTURE, UV + vec2(cos(ang), sin(ang)) * texel * r).a * w;
-				weight += w;
-			}
+		float lod = log2(max(blur_texels * BOX, 1.0));
+		float sum = textureLod(TEXTURE, UV, lod).a;
+		vec2 o1 = texel * RING_R;
+		float s1 = 0.0;
+		for (int i = 0; i < 8; i++) {
+			s1 += textureLod(TEXTURE, UV + RING_1[i] * o1, lod).a;
 		}
-		a = sum / weight;
+		a = (sum + s1 * RING_W) / (1.0 + 8.0 * RING_W);
+	} else {
+		a = texture(TEXTURE, UV).a;
 	}
 	COLOR = vec4(fill_color.rgb, fill_color.a * a);
 }

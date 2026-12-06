@@ -20,6 +20,7 @@ const OLD_MAN_WINDOW_X := 1272.0 * S  # just right of the window's middle bar, s
 const DOOR_X := 1365.0 * S
 # house
 const FRONT_DOOR_X := HOUSE + 40.0 * S
+const KITCHEN_DOOR_X := HOUSE + 150.0 * S  # the kitchen doorway (where the radio is)  # jakub
 const RADIO_X := HOUSE + 150.0 * S  # one room now: the dark entrance corner, radio, doctor, then the study
 const CHAIR_X := HOUSE + 300.0 * S
 const FLOOR_LAMP_X := HOUSE + 340.0 * S
@@ -228,10 +229,16 @@ func _take_book() -> void:
 	_book.visible = false
 	AudioManager.play_sfx("objects/book_take")
 	_dialogue.play("book_missed")
+	# jakub: he comes out of the kitchen doorway and rushes to the study (arriving ~3 s after, as
+	# before), then shuffles to the shelf; he leaves the same way.
+	var hurry := func(on: bool) -> void: _study_man.set("hurry", on)
 	_study_man.run([
-		{"wait": 3.0},
-		{"show": STUDY_ENTRY_X},
+		{"wait": 1.0},
+		{"show": KITCHEN_DOOR_X},
 		{"face": 1},
+		{"call": hurry.bind(true)},
+		{"walk": STUDY_ENTRY_X},
+		{"call": hurry.bind(false)},
 		{"walk": SHELF_X},
 		{"wait": 1.0},
 		{"say": "study_gone"},
@@ -243,6 +250,9 @@ func _take_book() -> void:
 		{"wait": 1.0},
 		{"call": _open_window},
 		{"walk": STUDY_ENTRY_X},
+		{"call": hurry.bind(true)},
+		{"walk": KITCHEN_DOOR_X},
+		{"call": hurry.bind(false)},
 		{"hide": true},
 	])
 

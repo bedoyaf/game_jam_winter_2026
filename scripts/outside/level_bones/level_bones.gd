@@ -44,6 +44,7 @@ var _doctor_busy := false
 var _doctor_seen := false  # the player has seen him (he only starts talking then)
 var _guard_awake := false
 var _next_caught_line := ""
+var _watchman_quiet_until := 0  # Time msec: no patrol grumbles before this  # filip
 
 @onready var _street: Street = %Street
 @onready var _doctor: Node2D = %Doctor
@@ -243,7 +244,8 @@ func _guard_wakes() -> void:
 ## the Watchman node takes over; same "Guard" speaker), switches his radio off and walks between
 ## the Watchman's PointA/PointB markers by the gate with a flashlight, grumbling; slip past behind
 ## him, or crouch in the GateBushes.
-func _watchman_patrols() -> void:
+## `quiet_for`: seconds before his first grumble (right after the skull is taken, the graveyard is big).  # filip
+func _watchman_patrols(quiet_for := 0.0) -> void:
 	_guard.active = false
 	_guard.run([])
 	_radio_off()
@@ -255,10 +257,12 @@ func _watchman_patrols() -> void:
 	if xs.size() < 2:
 		push_warning("Watchman needs two Marker2D children (PointA, PointB)")
 		return
-	_watchman.run([
-		{"walk": xs[0]}, {"wait": 1.5}, {"say": "watchman_grumble_1"},
-		{"walk": xs[1]}, {"wait": 1.5}, {"say": "watchman_grumble_2"},
-	], true)
+	var loop := [
+		{"walk": xs[0]}, {"wait": 1.5}, {"call": _grumble.bind("watchman_grumble_1")},
+		{"walk": xs[1]}, {"wait": 1.5}, {"call": _grumble.bind("watchman_grumble_2")},
+	]
+	_watchman_quiet_until = Time.get_ticks_msec() + int(quiet_for * 1000.0)
+	_watchman.run(loop, true)  # he walks at once; only his lines wait
 
 
 ## The radio's red light goes dark and the tentacle can't use it any more.
@@ -334,8 +338,8 @@ func _take_skull() -> void:
 	AudioManager.play_sfx("objects/book_take")
 	_dialogue.play("skull_taken")
 	_doctor_sleeps()  # far away by now: he dozes off on his bench
-	_watchman_patrols()
-	get_tree().create_timer(5.0).timeout.connect(_dialogue.play.bind("watchman_arrives"))  # after the skull line
+	_watchman_patrols(7.0)
+	get_tree().create_timer(7.0).timeout.connect(_dialogue.play.bind("watchman_arrives"))  # filip: 7 s, the graveyard is big
 
 
 ## Running away: they stop watching and, one after another, dash off to the left and fade out.
@@ -418,3 +422,9 @@ func _caught_line(npc: Node2D) -> String:
 	if npc == _pete or npc in _cinema_1 or npc in _cinema_2:
 		return "caught_kid"
 	return super(npc)
+
+
+## The Watchman's patrol grumble, unless he's still keeping quiet after the skull was taken.  # filip
+func _grumble(id: String) -> void:
+	if Time.get_ticks_msec() >= _watchman_quiet_until:
+		_dialogue.play(id)

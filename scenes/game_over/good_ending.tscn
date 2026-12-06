@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cmado330fq6pv"]
 
 [ext_resource type="PackedScene" path="res://scenes/game_over/game_over.tscn" id="1_base"]
 
-[node name="GoodEnding" instance=ExtResource("1_base")]
+[node name="GoodEnding" unique_id=1548469192 instance=ExtResource("1_base")]
 title = "GOOD ENDING"
-description = "It swallowed every fake you brought and choked on the lie. The thing under the house sinks back into the dark, starved, and the town wakes up to an ordinary morning. Your sister is safe. No one will ever know how close it came."
+description = "You walk out of the crumbling basement. The beast starved and weak died under the load of rubble. You and your sister walk into a new sleepy morning  in the mountain town. Everything turned out fine."

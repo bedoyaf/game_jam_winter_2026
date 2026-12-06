@@ -53,6 +53,7 @@ offset = Vector2(0, -1620)
 zoom = Vector2(0.2, 0.2)
 
 [node name="TentacleLayer" type="CanvasLayer" parent="."]
+layer = 2
 
 [node name="Tentacle" parent="TentacleLayer" instance=ExtResource("7_tentacle")]
 unique_name_in_owner = true
@@ -66,11 +67,10 @@ width = 46.0
 
 [node name="ForegroundLayer" type="CanvasLayer" parent="."]
 unique_name_in_owner = true
-layer = 2
+layer = 3
 follow_viewport_enabled = true
 
 [node name="UI" type="CanvasLayer" parent="."]
-layer = 3
 
 [node name="Menu" type="Control" parent="UI"]
 anchors_preset = 15
@@ -142,7 +142,10 @@ text = "Quit"
 hover_radius = 0.0
 show_highlight = false
 
-[node name="SettingsPanel" parent="UI/Menu" instance=ExtResource("2")]
+[node name="PanelLayer" type="CanvasLayer" parent="."]
+layer = 4
+
+[node name="SettingsPanel" parent="PanelLayer" instance=ExtResource("2")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1

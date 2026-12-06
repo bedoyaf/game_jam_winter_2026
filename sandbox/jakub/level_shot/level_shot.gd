@@ -5,6 +5,7 @@ extends Node
 ## --scene=res://other.tscn shoots any other scene instead (no spawn/freeze).
 ## --call=_take_book calls that level method after spawning (to trigger an event before the shot).
 ## --walk holds move_right instead of freezing the player (to see walking, footsteps, snow).
+## --walk_left holds move_left instead (e.g. to walk into the act 2 graveyard end).
 ## --crouch holds crouch (also unfrozen; combine with --walk for the crouch walk).
 ## --level=res://scenes/outside/level_bones/level_bones.tscn shoots another act level (spawns work the same).
 ## --x=-1085 moves the player to that x (prototype px) after spawning.
@@ -21,6 +22,7 @@ func _ready() -> void:
 	var scene := ""
 	var call := ""
 	var walk := false
+	var walk_left := false
 	var crouch := false
 	var level_path := ""
 	var x := NAN
@@ -32,6 +34,8 @@ func _ready() -> void:
 			spawn = arg.substr(8)
 		elif arg == "--walk":
 			walk = true
+		elif arg == "--walk_left":
+			walk_left = true
 		elif arg == "--crouch":
 			crouch = true
 		elif arg.begins_with("--level="):
@@ -64,6 +68,8 @@ func _ready() -> void:
 			Input.action_press("crouch")
 		if walk:
 			Input.action_press("move_right")
+		elif walk_left:
+			Input.action_press("move_left")
 		elif not crouch:
 			level.call("_freeze")
 		if not call.is_empty():

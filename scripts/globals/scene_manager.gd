@@ -8,6 +8,8 @@ extends CanvasLayer
 ##   SceneManager.reload_scene()                          # restart current level
 
 const SCENES_DIR := "res://scenes/"
+const HOLD_FRAMES := 3  ## frames the screen stays black after the new scene appears
+const HOLD_TIME := 0.1  ## then this many seconds more, before fading in
 
 var _fade: ColorRect
 var _busy := false
@@ -39,6 +41,11 @@ func change_scene(scene: String, fade_time := 0.3) -> void:
 	else:
 		await get_tree().scene_changed
 
+	# Stay black for a few frames: the first ones of a new scene are slow (loading, shaders)
+	# and still settling (camera, lights). Fading during them made the switch blink.
+	for i in HOLD_FRAMES:
+		await get_tree().process_frame
+	await get_tree().create_timer(HOLD_TIME, true, false, true).timeout
 	await _fade_to(0.0, fade_time)
 	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_busy = false

@@ -343,7 +343,7 @@ const WOOD_STYLES := {
 ## Metres walked between wooden footsteps (content/sfx/footsteps/wood_NN, like the outside player indoors).
 @export_range(0.2, 2.0, 0.05, "suffix:m") var step_length := 0.75
 @export_range(1.0, 2.0, 0.05, "suffix:m") var eye_height := 1.6
-@export var mouse_sensitivity := 0.0025
+@export var mouse_sensitivity := 0.0021  # filip: a little lower (was 0.0025)
 ## When the shoggoth wakes, the view turns to this point (pit centre, this far
 ## below the floor) and stays there until the monologue ends.
 @export_range(0.0, 5.0, 0.1, "suffix:m") var gaze_depth := 0.6
@@ -414,6 +414,8 @@ var _light := 1.0  # average candle brightness, 0..1
 var _eye_amt := 0.0  # pit eyes, 0..1 (tweened)
 var _tent_amt := 0.0  # tentacles, 0..1 (tweened)
 var _shake := 0.0
+var _look_skip := 0  # mouse motion events to ignore right after the mouse gets captured  # filip
+var _was_captured := false
 var _prompt_time := 0.0
 var _post: Array[Dictionary] = []  # {rect, copy, mat, def} per pass
 var _post_bypass := false  # P: all passes off for comparison
@@ -546,6 +548,14 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	# Windows sends one huge mouse jump when the cursor gets captured (click in, pause menu closed,
+	# alt-tab back): skip the motion of the next frames so the view doesn't snap round.  # filip
+	var captured := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+	if captured and not _was_captured:
+		_look_skip = 3
+	elif _look_skip > 0:
+		_look_skip -= 1
+	_was_captured = captured
 	_time += delta
 	_update_effects(delta)
 	_update_candles()
@@ -624,6 +634,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and _state != State.REVEAL:
 		var motion := event as InputEventMouseMotion
+		if _look_skip > 0 or motion.relative.length() > 600.0:  # filip: a capture jump, not a real turn
+			return
 		_player.rotate_y(-motion.relative.x * mouse_sensitivity)
 		_head.rotation.x = clampf(_head.rotation.x - motion.relative.y * mouse_sensitivity, -1.4, 1.4)
 	elif event.is_action_pressed("interact") and _state == State.CALM and _at_door():
@@ -755,7 +767,8 @@ func _start_dialog() -> void:
 	if _sequence.ending != ShoggothMonologue.Ending.NONE:
 		var ending_name: String = ShoggothMonologue.Ending.keys()[_sequence.ending]
 		info += "  ·  fakes %d → %s ending" % [monologue.count_fakes(brought), ending_name.capitalize()]
-	_show_prompt(info, 5.0)
+	if debug_keys:  # meeting / item / ending info is for testing only (F6 turns the debug keys on)
+		_show_prompt(info, 5.0)
 	_state = State.DIALOG
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_play_lines(_sequence.before, true)

@@ -186,7 +186,7 @@ tracks/3/keys = {
 "args": ["Noooo", "", 5.0],
 "method": &"say"
 }, {
-"args": ["Master release me please", "", 10.0],
+"args": ["I should not have listened to him", "", 10.0],
 "method": &"say"
 }]
 }
@@ -257,7 +257,7 @@ tracks/9/path = NodePath(".")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(0.1, 5.4, 8.7, 8.77, 9.0),
+"times": PackedFloat32Array(0.1, 5.4, 8.7, 8.77, 9),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "values": [{
 "args": ["shoggoth/heart_beat", -6.0],
@@ -291,13 +291,13 @@ shader_parameter/sky_top = 0.01
 shader_parameter/sky_horizon = 0.06
 shader_parameter/exposure = 1.4
 shader_parameter/ground_depth_falloff = 448.0
-shader_parameter/light_count = 12
-shader_parameter/light_a = PackedVector4Array(0.5927152, -0.5164818, 0, 1, 1.5604347, -1.643667, 0, 1, 0.5927152, -0.5164818, 0, 1, 1.5604347, -1.643667, 0, 1, 0.5927152, -0.5164818, 0, 1, 1.5604347, -1.643667, 0, 1, 0.5927152, -0.5164818, 0, 1, 1.5604347, -1.643667, 0, 1, 0.22486098, 0.4323072, 0, 1, 0.5927152, -0.5164818, 0, 1, 1.5604347, -1.643667, 0, 1, 0.5927152, -0.5164818, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_b = PackedVector4Array(1, 4800, 1120, 7, 1.2, 4596.4287, 1608.75, 7, 1, 4800, 1120, 7, 1.2, 4596.4287, 1608.75, 7, 1, 4800, 1120, 7, 1.2, 4596.4287, 1608.75, 7, 1, 4800, 1120, 7, 1.2, 4596.4287, 1608.75, 7, 0.9, 700, 250, 7, 1, 4800, 1120, 7, 1.2, 4596.4287, 1608.75, 7, 0.17194211, 4800, 1120, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_c = PackedVector4Array(0.9659258, 0.70710677, 0.04, 0.1, -2, -3, 1, 0.04, 0.9659258, 0.70710677, 0.04, 0.1, -2, -3, 1, 0.04, 0.9659258, 0.70710677, 0.04, 0.1, -2, -3, 1, 0.04, 0.9659258, 0.70710677, 0.04, 0.1, -2, -3, 1, 0.04, -2, -3, 1, 0.02, 0.9659258, 0.70710677, 0.04, 0.1, -2, -3, 1, 0.04, 0.9659258, 0.70710677, 0.04, 0.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_d = PackedVector4Array(0.05, 48, 0.1, 240, 0, 128, 0.05, 400, 0.05, 48, 0.1, 240, 0, 128, 0.05, 400, 0.05, 48, 0.1, 240, 0, 128, 0.05, 400, 0.05, 48, 0.1, 240, 0, 128, 0.05, 400, 0.6, 50, 0.05, 150, 0.05, 48, 0.1, 240, 0, 128, 0.05, 400, 0.05, 48, 0.1, 240, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_e = PackedVector4Array(1, 1, 1, 0, 1, 0.9, 0.75, 0, 1, 1, 1, 0, 1, 0.9, 0.75, 0, 1, 1, 1, 0, 1, 0.9, 0.75, 0, 1, 1, 1, 0, 1, 0.9, 0.75, 0, 1, 0.75, 0.4, 0, 1, 1, 1, 0, 1, 0.9, 0.75, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/ground_uv_y = 0.8229850234499403
+shader_parameter/light_count = 1
+shader_parameter/light_a = PackedVector4Array(0.5927152, -0.63974476, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_b = PackedVector4Array(0.4833611, 4800, 1120, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_c = PackedVector4Array(0.9659258, 0.70710677, 0.04, 0.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_d = PackedVector4Array(0.05, 48, 0.1, 240, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_e = PackedVector4Array(1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/ground_uv_y = 1.0193976227348374
 shader_parameter/px_per_unit = 0.43811727
 
 [node name="BadEndingCutscene" type="Node2D" unique_id=355389814 node_paths=PackedStringArray("timeline", "lighting")]
@@ -326,10 +326,10 @@ shape = SubResource("RectangleShape2D_floor")
 [node name="Street" parent="." unique_id=2076866749 instance=ExtResource("2_dvouk")]
 unique_name_in_owner = true
 
-[node name="StreetLamp" parent="Street" index="4" unique_id=2144991834]
+[node name="StreetLamp" parent="Street" index="10" unique_id=2144991834]
 flicker = 0.928
 
-[node name="GirlWindowLight" parent="Street" index="10" unique_id=1571615166]
+[node name="GirlWindowLight" parent="Street" index="16" unique_id=1571615166]
 visible = false
 
 [node name="Control" type="Control" parent="." unique_id=559898857]

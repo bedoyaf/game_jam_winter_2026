@@ -10,9 +10,9 @@
 script = ExtResource("1_script")
 
 [node name="Lying" type="Node2D" parent="." unique_id=1136376963]
-position = Vector2(0, -20)
+position = Vector2(0, -10)
 rotation = -0.03
-scale = Vector2(1, 0.4)
+scale = Vector2(0.5, 0.2)
 skew = -0.5
 
 [node name="Sheet" type="ColorRect" parent="Lying" unique_id=1671134055]
