@@ -80,14 +80,14 @@ shader_parameter/sky_top = 0.01
 shader_parameter/sky_horizon = 0.06
 shader_parameter/exposure = 1.4
 shader_parameter/ground_depth_falloff = 448.0
-shader_parameter/light_count = 0
-shader_parameter/light_a = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_b = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_c = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_d = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_e = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/ground_uv_y = 0.8145353402664413
-shader_parameter/px_per_unit = 0.040172562
+shader_parameter/light_count = 9
+shader_parameter/light_a = PackedVector4Array(0.4421669, 0.60855037, 0, 1, 0.30063674, 0.60870564, 0, 1, 0.47859326, 0.59242636, 0, 1, 0.48004586, 0.58708197, 0, 1, 0.6213963, 0.61388665, 0, 1, 0.1757959, 0.6060427, 0.7995686, 0.6005748, 0.022770753, 0.6048661, 0, 1, 0.73428035, 0.6334966, 0, 1, 0.026320035, 0.6278602, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_b = PackedVector4Array(1, 4800, 1120, 7, 1, 4800, 1120, 7, 1.5, 495, 173.25, 7, 1.2, 4596.4287, 1608.75, 7, 1.5, 2298.2144, 804.375, 7, 1.4, 8700, 7425, 7, 0.3, 1000, 200, 7, 1.4, 2475, 1060.714, 7, 2.1513007, 50, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_c = PackedVector4Array(0.9659258, 0.70710677, 0.04, 0.1, 0.9659258, 0.70710677, 0.04, 0.1, -2, -3, 1, 0.05, -2, -3, 1, 0.04, -2, -3, 1, 0.05, 0.9909504, 0.8622574, 0.04, 0.05, -2, -3, 1, 0.05, -2, -3, 1, 0.06, -2, -3, 1, 0.045, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_d = PackedVector4Array(0.05, 48, 0.1, 240, 0.05, 48, 0.1, 240, 0.3, 60, 0.08, 300, 0, 128, 0.05, 400, 0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0.5, 70, 0.1, 400, 0, 80, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_e = PackedVector4Array(1, 1, 1, 0, 1, 1, 1, 0, 1, 0.8, 0.55, 0, 1, 0.9, 0.75, 0, 1, 0.95, 0.85, 0, 1, 0.85, 0.6, 0, 1, 0.9, 0.7, 0, 1, 0.92, 0.6, 0, 1, 0.08, 0.05, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/ground_uv_y = 0.6511455501344194
+shader_parameter/px_per_unit = 0.017148998
 
 [node name="LevelBones" type="Node2D" unique_id=355389814]
 script = ExtResource("1_level")
@@ -149,11 +149,11 @@ script = ExtResource("13_anim")
 idle_frames = Array[Texture2D]([ExtResource("gst")])
 move_frames = Array[Texture2D]([ExtResource("gw1"), ExtResource("gw2"), ExtResource("gw3"), ExtResource("gw4"), ExtResource("gw5"), ExtResource("gw6")])
 move_fps = 9.0
-texture = ExtResource("gst")
-figure_rect = Rect2(417, 205, 760, 1823)
 npc_name = "Guard"
 body_height = 1150.0
 view_range = 0.0
+texture = ExtResource("gst")
+figure_rect = Rect2(417, 205, 760, 1823)
 
 [node name="Pete" type="Node2D" parent="." unique_id=2009889460]
 unique_name_in_owner = true
@@ -250,23 +250,23 @@ texture = ExtResource("15_girl1")
 figure_rect = Rect2(516, 759, 569, 1277)
 
 [node name="Patrol" type="Node2D" parent="." unique_id=300639712]
-z_index = 3
 unique_name_in_owner = true
+z_index = 3
 texture_filter = 4
 position = Vector2(-7215, -33)
 script = ExtResource("13_anim")
 idle_frames = Array[Texture2D]([ExtResource("cd1")])
 move_frames = Array[Texture2D]([ExtResource("cd2"), ExtResource("cd3"), ExtResource("cd4"), ExtResource("cd5"), ExtResource("cd6"), ExtResource("cd7")])
 move_fps = 8.0
-body_height = 1220.0
-texture = ExtResource("cd1")
-figure_rect = Rect2(390, 78, 760, 1938)
 npc_name = "Patrol"
 facing = 1
+body_height = 1220.0
 view_range = 2000.0
 touch_range = 442.0
 speed = 700.0
 behaviour = 1
+texture = ExtResource("cd1")
+figure_rect = Rect2(390, 78, 760, 1938)
 
 [node name="PointA" type="Marker2D" parent="Patrol" unique_id=90683955]
 position = Vector2(-2223, 0)
@@ -277,17 +277,15 @@ position = Vector2(2395, 0)
 gizmo_extents = 300.0
 
 [node name="Watchman" type="Node2D" parent="." unique_id=2004067716]
-z_index = 3
 unique_name_in_owner = true
 visible = false
+z_index = 3
 texture_filter = 4
 position = Vector2(-39900, 0)
 script = ExtResource("13_anim")
 idle_frames = Array[Texture2D]([ExtResource("gst")])
 move_frames = Array[Texture2D]([ExtResource("gw1"), ExtResource("gw2"), ExtResource("gw3"), ExtResource("gw4"), ExtResource("gw5"), ExtResource("gw6")])
 move_fps = 8.0
-texture = ExtResource("gst")
-figure_rect = Rect2(417, 205, 760, 1823)
 npc_name = "Guard"
 facing = 1
 body_height = 1150.0
@@ -295,6 +293,8 @@ view_range = 1600.0
 speed = 600.0
 active = false
 behaviour = 1
+texture = ExtResource("gst")
+figure_rect = Rect2(417, 205, 760, 1823)
 candle_radius = 2500.0
 
 [node name="PointA" type="Marker2D" parent="Watchman" unique_id=1747718517]
@@ -456,13 +456,13 @@ friction = 40000.0
 crouch_height = 565.7142857142857
 
 [node name="Tentacle" parent="Player" unique_id=2016038928 node_paths=PackedStringArray("body") instance=ExtResource("8_tentacle")]
-body = NodePath("../Sprite2D")
 unique_name_in_owner = true
 z_index = 101
 z_as_relative = false
 position = Vector2(0, -707.1429)
 reach = 2828.5714285714284
 wave_amplitude = 106.07142857142856
+body = NodePath("../Sprite2D")
 
 [node name="Line" parent="Player/Tentacle" index="0" unique_id=1580584867]
 width = 141.42857
@@ -471,7 +471,7 @@ width = 141.42857
 unique_name_in_owner = true
 z_index = 99
 z_as_relative = false
-position = Vector2(66431.484, -22055.777)
+position = Vector2(11329.102, -29670.725)
 script = ExtResource("9_snow")
 
 [node name="Lighting" type="Node2D" parent="." unique_id=1353288105]
