@@ -1,0 +1,499 @@
+[gd_scene format=4 uid="uid://n6nfgwslmgud"]
+
+[ext_resource type="Script" uid="uid://dyjegillq2lw8" path="res://scripts/outside/cutscenes/cutscene.gd" id="1_3ar7o"]
+[ext_resource type="PackedScene" uid="uid://jxopqcynmyd2" path="res://scenes/outside/street/street.tscn" id="2_jcs3p"]
+[ext_resource type="Script" uid="uid://datjhr7fiig5x" path="res://scripts/outside/animated_npc/animated_npc.gd" id="3_1itvd"]
+[ext_resource type="Texture2D" uid="uid://cnqipi1qc1m7a" path="res://content/sprites/outside/player/player_right_facing1.png" id="4_salgh"]
+[ext_resource type="Texture2D" uid="uid://rrq82y53ir7t" path="res://content/sprites/outside/player/player_right_facing2.png" id="5_os0qu"]
+[ext_resource type="Texture2D" uid="uid://uhmlpxuxdkgb" path="res://content/sprites/outside/player/player_right_running1.png" id="6_bse26"]
+[ext_resource type="Texture2D" uid="uid://dc26tbnpg3b03" path="res://content/sprites/outside/player/player_right_running2.png" id="7_m5t4p"]
+[ext_resource type="Texture2D" uid="uid://c5yaunmhx0pr7" path="res://content/sprites/outside/player/player_right_running3.png" id="8_aahfd"]
+[ext_resource type="Texture2D" uid="uid://who33tmtwyd3" path="res://content/sprites/outside/player/player_right_running4.png" id="9_150bn"]
+[ext_resource type="Texture2D" uid="uid://bpi33x8fs4v6g" path="res://content/sprites/outside/player/player_right_running5.png" id="10_naxt3"]
+[ext_resource type="Texture2D" uid="uid://leqalgnlotkr" path="res://content/sprites/outside/player/player_right_running6.png" id="11_575xl"]
+[ext_resource type="Texture2D" uid="uid://cuso7x717wke6" path="res://content/sprites/outside/player/player_right_running7.png" id="12_ad18w"]
+[ext_resource type="Texture2D" uid="uid://cy2kgk2b2bss5" path="res://content/sprites/outside/player/player_right_running8.png" id="13_klu1u"]
+[ext_resource type="Texture2D" uid="uid://bajxatuolb35w" path="res://content/sprites/outside/npcs/child1/child_girl1.png" id="14_wnt8b"]
+[ext_resource type="Texture2D" uid="uid://cjvf0yqoatvy0" path="res://content/sprites/outside/npcs/child1/child_girl2.png" id="15_p2qxv"]
+[ext_resource type="Texture2D" uid="uid://bn1x48aka6etk" path="res://content/sprites/outside/npcs/child1/child_girl3.png" id="16_8rt7e"]
+[ext_resource type="Texture2D" uid="uid://cruhqvuj2n4po" path="res://content/sprites/outside/npcs/child1/child_girl4.png" id="17_c1esu"]
+[ext_resource type="PackedScene" uid="uid://bjnbe40y7s3u3" path="res://scenes/outside/tentacle/tentacle.tscn" id="18_gwavb"]
+[ext_resource type="Script" uid="uid://dcdq6mnyba85n" path="res://scripts/outside/cutscenes/cutscene_tentacle.gd" id="19_55mn6"]
+[ext_resource type="Script" uid="uid://cptmdb8xkl6xx" path="res://scripts/outside/cutscenes/cutscene_shot.gd" id="20_tw375"]
+[ext_resource type="Script" uid="uid://cqnavo2oeeunh" path="res://scripts/outside/cutscenes/cutscene_camera.gd" id="21_hlbcs"]
+[ext_resource type="Script" uid="uid://cx41adyk00prn" path="res://scripts/outside/snow.gd" id="22_6q63i"]
+[ext_resource type="Shader" uid="uid://go62g1g0n18j" path="res://content/shaders/outside_lighting.gdshader" id="23_elbct"]
+[ext_resource type="Script" uid="uid://e4bkgprr5e5b" path="res://scripts/outside/outside_lighting.gd" id="24_4xqhp"]
+[ext_resource type="Texture2D" uid="uid://b8pqu8ykgtha7" path="res://content/sprites/outside/npcs/doctor/doctor_idle1.png" id="90_crowd1"]
+[ext_resource type="Texture2D" uid="uid://cg2vu5ueml17n" path="res://content/sprites/outside/npcs/doctor/doctor_idle2.png" id="90_crowd2"]
+[ext_resource type="Texture2D" uid="uid://btgx46naupu7g" path="res://content/sprites/outside/npcs/doctor/doctor_idle3.png" id="90_crowd3"]
+[ext_resource type="Texture2D" uid="uid://c216o35tvqd7" path="res://content/sprites/outside/npcs/doctor/doctor_idle4.png" id="90_crowd4"]
+[ext_resource type="Texture2D" uid="uid://bqyr3rau81kms" path="res://content/sprites/outside/npcs/doctor/doctor_idle5.png" id="90_crowd5"]
+[ext_resource type="Texture2D" uid="uid://duchrk2fouw3p" path="res://content/sprites/outside/npcs/doctor/doctor_idle6.png" id="90_crowd6"]
+[ext_resource type="Texture2D" uid="uid://bh2otmbaibqlc" path="res://content/sprites/outside/npcs/doctor/doctor_idle7.png" id="90_crowd7"]
+[ext_resource type="Texture2D" uid="uid://cnnqa6sonpic5" path="res://content/sprites/outside/npcs/doctor/doctor_idle8.png" id="90_crowd8"]
+[ext_resource type="Texture2D" uid="uid://5cq7txfcw0wu" path="res://content/sprites/outside/npcs/doctor/doctor_idle9.png" id="90_crowd9"]
+[ext_resource type="Texture2D" uid="uid://bas7f88a8og3c" path="res://content/sprites/outside/npcs/doctor/doctor_walk1.png" id="90_crowd10"]
+[ext_resource type="Texture2D" uid="uid://cdk7413rea8ip" path="res://content/sprites/outside/npcs/doctor/doctor_walk2.png" id="90_crowd11"]
+[ext_resource type="Texture2D" uid="uid://bepaqismrwdex" path="res://content/sprites/outside/npcs/doctor/doctor_walk3.png" id="90_crowd12"]
+[ext_resource type="Texture2D" uid="uid://msugkjk4as2y" path="res://content/sprites/outside/npcs/doctor/doctor_walk4.png" id="90_crowd13"]
+[ext_resource type="Texture2D" uid="uid://b01d0y8au5s" path="res://content/sprites/outside/npcs/doctor/doctor_walk5.png" id="90_crowd14"]
+[ext_resource type="Texture2D" uid="uid://m5tdvxfrhi60" path="res://content/sprites/outside/npcs/doctor/doctor_walk6.png" id="90_crowd15"]
+[ext_resource type="Texture2D" uid="uid://dmvnvew0gfkc" path="res://content/sprites/outside/npcs/old_man/right_walking1.png" id="90_crowd16"]
+[ext_resource type="Texture2D" uid="uid://duuihxk6g8ib7" path="res://content/sprites/outside/npcs/old_man/right_walking2.png" id="90_crowd17"]
+[ext_resource type="Texture2D" uid="uid://cgq2w01fl8mfb" path="res://content/sprites/outside/npcs/old_man/right_walking3.png" id="90_crowd18"]
+[ext_resource type="Texture2D" uid="uid://c6gwno2lyebj7" path="res://content/sprites/outside/npcs/old_man/right_walking4.png" id="90_crowd19"]
+[ext_resource type="Script" uid="uid://cjaw3pg5mtpok" path="res://scripts/outside/level_book/npc.gd" id="90_crowd20"]
+[ext_resource type="Texture2D" uid="uid://xeqmi3krkrxo" path="res://content/sprites/outside/npcs/little_girl/little_girl1.png" id="90_crowd21"]
+[ext_resource type="Texture2D" uid="uid://b734odpg1mmdr" path="res://content/sprites/outside/npcs/little_girl/little_girl2.png" id="90_crowd22"]
+[ext_resource type="Texture2D" uid="uid://byywx5ybc4q1x" path="res://content/sprites/outside/npcs/little_girl/little_girl3.png" id="90_crowd23"]
+[ext_resource type="Texture2D" uid="uid://bo8v0n2yqr6dn" path="res://content/sprites/outside/npcs/little_girl/little_girl4.png" id="90_crowd24"]
+[ext_resource type="Texture2D" uid="uid://b07ck7fpxa1df" path="res://content/sprites/outside/npcs/little_girl/little_girl_5.png" id="90_crowd25"]
+[ext_resource type="Texture2D" uid="uid://dl65tid53bgpr" path="res://content/sprites/outside/npcs/little_girl/little_girl_6.png" id="90_crowd26"]
+[ext_resource type="Texture2D" uid="uid://ddc7awpp03s1s" path="res://content/sprites/outside/npcs/dog/dog_right_sitting1.png" id="90_crowd27"]
+[ext_resource type="Texture2D" uid="uid://d4i1dppbuwi7q" path="res://content/sprites/outside/npcs/dog/dog_right_sitting2.png" id="90_crowd28"]
+[ext_resource type="Texture2D" uid="uid://58h5bgcu5w7o" path="res://content/sprites/outside/npcs/dog/dog_right_running1.png" id="90_crowd29"]
+[ext_resource type="Texture2D" uid="uid://cn8sd2bsn0wqx" path="res://content/sprites/outside/npcs/dog/dog_right_running2.png" id="90_crowd30"]
+[ext_resource type="Texture2D" uid="uid://cwc2g5ga3qtsx" path="res://content/sprites/outside/npcs/dog/dog_right_running3.png" id="90_crowd31"]
+[ext_resource type="Texture2D" uid="uid://5nqnb6rdf2cx" path="res://content/sprites/outside/npcs/child3/child_boy1.png" id="90_crowd32"]
+[ext_resource type="Texture2D" uid="uid://dtrbv11l6jywe" path="res://content/sprites/outside/npcs/child3/child_boy2.png" id="90_crowd33"]
+[ext_resource type="Texture2D" uid="uid://owd76ebs042x" path="res://content/sprites/outside/npcs/child3/child_boy3.png" id="90_crowd34"]
+[ext_resource type="Texture2D" uid="uid://bvtosa233v43e" path="res://content/sprites/outside/npcs/child3/child_boy4.png" id="90_crowd35"]
+[ext_resource type="Texture2D" uid="uid://bl0si6c6o2k34" path="res://content/sprites/outside/npcs/child2/child_girl_other1.png" id="90_crowd36"]
+[ext_resource type="Texture2D" uid="uid://boyqh02a678no" path="res://content/sprites/outside/npcs/child2/child_girl_other2.png" id="90_crowd37"]
+[ext_resource type="Texture2D" uid="uid://djk4gtreqjbac" path="res://content/sprites/outside/npcs/child2/child_girl_other3.png" id="90_crowd38"]
+[ext_resource type="Texture2D" uid="uid://bjybl6ibe8mw2" path="res://content/sprites/outside/npcs/child2/child_girl_other4.png" id="90_crowd39"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(99000, 7071.4287)
+
+[sub_resource type="Animation" id="Animation_reset"]
+length = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Shots/Walk:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-4600, -1620)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Shots/Walk:zoom")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:fade")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_main"]
+resource_name = "main"
+length = 15.0
+
+[sub_resource type="Animation" id="Animation_sgfjv"]
+resource_name = "siblings running"
+length = 13.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Shots/Walk:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5.5666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -1620), Vector2(490.829, -1620)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Shots/Walk:zoom")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3, 13),
+"transitions": PackedFloat32Array(1, 7.210002, 1.8025013),
+"update": 0,
+"values": [0.2, 0.19, 0.1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:fade")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(8.733334, 12.266666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.19999999, 1.9333333, 4.0333333, 6.766667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"values": [{
+"args": ["What happened?", "Crowd", 0.0],
+"method": &"say"
+}, {
+"args": ["What was all the noise?", "Crowd", 0.0],
+"method": &"say"
+}, {
+"args": ["He saved us!", "Alenka", 6.0],
+"method": &"say"
+}, {
+"args": ["Everything is fine!", "Sister", 5.0],
+"method": &"say"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_film"]
+_data = {
+&"RESET": SubResource("Animation_reset"),
+&"main": SubResource("Animation_main"),
+&"siblings running": SubResource("Animation_sgfjv")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nygq4"]
+shader = ExtResource("23_elbct")
+shader_parameter/ambient = 0.14
+shader_parameter/sky_top = 0.01
+shader_parameter/sky_horizon = 0.06
+shader_parameter/exposure = 1.4
+shader_parameter/ground_depth_falloff = 448.0
+shader_parameter/light_count = 3
+shader_parameter/light_a = PackedVector4Array(0.64348453, 0.3714572, 0, 1, 0.9038144, -0.022092327, 0, 1, 0.92379826, -0.13233975, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_b = PackedVector4Array(1, 4800, 1120, 7, 1.5, 495, 173.25, 7, 1.2, 4596.4287, 1608.75, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_c = PackedVector4Array(0.9659258, 0.70710677, 0.04, 0.1, -2, -3, 1, 0.05, -2, -3, 1, 0.04, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_d = PackedVector4Array(0.05, 48, 0.1, 240, 0.3, 60, 0.08, 300, 0, 128, 0.05, 400, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_e = PackedVector4Array(1, 1, 1, 0, 1, 0.8, 0.55, 0, 1, 0.9, 0.75, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/ground_uv_y = 0.970133638499117
+shader_parameter/px_per_unit = 0.12690693
+
+[node name="GoodEndingCutscene" type="Node2D" unique_id=355389814 node_paths=PackedStringArray("timeline", "lighting")]
+script = ExtResource("1_3ar7o")
+timeline = NodePath("Timeline")
+animation = &"siblings running"
+next_scene = "res://scenes/game.tscn"
+lighting = NodePath("Lighting")
+
+[node name="Sky" type="ColorRect" parent="." unique_id=458341390]
+z_index = -100
+offset_left = -95464.29
+offset_top = -35357.145
+offset_right = 21214.285
+offset_bottom = 176.78516
+mouse_filter = 2
+color = Color(0, 0, 0.003921569, 1)
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=130274642]
+
+[node name="Shape" type="CollisionShape2D" parent="Floor" unique_id=1134015284]
+position = Vector2(-35357.145, 3535.7144)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Street" parent="." unique_id=2076866749 instance=ExtResource("2_jcs3p")]
+unique_name_in_owner = true
+
+[node name="Control" type="Control" parent="." unique_id=559898857]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 2991.0
+offset_top = 2.0
+offset_right = 3031.0
+offset_bottom = 42.0
+
+[node name="latch" type="ColorRect" parent="Control" unique_id=2007452637]
+layout_mode = 0
+offset_left = -945.0
+offset_top = -166.0
+offset_right = -2.0
+offset_bottom = -4.0
+color = Color(0.6814234, 0.6814234, 0.6814234, 1)
+
+[node name="latchground" type="ColorRect" parent="." unique_id=1682290382]
+offset_left = 2006.0
+offset_top = -61.0
+offset_right = 3021.0
+offset_bottom = -2.0
+color = Color(0.46618116, 0.46618068, 0.4661808, 1)
+
+[node name="Brother" type="Node2D" parent="." unique_id=2079084791]
+unique_name_in_owner = true
+texture_filter = 4
+position = Vector2(-6000, 0)
+script = ExtResource("3_1itvd")
+idle_frames = Array[Texture2D]([ExtResource("4_salgh"), ExtResource("5_os0qu")])
+idle_fps = 2.0
+move_frames = Array[Texture2D]([ExtResource("6_bse26"), ExtResource("7_m5t4p"), ExtResource("8_aahfd"), ExtResource("9_150bn"), ExtResource("10_naxt3"), ExtResource("11_575xl"), ExtResource("12_ad18w"), ExtResource("13_klu1u")])
+move_fps = 10.0
+npc_name = "Brother"
+facing = 1
+view_range = 0.0
+texture = ExtResource("4_salgh")
+figure_rect = Rect2(133, 233, 1221, 1804)
+
+[node name="Sister" type="Node2D" parent="." unique_id=295529312]
+unique_name_in_owner = true
+texture_filter = 4
+position = Vector2(-5000, 0)
+script = ExtResource("3_1itvd")
+idle_frames = Array[Texture2D]([ExtResource("14_wnt8b"), ExtResource("15_p2qxv"), ExtResource("16_8rt7e"), ExtResource("17_c1esu")])
+idle_fps = 4.0
+move_frames = Array[Texture2D]([ExtResource("14_wnt8b"), ExtResource("15_p2qxv"), ExtResource("16_8rt7e"), ExtResource("17_c1esu")])
+move_fps = 10.0
+npc_name = "Sister"
+facing = 1
+body_height = 700.0
+view_range = 0.0
+texture = ExtResource("14_wnt8b")
+figure_rect = Rect2(516, 759, 569, 1277)
+
+[node name="Grab" type="Marker2D" parent="Sister" unique_id=1971885750]
+position = Vector2(0, -380)
+
+[node name="LatchTentacle" parent="." unique_id=2042022363 node_paths=PackedStringArray("goal_node", "carry") instance=ExtResource("18_gwavb")]
+z_index = 101
+z_as_relative = false
+position = Vector2(2517, -90)
+script = ExtResource("19_55mn6")
+goal_node = NodePath("../Sister/Grab")
+goal = Vector2(600, -400)
+length = 0.0
+wiggle = 1.0
+thickness = 1.0
+carrying = false
+carry = NodePath("../Sister")
+wave_amplitude = 106.07142857142856
+editor_preview = true
+
+[node name="Line" parent="LatchTentacle" index="0" unique_id=1580584867]
+width = 141.42857
+
+[node name="Crowd" type="Node2D" parent="." unique_id=168947264]
+position = Vector2(6352, -2)
+
+[node name="Doctor" type="Node2D" parent="Crowd" unique_id=2097660307]
+texture_filter = 4
+position = Vector2(-316, 0)
+script = ExtResource("3_1itvd")
+idle_frames = Array[Texture2D]([ExtResource("90_crowd1"), ExtResource("90_crowd2"), ExtResource("90_crowd3"), ExtResource("90_crowd4"), ExtResource("90_crowd5"), ExtResource("90_crowd6"), ExtResource("90_crowd7"), ExtResource("90_crowd8"), ExtResource("90_crowd9")])
+idle_fps = 6.0
+move_frames = Array[Texture2D]([ExtResource("90_crowd10"), ExtResource("90_crowd11"), ExtResource("90_crowd12"), ExtResource("90_crowd13"), ExtResource("90_crowd14"), ExtResource("90_crowd15")])
+move_fps = 9.0
+npc_name = "Doctor"
+facing = 1
+body_height = 1100.0
+view_range = 0.0
+texture = ExtResource("90_crowd1")
+figure_rect = Rect2(439, 239, 684, 1791)
+
+[node name="OldMan" type="Node2D" parent="Crowd" unique_id=1598624681]
+texture_filter = 4
+position = Vector2(-683, -3)
+script = ExtResource("3_1itvd")
+idle_frames = Array[Texture2D]([ExtResource("90_crowd16"), ExtResource("90_crowd17")])
+gait_frames = Array[Texture2D]([ExtResource("90_crowd16"), ExtResource("90_crowd17"), ExtResource("90_crowd18"), ExtResource("90_crowd19")])
+npc_name = "Old man"
+body_height = 1237.5
+view_range = 0.0
+texture = ExtResource("90_crowd16")
+figure_rect = Rect2(492, 180, 602, 2232)
+
+[node name="Dad" type="Node2D" parent="Crowd" unique_id=1380117925]
+texture_filter = 4
+position = Vector2(-1920, 0)
+script = ExtResource("90_crowd20")
+npc_name = "Dad"
+body_height = 1060.714
+view_range = 0.0
+
+[node name="Mom" type="Node2D" parent="Crowd" unique_id=1050983211]
+texture_filter = 4
+position = Vector2(-1440, 0)
+script = ExtResource("90_crowd20")
+npc_name = "Mom"
+body_height = 972.321
+view_range = 0.0
+
+[node name="Girl" type="Node2D" parent="Crowd" unique_id=36673724]
+texture_filter = 4
+position = Vector2(-1673, 0)
+script = ExtResource("3_1itvd")
+idle_frames = Array[Texture2D]([ExtResource("90_crowd21"), ExtResource("90_crowd22"), ExtResource("90_crowd23"), ExtResource("90_crowd24"), ExtResource("90_crowd25"), ExtResource("90_crowd26")])
+idle_fps = 4.0
+move_frames = Array[Texture2D]([ExtResource("90_crowd21"), ExtResource("90_crowd22"), ExtResource("90_crowd23"), ExtResource("90_crowd24"), ExtResource("90_crowd25"), ExtResource("90_crowd26")])
+move_fps = 10.0
+npc_name = "Girl"
+facing = 1
+body_height = 618.75
+view_range = 0.0
+texture = ExtResource("90_crowd21")
+figure_rect = Rect2(519, 557, 458, 1474)
+
+[node name="Guard" type="Node2D" parent="Crowd" unique_id=1064764333]
+texture_filter = 4
+position = Vector2(229, -17)
+script = ExtResource("90_crowd20")
+npc_name = "Guard"
+body_height = 1150.0
+view_range = 0.0
+
+[node name="Buddy" type="Node2D" parent="Crowd" unique_id=1612528757]
+texture_filter = 4
+position = Vector2(-987, -2)
+script = ExtResource("3_1itvd")
+idle_frames = Array[Texture2D]([ExtResource("90_crowd27"), ExtResource("90_crowd28")])
+idle_fps = 3.0
+move_frames = Array[Texture2D]([ExtResource("90_crowd29"), ExtResource("90_crowd30"), ExtResource("90_crowd31")])
+npc_name = "Buddy"
+body_height = 516.0
+view_range = 0.0
+texture = ExtResource("90_crowd27")
+figure_rect = Rect2(41, 1946, 656, 466)
+
+[node name="Pete" type="Node2D" parent="Crowd" unique_id=1130112809]
+texture_filter = 4
+script = ExtResource("3_1itvd")
+idle_frames = Array[Texture2D]([ExtResource("90_crowd32"), ExtResource("90_crowd33"), ExtResource("90_crowd34"), ExtResource("90_crowd35")])
+idle_fps = 4.0
+move_frames = Array[Texture2D]([ExtResource("90_crowd32"), ExtResource("90_crowd33"), ExtResource("90_crowd34"), ExtResource("90_crowd35")])
+npc_name = "Pete"
+body_height = 800.0
+view_range = 0.0
+texture = ExtResource("90_crowd32")
+figure_rect = Rect2(581, 831, 390, 1202)
+
+[node name="Ben" type="Node2D" parent="Crowd" unique_id=1261894622]
+texture_filter = 4
+position = Vector2(377, 2)
+script = ExtResource("3_1itvd")
+idle_frames = Array[Texture2D]([ExtResource("90_crowd32"), ExtResource("90_crowd33"), ExtResource("90_crowd34"), ExtResource("90_crowd35")])
+idle_fps = 4.0
+move_frames = Array[Texture2D]([ExtResource("90_crowd32"), ExtResource("90_crowd33"), ExtResource("90_crowd34"), ExtResource("90_crowd35")])
+npc_name = "Ben"
+body_height = 700.0
+view_range = 0.0
+texture = ExtResource("90_crowd32")
+figure_rect = Rect2(581, 831, 390, 1202)
+
+[node name="Lucy" type="Node2D" parent="Crowd" unique_id=1195318502]
+texture_filter = 4
+position = Vector2(192, -2)
+script = ExtResource("3_1itvd")
+idle_frames = Array[Texture2D]([ExtResource("90_crowd36"), ExtResource("90_crowd37"), ExtResource("90_crowd38"), ExtResource("90_crowd39")])
+idle_fps = 4.0
+move_frames = Array[Texture2D]([ExtResource("90_crowd36"), ExtResource("90_crowd37"), ExtResource("90_crowd38"), ExtResource("90_crowd39")])
+npc_name = "Lucy"
+body_height = 700.0
+view_range = 0.0
+texture = ExtResource("90_crowd36")
+figure_rect = Rect2(529, 821, 437, 1220)
+
+[node name="Max" type="Node2D" parent="Crowd" unique_id=1672443796]
+texture_filter = 4
+position = Vector2(-1123, 10)
+script = ExtResource("3_1itvd")
+idle_frames = Array[Texture2D]([ExtResource("90_crowd32"), ExtResource("90_crowd33"), ExtResource("90_crowd34"), ExtResource("90_crowd35")])
+idle_fps = 4.0
+move_frames = Array[Texture2D]([ExtResource("90_crowd32"), ExtResource("90_crowd33"), ExtResource("90_crowd34"), ExtResource("90_crowd35")])
+npc_name = "Max"
+body_height = 700.0
+view_range = 0.0
+texture = ExtResource("90_crowd32")
+figure_rect = Rect2(581, 831, 390, 1202)
+
+[node name="Ivy" type="Node2D" parent="Crowd" unique_id=649861722]
+texture_filter = 4
+position = Vector2(804, 0)
+script = ExtResource("3_1itvd")
+idle_frames = Array[Texture2D]([ExtResource("90_crowd36"), ExtResource("90_crowd37"), ExtResource("90_crowd38"), ExtResource("90_crowd39")])
+idle_fps = 4.0
+move_frames = Array[Texture2D]([ExtResource("90_crowd36"), ExtResource("90_crowd37"), ExtResource("90_crowd38"), ExtResource("90_crowd39")])
+npc_name = "Ivy"
+body_height = 700.0
+view_range = 0.0
+texture = ExtResource("90_crowd36")
+figure_rect = Rect2(529, 821, 437, 1220)
+
+[node name="Sam" type="Node2D" parent="Crowd" unique_id=327365276]
+texture_filter = 4
+position = Vector2(563, 11)
+script = ExtResource("3_1itvd")
+idle_frames = Array[Texture2D]([ExtResource("14_wnt8b"), ExtResource("15_p2qxv"), ExtResource("16_8rt7e"), ExtResource("17_c1esu")])
+idle_fps = 4.0
+move_frames = Array[Texture2D]([ExtResource("14_wnt8b"), ExtResource("15_p2qxv"), ExtResource("16_8rt7e"), ExtResource("17_c1esu")])
+npc_name = "Sam"
+body_height = 700.0
+view_range = 0.0
+texture = ExtResource("14_wnt8b")
+figure_rect = Rect2(516, 759, 569, 1277)
+
+[node name="Shots" type="Node2D" parent="." unique_id=596650143]
+position = Vector2(2325, 0)
+
+[node name="Walk" type="Node2D" parent="Shots" unique_id=2389872]
+position = Vector2(-4600, -1620)
+script = ExtResource("20_tw375")
+priority = 10
+follow_offset = Vector2(1400, -1620)
+follow_damping = 4.0
+
+[node name="Reaction" type="Node2D" parent="Shots" unique_id=825220146 node_paths=PackedStringArray("follow")]
+position = Vector2(3861, -1220)
+script = ExtResource("20_tw375")
+zoom = 0.5
+blend_time = 0.0
+follow = NodePath("../../Brother")
+follow_offset = Vector2(0, -650)
+frame_color = Color(1, 0.35, 0.35, 0.8)
+
+[node name="Camera" type="Camera2D" parent="." unique_id=2138587486]
+position = Vector2(4101, -1413)
+zoom = Vector2(0.2, 0.2)
+position_smoothing_enabled = true
+script = ExtResource("21_hlbcs")
+
+[node name="Timeline" type="AnimationPlayer" parent="." unique_id=1823109127]
+libraries/ = SubResource("AnimationLibrary_film")
+speed_scale = 0.66
+
+[node name="Snow" type="Node2D" parent="." unique_id=438387011]
+unique_name_in_owner = true
+z_index = 99
+z_as_relative = false
+position = Vector2(3746.023, -3431.291)
+script = ExtResource("22_6q63i")
+
+[node name="Lighting" type="Node2D" parent="." unique_id=1353288105]
+z_index = 100
+material = SubResource("ShaderMaterial_nygq4")
+script = ExtResource("24_4xqhp")
+
+[editable path="LatchTentacle"]

@@ -1,5 +1,19 @@
 [gd_scene format=4 uid="uid://cwfw8add3ocf1"]
 
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/creepy_dude/creepy_dude7.png" id="cd7"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/creepy_dude/creepy_dude6.png" id="cd6"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/creepy_dude/creepy_dude5.png" id="cd5"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/creepy_dude/creepy_dude4.png" id="cd4"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/creepy_dude/creepy_dude3.png" id="cd3"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/creepy_dude/creepy_dude2.png" id="cd2"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/creepy_dude/creepy_dude1.png" id="cd1"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/guard/guard_standing.png" id="gst"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/guard/guard_walking6.png" id="gw6"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/guard/guard_walking5.png" id="gw5"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/guard/guard_walking4.png" id="gw4"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/guard/guard_walking3.png" id="gw3"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/guard/guard_walking2.png" id="gw2"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/guard/guard_walking1.png" id="gw1"]
 [ext_resource type="Script" uid="uid://ccndyllc4fexw" path="res://scripts/outside/level_bones/level_bones.gd" id="1_level"]
 [ext_resource type="PackedScene" uid="uid://jxopqcynmyd2" path="res://scenes/outside/street/street.tscn" id="2_street"]
 [ext_resource type="Script" uid="uid://cjaw3pg5mtpok" path="res://scripts/outside/level_book/npc.gd" id="3_npc"]
@@ -67,14 +81,14 @@ shader_parameter/sky_top = 0.01
 shader_parameter/sky_horizon = 0.06
 shader_parameter/exposure = 1.4
 shader_parameter/ground_depth_falloff = 448.0
-shader_parameter/light_count = 7
-shader_parameter/light_a = PackedVector4Array(0.38575038, 0.5956325, 0, 1, 0.1973737, 0.5958392, 0, 1, 0.43257296, 0.5583637, 0, 1, 0.43616724, 0.5479233, 0, 1, 0.6243048, 0.6027351, 0, 1, 0.031210493, 0.59229475, 0.7995686, 0.6005748, 0.7860115, 0.6288359, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_b = PackedVector4Array(1, 4800, 1120, 7, 1, 4800, 1120, 7, 1.5, 495, 173.25, 7, 1.2, 4596.4287, 1608.75, 7, 1.5, 2298.2144, 804.375, 7, 1.4, 8700, 7425, 7, 1.4, 2475, 1060.714, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_c = PackedVector4Array(0.9659258, 0.70710677, 0.04, 0.1, 0.9659258, 0.70710677, 0.04, 0.1, -2, -3, 1, 0.05, -2, -3, 1, 0.04, -2, -3, 1, 0.05, 0.9909504, 0.8622574, 0.04, 0.05, -2, -3, 1, 0.06, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_d = PackedVector4Array(0.05, 48, 0.1, 240, 0.05, 48, 0.1, 240, 0.3, 60, 0.08, 300, 0, 128, 0.05, 400, 0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0.5, 70, 0.1, 400, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_e = PackedVector4Array(1, 1, 1, 0, 1, 1, 1, 0, 1, 0.8, 0.55, 0, 1, 0.9, 0.75, 0, 1, 0.95, 0.85, 0, 1, 0.85, 0.6, 0, 1, 0.92, 0.6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/ground_uv_y = 0.6523266948981242
-shader_parameter/px_per_unit = 0.02282532
+shader_parameter/light_count = 13
+shader_parameter/light_a = PackedVector4Array(0.517692, 0.651557, 0, 1, 0.45321572, 0.6516278, 0, 1, 0.53371817, 0.63880086, 0, 1, 0.5349484, 0.63522744, 0, 1, 0.5993429, 0.653988, 0, 1, 0.3963425, 0.6504146, 0.7995686, 0.6005748, 0.32662943, 0.64987856, 0, 1, 0.2741396, 0.63522744, 0, 1, 0.16915995, 0.64773446, 0, 1, 0.6546908, 0.6629216, 0, 1, 0.33001772, 0.6617053, 0, 1, 0.23174016, 0.6616637, -1, -4.371139e-08, 0.12790377, 0.6616637, 1, -4.371139e-08, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_b = PackedVector4Array(1, 4800, 1120, 7, 1, 4800, 1120, 7, 1.5, 495, 173.25, 7, 1.2, 4596.4287, 1608.75, 7, 1.5, 2298.2144, 804.375, 7, 1.4, 8700, 7425, 7, 0.3, 1000, 200, 7, 1.5, 5303.571, 1944.643, 7, 1.5, 4596.429, 1679.464, 7, 1.4, 2475, 1060.714, 7, 2.2528343, 50, 10, 0, 2, 8255.357, 5000, 7, 2, 9723.214, 5000, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_c = PackedVector4Array(0.9659258, 0.70710677, 0.04, 0.1, 0.9659258, 0.70710677, 0.04, 0.1, -2, -3, 1, 0.05, -2, -3, 1, 0.04, -2, -3, 1, 0.05, 0.9909504, 0.8622574, 0.04, 0.05, -2, -3, 1, 0.05, -2, -3, 1, 0.05, -2, -3, 1, 0.05, -2, -3, 1, 0.06, -2, -3, 1, 0.045, 0.9986295, 0.99254614, 0, 0.25, 0.9986295, 0.99254614, 0, 0.25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_d = PackedVector4Array(0.05, 48, 0.1, 240, 0.05, 48, 0.1, 240, 0.3, 60, 0.08, 300, 0, 128, 0.05, 400, 0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0.5, 70, 0.1, 400, 0, 80, 0, 20, 0.4, 90, 0, 960, 0.4, 90, 0, 960, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_e = PackedVector4Array(1, 1, 1, 0, 1, 1, 1, 0, 1, 0.8, 0.55, 0, 1, 0.9, 0.75, 0, 1, 0.95, 0.85, 0, 1, 0.85, 0.6, 0, 1, 0.9, 0.7, 0, 1, 0.92, 0.75, 0, 1, 0.92, 0.75, 0, 1, 0.92, 0.6, 0, 1, 0.08, 0.05, 0, 0.85, 0.9, 1, 0, 0.85, 0.9, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/ground_uv_y = 0.6709619203792044
+shader_parameter/px_per_unit = 0.0078125
 
 [node name="LevelBones" type="Node2D" unique_id=355389814]
 script = ExtResource("1_level")
@@ -132,7 +146,12 @@ figure_rect = Rect2(439, 239, 684, 1791)
 unique_name_in_owner = true
 texture_filter = 4
 position = Vector2(-35533.93, 0)
-script = ExtResource("3_npc")
+script = ExtResource("13_anim")
+idle_frames = Array[Texture2D]([ExtResource("gst")])
+move_frames = Array[Texture2D]([ExtResource("gw1"), ExtResource("gw2"), ExtResource("gw3"), ExtResource("gw4"), ExtResource("gw5"), ExtResource("gw6")])
+move_fps = 9.0
+texture = ExtResource("gst")
+figure_rect = Rect2(417, 205, 760, 1823)
 npc_name = "Guard"
 body_height = 1150.0
 view_range = 0.0
@@ -235,7 +254,13 @@ figure_rect = Rect2(516, 759, 569, 1277)
 unique_name_in_owner = true
 texture_filter = 4
 position = Vector2(-7215, -33)
-script = ExtResource("3_npc")
+script = ExtResource("13_anim")
+idle_frames = Array[Texture2D]([ExtResource("cd1")])
+move_frames = Array[Texture2D]([ExtResource("cd2"), ExtResource("cd3"), ExtResource("cd4"), ExtResource("cd5"), ExtResource("cd6"), ExtResource("cd7")])
+move_fps = 8.0
+body_height = 1220.0
+texture = ExtResource("cd1")
+figure_rect = Rect2(390, 78, 760, 1938)
 npc_name = "Patrol"
 facing = 1
 view_range = 2000.0
@@ -255,7 +280,12 @@ unique_name_in_owner = true
 visible = false
 texture_filter = 4
 position = Vector2(-39900, 0)
-script = ExtResource("3_npc")
+script = ExtResource("13_anim")
+idle_frames = Array[Texture2D]([ExtResource("gst")])
+move_frames = Array[Texture2D]([ExtResource("gw1"), ExtResource("gw2"), ExtResource("gw3"), ExtResource("gw4"), ExtResource("gw5"), ExtResource("gw6")])
+move_fps = 8.0
+texture = ExtResource("gst")
+figure_rect = Rect2(417, 205, 760, 1823)
 npc_name = "Guard"
 facing = 1
 body_height = 1150.0

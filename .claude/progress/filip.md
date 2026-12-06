@@ -12,6 +12,7 @@ Branch: filip1
 - scenes/dialogue_trigger/, scripts/dialogue_trigger/, sandbox/filip/dialogue_trigger_test/
 
 ## Prefabs I made (name → README)
+- Cutscene studio → scripts/outside/cutscenes/README.md (Cutscene root, CutsceneCamera, CutsceneShot, cutscene tentacle; example scenes/outside/cutscenes/starting_cutscene.tscn)
 - Lamp → scripts/outside/lamp/README.md (tentacle-switchable LightSource)
 - DialogueTrigger → scripts/dialogue_trigger/README.md (place a JSON conversation in a level, walk-in or E, flags)
 - RectArt → scripts/outside/rect_art/README.md (drawing over a transparent ColorRect placeholder; cover stays)
@@ -25,8 +26,10 @@ Branch: filip1
 - Camera: offset (0, -1620) in player.tscn + all 4 acts (ground at 80% of the screen, 20% underground); street parallax trees heights x0.6; radio red dot lights (`DotShine`, harmless): act 1 now matches act 2's small tuned glint (range scaled to the bigger radio)
 - Fixed outside_lighting.gdshaderinc: `return` in fragment() broke the shader (now skips the light loop for sky)
 - New art pass: snowflake particle, torches (park lamps), candle, projector, bushes/tombstones/skull/armchairs (new RectArt prefab), evil eyes, doctor walk/sit/sleep + chair
+- Art pass 3: guard (act 2 Guard+Watchman), creepy dude (act 2 Patrol), dad (act 4) animated; street lamp + act 4 hanging lamps (Lamp `art_on`, `to_ceiling`); act 4 table + doll in hand; hatch (peeks open near, wide open when carrying); act 3 garden gate drawing
 
 ## Requests to teammates
+- jakub: art pass 3 touched level_bones.tscn (Guard/Watchman/Patrol now animated_npc.gd), level_girl.tscn/.gd (Dad, hanging lamps, Table art, %Doll shown with has_doll), level_dog.gd `_set_gate` calls street `set_garden_gate_open`, outside_level.gd `_update_hatch()` (street `set_hatch`/`hatch_x`), street.tscn (HatchArt, GateArt, GatePost hidden, Fence ends 31414)
 - jakub: outside_level.gd: behind cover the tentacle drops to z 1 (TENTACLE_COVER_Z), under covers like the player; back to its scene z out of cover. Act 1: garden gate shown closed + Bounds/Right moved to it (32742.5).
 - jakub: act 1 house rebuilt as one room + study (see Done); level_book.gd RADIO/CHAIR/FLOOR_LAMP/SHELF/STUDY_ENTRY/WINDOW_X and the overhear trigger changed.
 - jakub: old man house art moved the window + garden: level_book.gd OLD_MAN_WINDOW_X 1180->1261 (WindowMan x 22292.86), level_dog.gd GARDEN_X0 1528->1458 (new house wall); street.tscn house/fence/kennel/gate button/porch.

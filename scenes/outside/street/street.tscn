@@ -15,6 +15,8 @@
 [ext_resource type="Texture2D" path="res://content/sprites/outside/objects/house_lights_of.png" id="33_house"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/fence.png" id="34_fence"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/dog_house.png" id="35_kennel"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/hatch_closed.png" id="36_hatch"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/fence_gate_closed.png" id="37_gate"]
 
 [sub_resource type="Resource" id="Resource_rds30"]
 script = ExtResource("8_0pajq")
@@ -64,10 +66,17 @@ color = Color(0.42, 0.4, 0.38, 1)
 
 [node name="Hatch" type="ColorRect" parent="." unique_id=502768435]
 offset_left = 3447.3215
-offset_top = -247.5
+offset_top = -674.7
 offset_right = 4684.8213
 mouse_filter = 2
-color = Color(0.25, 0.25, 0.25, 1)
+color = Color(0.25, 0.25, 0.25, 0)
+
+[node name="HatchArt" type="Node2D" parent="Hatch"]
+unique_name_in_owner = true
+script = ExtResource("29_rect_art")
+texture = ExtResource("36_hatch")
+repeat = false
+region = Rect2(676, 1000, 1100, 600)
 
 [node name="StreetLamp" parent="." unique_id=2144991834 instance=ExtResource("13_streetlamp")]
 position = Vector2(5650, -1920)
@@ -191,7 +200,7 @@ falloff_radius = 804.3749999999998
 [node name="Fence" type="ColorRect" parent="." unique_id=1823874973]
 offset_left = 25765.6
 offset_top = -1115.0
-offset_right = 31680.0
+offset_right = 31414.0
 mouse_filter = 2
 color = Color(0.2, 0.2, 0.2, 0)
 
@@ -544,6 +553,7 @@ texture = ExtResource("30_bush")
 sink = 0.0
 
 [node name="GatePost" type="ColorRect" parent="." unique_id=1028482160]
+visible = false
 offset_left = 32528.57
 offset_top = -1237.5
 offset_right = 32670.0
@@ -552,14 +562,20 @@ color = Color(0.2, 0.2, 0.2, 1)
 
 [node name="GardenGate" type="ColorRect" parent="." unique_id=1017503885]
 unique_name_in_owner = true
-visible = false
 z_index = -1
 offset_left = 31680.0
-offset_top = -990.0
+offset_top = -1115.0
 offset_right = 32528.57
-offset_bottom = -106.071
 mouse_filter = 2
-color = Color(0.17, 0.17, 0.17, 1)
+color = Color(0.17, 0.17, 0.17, 0)
+
+[node name="GateArt" type="Node2D" parent="GardenGate"]
+unique_name_in_owner = true
+script = ExtResource("29_rect_art")
+texture = ExtResource("37_gate")
+repeat = false
+region = Rect2(1272, 153, 1182, 1183)
+align = 1.0
 
 [node name="Kennel" type="ColorRect" parent="." unique_id=650863042]
 z_index = -1

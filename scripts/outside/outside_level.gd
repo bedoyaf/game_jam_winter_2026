@@ -27,6 +27,8 @@ const INTERACT_RANGE := 45.0 * S
 const TENTACLE_Y := -40.0 * S
 const TENTACLE_CROUCH_Y := -24.0 * S
 const TENTACLE_COVER_Z := 1  ## behind cover the tentacle draws under it (covers are z 2), like the player
+const HATCH_PEEK_RANGE := 2600.0  ## the hatch lid lifts a little when you come this close (world units)
+const HATCH_OPEN_RANGE := 1100.0  ## ...and opens wide when you bring something this close
 
 var is_lit := false
 ## The act's dialogue lines (scripts/dialogue/README.md). Set before super._ready().
@@ -54,6 +56,7 @@ var _fade: ColorRect
 @onready var _snow: Snow = %Snow
 @onready var _debug: Node2D = %Debug
 @onready var _spawns: Node2D = %Spawns
+@onready var _street_node: Node = get_node_or_null("%Street")  ## the shared street (hatch art), if the level has one
 
 
 func _ready() -> void:
@@ -283,6 +286,7 @@ func _process(delta: float) -> void:
 				if npc_sees(npc, p):
 					_caught(npc)
 					break
+	_update_hatch()
 	_update_hud()
 	_debug.queue_redraw()
 
@@ -393,3 +397,16 @@ func _update_hud() -> void:
 				"   ✓ CHECKPOINT" if _flash_time > 0.0 else ""]
 	var it := {} if _frozen else _nearest_interact()
 	_prompt_label.text = "" if it.is_empty() else "[E] " + str(it["prompt"])
+
+
+## The hatch peeks open as you come near, and opens wide when you bring the bogeyman something.
+func _update_hatch() -> void:
+	if _street_node == null or not _street_node.has_method("set_hatch"):
+		return
+	var d := absf(_player.global_position.x - _street_node.hatch_x())
+	var state := 0
+	if d < HATCH_PEEK_RANGE:
+		state = 1
+		if d < HATCH_OPEN_RANGE and _carried_item() not in ["", "nothing"]:
+			state = 2
+	_street_node.set_hatch(state)

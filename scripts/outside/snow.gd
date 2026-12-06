@@ -56,7 +56,7 @@ const LIGHTING_Z := 100  ## z_index of the Lighting node
 	set(v): margin = v; _dirty = true
 
 var _dirty := true
-var _view_size := Vector2.ZERO
+var _view_size := Vector2.ZERO  # view size the emitters are built for (with headroom)
 var _emitters: Array[GPUParticles2D] = []
 static var _default_texture: Texture2D  # shared by every Snow node, built once
 
@@ -68,8 +68,12 @@ func _process(_delta: float) -> void:
 	var view := _visible_world_rect()
 	# Follow the view: the emitter sits just above its top edge, centered.
 	global_position = Vector2(view.get_center().x, view.position.y - 320.0)
-	if _dirty or not view.size.is_equal_approx(_view_size):
-		_view_size = view.size
+	# Rebuilding restarts every flake (with a full preprocess), so only rebuild when the view
+	# outgrows the built area or gets much smaller, never on every frame of a camera zoom.
+	var outgrown := view.size.x > _view_size.x or view.size.y > _view_size.y
+	var much_smaller := view.size.x < _view_size.x * 0.4
+	if _dirty or outgrown or much_smaller:
+		_view_size = view.size * 1.5  # headroom, so a slow zoom out doesn't rebuild again at once
 		_dirty = false
 		_rebuild()
 

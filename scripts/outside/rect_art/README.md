@@ -17,6 +17,8 @@ The drawn part of the texture (its opaque pixels, so a big empty canvas is fine)
 | `sink` | 60 | World units the art goes below the rect's bottom, so it stands in the ground (on the very edge it looks like it floats). The rect doesn't move. 0 for rects already lowered by hand (`ClinicBushes`, `ClinicBushes2`, `GraveWall`) |
 | `repeat` | true | Off = one copy, centred (an armchair) |
 | `flip_alternate` | true | Mirror every other copy, so a row doesn't look copy-pasted |
+| `region` | empty | Part of the texture to draw (canvas px); empty = its non-transparent part. Give state drawings (hatch closed/open) the same region so they line up when swapped |
+| `align` | 0.5 | Where a single copy sits across the rect: 0 left, 0.5 centre, 1 right |
 
 No signals or methods. No dependencies.
 

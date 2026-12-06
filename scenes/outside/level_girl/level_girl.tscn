@@ -1,6 +1,17 @@
 [gd_scene format=4]
 
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/dad/dad_standing.png" id="dst"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/dad/dad_walking6.png" id="dw6"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/dad/dad_walking5.png" id="dw5"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/dad/dad_walking4.png" id="dw4"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/dad/dad_walking3.png" id="dw3"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/dad/dad_walking2.png" id="dw2"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/dad/dad_walking1.png" id="dw1"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/lamp_inside.png" id="lamp_inside_tex"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/hanging_lamp_of.png" id="hang_off_tex"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/hanging_lamp_on.png" id="hang_on_tex"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/table.png" id="table_tex"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/doll.png" id="doll_tex"]
 [ext_resource type="Script" path="res://scripts/outside/level_girl/level_girl.gd" id="1_level"]
 [ext_resource type="PackedScene" path="res://scenes/outside/street/street.tscn" id="2_street"]
 [ext_resource type="Script" path="res://scripts/outside/level_book/npc.gd" id="3_npc"]
@@ -310,9 +321,13 @@ mouse_filter = 2
 color = Color(0.15, 0.15, 0.15, 1)
 
 [node name="HallLamp" parent="House" instance=ExtResource("13_lamp")]
-art = ExtResource("lamp_inside_tex")
-art_height = 670.0
-to_floor = true
+art = ExtResource("hang_off_tex")
+art_on = ExtResource("hang_on_tex")
+art_bulb = Vector2(1243, 1033)
+art_bulb_size = 300.0
+art_height = 727.0
+to_ceiling = true
+art_stem_y = 200.0
 unique_name_in_owner = true
 position = Vector2(4066.071, -1944.643)
 color = Color(1, 0.9, 0.72, 1)
@@ -456,6 +471,7 @@ position = Vector2(16441.071, -919.286)
 hover_radius = 250.0
 
 [node name="TableTop" type="ColorRect" parent="House"]
+visible = false
 offset_left = 16883.036
 offset_top = -777.857
 offset_right = 18650.893
@@ -470,7 +486,13 @@ offset_left = 16971.429
 offset_top = -707.143
 offset_right = 18562.5
 mouse_filter = 2
-color = Color(0.85, 0.84, 0.78, 1)
+color = Color(0.85, 0.84, 0.78, 0)
+
+[node name="Art" type="Node2D" parent="House/Table"]
+script = ExtResource("29_rect_art")
+texture = ExtResource("table_tex")
+height_scale = 1.12
+repeat = false
 
 [node name="KitchenLampPole" type="ColorRect" parent="House"]
 visible = false
@@ -481,10 +503,13 @@ mouse_filter = 2
 color = Color(0.15, 0.15, 0.15, 1)
 
 [node name="KitchenLamp" parent="House" instance=ExtResource("13_lamp")]
-art = ExtResource("lamp_inside_tex")
-art_flip = true
-art_height = 670.0
-to_floor = true
+art = ExtResource("hang_off_tex")
+art_on = ExtResource("hang_on_tex")
+art_bulb = Vector2(1243, 1033)
+art_bulb_size = 300.0
+art_height = 727.0
+to_ceiling = true
+art_stem_y = 200.0
 unique_name_in_owner = true
 position = Vector2(19800.0, -1944.643)
 color = Color(1, 0.9, 0.72, 1)
@@ -591,7 +616,12 @@ unique_name_in_owner = true
 z_index = 3
 texture_filter = 4
 position = Vector2(1944.643, 0)
-script = ExtResource("3_npc")
+script = ExtResource("15_anim")
+idle_frames = Array[Texture2D]([ExtResource("dst")])
+move_frames = Array[Texture2D]([ExtResource("dw1"), ExtResource("dw2"), ExtResource("dw3"), ExtResource("dw4"), ExtResource("dw5"), ExtResource("dw6")])
+move_fps = 9.0
+texture = ExtResource("dst")
+figure_rect = Rect2(426, 188, 760, 1843)
 npc_name = "Dad"
 facing = 1
 body_height = 1060.714
@@ -857,6 +887,16 @@ crouch_height = 565.7142857142857
 
 [node name="Camera2D" parent="Player" index="1"]
 offset = Vector2(0, -1620)
+
+[node name="Doll" type="Sprite2D" parent="Player"]
+unique_name_in_owner = true
+visible = false
+texture_filter = 4
+position = Vector2(170, -520)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("doll_tex")
+region_enabled = true
+region_rect = Rect2(913, 441, 407, 749)
 
 [node name="Tentacle" parent="Player" instance=ExtResource("8_tentacle")]
 unique_name_in_owner = true

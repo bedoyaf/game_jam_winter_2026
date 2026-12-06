@@ -57,3 +57,31 @@ const _HOUSE_LIT := preload("res://content/sprites/outside/objects/house_lights_
 func set_old_man_lights(on: bool) -> void:
 	_house_art.texture = _HOUSE_LIT if on else _HOUSE_DARK
 	_house_window_light.enabled = on
+
+
+# ---- the hatch (where the bogeyman takes what you bring) and the old man's garden gate
+
+const _HATCH_STATES: Array[Texture2D] = [
+	preload("res://content/sprites/outside/objects/outside/hatch_closed.png"),
+	preload("res://content/sprites/outside/objects/outside/hatch_opened_medium.png"),
+	preload("res://content/sprites/outside/objects/outside/hatch_opened_full.png"),
+]
+const _GATE_CLOSED := preload("res://content/sprites/outside/objects/outside/fence_gate_closed.png")
+const _GATE_OPEN := preload("res://content/sprites/outside/objects/outside/fence_gate_opened.png")
+@onready var _hatch_art: RectArt = %HatchArt
+@onready var _gate_art: RectArt = %GateArt
+
+
+## World x of the hatch's centre.
+func hatch_x() -> float:
+	return (_hatch_art.get_parent() as Control).get_global_rect().get_center().x
+
+
+## 0 = shut, 1 = lid lifted a little, 2 = wide open.
+func set_hatch(state: int) -> void:
+	_hatch_art.texture = _HATCH_STATES[clampi(state, 0, 2)]
+
+
+## The garden gate's drawing: open or shut (act 3 swings it; the collision is the level's job).
+func set_garden_gate_open(open: bool) -> void:
+	_gate_art.texture = _GATE_OPEN if open else _GATE_CLOSED

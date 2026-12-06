@@ -42,6 +42,7 @@ var _last_player_x := 0.0
 var _girl_crouching := false
 
 @onready var _street: Street = %Street
+@onready var _doll: Sprite2D = %Doll  ## her doll in your hand once she gave it to you
 @onready var _dad: Node2D = %Dad
 @onready var _mom: Node2D = %Mom
 @onready var _girl: Node2D = %Girl
@@ -361,6 +362,10 @@ func _carrying_something() -> bool:
 
 func _process(delta: float) -> void:
 	super(delta)
+	_doll.visible = State.flag("has_doll")
+	if _doll.visible:
+		_doll.position = Vector2(170.0 * _player.facing, -330.0 if _player.is_crouching else -520.0)
+		_doll.flip_h = _player.facing < 0
 	if _frozen or not _girl_following():
 		return
 	_update_girl(delta)

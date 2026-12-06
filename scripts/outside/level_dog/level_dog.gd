@@ -358,6 +358,7 @@ func _set_gate(open: bool, swing: bool) -> void:
 	var gate := _street.garden_gate as Control
 	var left := _gate_open_x if open else _gate_hinge_x - GATE_CLOSED_W
 	_gate_block.set_deferred("disabled", open)
+	_street.set_garden_gate_open(open)
 	if _gate_tween:
 		_gate_tween.kill()
 	if not swing:

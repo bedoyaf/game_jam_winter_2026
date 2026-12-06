@@ -23,9 +23,13 @@ signal toggled(on: bool)
 static var all_dust := true
 
 @export_group("Art")
-## Drawing of the lamp (e.g. lamp_inside.png). Empty = the placeholder boxes.
+## Drawing of the lamp (e.g. lamp_inside.png), shown while off (and on, if art_on is empty).
+## Empty = the placeholder shapes.
 @export var art: Texture2D:
 	set(v): art = v; queue_redraw_art()
+## Drawing shown while the lamp is on (e.g. hanging_lamp_on.png); same canvas as `art`. Empty = `art`.
+@export var art_on: Texture2D:
+	set(v): art_on = v; queue_redraw_art()
 ## Where the bulb is on the drawing (canvas px). The light comes from there, the lamp's origin.
 @export var art_bulb := Vector2(645.0, 515.0):
 	set(v): art_bulb = v; queue_redraw_art()
@@ -40,6 +44,11 @@ static var all_dust := true
 ## Floor lamp: the stem stretches down so the base stands on the floor (world y = 0).
 @export var to_floor := false:
 	set(v): to_floor = v; queue_redraw_art()
+## Hanging lamp: the cord (the row `art_stem_y`) stretches up to the ceiling at world y `ceiling_y`.
+@export var to_ceiling := false:
+	set(v): to_ceiling = v; queue_redraw_art()
+@export var ceiling_y := -4066.0:
+	set(v): ceiling_y = v; queue_redraw_art()
 ## A row of the drawing that crosses only the stem (canvas px): it is stretched to make the stand.
 @export var art_stem_y := 800.0
 
@@ -49,6 +58,7 @@ static var _used_cache := {}  # image path -> its opaque rect
 @onready var _target: TentacleTarget = %TentacleTarget
 var _dust: CPUParticles2D
 var _art_node: Node2D  # draws `art` above the placeholder body (lit)
+var _drawn_on := false  # which drawing (on/off) was drawn last
 
 
 func _ready() -> void:
@@ -102,12 +112,16 @@ func _process(delta: float) -> void:
 	_bulb.visible = enabled
 	if _dust:
 		_dust.emitting = dust and all_dust and enabled
+	if _art_node and art_on and enabled != _drawn_on:
+		_art_node.queue_redraw()  # swap to the on / off drawing
 
 
-# ---- art (instead of the placeholder boxes)
+# ---- art (instead of the placeholder shapes)
 
 func _build_art() -> void:
-	$Body.visible = false
+	for child in get_children():  # the placeholder shapes (Body, Pole, Arm, Shade...)
+		if child is ColorRect or child is Polygon2D:
+			child.visible = false
 	_art_node = Node2D.new()
 	_art_node.draw.connect(_draw_art)
 	add_child(_art_node)  # not owned, so never saved into the scene
@@ -141,27 +155,35 @@ func _art_rect(src: Rect2, s: float) -> Rect2:
 
 
 func _draw_art() -> void:
+	_drawn_on = enabled
+	var tex := art_on if art_on and enabled else art
 	var used := _used(art)
 	var s := _art_scale()
-	var stand := 0.0
-	if to_floor:
-		stand = maxf(0.0, -global_position.y - (used.end.y - art_bulb.y) * s)
 	var head := Rect2(used.position, Vector2(used.size.x, art_stem_y - used.position.y))
 	var base := Rect2(used.position.x, art_stem_y, used.size.x, used.end.y - art_stem_y)
 	var row := Rect2(used.position.x, art_stem_y, used.size.x, 1.0)
-	_art_node.draw_texture_rect_region(art, _art_rect(head, s), head)
-	if stand > 0.0:
+	var h := _art_rect(head, s)
+	var b := _art_rect(base, s)
+	if to_floor:  # the stem grows down: the base moves down to the floor
+		var stand := maxf(0.0, -global_position.y - b.end.y)
+		b.position.y += stand
 		var r := _art_rect(row, s)
 		r.size.y = stand
-		_art_node.draw_texture_rect_region(art, r, row)
-	var b := _art_rect(base, s)
-	b.position.y += stand
-	_art_node.draw_texture_rect_region(art, b, base)
+		_art_node.draw_texture_rect_region(tex, r, row)
+	elif to_ceiling:  # the cord grows up: the top part moves up to the ceiling
+		var stand := maxf(0.0, (global_position.y + h.position.y) - ceiling_y)
+		h.position.y -= stand
+		var r := _art_rect(row, s)
+		r.position.y = h.end.y
+		r.size.y = stand
+		_art_node.draw_texture_rect_region(tex, r, row)
+	_art_node.draw_texture_rect_region(tex, h, head)
+	_art_node.draw_texture_rect_region(tex, b, base)
 
 
 func _draw_art_bulb(on: Node2D) -> void:
 	var src := Rect2(art_bulb - Vector2.ONE * art_bulb_size * 0.5, Vector2.ONE * art_bulb_size)
-	on.draw_texture_rect_region(art, _art_rect(src, _art_scale()), src)
+	on.draw_texture_rect_region(art_on if art_on else art, _art_rect(src, _art_scale()), src)
 
 
 ## The opaque part of an image, measured once per image for the whole game.

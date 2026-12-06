@@ -15,7 +15,7 @@ Instance `scenes/outside/lamp/lamp.tscn`. The scene needs the outside `Lighting`
 
 All lamps at once: `Lamp.all_dust = false` (static, e.g. from a settings menu).
 
-**Art** (group "Art"): set `art` (e.g. `content/sprites/outside/objects/inside_house/lamp_inside.png`) to draw it instead of the placeholder boxes. `art_bulb` = the bulb on the drawing (canvas px; the light comes from there), `art_height` = world height of the drawing, `art_flip` mirrors it, `to_floor` stretches the stem (the canvas row `art_stem_y`) down to the floor (y 0) for a floor lamp. While on, the bulb part (`art_bulb_size`) draws at full brightness. Used by the act 1 and act 4 interior lamps.
+**Art** (group "Art"): set `art` (e.g. `content/sprites/outside/objects/inside_house/lamp_inside.png`) to draw it instead of the placeholder boxes. `art_bulb` = the bulb on the drawing (canvas px; the light comes from there), `art_height` = world height of the drawing, `art_flip` mirrors it, `to_floor` stretches the stem (the canvas row `art_stem_y`) down to the floor (y 0) for a floor lamp. While on, the bulb part (`art_bulb_size`) draws at full brightness. `art_on` = a second drawing shown while the lamp is on (same canvas), and `to_ceiling` stretches the cord row up to `ceiling_y` for a hanging lamp. Any ColorRect/Polygon2D placeholder children are hidden once art is set. Used by the act 1 floor/desk lamps, the act 4 floor and hanging lamps and the street lamp prefab.
 | `enabled` (LightSource) | true | On/off |
 
 **Signal:** `toggled(on: bool)`, when the tentacle (or `toggle()`) switches it.
