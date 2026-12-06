@@ -22,6 +22,9 @@ Branch: martin
 - The 3D cellar / shoggoth phase of the game
 - Story-dependent props: poster/newspaper `after_act` + `item_was` exports; wired the 4 nodes in level_dog/level_girl (small .tscn edits).
 - Perf: outside levels ran ~8 fps (GTX 1050); cause = lighting SDF at 100%. Set `sdf_scale` default to 50% in Filip's scripts/outside/outside_lighting.gd (tell Filip).
+- level_dog: Buddy sits at the kennel art (street.gd `kennel_art`, level_dog `_kennel_x()`) instead of the stale KENNEL_X constant (tell Filip/Jakub).
+- level_dog: `garden_choice` lines (act3.json) when back in the garden with Buddy and the gate open (tell Jakub: his act3.json).
+- street: Fence z 1 (player/Buddy walk behind it); GardenGate z 1 closed / -1 open, set in street.gd set_garden_gate_open (tell Filip).
 
 ## Prefabs I made (name → README)
 - Basement (the 3D cellar + shoggoth) → scripts/basement/README.md

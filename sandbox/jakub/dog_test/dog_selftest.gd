@@ -134,8 +134,8 @@ func _ready() -> void:
 	button.activate()
 	_check("gate closed with Buddy in the garden: he's home", State.flag("dog_locked") and not State.flag("gate_open"))
 	await _wait(2.5)
-	_check("Buddy goes to his kennel (%.0f vs %.0f)" % [dog.global_position.x / S, _level.KENNEL_X / S],
-			absf(dog.global_position.x - _level.KENNEL_X) < 1.0)
+	_check("Buddy goes to his kennel (%.0f vs %.0f)" % [dog.global_position.x / S, _level._kennel_x() / S],
+			absf(dog.global_position.x - _level._kennel_x()) < 1.0)
 
 	# 7. The old man comes out by himself.
 	var t := 0.0

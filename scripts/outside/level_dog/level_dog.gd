@@ -15,7 +15,6 @@ const GIRL_X := 530.0 * S
 const DOOR_X := 1365.0 * S
 const GARDEN_X0 := 1458.0 * S  ## the garden: between the house wall and the gate
 const GARDEN_X1 := 1840.0 * S
-const KENNEL_X := 1755.0 * S
 const PARK_X := 2060.0 * S  ## the dark rule starts here
 const CANDLE_X := 2010.0 * S
 const DOG_X := 4400.0 * S
@@ -228,7 +227,7 @@ func _build_park() -> void:
 	if State.flag("gave_dog"):
 		_dog.active = false
 	elif State.flag("dog_locked"):
-		_dog.global_position.x = KENNEL_X
+		_dog.global_position.x = _kennel_x()
 	elif State.flag("dog_found"):
 		_dog.global_position.x = _spawns.get_node(State.spawn).global_position.x + FOLLOW_GAP
 
@@ -352,6 +351,9 @@ func _build_garden() -> void:
 	add_child(body)
 	_gate_block.global_position = Vector2(_street.garden_gate_bar_x(), -1500.0)  # jakub: on the shut gate's bar
 	_set_gate(State.flag("gate_open"), false)  # the courtyard starts shut
+	# Back in the garden with Buddy, gate still open: the boy weighs the two choices.  # martin
+	add_trigger(GARDEN_X0, GARDEN_X1, _dialogue.play.bind("garden_choice"),
+			func() -> bool: return _dog_following() and State.flag("gate_open"))
 	_old_man.active = false
 	if State.flag("dog_locked") and not State.flag("gave_dog"):
 		_old_man_thanks.call_deferred()  # restarted between locking Buddy in and the thanks
@@ -366,7 +368,7 @@ func _on_gate_button() -> void:
 	AudioManager.play_sfx("objects/creak_02", -4.0)
 	if closing and _dog_following() and _in_garden(_dog.global_position.x):
 		State.set_flag("dog_locked")
-		_dog.run([{"walk": KENNEL_X}, {"face": 1}])
+		_dog.run([{"walk": _kennel_x()}, {"face": 1}])
 		_dialogue.play("gate_buddy_home")
 		# The neighbour hears it and comes out by himself: that's giving him the dog.
 		_old_man.run([
@@ -397,6 +399,13 @@ func _set_gate(open: bool, swing: bool) -> void:
 	_gate_tween = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
 	_gate_tween.tween_property(gate, "position:x", left, GATE_SWING)
 	_gate_tween.tween_property(gate, "size:x", _gate_hinge_x - left, GATE_SWING)
+
+
+## Where Buddy sits when locked in: the middle of the kennel's drawing (street.tscn Kennel/Art,
+## one centred copy across the Kennel rect), so it follows the kennel when it's moved.  # martin
+func _kennel_x() -> float:
+	var art := _street.kennel_art
+	return art.global_position.x + (art.get_parent() as Control).size.x * 0.5
 
 
 func _in_garden(x: float) -> bool:

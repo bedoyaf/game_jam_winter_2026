@@ -7,10 +7,10 @@ The project's main scene. Title "She will be ok..." over the town at night.
 
 - **Background:** the Street prefab under the outside Lighting (same shader settings as the acts),
   a Sky rect, Snow and a fixed Camera2D framing the street lamp by the girl's house.
-- **UI** lives in the `UI` CanvasLayer (layer 3, so the camera doesn't move it): Title,
-  Play/Settings/Quit and the SettingsPanel. The Tentacle has its own `TentacleLayer` (1) under the
-  `ForegroundLayer` (2, follows the camera), where `_ready` moves the street's foreground bushes, so
-  the tentacle creeps in from behind them.
+- **Layers, back to front:** the street, then the `UI` CanvasLayer (1, so the camera doesn't move
+  it: Title and Play/Settings/Quit), the Tentacle's `TentacleLayer` (2, over the button text), the
+  `ForegroundLayer` (3, follows the camera), where `_ready` moves the street's foreground bushes so
+  the tentacle creeps in from behind them, and `PanelLayer` (4) with the SettingsPanel on top.
 - **Buttons never act on their own.** A press (mouse, keyboard or pad) puts the Tentacle just
   off-screen (below, left or right, at random) and calls `Tentacle.reach_to()` on the button's
   `Target` child (a TentacleTarget). The action runs on the tug. Presses while it's busy are ignored.

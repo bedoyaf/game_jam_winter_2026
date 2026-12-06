@@ -877,6 +877,7 @@ mouse_filter = 2
 color = Color(0.25, 0.21, 0.17, 1)
 
 [node name="Box1" type="ColorRect" parent="Attic" unique_id=2051370523]
+visible = false
 offset_left = 2651.786
 offset_top = -883.929
 offset_right = 3712.5
@@ -884,6 +885,7 @@ mouse_filter = 2
 color = Color(0.4, 0.33, 0.25, 1)
 
 [node name="Box2" type="ColorRect" parent="Attic" unique_id=1344152256]
+visible = false
 offset_left = 3712.5
 offset_top = -530.357
 offset_right = 4419.643
@@ -891,6 +893,7 @@ mouse_filter = 2
 color = Color(0.36, 0.3, 0.22, 1)
 
 [node name="Box3" type="ColorRect" parent="Attic" unique_id=109092229]
+visible = false
 offset_left = 7778.571
 offset_top = -795.536
 offset_right = 8662.5
@@ -898,11 +901,43 @@ mouse_filter = 2
 color = Color(0.4, 0.33, 0.25, 1)
 
 [node name="Box4" type="ColorRect" parent="Attic" unique_id=1209543905]
+visible = false
 offset_left = 8662.5
 offset_top = -1272.857
 offset_right = 9369.643
 mouse_filter = 2
 color = Color(0.34, 0.28, 0.21, 1)
+
+[node name="JunkCloset" type="Sprite2D" parent="Attic"]
+position = Vector2(3150.0, -356.6)
+rotation = 1.570796
+scale = Vector2(0.380, 0.380)
+texture = ExtResource("17_closet")
+region_enabled = true
+region_rect = Rect2(11, 37, 1956, 2784)
+
+[node name="JunkTable" type="Sprite2D" parent="Attic"]
+position = Vector2(4100.0, -237.4)
+rotation = 3.141593
+scale = Vector2(0.850, 0.850)
+texture = ExtResource("table_tex")
+region_enabled = true
+region_rect = Rect2(775, 1006, 938, 594)
+
+[node name="JunkDrawer" type="Sprite2D" parent="Attic"]
+position = Vector2(8200.0, -360.5)
+rotation = 3.141593
+scale = Vector2(0.500, 0.500)
+texture = ExtResource("17_drawer")
+region_enabled = true
+region_rect = Rect2(27, 48, 1956, 1502)
+
+[node name="JunkCabinet" type="Sprite2D" parent="Attic"]
+position = Vector2(9000.0, -349.5)
+rotation = -0.314159
+texture = ExtResource("kit_upper_cabinet")
+region_enabled = true
+region_rect = Rect2(226, 1000, 597, 583)
 
 [node name="Chest" type="ColorRect" parent="Attic" unique_id=1946128250]
 offset_left = 5303.571
