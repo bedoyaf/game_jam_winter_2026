@@ -38,6 +38,7 @@ Role: puzzle and sequence design + dialogue (see team table in `doc/design_jakub
 - Tentacle + TentacleTarget, range-only prototype → [scripts/outside/tentacle/README.md](../../scripts/outside/tentacle/README.md) (Filip took over)
 
 ## Done
+- Forest art (street.tscn, Filip's, marked `# jakub`): park trees = `tree1-3.png` (dark back row + front row, `Park/Trees`), act 2 eyes tree = `EyesTree` (behind the grave fence), forest-only parallax `ForestBack` (bushes + tree shapes) / `ForestFront` (`tree_foreground1-3`, foreground group) faded in over the park by `ParkOnly` (`scripts/outside/street/park_only.gd`); act 1 house: dressers, wardrobe, study wall cabinets, hanging lamp; act 4 attic: furniture lying around instead of the boxes; main menu layers: UI 1 < tentacle 2 < foreground 3 < settings panel 4
 - Swapped the mislabelled `npcs/dad/*.png` ↔ `npcs/guard/*.png` (same names/uids, so no scene refs changed)
 - Fixed `level_bones.tscn` NPCs (editor saved their exports shifted one field over: patrol stood still, watchman visible) — restored from HEAD
 - Wrote `doc/design_jakub.md` (acts, puzzles, endings, team, build tasks)

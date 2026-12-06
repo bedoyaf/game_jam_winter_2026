@@ -35,6 +35,8 @@ No signals. Lamps and tentacle targets inside the street register themselves thr
 
 World units, floor at y = 0, positions are prototype px × `S` = 990 / 56 (see `scripts/outside/level_book/README.md`). Prototype x: your house −200…260 (hatch 230). West end (act 2): clinic −1650…−560, booth −2080…−1940, gate −2230, graveyard to −4750. East end (act 3): garden 1528–1840 (gate 1792–1840, kennel 1755), park 2060–4800 (lamps 1990…4300, trap bush 3935–4025). Act 1 walks world x ≈ 500–34500 (your house to the fence).
 
+**The forest (act 3's park):** `Park/Trees` holds the tree drawings (a darker back row, then the front row). `ForestBack` (extra parallax bushes and tree shapes) and `ForestFront` (foreground trees, group `outdoor_foreground`) are ParallaxTrees that repeat forever, so `ParkOnly` (`park_only.gd`) fades them in only while the camera is over the park (world x 36400–82000), through their `tint_amount`. Act 2's eyes tree is `EyesTree`.
+
 ## Used by
 
 - `scenes/outside/level_book/level_book.tscn` (act 1)

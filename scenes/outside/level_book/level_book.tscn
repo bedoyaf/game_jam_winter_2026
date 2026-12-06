@@ -48,6 +48,11 @@
 [ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/bookcase_full.png" id="53_bookcase_full"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/bookcase_missing.png" id="54_bookcase_missing"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/window.png" id="55_window"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/drawer.png" id="56_drawer"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/closet.png" id="57_closet"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/upper_cabinet.png" id="58_upper_cabinet"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/hanging_lamp_of.png" id="59_hang_off"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/hanging_lamp_on.png" id="60_hang_on"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sta6x"]
 size = Vector2(116678.57, 7071.4287)
@@ -352,10 +357,13 @@ color = Color(0.2, 0.2, 0.2, 1)
 [node name="FloorLamp" parent="House" unique_id=1526782898 instance=ExtResource("2_tj1cq")]
 unique_name_in_owner = true
 position = Vector2(6010.715, -1944.643)
-art = ExtResource("lamp_inside_tex")
-art_height = 670.0
-art_flip = true
-to_floor = true
+art = ExtResource("59_hang_off")
+art_on = ExtResource("60_hang_on")
+art_bulb = Vector2(1243, 1033)
+art_bulb_size = 300.0
+art_height = 727.0
+to_ceiling = true
+art_stem_y = 200.0
 color = Color(1, 0.93, 0.8, 1)
 light_range = 4200.0
 falloff_radius = 2474.9999999999995
@@ -367,6 +375,78 @@ offset_top = -795.5357
 offset_right = 5833.929
 mouse_filter = 2
 color = Color(0.3, 0.24, 0.22, 0)
+
+[node name="HallDresser" type="ColorRect" parent="House"]
+offset_left = 1100.0
+offset_top = -760.0
+offset_right = 2090.0
+mouse_filter = 2
+color = Color(0.3, 0.26, 0.22, 0)
+
+[node name="Art" type="Node2D" parent="House/HallDresser"]
+script = ExtResource("51_rect_art")
+texture = ExtResource("56_drawer")
+sink = 0.0
+repeat = false
+region = Rect2(27, 48, 1956, 1502)
+
+[node name="LivingCloset" type="ColorRect" parent="House"]
+offset_left = 3500.0
+offset_top = -1300.0
+offset_right = 4415.0
+mouse_filter = 2
+color = Color(0.3, 0.26, 0.22, 0)
+
+[node name="Art" type="Node2D" parent="House/LivingCloset"]
+script = ExtResource("51_rect_art")
+texture = ExtResource("57_closet")
+sink = 0.0
+repeat = false
+region = Rect2(11, 37, 1956, 2784)
+
+[node name="StudyCabinet" type="ColorRect" parent="House"]
+offset_left = 10000.0
+offset_top = -2500.0
+offset_right = 10717.0
+offset_bottom = -1800.0
+mouse_filter = 2
+color = Color(0.3, 0.26, 0.22, 0)
+
+[node name="Art" type="Node2D" parent="House/StudyCabinet"]
+script = ExtResource("51_rect_art")
+texture = ExtResource("58_upper_cabinet")
+sink = 0.0
+repeat = false
+region = Rect2(226, 1000, 597, 583)
+
+[node name="StudyCabinet2" type="ColorRect" parent="House"]
+offset_left = 10717.0
+offset_top = -2500.0
+offset_right = 11434.0
+offset_bottom = -1800.0
+mouse_filter = 2
+color = Color(0.3, 0.26, 0.22, 0)
+
+[node name="Art" type="Node2D" parent="House/StudyCabinet2"]
+script = ExtResource("51_rect_art")
+texture = ExtResource("58_upper_cabinet")
+sink = 0.0
+repeat = false
+region = Rect2(226, 1000, 597, 583)
+
+[node name="StudyDresser" type="ColorRect" parent="House"]
+offset_left = 11750.0
+offset_top = -760.0
+offset_right = 12740.0
+mouse_filter = 2
+color = Color(0.3, 0.26, 0.22, 0)
+
+[node name="Art" type="Node2D" parent="House/StudyDresser"]
+script = ExtResource("51_rect_art")
+texture = ExtResource("56_drawer")
+sink = 0.0
+repeat = false
+region = Rect2(27, 48, 1956, 1502)
 
 [node name="Doctor" type="Node2D" parent="House" unique_id=1811968926]
 unique_name_in_owner = true
