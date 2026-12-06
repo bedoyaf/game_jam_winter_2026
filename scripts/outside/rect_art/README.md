@@ -21,5 +21,5 @@ The drawn part of the texture (its opaque pixels, so a big empty canvas is fine)
 No signals or methods. No dependencies.
 
 ## Used by
-- `street.tscn`: `ClinicBushes`, `ClinicBushes2`, `Park/TrapBush` (bush), `Gravestone1–6` (tombstone, ×1.4), `LookoutGraves` (tombstone), `Bench` (chair, ×1.9; act 2 hides it, the doctor brings his own).
+- `street.tscn`: `OldManHouse` (house_lights_of, one copy), `Fence` (fence, no mirroring), `Kennel` (dog_house), `ClinicBushes`, `ClinicBushes2`, `Park/TrapBush` (bush), `Gravestone1–6` (tombstone, ×1.4), `LookoutGraves` (tombstone), `Bench` (chair, ×1.9; act 2 hides it, the doctor brings his own).
 - Act 2 `GateBushes` (bush). Act 4 `House/Armchair` (chair, ×1.65, the hiding spot).

@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/shoggoth_sound/shoggoth_soundscape.gd" id="1_scape"]
+[ext_resource type="Script" path="res://scripts/shoggoth_sound/shoggoth_sound_mood.gd" id="2_mood"]
+[ext_resource type="AudioStream" path="res://content/sfx/shoggoth/drone.ogg" id="3_drone"]
+[ext_resource type="AudioStream" path="res://content/sfx/shoggoth/heart_beat.ogg" id="4_heart"]
+[ext_resource type="AudioStream" path="res://content/sfx/shoggoth/breathing.ogg" id="5_breath"]
+[ext_resource type="AudioStream" path="res://content/sfx/shoggoth/ooze.ogg" id="6_ooze"]
+[ext_resource type="AudioStream" path="res://content/sfx/shoggoth/slither.ogg" id="7_slither"]
+[ext_resource type="AudioStream" path="res://content/sfx/shoggoth/whispers.ogg" id="8_whispers"]
+[ext_resource type="AudioStream" path="res://content/sfx/shoggoth/whispers_slow.ogg" id="9_slow"]
+
+[sub_resource type="Resource" id="Mood_awake"]
+script = ExtResource("2_mood")
+tag = "awake"
+volumes = Dictionary[String, float]({"drone": 0.55, "heart_beat": 0.3, "breathing": 0.5, "ooze": 0.45, "slither": 0.45, "whispers": 0.2, "whispers_slow": 0.1})
+
+[sub_resource type="Resource" id="Mood_asleep"]
+script = ExtResource("2_mood")
+tag = "asleep"
+volumes = Dictionary[String, float]({"drone": 0.0, "heart_beat": 0.0, "breathing": 0.0, "ooze": 0.0, "slither": 0.0, "whispers": 0.0, "whispers_slow": 0.0})
+
+[sub_resource type="Resource" id="Mood_suspicious"]
+script = ExtResource("2_mood")
+tag = "suspicious"
+volumes = Dictionary[String, float]({"drone": 0.7, "heart_beat": 0.55, "breathing": 0.1, "ooze": 0.15, "slither": 0.05, "whispers": 0.65, "whispers_slow": 0.5})
+
+[sub_resource type="Resource" id="Mood_pleased"]
+script = ExtResource("2_mood")
+tag = "pleased"
+volumes = Dictionary[String, float]({"drone": 0.35, "heart_beat": 0.15, "breathing": 0.75, "ooze": 0.6, "slither": 0.55, "whispers": 0.1, "whispers_slow": 0.0})
+
+[sub_resource type="Resource" id="Mood_anger"]
+script = ExtResource("2_mood")
+tag = "anger"
+volumes = Dictionary[String, float]({"drone": 1.0, "heart_beat": 0.95, "breathing": 1.0, "ooze": 0.8, "slither": 1.0, "whispers": 0.0, "whispers_slow": 0.35})
+
+[node name="ShoggothSoundscape" type="Node"]
+script = ExtResource("1_scape")
+channels = Array[AudioStream]([ExtResource("3_drone"), ExtResource("4_heart"), ExtResource("5_breath"), ExtResource("6_ooze"), ExtResource("7_slither"), ExtResource("8_whispers"), ExtResource("9_slow")])
+channel_gain_db = Dictionary[String, float]({"drone": -2.0, "heart_beat": -12.0, "breathing": 0.0, "ooze": 3.0, "slither": 3.0, "whispers": 0.0, "whispers_slow": 6.0})
+default_mood = SubResource("Mood_awake")
+moods = Array[ExtResource("2_mood")]([SubResource("Mood_asleep"), SubResource("Mood_suspicious"), SubResource("Mood_pleased"), SubResource("Mood_anger")])

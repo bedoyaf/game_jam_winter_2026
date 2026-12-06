@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b6w6r04l5pfes"
-path="res://.godot/imported/index.apple-touch-icon.png-eeb5210905530ef562de7f30d2bdabee.ctex"
+uid="uid://4cx1u01uqm2d"
+path="res://.godot/imported/fence.png-ae33ca22d731cdad5d5c25b1ff46d71a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://builds/test/index.apple-touch-icon.png"
-dest_files=["res://.godot/imported/index.apple-touch-icon.png-eeb5210905530ef562de7f30d2bdabee.ctex"]
+source_file="res://content/sprites/outside/objects/outside/fence.png"
+dest_files=["res://.godot/imported/fence.png-ae33ca22d731cdad5d5c25b1ff46d71a.ctex"]
 
 [params]
 

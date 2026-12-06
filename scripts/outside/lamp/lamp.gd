@@ -22,12 +22,38 @@ signal toggled(on: bool)
 ## One switch for every lamp's dust at once (e.g. from a settings menu): Lamp.all_dust = false.
 static var all_dust := true
 
+@export_group("Art")
+## Drawing of the lamp (e.g. lamp_inside.png). Empty = the placeholder boxes.
+@export var art: Texture2D:
+	set(v): art = v; queue_redraw_art()
+## Where the bulb is on the drawing (canvas px). The light comes from there, the lamp's origin.
+@export var art_bulb := Vector2(645.0, 515.0):
+	set(v): art_bulb = v; queue_redraw_art()
+## Size of the bulb glow drawn at full brightness while the lamp is on (canvas px, square).
+@export var art_bulb_size := 190.0
+## Height of the drawn part of the art in world units (without the stand).
+@export var art_height := 560.0:
+	set(v): art_height = v; queue_redraw_art()
+## Mirror the drawing (shade on the other side).
+@export var art_flip := false:
+	set(v): art_flip = v; queue_redraw_art()
+## Floor lamp: the stem stretches down so the base stands on the floor (world y = 0).
+@export var to_floor := false:
+	set(v): to_floor = v; queue_redraw_art()
+## A row of the drawing that crosses only the stem (canvas px): it is stretched to make the stand.
+@export var art_stem_y := 800.0
+
+static var _used_cache := {}  # image path -> its opaque rect
+
 @onready var _bulb: CanvasItem = %Bulb
 @onready var _target: TentacleTarget = %TentacleTarget
 var _dust: CPUParticles2D
+var _art_node: Node2D  # draws `art` above the placeholder body (lit)
 
 
 func _ready() -> void:
+	if art:
+		_build_art()
 	if Engine.is_editor_hint():
 		return  # TentacleTarget is not a @tool script, its signal only exists in game
 	_target.enabled = tentacle_usable
@@ -76,3 +102,74 @@ func _process(delta: float) -> void:
 	_bulb.visible = enabled
 	if _dust:
 		_dust.emitting = dust and all_dust and enabled
+
+
+# ---- art (instead of the placeholder boxes)
+
+func _build_art() -> void:
+	$Body.visible = false
+	_art_node = Node2D.new()
+	_art_node.draw.connect(_draw_art)
+	add_child(_art_node)  # not owned, so never saved into the scene
+	if Engine.is_editor_hint():
+		return
+	# The bulb at full brightness while on, instead of the placeholder bulb.
+	var glow := Node2D.new()
+	glow.draw.connect(_draw_art_bulb.bind(glow))
+	_bulb.visible = false
+	_bulb.get_parent().add_child(glow)
+	_bulb = glow
+
+
+func queue_redraw_art() -> void:
+	if art and not _art_node and is_node_ready():
+		_build_art()  # art set later in the Inspector
+	if _art_node:
+		_art_node.queue_redraw()
+
+
+func _art_scale() -> float:
+	return art_height / maxf(_used(art).size.y, 1.0)
+
+
+## A rect of the drawing (canvas px) -> lamp space, the bulb at the origin.
+func _art_rect(src: Rect2, s: float) -> Rect2:
+	var r := Rect2((src.position - art_bulb) * s, src.size * s)
+	if art_flip:
+		r.position.x = -r.end.x
+	return r
+
+
+func _draw_art() -> void:
+	var used := _used(art)
+	var s := _art_scale()
+	var stand := 0.0
+	if to_floor:
+		stand = maxf(0.0, -global_position.y - (used.end.y - art_bulb.y) * s)
+	var head := Rect2(used.position, Vector2(used.size.x, art_stem_y - used.position.y))
+	var base := Rect2(used.position.x, art_stem_y, used.size.x, used.end.y - art_stem_y)
+	var row := Rect2(used.position.x, art_stem_y, used.size.x, 1.0)
+	_art_node.draw_texture_rect_region(art, _art_rect(head, s), head)
+	if stand > 0.0:
+		var r := _art_rect(row, s)
+		r.size.y = stand
+		_art_node.draw_texture_rect_region(art, r, row)
+	var b := _art_rect(base, s)
+	b.position.y += stand
+	_art_node.draw_texture_rect_region(art, b, base)
+
+
+func _draw_art_bulb(on: Node2D) -> void:
+	var src := Rect2(art_bulb - Vector2.ONE * art_bulb_size * 0.5, Vector2.ONE * art_bulb_size)
+	on.draw_texture_rect_region(art, _art_rect(src, _art_scale()), src)
+
+
+## The opaque part of an image, measured once per image for the whole game.
+static func _used(tex: Texture2D) -> Rect2:
+	var key := tex.resource_path
+	if not _used_cache.has(key):
+		var img := tex.get_image()
+		if img and img.is_compressed():
+			img.decompress()
+		_used_cache[key] = Rect2(img.get_used_rect()) if img else Rect2(Vector2.ZERO, tex.get_size())
+	return _used_cache[key]

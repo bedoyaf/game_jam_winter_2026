@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://kkkdov4kdtlo"]
+
+[ext_resource type="Script" uid="uid://cs57dxxhwc3ir" path="res://sandbox/martin/sound_mixer/sound_mixer.gd" id="1"]
+[ext_resource type="AudioStream" path="res://content/sfx/shoggoth/ooze.ogg" id="2_ic4qb"]
+[ext_resource type="AudioStream" path="res://content/sfx/shoggoth/slither.ogg" id="3_uhdb4"]
+[ext_resource type="AudioStream" path="res://content/sfx/shoggoth/drone.ogg" id="4_uhdb4"]
+
+[node name="SoundMixer" type="Control" unique_id=265161386]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+channels = Array[AudioStream]([ExtResource("2_ic4qb"), ExtResource("3_uhdb4"), ExtResource("4_uhdb4")])

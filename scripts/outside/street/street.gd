@@ -43,3 +43,17 @@ extends Node2D
 ## The bush under the trap lamp (act 3). The act 1/4 house interiors overlap the park and it draws
 ## above their walls, so those acts hide it.
 @onready var trap_bush: CanvasItem = %TrapBush
+
+
+# ---- the old man's house
+
+const _HOUSE_DARK := preload("res://content/sprites/outside/objects/house_lights_of.png")
+const _HOUSE_LIT := preload("res://content/sprites/outside/objects/house_lights_on.png")
+@onready var _house_art: RectArt = %HouseArt
+@onready var _house_window_light: LightSource = %OldManWindowLight
+
+
+## Lights in the old man's house on/off: the lit drawing plus a soft (harmless) glow from its window.
+func set_old_man_lights(on: bool) -> void:
+	_house_art.texture = _HOUSE_LIT if on else _HOUSE_DARK
+	_house_window_light.enabled = on

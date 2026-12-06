@@ -26,6 +26,7 @@ const CROUCH_POINT := -24.0 * S
 const INTERACT_RANGE := 45.0 * S
 const TENTACLE_Y := -40.0 * S
 const TENTACLE_CROUCH_Y := -24.0 * S
+const TENTACLE_COVER_Z := 1  ## behind cover the tentacle draws under it (covers are z 2), like the player
 
 var is_lit := false
 ## The act's dialogue lines (scripts/dialogue/README.md). Set before super._ready().
@@ -41,6 +42,7 @@ var _frozen := false
 var _ended := false
 var _dialogue: Dialogue
 var _flash_time := 0.0
+var _tentacle_z := 0  # its z_index from the scene (unlit, above the lighting), restored out of cover
 var _hud: Label
 var _prompt_label: Label
 var _big_label: Label
@@ -59,6 +61,7 @@ func _ready() -> void:
 		State.reset()
 		State.level = scene_file_path
 	AudioManager.play_music("background_music")  # ambient for every 2D act; keeps playing across reloads
+	_tentacle_z = _tentacle.z_index
 	_build_ui()
 	_debug.draw.connect(_draw_debug)
 	_build_dialogue()
@@ -271,7 +274,9 @@ func _process(delta: float) -> void:
 		_check_hints()
 		var p := player_point()
 		# Behind cover (standing or crouched): no shadow outline showing through it.
-		_player.casts_shadow = not in_cover(Vector2(p.x, CROUCH_POINT))
+		var hidden := in_cover(Vector2(p.x, CROUCH_POINT))
+		_player.casts_shadow = not hidden
+		_tentacle.z_index = TENTACLE_COVER_Z if hidden else _tentacle_z
 		is_lit = is_point_lit(p)
 		if is_lit:
 			for npc in npcs:

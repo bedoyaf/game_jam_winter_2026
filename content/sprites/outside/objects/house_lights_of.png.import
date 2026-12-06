@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cd2eicvjs1lqd"
-path="res://.godot/imported/index.icon.png-26be22873f7e987778d13d6ef6eb212b.ctex"
+uid="uid://y6ct6o607loy"
+path="res://.godot/imported/house_lights_of.png-41d6cf32cea91168faba44b4e6c8cbc3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://builds/test/index.icon.png"
-dest_files=["res://.godot/imported/index.icon.png-26be22873f7e987778d13d6ef6eb212b.ctex"]
+source_file="res://content/sprites/outside/objects/house_lights_of.png"
+dest_files=["res://.godot/imported/house_lights_of.png-41d6cf32cea91168faba44b4e6c8cbc3.ctex"]
 
 [params]
 
