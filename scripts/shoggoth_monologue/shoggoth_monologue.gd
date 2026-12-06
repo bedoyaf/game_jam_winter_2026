@@ -16,6 +16,9 @@ enum Ending { NONE, GOOD, NEUTRAL, BAD }
 
 ## Matches [tag] and [/tag] in bubble text.
 const TAG_PATTERN := "\\[(/?)([A-Za-z0-9_]+)\\]"
+## Tags the basement scene handles itself (screen events, not effects): `[slash]` = the shoggoth
+## strikes the player (red flash, cut sound, jolt) before the next bubble. # jakub
+const SCREEN_TAGS: Array[String] = ["slash"]
 
 @export var meetings: Array[ShoggothMeeting] = []
 ## Emotions and actions, started from bubbles with [tag] (and ended with [/tag]).
@@ -123,7 +126,7 @@ func validate() -> PackedStringArray:
 			var parsed := parse_bubble(bubbles[i])
 			for t: String in parsed.starts + parsed.ends:
 				var e := find_effect(t)
-				if e == null:
+				if e == null and t not in SCREEN_TAGS:
 					problems.append("%s, bubble %d: unknown effect [%s]" % [entry[0], i + 1, t])
 			for t: String in parsed.ends:
 				var e := find_effect(t)

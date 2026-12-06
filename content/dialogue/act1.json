@@ -1,6 +1,5 @@
 {
 	"_comment": "Act 1 street + house lines (jakub). Format: scripts/dialogue/README.md. Tone: sparse and eerie, short lines, subtext over exposition. Ids are used by scripts/outside/level_book/level_book.gd. The bogeyman's lines belong to the 3D basement scene (Martin), not here.",
-
 	"hint_crouch": {
 		"once": true,
 		"lines": [["", "(Hold S to crouch. Crouch inside the hedge to hide.)"]]
@@ -30,8 +29,8 @@
 	"window_whistle": {
 		"priority": "bark",
 		"lines": [
-			["Old man", "(whistles)"],
-			["Old man", "You always came when I whistled."]
+			["Old man", "*whistles*"],
+			["Old man", "You always came when I whistled..."]
 		]
 	},
 
@@ -47,9 +46,10 @@
 		"lines": [
 			["Old man", "Twelve years he slept at my feet.", "characters/old_man/act1_beat4_line1"],
 			["Old man", "Then one night the gate was open.", "characters/old_man/act1_beat4_line2"],
-			["Doctor", "He'll come home, Walter. They do."],
-			["Old man", "... and your students? Still the plastic one?"],
-			["Doctor", "Mr. Bones. Half his ribs are gone. They laugh at him."],
+			["Doctor", "Calm down, he'll come home, Walter."],
+			["Old man", "... and your students? Was it better today?"],
+			["Doctor", "They broke half of Mr. Bones' ribs."],
+			["Doctor", "They thought it was a joke."],
 			["Old man", "Then find them a real one."],
 			["Doctor", "Where? Dig one up?"]
 		]
@@ -61,8 +61,8 @@
 		"_pauses": "The doctor goes to switch it off; level_book resumes the talk after radio_off.",
 		"pauses": ["overhear"],
 		"lines": [
-			["Radio", "KSSHH… —evening news— …KSHH"],
-			["Doctor", "Walter! Your radio again."]
+			["Radio", "*KSSHH* …e-evening news…*KSHH*"],
+			["Doctor", "Walter! The radio again!"]
 		]
 	},
 	"radio_off": {
@@ -80,11 +80,11 @@
 		"priority": "event",
 		"_ends": "The old man leaves for the study: the kitchen talk is over.",
 		"ends": ["overhear"],
-		"lines": [["Old man", "Doctor? Were you in the study?"]]
+		"lines": [["Old man", "Son? Were you in the study?"]]
 	},
 	"study_gone": {
 		"priority": "event",
-		"lines": [["Old man", "Martha's book…"]]
+		"lines": [["Old man", "a book is missing…"]]
 	},
 	"study_doubt": {
 		"priority": "event",
@@ -126,21 +126,21 @@
 		"once": true,
 		"lines": [
 			["", "(The window creaks open.)"],
-			["Girl", "…Are you the shadow?"]
+			["Girl", "…a-are you the shadow?"]
 		]
 	},
 	"girl_sees_book": {
 		"once": true,
 		"lines": [
-			["Girl", "You're not a shadow. You're just a kid."],
-			["Girl", "…Is that a book?"],
+			["Girl", "You're not a shadow. You're just a boy!"],
+			["Girl", "…are those fairy tales?"],
 			["Girl", "Please. I can't sleep without a story."]
 		]
 	},
 	"girl_sees_you": {
 		"once": true,
 		"lines": [
-			["Girl", "You're not a shadow. You're just a kid."],
+			["Girl", "You're not a shadow. You're just a boy!"],
 			["Girl", "Go home. It's late."]
 		]
 	},
@@ -150,7 +150,7 @@
 		"lines": [
 			["Girl", "…Thank you."],
 			["Girl", "Here. It's only pictures. I'm too old for it."],
-			["", "(You got her comic.)"]
+			["", "(You got a Children's Magazine.)"]
 		]
 	},
 

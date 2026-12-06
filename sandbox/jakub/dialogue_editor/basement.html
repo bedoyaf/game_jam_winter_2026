@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Basement monologue editor</title>
+<style>
+	* { box-sizing: border-box; }
+	body { margin: 0; font: 14px system-ui, sans-serif; background: #15131a; color: #ddd; display: flex; height: 100vh; }
+	#side { width: 230px; overflow-y: auto; border-right: 1px solid #333; padding: 8px; flex: none; }
+	#main { flex: 1; overflow-y: auto; padding: 0 24px 200px; }
+	#bar { position: sticky; top: 0; background: #15131a; padding: 10px 0; border-bottom: 1px solid #333; display: flex; gap: 8px; align-items: center; z-index: 1; }
+	button { background: #2a2c33; color: #ddd; border: 1px solid #444; border-radius: 4px; padding: 3px 9px; cursor: pointer; font: inherit; }
+	button:hover { background: #3a3d46; }
+	button.on { background: #5a2030; border-color: #a83a5a; }
+	button.danger:hover { background: #6a2a2a; }
+	#save.dirty { background: #7a5a10; }
+	a { color: #9cd; }
+	input, textarea { background: #0e0d12; color: #eee; border: 1px solid #3a3a3a; border-radius: 3px; font: inherit; padding: 3px 5px; }
+	textarea { resize: none; width: 100%; overflow: hidden; line-height: 1.35; font-family: Georgia, serif; letter-spacing: 0.03em; }
+	textarea.bad { border-color: #c44; }
+	#status { color: #999; margin-left: auto; }
+	#help { color: #888; font-size: 12px; margin: 8px 0; line-height: 1.6; }
+	.chip { display: inline-block; font: 12px monospace; padding: 0 6px; border-radius: 9px; margin: 1px 2px; cursor: pointer; border: 1px solid #555; }
+	.chip.emotion { background: #263048; }
+	.chip.action { background: #482626; }
+	.chip.screen { background: #6a0a10; }
+	.card { background: #1e1c24; border: 1px solid #33303a; border-radius: 6px; margin: 16px 0; padding: 10px 12px; }
+	.card.done { border-color: #3a6a3a; }
+	.head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+	.head .title { font-weight: bold; width: 340px; }
+	.head label { color: #999; font-size: 12px; }
+	h4 { margin: 12px 0 4px; color: #c9a; font-weight: normal; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; }
+	.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+	.handover { margin: 12px 0 0; padding: 4px 8px; background: #2a2030; border-radius: 4px; color: #dbc; font-size: 13px; }
+	.bubble { display: grid; grid-template-columns: 22px 1fr auto; gap: 4px; align-items: start; margin: 3px 0; }
+	.bubble .n { color: #666; font-size: 11px; text-align: right; padding-top: 5px; }
+	.bubble .tools { display: flex; gap: 2px; }
+	.bubble .tools button { padding: 1px 5px; }
+	.note { color: #777; font-size: 12px; font-style: italic; }
+	#side h3 { margin: 4px 0 8px; font-size: 13px; color: #888; }
+	#side a { display: block; color: #ccc; text-decoration: none; padding: 2px 4px; font-size: 13px; border-radius: 3px; }
+	#side a:hover { background: #2a2c33; }
+	#side a.done::before { content: "✓ "; color: #6c6; }
+	.read { font-family: Georgia, serif; letter-spacing: 0.03em; }
+	.read div { margin: 2px 0; }
+	.read .tags { font: 11px monospace; color: #a88; margin-left: 8px; }
+	.read .sys { color: #dbc; font-family: system-ui; font-size: 13px; margin: 8px 0; }
+	.toggles { display: flex; gap: 12px; flex-wrap: wrap; margin: 6px 0 10px; align-items: center; }
+</style>
+</head>
+<body>
+<div id="side"><h3 id="progress"></h3><div id="toc"></div></div>
+<div id="main">
+	<div id="bar">
+		<a href="/">2D acts</a> · <b>Basement</b>
+		<button id="save" title="Ctrl+S">Save</button>
+		<button id="reload">Reload from disk</button>
+		<span id="status"></span>
+	</div>
+	<div id="help">
+		File: <code>content/cellar/shoggoth_monologue.tres</code> (Martin's). Each box is one speech bubble; Enter makes a line break inside it.
+		Tags: <code>[tag]</code> starts an effect when the bubble appears, <code>[/tag]</code> ends an emotion; a bubble with only tags shows no box.
+		Click a tag to insert it into the bubble you're editing:<br><span id="chips"></span>
+		<span class="note"> (blue = emotion, red = permanent action, crimson = screen event, e.g. [slash] alone in a bubble = red flash + cut sound; unknown tags turn the box red)</span>
+	</div>
+	<div id="list"></div>
+</div>
+<script>
+let data = null, dirty = false, focused = null;
+const reading = { meeting: 0, real: {} };
+const LISTS = { before: "Before", if_real: "If real", if_fake: "If fake", after: "After (the next demand)" };
+const ENDINGS = { good_ending: "Good ending", neutral_ending: "Neutral ending", bad_ending: "Bad ending" };
+const SCREEN = ["slash"];  // ShoggothMonologue.SCREEN_TAGS: handled by the basement itself
+const TAG = /\[(\/?)([A-Za-z0-9_]+)\]/g;
+const $ = (s) => document.querySelector(s);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const reviewed = () => new Set(JSON.parse(localStorage.getItem("mono-reviewed") || "[]"));
+function setReviewed(id, on) { const s = reviewed(); on ? s.add(id) : s.delete(id); localStorage.setItem("mono-reviewed", JSON.stringify([...s])); }
+function status(t) { $("#status").textContent = t; }
+function markDirty() { dirty = true; $("#save").classList.add("dirty"); status("unsaved changes"); }
+function autosize(t) { t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; }
+const hasItem = (m) => m.item_real !== "" || m.item_fake !== "";
+const known = () => new Set(data.effects.map((e) => e.tag).concat(SCREEN));
+const badTags = (text) => [...text.matchAll(TAG)].some((m) => !known().has(m[2]));
+function parse(text) {
+	const tags = [...text.matchAll(TAG)].map((m) => m[0]);
+	return { text: text.replace(TAG, "").replace(/\s+/g, " ").trim(), tags };
+}
+
+async function load() {
+	if (dirty && !confirm("Discard unsaved changes?")) return;
+	const res = await fetch("/api/monologue");
+	if (!res.ok) { status("load failed: " + (await res.text())); return; }
+	data = await res.json();
+	dirty = false; $("#save").classList.remove("dirty");
+	$("#chips").replaceChildren(...data.effects.map((e) => el("span", {
+		className: "chip " + (e.permanent ? "action" : "emotion"), textContent: e.tag,
+		title: e.permanent ? "action (permanent): [" + e.tag + "]" : "emotion: [" + e.tag + "] ... [/" + e.tag + "]",
+		onmousedown: (ev) => { ev.preventDefault(); insertTag(e.tag); } })),
+		...SCREEN.map((t) => el("span", { className: "chip screen", textContent: t, title: "screen event: put [" + t + "] alone in a bubble",
+			onmousedown: (ev) => { ev.preventDefault(); insertTag(t); } })));
+	render(); status("loaded");
+}
+
+async function save() {
+	const res = await fetch("/api/monologue", { method: "POST", body: JSON.stringify(data) });
+	if (!res.ok) { status("SAVE FAILED: " + (await res.text())); return; }
+	dirty = false; $("#save").classList.remove("dirty");
+	status("saved at " + new Date().toLocaleTimeString() + " (reload it in Godot)");
+}
+
+function insertTag(tag) {
+	if (!focused) { status("click into a bubble first"); return; }
+	const { t, list, n } = focused;
+	const text = " [" + tag + "]";
+	const at = t.selectionEnd ?? t.value.length;
+	t.value = t.value.slice(0, at) + text + t.value.slice(at);
+	list[n] = t.value; autosize(t); t.classList.toggle("bad", badTags(t.value)); markDirty();
+	t.focus(); t.selectionStart = t.selectionEnd = at + text.length;
+}
+
+function bubbles(list) {
+	const box = el("div");
+	list.forEach((text, n) => {
+		const t = el("textarea", { value: text, rows: 1, className: badTags(text) ? "bad" : "",
+			oninput: () => { list[n] = t.value; autosize(t); t.classList.toggle("bad", badTags(t.value)); markDirty(); },
+			onfocus: () => { focused = { t, list, n }; } });
+		const redo = () => { focused = null; markDirty(); render(); };
+		const move = (d) => { const j = n + d; if (j < 0 || j >= list.length) return; [list[n], list[j]] = [list[j], list[n]]; redo(); };
+		box.append(el("div", { className: "bubble" },
+			el("span", { className: "n", textContent: n + 1 }), t,
+			el("span", { className: "tools" },
+				el("button", { textContent: "↑", title: "Move up", onclick: () => move(-1) }),
+				el("button", { textContent: "↓", title: "Move down", onclick: () => move(1) }),
+				el("button", { textContent: "+", title: "Insert a bubble below", onclick: () => { list.splice(n + 1, 0, ""); redo(); } }),
+				el("button", { textContent: "✕", className: "danger", title: "Delete bubble", onclick: () => { list.splice(n, 1); redo(); } }))));
+	});
+	box.append(el("button", { textContent: "+ bubble", onclick: () => { list.push(""); focused = null; markDirty(); render(); } }));
+	return box;
+}
+
+function reviewBox(id, card) {
+	const box = el("input", { type: "checkbox", checked: reviewed().has(id), onchange: () => { setReviewed(id, box.checked); render(); } });
+	return el("label", { style: "margin-left:auto" }, box, " ✓ reviewed");
+}
+
+function meetingCard(m, i) {
+	const last = i === data.meetings.length - 1;
+	const card = el("div", { className: "card" + (reviewed().has(m.id) ? " done" : ""), id: m.id });
+	const field = (key, placeholder, cls = "") => el("input", { value: m[key], placeholder, className: cls, oninput: (e) => { m[key] = e.target.value; markDirty(); } });
+	card.append(el("div", { className: "head" },
+		field("title", "title", "title"),
+		el("label", {}, "real item ", field("item_real", "(none)")),
+		el("label", {}, "fake item ", field("item_fake", "(none)")),
+		reviewBox(m.id, card)));
+	card.append(el("h4", { textContent: LISTS.before }), bubbles(m.before));
+	if (hasItem(m)) {
+		card.append(el("div", { className: "handover", textContent: `Hand over: "Sacrifice the ${m.item_real}" (real) or "Sacrifice the ${m.item_fake}" (fake)` }));
+		card.append(el("div", { className: "cols" },
+			el("div", {}, el("h4", { textContent: LISTS.if_real }), bubbles(m.if_real)),
+			el("div", {}, el("h4", { textContent: LISTS.if_fake }), bubbles(m.if_fake))));
+	} else if (m.if_real.length || m.if_fake.length) {
+		card.append(el("div", { className: "note", textContent: "No item, so the if real / if fake bubbles never play." }));
+	}
+	if (!last) card.append(el("h4", { textContent: LISTS.after }), bubbles(m.after));
+	else card.append(el("div", { className: "note", textContent: "Last meeting: after the branch, one of the endings plays (below)." + (m.after.length ? " Its 'after' bubbles are ignored." : "") }));
+	return card;
+}
+
+function endingsCard() {
+	const card = el("div", { className: "card" + (reviewed().has("endings") ? " done" : ""), id: "endings" });
+	card.append(el("div", { className: "head" }, el("b", { textContent: "Endings" }),
+		el("span", { className: "note", textContent: `fakes ≥ ${data.good_min_fakes} → good, fakes ≤ ${data.bad_max_fakes} → bad, otherwise neutral (counted over every meeting with an item)` }),
+		reviewBox("endings", card)));
+	for (const [key, label] of Object.entries(ENDINGS)) card.append(el("h4", { textContent: label }), bubbles(data[key]));
+	return card;
+}
+
+function readCard() {
+	const card = el("div", { className: "card", id: "read" });
+	const ms = data.meetings;
+	const toggles = el("div", { className: "toggles" }, el("b", { textContent: "Read-through" }),
+		el("label", {}, "meeting ", el("select", { onchange: (e) => { reading.meeting = Number(e.target.value); render(); } },
+			...ms.map((m, i) => { const o = el("option", { value: i, textContent: i + 1 }); o.selected = i === reading.meeting; return o; }))));
+	ms.forEach((m, i) => {
+		if (!hasItem(m)) return;
+		const real = reading.real[i] !== false;
+		toggles.append(el("button", { className: real ? "" : "on", textContent: `${i + 1}: ${real ? m.item_real : m.item_fake}`,
+			title: "Click to switch real / fake", onclick: () => { reading.real[i] = !real; render(); } }));
+	});
+	card.append(toggles);
+	const i = reading.meeting, m = ms[i], real = reading.real[i] !== false;
+	const out = el("div", { className: "read" });
+	const show = (list) => list.forEach((b) => { const p = parse(b); out.append(el("div", {}, p.text || "", p.tags.length ? el("span", { className: "tags", textContent: p.tags.join(" ") }) : "")); });
+	out.append(el("div", { className: "sys", textContent: m.title }));
+	show(m.before);
+	let after = [];
+	if (hasItem(m)) {
+		out.append(el("div", { className: "sys", textContent: `▶ Sacrifice the ${real ? m.item_real : m.item_fake}` }));
+		after = after.concat(real ? m.if_real : m.if_fake);
+	}
+	if (i === ms.length - 1) {
+		const fakes = ms.filter((mm, k) => hasItem(mm) && reading.real[k] === false).length;
+		const ending = fakes >= data.good_min_fakes ? "good_ending" : fakes <= data.bad_max_fakes ? "bad_ending" : "neutral_ending";
+		show(after);
+		out.append(el("div", { className: "sys", textContent: `— ${ENDINGS[ending]} (${fakes} fake${fakes === 1 ? "" : "s"}) —` }));
+		show(data[ending]);
+	} else show(after.concat(m.after));
+	card.append(out);
+	return card;
+}
+
+function render() {
+	const scroll = $("#main").scrollTop;
+	const done = reviewed();
+	$("#list").replaceChildren(...data.meetings.map(meetingCard), endingsCard(), readCard());
+	const ids = data.meetings.map((m) => [m.id, m.title]).concat([["endings", "Endings"]]);
+	$("#toc").replaceChildren(...ids.map(([id, t]) => el("a", { href: "#" + id, textContent: t, className: done.has(id) ? "done" : "" })),
+		el("a", { href: "#read", textContent: "▶ Read-through" }));
+	$("#progress").textContent = `${ids.filter(([id]) => done.has(id)).length} / ${ids.length} reviewed`;
+	document.querySelectorAll("textarea").forEach(autosize);
+	$("#main").scrollTop = scroll;
+}
+
+$("#save").onclick = save;
+$("#reload").onclick = load;
+document.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key === "s") { e.preventDefault(); save(); } });
+window.addEventListener("beforeunload", (e) => { if (dirty) e.preventDefault(); });
+load();
+</script>
+</body>
+</html>
