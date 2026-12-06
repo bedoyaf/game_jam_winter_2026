@@ -46,6 +46,14 @@
 	},
 
 	"_beat_3": "The old man's garden. The button on the house wall closes the gate.",
+	"garden_choice": {
+		"_comment": "martin: back in the garden with Buddy, gate still open: the two choices",
+		"once": true,
+		"lines": [
+			["", "(Should I leave the dog to its owner and close the gate?)"],
+			["", "(Or should I feed it to the monster?)"]
+		]
+	},
 	"gate_buddy_home": {
 		"priority": "event",
 		"lines": [["Buddy", "(trots to his kennel and curls up)"]]
