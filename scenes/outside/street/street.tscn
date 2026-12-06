@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://jxopqcynmyd2"]
 
 [ext_resource type="Script" uid="uid://cabbktek3qfwo" path="res://scripts/outside/street/street.gd" id="1_street"]
-[ext_resource type="PackedScene" uid="uid://bvu6rigjxxk8e" path="res://scenes/outside/lamp/lamp.tscn" id="2_tj1cq"]
+[ext_resource type="PackedScene" path="res://scenes/outside/lamp/lamp.tscn" id="2_tj1cq"]
 [ext_resource type="Script" uid="uid://bp4lde1ocqimy" path="res://scripts/outside/light_source.gd" id="3_ju0i2"]
 [ext_resource type="PackedScene" path="res://scenes/parallax_trees/parallax_trees_outside.tscn" id="7_ubcdo"]
 [ext_resource type="Script" uid="uid://cfyorfpbnk7r0" path="res://scripts/parallax_trees/parallax_tree_layer.gd" id="8_0pajq"]
@@ -35,10 +35,10 @@
 [ext_resource type="Texture2D" uid="uid://ksdx0ykef6xv" path="res://content/sprites/outside/objects/outside/tree_foreground2.png" id="50_fg_tree2"]
 [ext_resource type="Texture2D" uid="uid://d3rnwxn20iy0k" path="res://content/sprites/outside/objects/outside/tree_foreground3.png" id="50_fg_tree3"]
 [ext_resource type="Script" uid="uid://dpptbn8evbjkd" path="res://scripts/outside/street/park_only.gd" id="51_park_only"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/bush2.png" id="52_bush2"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/bush3.png" id="53_bush3"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/lantern_off.png" id="54_lantern_off"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/lantern_on.png" id="55_lantern_on"]
+[ext_resource type="Texture2D" uid="uid://db0fmgbvfttn3" path="res://content/sprites/outside/objects/outside/bush2.png" id="52_bush2"]
+[ext_resource type="Texture2D" uid="uid://b4cfffghbtv0d" path="res://content/sprites/outside/objects/outside/bush3.png" id="53_bush3"]
+[ext_resource type="Texture2D" uid="uid://dfwi15kmi57a4" path="res://content/sprites/outside/objects/lantern_off.png" id="54_lantern_off"]
+[ext_resource type="Texture2D" uid="uid://cckmngati40jc" path="res://content/sprites/outside/objects/lantern_on.png" id="55_lantern_on"]
 
 [sub_resource type="Resource" id="Resource_rds30"]
 script = ExtResource("8_0pajq")
@@ -275,14 +275,14 @@ mouse_filter = 2
 color = Color(0.3, 0.3, 0.3, 1)
 
 [node name="Bedside" parent="." unique_id=1481585565 instance=ExtResource("2_tj1cq")]
+unique_name_in_owner = true
+position = Vector2(9227, -2646.8)
+scale = Vector2(0.6, 0.6)
 art = ExtResource("54_lantern_off")
 art_on = ExtResource("55_lantern_on")
 art_bulb = Vector2(1222, 850)
 art_bulb_size = 560.0
 art_height = 800.0
-unique_name_in_owner = true
-position = Vector2(9227, -2646.8)
-scale = Vector2(0.6, 0.6)
 color = Color(1, 0.8, 0.55, 1)
 light_range = 494.99999999999994
 falloff_radius = 173.24999999999997
@@ -385,13 +385,13 @@ script = ExtResource("29_rect_art")
 texture = ExtResource("30_bush")
 
 [node name="Porch" parent="." unique_id=1172599521 instance=ExtResource("2_tj1cq")]
+unique_name_in_owner = true
+position = Vector2(23250, -1679.4644)
 art = ExtResource("54_lantern_off")
 art_on = ExtResource("55_lantern_on")
 art_bulb = Vector2(1222, 850)
 art_bulb_size = 560.0
 art_height = 450.0
-unique_name_in_owner = true
-position = Vector2(23250, -1679.4644)
 color = Color(1, 0.95, 0.85, 1)
 light_range = 2298.2142857142853
 falloff_radius = 804.3749999999998
@@ -572,15 +572,15 @@ mouse_filter = 2
 color = Color(0.2, 0.2, 0.2, 1)
 
 [node name="BoothLamp" parent="." unique_id=1813935779 instance=ExtResource("2_tj1cq")]
+unique_name_in_owner = true
+position = Vector2(-35533.93, -2086.071)
+scale = Vector2(0.4, 0.4)
+tentacle_usable = false
 art = ExtResource("54_lantern_off")
 art_on = ExtResource("55_lantern_on")
 art_bulb = Vector2(1222, 850)
 art_bulb_size = 560.0
 art_height = 750.0
-unique_name_in_owner = true
-position = Vector2(-35533.93, -2086.071)
-scale = Vector2(0.4, 0.4)
-tentacle_usable = false
 color = Color(1, 0.9, 0.7, 1)
 energy = 0.3
 light_range = 1000.0
@@ -651,12 +651,12 @@ script = ExtResource("29_rect_art")
 texture = ExtResource("34_fence")
 flip_alternate = false
 
-[node name="GraveEndTree" type="Sprite2D" parent="."]
-position = Vector2(-84100.0, 40.0)
+[node name="GraveEndTree" type="Sprite2D" parent="." unique_id=1425474662]
+position = Vector2(-84100, 40)
 scale = Vector2(2.3444, 2.3444)
 texture = ExtResource("49_tree1")
 centered = false
-offset = Vector2(-565.0, -2474.0)
+offset = Vector2(-565, -2474)
 region_enabled = true
 region_rect = Rect2(235, 16, 1130, 2474)
 
@@ -818,9 +818,9 @@ metadata/ignores_cover = true
 unique_name_in_owner = true
 z_index = 2
 offset_left = -79907.14
-offset_top = -530.357
+offset_top = -597.357
 offset_right = -68239.29
-offset_bottom = 67.0
+offset_bottom = 0.0
 mouse_filter = 2
 color = Color(0.24, 0.24, 0.25, 0)
 

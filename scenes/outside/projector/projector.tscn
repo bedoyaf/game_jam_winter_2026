@@ -6,9 +6,11 @@
 [ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle_target.tscn" id="4_target"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/projector.png" id="5_projector"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/other/spiral_projector.png" id="6_spiral"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/other/projector_shadow.png" id="7_shadow"]
 
 [node name="Projector" type="Node2D"]
 script = ExtResource("1_projector")
+shadow_texture = ExtResource("7_shadow")
 
 [node name="Art" type="Node2D" parent="."]
 unique_name_in_owner = true

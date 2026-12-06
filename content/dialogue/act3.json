@@ -1,12 +1,12 @@
 {
-	"_comment": "Act 3 'dog' lines (jakub, drafted by Claude: rewrite them in your own words if the jam rules count writing). Format: scripts/dialogue/README.md. Ids are used by scripts/outside/level_dog/level_dog.gd. The bogeyman wants a friend; the old man lost his dog Buddy in the park.",
+	"_comment": "Act 3 'dog' lines (jakub, drafted by Claude: rewrite them in your own words if the jam rules count writing). Format: scripts/dialogue/README.md. Ids are used by scripts/outside/level_dog/level_dog.gd. The bogeyman wants a friend; the old man lost his dog Fido in the park.",
 
 	"_beat_0": "On the way east. The girl in the window plays hide and seek.",
 	"girl_hide_seek": {
 		"priority": "bark",
 		"lines": [
-			["Girl", "…ninety-eight, ninety-nine, a hundred! Ready or not!"],
-			["Girl", "I hope they're not hiding in the park like Buddy..."]
+			["Girl", "Hide and Seek! ...ninety-eight, ninety-nine, a hundred! Ready or not!"],
+			["Girl", "I hope they're not hiding in the park like Fido..."]
 		]
 	},
 
@@ -25,7 +25,7 @@
 	},
 	"eaten": {
 		"priority": "event",
-		"lines": [["???", "MINE."]]
+		"lines": [["???", "..nk...mleq...wnml....eqw..."]]
 	},
 	"lamp_trap": {
 		"priority": "event",
@@ -33,48 +33,48 @@
 	},
 	"trap_eyes_burnt": {
 		"priority": "event",
-		"lines": [["???", "(a hiss: the eyes shrink from the flame and are gone)"]]
+		"lines": [["???", "hiss..."]]
 	},
 
-	"_beat_2": "Buddy at the far end. From now on every lamp dies fast.",
-	"buddy_found": {
+	"_beat_2": "Fido at the far end. From now on every lamp dies fast.",
+	"fido_found": {
 		"priority": "event",
 		"lines": [
-			["Buddy", "Woof!"],
-			["", "(He follows me. The lamps are dying… RUN.)"]
+			["Fido", "Woof!"],
+			["", "He follows me, might not be the only thing. RUN!"]
 		]
 	},
 
 	"_beat_3": "The old man's garden. The button on the house wall closes the gate.",
 	"garden_choice": {
-		"_comment": "martin: back in the garden with Buddy, gate still open: the two choices",
+		"_comment": "martin: back in the garden with Fido, gate still open: the two choices",
 		"once": true,
 		"lines": [
 			["", "(Should I leave the dog to its owner and close the gate?)"],
 			["", "(Or should I feed it to the monster?)"]
 		]
 	},
-	"gate_buddy_home": {
+	"gate_fido_home": {
 		"priority": "event",
-		"lines": [["Buddy", "(trots to his kennel and curls up)"]]
+		"lines": [["Fido", "(walks to his home and curls up)"]]
 	},
 	"old_man_commotion": {
 		"priority": "event",
-		"lines": [["Old man", "What's the commotion outside? Did Buddy return?"]]
+		"lines": [["Old man", "What's the commotion outside? Did Fido return?"]]
 	},
 	"gate_closed": {
 		"priority": "event",
-		"lines": [["", "(The gate clanks shut.)"]]
+		"lines": [["", "(The gate shuts.)"]]
 	},
 	"gate_open": {
 		"priority": "event",
 		"lines": [["", "(The gate swings open.)"]]
 	},
-	"old_man_buddy": {
+	"old_man_fido": {
 		"priority": "event",
 		"lines": [
-			["Old man", "Buddy?! You're home!"],
-			["Old man", "Did you bring him back, lad? Out of that dark park, at this hour?"],
+			["Old man", "Fido?! You're home!"],
+			["Old man", "Did you bring him back, lad? Out of that dark forest, at night?"],
 			["Old man", "Thank you. Here, take his old toy. He won't need it now."],
 			["", "(You got a plush dog.)"]
 		]

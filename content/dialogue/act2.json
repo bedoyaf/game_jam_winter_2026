@@ -5,7 +5,7 @@
 	"doctor_sad": {
 		"priority": "bark",
 		"lines": [
-			["Doctor", "Forty years of students… and Mr. Bones' head finally fell apart."],
+			["Doctor", "Forty years of teaching, and my skeleton broke now."],
 			["Doctor", "How do I teach anatomy with broken plastic?"]
 		]
 	},
@@ -42,7 +42,7 @@
 		"lines": [
 			["Pete", "Lookout. Why am I always the lookout?"],
 			["Pete", "Nobody comes to a graveyard at night. Except us."],
-			["Pete", "…and whatever lives in those trees."]
+			["Pete", "...and whatever lives in those trees."]
 		]
 	},
 	"pete_scared": {
@@ -59,8 +59,8 @@
 		"once": true,
 		"lines": [
 			["Ben", "Shh, it's starting."],
-			["Lucy", "The best location for a horror movie."],
-			["Ben", "Nothing scares me. Not even this movie."]
+			["Lucy", "The best location for a scary movies."],
+			["Ben", "Nothing scares me. Not even spooky movies."]
 		]
 	},
 	"hint_shadow": {
@@ -83,8 +83,8 @@
 	"cinema_2": {
 		"once": true,
 		"lines": [
-			["Max", "The skull is the best part. It's real, you know."],
-			["Ivy", "It is not."],
+			["Max", "Look what I found! A skull!"],
+			["Ivy", "Eeeeeeeeew, put it back"],
 			["Max", "I found it by the old crypt."],
 			["Sam", "Can we just watch the movie?"]
 		]
@@ -148,15 +148,15 @@
 		"once": true,
 		"lines": [
 			["Doctor", "…Is that a real skull?"],
-			["Doctor", "No. Don't tell me where it's from."],
-			["Doctor", "My students will never laugh again."]
+			["Doctor", "Its perfect."],
+			["Doctor", "Thank you, you saved tomorows lecture."]
 		]
 	},
 	"give_skull": {
 		"priority": "event",
 		"once": true,
 		"lines": [
-			["Doctor", "Here. Take old Mr. Bones' head. A fair trade."],
+			["Doctor", "Here. Take the old head head. A fair trade."],
 			["", "(You got a plastic skull.)"]
 		]
 	}

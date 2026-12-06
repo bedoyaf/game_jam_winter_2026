@@ -97,7 +97,7 @@ active = false
 texture = ExtResource("16_om1")
 light_position = Vector2(24131.25, 0)
 
-[node name="Buddy" type="Node2D" parent="." unique_id=779965431]
+[node name="Fido" type="Node2D" parent="." unique_id=779965431]
 unique_name_in_owner = true
 texture_filter = 4
 position = Vector2(77785.71, 0)
@@ -105,7 +105,7 @@ script = ExtResource("15_anim")
 idle_frames = Array[Texture2D]([ExtResource("17_sit1"), ExtResource("17_sit2")])
 idle_fps = 3.0
 move_frames = Array[Texture2D]([ExtResource("17_run1"), ExtResource("17_run2"), ExtResource("17_run3")])
-npc_name = "Buddy"
+npc_name = "Fido"
 body_height = 516.0
 view_range = 0.0
 speed = 2500.0

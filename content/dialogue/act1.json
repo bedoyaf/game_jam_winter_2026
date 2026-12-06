@@ -6,7 +6,7 @@
 	},
 	"hint_tentacle": {
 		"once": true,
-		"lines": [["", "(Stand still and left click the lamp. Your tentacle can put it out.)"]]
+		"lines": [["", "(Stand still and left click the lamp.)"]]
 	},
 
 	"_beat_1": "Girl's window, on the way there. Sets up the good deed and the 'shadow'.",
@@ -22,15 +22,15 @@
 	},
 
 	"_beat_2": "The old man at his front window, looking for his dog (foreshadows act 3: the whistle).",
-	"window_buddy": {
+	"window_fido": {
 		"priority": "bark",
-		"lines": [["Old man", "Buddy…?"]]
+		"lines": [["Old man", "Fido…?"]]
 	},
 	"window_whistle": {
 		"priority": "bark",
 		"lines": [
 			["Old man", "*whistles*"],
-			["Old man", "You always came when I whistled..."]
+			["Old man", "Where are you at Fido?"]
 		]
 	},
 
@@ -40,17 +40,17 @@
 		"lines": [["Old man", "That bulb again…"]]
 	},
 
-	"_beat_4": "Hallway. The old man (kitchen, off-screen) and the doctor (living room). Foreshadows act 2 (skeleton, graveyard) and act 3 (Buddy).",
+	"_beat_4": "Hallway. The old man (kitchen, off-screen) and the doctor (living room). Foreshadows act 2 (skeleton, graveyard) and act 3 (Fido).",
 	"overhear": {
 		"once": true,
 		"lines": [
-			["Old man", "Twelve years he slept at my feet.", "characters/old_man/act1_beat4_line1"],
+			["Old man", "My loyal Fido, so loyal.", "characters/old_man/act1_beat4_line1"],
 			["Old man", "Then one night the gate was open.", "characters/old_man/act1_beat4_line2"],
 			["Doctor", "Calm down, he'll come home, Walter."],
-			["Old man", "... and your students? Was it better today?"],
-			["Doctor", "They broke half of Mr. Bones' ribs."],
-			["Doctor", "They thought it was a joke."],
-			["Old man", "Then find them a real one."],
+			["Old man", "... and what about you? Are the students alright?"],
+			["Doctor", "They broke half of my skeletons ribs."],
+			["Doctor", "They thought it was a prank."],
+			["Old man", "Then find a real one."],
 			["Doctor", "Where? Dig one up?"]
 		]
 	},
@@ -61,7 +61,7 @@
 		"_pauses": "The doctor goes to switch it off; level_book resumes the talk after radio_off.",
 		"pauses": ["overhear"],
 		"lines": [
-			["Doctor", "Walter! The radio again!"]
+			["Doctor", "Walter! The radio!"]
 		]
 	},
 	"radio_off": {
@@ -94,7 +94,7 @@
 	},
 	"study_stuffy": {
 		"priority": "event",
-		"lines": [["Old man", "Stuffy in here."]]
+		"lines": [["Old man", "Its smelly in here."]]
 	},
 	"window_open": {
 		"priority": "event",
@@ -105,9 +105,8 @@
 	"girl_awake": {
 		"once": true,
 		"lines": [
-			["Girl", "…ninety-nine sheep…"],
-			["Girl", "…a hundred sheep…"],
-			["Girl", "…still awake."]
+			["Girl", "…still awake."],
+			["Girl", "No books, no stories for poor me"],
 		]
 	},
 	"flicker_1": {
@@ -148,7 +147,7 @@
 		"once": true,
 		"lines": [
 			["Girl", "…Thank you."],
-			["Girl", "Here. It's only pictures. I'm too old for it."],
+			["Girl", "Here. My book. I'm too old for it."],
 			["", "(You got a Children's Magazine.)"]
 		]
 	},
