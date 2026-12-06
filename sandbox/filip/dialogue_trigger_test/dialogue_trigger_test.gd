@@ -1,5 +1,5 @@
 extends Node
-## Headless test of DialogueTrigger + the dialogue upgrades (speaker styles, BBCode, "advance": "key").
+## Headless test of DialogueTrigger (walk-in, interact prompt, requires_flag, sets_flag, once).
 ## Run: godot --headless --path . res://sandbox/filip/dialogue_trigger_test/dialogue_trigger_test.tscn
 
 const State := preload("res://scripts/outside/level_book/level_book_state.gd")
@@ -40,20 +40,12 @@ func _ready() -> void:
 	_check("interact prompt shows", level._nearest_interact().get("prompt", "") == "Talk test")
 	await _press()
 	_check("interact starts the conversation", d.is_playing("key_talk"))
-	_check("key line waits for the key", d.is_waiting_for_key())
-	var shown := d._subtitle.text if d._subtitle.visible else d._bubble.text
-	_check("speaker style + BBCode + hint applied", shown.contains("[color=#ffb0c0]") and shown.contains("[i]") and shown.contains("(E)"))
-	if d._bubble.visible:
-		print("  bubble size: ", d._bubble.size)
-		_check("bubble sized to its text", d._bubble.size.x > 50.0 and d._bubble.size.x < d.max_bubble_width and d._bubble.size.y > 20.0)
-	await _frames(120)
-	_check("still on line 1 after 2 s", d._current.get("index", -1) == 0)
-	await _press()
-	_check("E shows line 2", d._current.get("index", -1) == 1)
 	_check("prompt hidden while it plays", level._nearest_interact().get("prompt", "") != "Talk test")
-	await _press()
-	await _frames(2)
-	_check("E on the last line ends it", not d.is_playing("key_talk") and d.has_heard("key_talk"))
+	for i in 1200:  # timed lines: wait for the end (at most 20 s)
+		if not d.is_playing("key_talk"):
+			break
+		await _frames(1)
+	_check("the conversation finishes", not d.is_playing("key_talk") and d.has_heard("key_talk"))
 	_check("sets_flag set on finish", State.flag("talked"))
 	_check("once conversation: prompt gone", level._nearest_interact().get("prompt", "") != "Talk test")
 

@@ -19,6 +19,9 @@ signal finished
 ## Where to go afterwards: a SceneManager name ("outside/level_book/level_book") or a res:// path.
 ## Empty = stay on the last frame.
 @export var next_scene := ""
+## Music (name under content/music/) that starts with the cutscene. Empty = keep what's playing.
+## A music() key on the timeline can still change it later.
+@export var music_track := ""
 @export var skippable := true
 @export var skip_action := &"interact"
 
@@ -55,6 +58,7 @@ var _bars: Array[ColorRect] = []
 var _subtitle: Label
 var _text_left := 0.0
 var _ended := false
+var _sounds: Array[AudioStreamPlayer] = []  ## started by sfx(), faded out in end()
 
 
 func _ready() -> void:
@@ -62,6 +66,8 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	_build_screen()
+	if not music_track.is_empty():
+		music(music_track)
 	if timeline:
 		timeline.animation_finished.connect(func(_n: StringName) -> void: end())
 		if autoplay and timeline.has_animation(animation):
@@ -110,9 +116,12 @@ func clear_text() -> void:
 	_text_left = 0.0
 
 
-## A sound by name (content/sfx/..., see AudioManager).
+## A sound by name (content/sfx/..., see AudioManager). Still playing when the cutscene ends (or is
+## skipped)? It fades out with the scene, so a long sound doesn't run on into the next one.
 func sfx(sound: String, volume_db := 0.0) -> void:
-	AudioManager.play_sfx(sound, volume_db)
+	var p := AudioManager.play_sfx(sound, volume_db)
+	if p:
+		_sounds.append(p)
 
 
 ## Music by name (content/music/...).
@@ -132,6 +141,13 @@ func end() -> void:
 	if _ended:
 		return
 	_ended = true
+	for p in _sounds:
+		if is_instance_valid(p) and p.playing:
+			# The player belongs to AudioManager, so its own tween outlives this scene.
+			var tw := p.create_tween()
+			tw.tween_property(p, "volume_db", -60.0, 0.6)
+			tw.tween_callback(p.stop)
+	_sounds.clear()
 	finished.emit()
 	if next_scene != "":
 		SceneManager.change_scene(next_scene)

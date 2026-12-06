@@ -20,11 +20,12 @@ const ACTS := [
 	"res://scenes/outside/level_girl/level_girl.tscn",
 ]
 const AFTER_ENDING := "res://scenes/main_menu.tscn"
-## Cutscene played after the last meeting, per ShoggothMonologue.Ending (the bad ending has none).
+## Cutscene played after the last meeting, per ShoggothMonologue.Ending.
 ## An ending without one goes straight to AFTER_ENDING. Each cutscene goes on to the menu itself.
 const ENDING_CUTSCENES := {
 	ShoggothMonologue.Ending.GOOD: "res://scenes/outside/cutscenes/good_ending_cutscene.tscn",
 	ShoggothMonologue.Ending.NEUTRAL: "res://scenes/outside/cutscenes/neutral_ending_cutscene.tscn",
+	ShoggothMonologue.Ending.BAD: "res://scenes/outside/cutscenes/bad_ending_cutscene.tscn",
 }
 
 ## True once the game flow has started (a delivery, or the basement was entered

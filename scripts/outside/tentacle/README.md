@@ -16,6 +16,7 @@ Instance it as a child of the player, at the point the tentacle should come out 
 | `enabled` | true | When false, no highlight, clicks are ignored, and a reach in progress pulls back without activating (level_book sets it false while the player walks) |
 | `action` | `tentacle` | Input action that fires it (left mouse in `project.godot`) |
 | `extend_time` / `grab_time` / `retract_time` | 0.8 / 0.3 / 0.45 | Seconds to creep out, to hold and tug (the target activates at the end), to whip back |
+| `sound` / `sound_db` | `"shoggoth/tentacle_squatch"` / -4 | Sound (via AudioManager) when it shoots out; faded out once it's back in. Empty = silent |
 | `show_reach` | false | Draw the reach circle |
 | `segments`, `wave_amplitude`, `wave_speed` | | Look of the wavy line |
 | `arc` / `overshoot` | 0.25 / 0.06 | How much the path bows upward / pokes past the target (fractions of the distance) |

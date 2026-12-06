@@ -201,6 +201,7 @@ script = ExtResource("1_3ar7o")
 timeline = NodePath("Timeline")
 animation = &"siblings running"
 next_scene = "res://scenes/main_menu.tscn"
+music_track = "good_ending"
 lighting = NodePath("Lighting")
 
 [node name="Sky" type="ColorRect" parent="." unique_id=458341390]

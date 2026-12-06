@@ -28,7 +28,7 @@ Checkpoints (spawns): `start`, `clinic`, `gate`, `cinema`, `wall`.
 - **Flags:** `pete_fled`, `cinema_1_fled`, `cinema_2_fled`, `skull_taken`, `has_skull`, `doctor_awake`, `gave_skull`, `has_plastic_skull`.
 
 ## Placeholders
-No radio or kid sounds yet (it uses the lamp click and a creak). Art in: the doctor (`animated_npc.gd`, idle `doctor_idle1–9`), the kids (`animated_npc.gd`, bouncing idle: Pete/Ben/Max = `child3`, Lucy/Ivy = `child2`, Sam = `child1`) and the radio (`Radio/Art`). The guard, patrol, tree eyes, skull and tentacle shadow are still grey boxes or code-drawn (`sandbox/jakub/art_list.md`).
+Radio: `objects/switch_radio` + `objects/radio_static` (faded out when the guard dozes off again). No kid sounds yet. Art in: the doctor (`animated_npc.gd`, idle `doctor_idle1–9`), the kids (`animated_npc.gd`, bouncing idle: Pete/Ben/Max = `child3`, Lucy/Ivy = `child2`, Sam = `child1`) and the radio (`Radio/Art`). The guard, patrol, tree eyes, skull and tentacle shadow are still grey boxes or code-drawn (`sandbox/jakub/art_list.md`).
 
 **Tuning in the editor:** covers are any Control in group `cover` (Ctrl+D a cover and the copy works too). NPCs catch you only after seeing you lit for their `notice_time` (0.1 s). The doctor's bench = where his node stands; his sitting view = his `view_range`. The doctor's walk-to spot is the `Spots/SwitchSpot` Marker2D. Kids who flee dash off to the left, far faster than you walk, play their frames fast and fade out (`flee_speed`, `flee_time`, `flee_fps`). Candle, guard view/flashlight and the flee settings are exports on the `LevelBones` root. Trigger x ranges are still constants in `level_bones.gd`.
 

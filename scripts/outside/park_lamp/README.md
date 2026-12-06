@@ -8,7 +8,7 @@ A `Lamp` (Filip's prefab, `scripts/outside/lamp/`) drawn as a torch that:
 
 ## Use
 
-Instance `scenes/outside/park_lamp/park_lamp.tscn`; its origin is the flame, so place it at flame height and set `pole_height` to reach the floor (the torch sprite scales to it). It starts off unless you tick `enabled`.
+Instance `scenes/outside/park_lamp/park_lamp.tscn`; its origin is the flame, so place it at flame height and set `pole_height` to reach the floor (the torch sprite scales to it). It starts off unless you tick `enabled`. All park torches use 795.5 (about two thirds of the boy) at y -795.5.
 
 | Export | Default | What |
 |---|---|---|
@@ -30,4 +30,4 @@ Instance `scenes/outside/park_lamp/park_lamp.tscn`; its origin is the flame, so 
 | `die()` | Start the flicker now and go out (even a lamp that holds) |
 | `is_dying()` | Flickering before going out |
 
-Dependencies: `Lamp`, `LightSource`, `TentacleTarget`, `Unlit`, `AudioManager`. Art: `%Bulb` (under `Unlit`) loops `torch1–4` while lit; `%Stick` shows `torch_extenguished` while out (`content/sprites/outside/objects/outside/`).
+Dependencies: `Lamp`, `LightSource`, `TentacleTarget`, `AudioManager`. Art: `%Bulb` (under `Flame`, drawn under the lighting so people pass in front of it; its own light makes it glow) loops `torch1–4` while lit; `%Stick` shows `torch_extenguished` while out (`content/sprites/outside/objects/outside/`).

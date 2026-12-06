@@ -7,7 +7,7 @@ Open `scenes/outside/level_dog/level_dog.tscn` and press **F6**. A/D walk · S c
 Test: `godot --headless --path . res://sandbox/jakub/dog_test/dog_selftest.tscn` (a full playthrough, 54 checks; it also prints the dark time between each pair of lamps and how far the lamp shutoff wave stays behind you).
 
 ## The rule in the park: the dark
-Past the park entrance (x 2060) **darkness is the danger**, not being seen. Outside lamplight a dark meter fills: the screen darkens with a reddish heartbeat, the camera trembles harder and harder and eyes open around you. You walk at `FOREST_SPEED` (0.6×) in the park. After `DARK_TIME` (9 s; 12 s once Buddy follows you, the way back is easier) the bogeymen eat you, and you reload at the last checkpoint. Back in the light the meter drains twice as fast.
+Past the park entrance (x 2060) **darkness is the danger**, not being seen. Outside lamplight a dark meter fills: the screen darkens with a reddish heartbeat (and `shoggoth/heart_beat` plays, louder and faster as the meter fills), the camera trembles harder and harder and eyes open around you (faint, and only over the sky: `content/shaders/outside_sky_only.gdshader`, so everything in the scene stays in front of them). You walk at `FOREST_SPEED` (0.6×) in the park. After `DARK_TIME` (9 s; 12 s once Buddy follows you, the way back is easier) the bogeymen eat you, and you reload at the last checkpoint. Back in the light the meter drains twice as fast.
 The candle in your hand lights only you (its light has `harmless` metadata). It doesn't count as light.
 
 ## Beats (x in prototype px)
@@ -35,4 +35,4 @@ Checkpoints (spawns): `start`, `park`, `middle` (3320), `dog` (4300). Respawning
 `DARK_TIME`, `DARK_TIME_BACK`, `FOREST_SPEED`, `DARK_SHAKE`, `HAUNT_SHAKE`, `HAUNT_EYES`, `GATE_CLOSED_W`, `GATE_SWING`, `SHUTOFF_DELAY`, `SHUTOFF_INTERVAL`, `SHAKE_STRENGTH`, `SHAKE_TIME`, `FOLLOW_GAP`, `DOG_SPEED`. Lamp burn times and positions are on the `ParkLamp` instances in `street.tscn`.
 
 ## Placeholders
-The candle and flames are boxes. There's no dog sound yet (it uses the lamp click and a creak). Art: `sandbox/jakub/art_list.md`.
+The candle and flames are boxes. Buddy barks (a random one of `dog/dog_bark1–5`) when you find him. Art: `sandbox/jakub/art_list.md`.

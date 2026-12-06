@@ -57,6 +57,12 @@ enum State { IDLE, EXTENDING, GRABBING, RETRACTING }
 ## How many of the tip image's pixels slide back over the body, to hide the seam.
 @export var tip_overlap := 0.0
 
+@export_group("Sound")
+## Played (through AudioManager) when the tentacle shoots out; faded out once it's back in.
+## A name under content/sfx/, empty = silent.
+@export var sound := "shoggoth/tentacle_squatch"
+@export var sound_db := -4.0
+
 @export_group("Editor preview")
 ## Show a sample tentacle in the editor. Always on while tentacle.tscn itself is open.
 @export var editor_preview := false
@@ -74,6 +80,7 @@ var _time := 0.0
 var _base_width := 1.0
 var _tip: Sprite2D  # generated, never saved: on the Line in game, on the preview line in the editor
 var _preview: Line2D  # editor only: a copy of Line's look, so the real Line is never modified
+var _sound_player: AudioStreamPlayer  # the AudioManager player of the current reach's sound
 
 @onready var _line: Line2D = %Line
 
@@ -117,7 +124,12 @@ func reach_to(target: TentacleTarget) -> bool:
 	_phase = 0.0
 	_length = 0.0
 	_line.visible = true
+	_start_sound()
 	return true
+
+
+func _exit_tree() -> void:
+	_stop_sound()  # e.g. the scene changes mid-reach
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -158,6 +170,7 @@ func _process(delta: float) -> void:
 			if _phase >= 1.0:
 				_state = State.IDLE
 				_line.visible = false
+				_stop_sound()
 
 	if _state != State.IDLE:
 		_update_line()
@@ -184,6 +197,28 @@ func _fire() -> void:
 	_phase = 0.0
 	_length = 0.0
 	_line.visible = true
+	_start_sound()
+
+
+func _start_sound() -> void:
+	if sound.is_empty():
+		return
+	_stop_sound()
+	_sound_player = AudioManager.play_sfx(sound, sound_db)
+
+
+## The sound file is longer than one reach: fade it out quickly once the tentacle is back.
+func _stop_sound() -> void:
+	var p := _sound_player
+	_sound_player = null
+	if p == null or not is_instance_valid(p) or not p.playing:
+		return
+	var stream := p.stream
+	var tw := p.create_tween()  # the player belongs to AudioManager
+	tw.tween_property(p, "volume_db", -60.0, 0.15)
+	tw.tween_callback(func() -> void:
+		if p.stream == stream:  # not reused by another sound meanwhile
+			p.stop())
 
 
 func _arrive() -> void:

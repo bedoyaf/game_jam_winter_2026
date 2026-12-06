@@ -28,8 +28,11 @@ Branch: filip1
 - New art pass: snowflake particle, torches (park lamps), candle, projector, bushes/tombstones/skull/armchairs (new RectArt prefab), evil eyes, doctor walk/sit/sleep + chair
 - Art pass 3: guard (act 2 Guard+Watchman), creepy dude (act 2 Patrol), dad (act 4) animated; street lamp + act 4 hanging lamps (Lamp `art_on`, `to_ceiling`); act 4 table + doll in hand; hatch (peeks open near, wide open when carrying); act 3 garden gate drawing
 
+- Cutscene sounds: tentacle_squatch (from Downloads) on the intro grab; extra sfx tracks in intro, neutral and bad endings
+- Forest pass: 2 bush layers in the street parallax (Resource_bush_far/mid), all torches 795.5 high (flame now drawn under the lighting), forest eyes sky-only + fainter (outside_sky_only.gdshader), bush/tree eyes dimmer
 ## Requests to teammates
-- martin/jakub: game flow wired: main_menu.tscn `game_scene` = starting_cutscene (main_menu.gd `_on_play` resets Story first), story_state.gd `ENDING_CUTSCENES` (good/neutral; bad has none), basement.gd `_leave` plays it after meeting 5; ending cutscenes go to main_menu; project.godot main scene = main_menu.tscn
+- martin: street.tscn parallax got 2 bush layers (bush.png) between your tree layers; remove `Resource_bush_far/mid` from `layers` if unwanted
+- martin/jakub: game flow wired: main_menu.tscn `game_scene` = starting_cutscene (main_menu.gd `_on_play` resets Story first), story_state.gd `ENDING_CUTSCENES` (good/neutral/bad), basement.gd `_leave` plays it after meeting 5; ending cutscenes go to main_menu; project.godot main scene = main_menu.tscn
 - jakub: art pass 3 touched level_bones.tscn (Guard/Watchman/Patrol now animated_npc.gd), level_girl.tscn/.gd (Dad, hanging lamps, Table art, %Doll shown with has_doll), level_dog.gd `_set_gate` calls street `set_garden_gate_open`, outside_level.gd `_update_hatch()` (street `set_hatch`/`hatch_x`), street.tscn (HatchArt, GateArt, GatePost hidden, Fence ends 31414)
 - jakub: outside_level.gd: behind cover the tentacle drops to z 1 (TENTACLE_COVER_Z), under covers like the player; back to its scene z out of cover. Act 1: garden gate shown closed + Bounds/Right moved to it (32742.5).
 - jakub: act 1 house rebuilt as one room + study (see Done); level_book.gd RADIO/CHAIR/FLOOR_LAMP/SHELF/STUDY_ENTRY/WINDOW_X and the overhear trigger changed.
@@ -54,7 +57,7 @@ Branch: filip1
 - jakub: act 3: shake toned down, doorbell removed (old man comes out on locking Buddy in), trap lamp eyes burnable (`TrapEyesTarget`, flag `trap_eyes_burnt`), candle left at the entrance on the way out; act3.json `trap_eyes_burnt`, `candle_left` (removed `old_man_nobody`).
 - jakub: bones_selftest fails its first checks (light at -560·S, switch reach) and loops: its x positions predate the current street layout (switch ~-861·S). Not caused by the act 2 rework; same result with Patrol disabled.
 
-- jakub (approved by Filip): dialogue upgrades: `_speakers` styles (color/size) + BBCode lines (Bubble/Subtitle are RichTextLabels now, italic/bold FontVariations), `"advance": "key"` (E continues, input consumed; `continue_action`/`continue_hint`), new `can_play()`, `is_waiting_for_key()`. outside_level.gd: `_build_dialogue_triggers()` (one call in `_ready`) wires DialogueTrigger nodes. dialogue_selftest 36/36. README updated.
+- jakub: dialogue upgrades (speaker styles, BBCode, "advance": "key") were reverted in a708009 "original dialogue back"; still in: outside_level.gd `_build_dialogue_triggers()` wiring DialogueTrigger nodes (timed lines only).
 - jakub: dog_selftest is stale: it reads `ORANGE_BURN_BACK`, which level_dog.gd no longer has (removed in 7e907fe).
 - jakub + martin (asked by Filip): camera offset -1620 also in level_dog/level_girl (level_dog's shake keeps working, it reads the offset at start); ParallaxTreesOutside layer heights in street.tscn x0.6 (far 1620–4800, middle 600–3900, near 3000–5400).
 - jakub (approved by Filip): act 4 attic round 2: ladder down + window refuse until `girl_found` (`_attic_exit`, new narration `talk_first` in act4.json); `Attic/Moonlight` is now a SPOT beam from the window onto the girl (rotation 58°, fog 0.3).
@@ -66,6 +69,9 @@ Branch: filip1
 - jakub (asked by Filip): level_bones.tscn: Ben and Lucy back to facing -1 (backs to the player). 416669c set them to 1 with the new art, so they saw you on the crates and cinema 1 couldn't be passed. If the kid art now looks the wrong way, it needs an art-only flip (npc.gd mirrors the texture by `facing`).
 - all: player.gd camera look-ahead: the Camera2D's position.x slides toward the facing side (`look_ahead` 0.12 of screen width). It moves the node, not `offset`, so level_dog's shake is unaffected.
 - all: new `res://default_bus_layout.tres` (Master, Music, SFX) so the buses exist at startup; fix attempt for the silent web build (web sample playback may not see buses AudioManager creates at runtime). AudioManager._ensure_bus now finds them and does nothing.
+- jakub (asked by Filip): tentacle.gd plays `shoggoth/tentacle_squatch` on each reach (new exports `sound`, `sound_db`; fades out when back in). level_dog.gd: dark-meter heartbeat sound (`shoggoth/heart_beat`, own AudioStreamPlayer, volume + pitch follow `_dark`). Both READMEs updated.
+- jakub (asked by Filip): level_bones.gd radio: `objects/switch_radio` + `objects/radio_static` on the tentacle (static fades out in `_guard_sleeps`/`_exit_tree`). level_dog.gd: `_find_dog` plays a random `dog/dog_bark1–5` instead of the creak. READMEs updated.
+- jakub (asked by Filip): act2.json: `guard_snore` and `doctor_snore` lines carry the voice `characters/snoring` (bark: only heard when that NPC is on screen).
 
 ## Doc deviations / open questions
 - Street and house are one scene (level_book.tscn); the house interior sits to the right of the street and doors teleport. Same flow and spawns as the doc.

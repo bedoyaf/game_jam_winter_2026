@@ -37,6 +37,7 @@ const FRONT_Z := 3
 var _doctor_busy := false
 var _guard_awake := false
 var _next_caught_line := ""
+var _radio_static: AudioStreamPlayer  # AudioManager's player while the radio plays
 
 @onready var _street: Street = %Street
 @onready var _doctor: Node2D = %Doctor
@@ -187,6 +188,7 @@ func _build_graveyard() -> void:
 
 func _guard_sleeps() -> void:
 	_guard_awake = false
+	_stop_static()
 	_guard.view_range = 0.0
 	_guard.candle_radius = 0.0
 	_guard.facing = -1
@@ -198,6 +200,8 @@ func _on_radio() -> void:
 	if _guard_awake or State.flag("skull_taken"):
 		return
 	_guard_awake = true
+	AudioManager.play_sfx("objects/switch_radio")
+	_radio_static = AudioManager.play_sfx("objects/radio_static", -6.0, 0.0)  # until he dozes off again
 	_dialogue.play("radio_on")
 	_guard.run([
 		{"wait": 0.7},
@@ -234,6 +238,24 @@ func _watchman_patrols() -> void:
 		{"walk": xs[0]}, {"wait": 1.5}, {"say": "watchman_grumble_1"},
 		{"walk": xs[1]}, {"wait": 1.5}, {"say": "watchman_grumble_2"},
 	], true)
+
+
+## Fades the radio static out (the guard dozed off again, or the level is left).
+func _stop_static() -> void:
+	var p := _radio_static
+	_radio_static = null
+	if p == null or not is_instance_valid(p) or not p.playing:
+		return
+	var stream := p.stream
+	var tw := p.create_tween()  # the player belongs to AudioManager, so this outlives the level
+	tw.tween_property(p, "volume_db", -60.0, 0.5)
+	tw.tween_callback(func() -> void:
+		if p.stream == stream:  # not reused by another sound meanwhile
+			p.stop())
+
+
+func _exit_tree() -> void:
+	_stop_static()  # caught or level left while the radio plays
 
 
 ## The radio's red light goes dark and the tentacle can't use it any more.
