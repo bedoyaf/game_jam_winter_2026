@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://jxopqcynmyd2"]
 
 [ext_resource type="Script" uid="uid://cabbktek3qfwo" path="res://scripts/outside/street/street.gd" id="1_street"]
-[ext_resource type="PackedScene" uid="uid://bvu6rigjxxk8e" path="res://scenes/outside/lamp/lamp.tscn" id="2_tj1cq"]
+[ext_resource type="PackedScene" path="res://scenes/outside/lamp/lamp.tscn" id="2_tj1cq"]
 [ext_resource type="Script" uid="uid://bp4lde1ocqimy" path="res://scripts/outside/light_source.gd" id="3_ju0i2"]
 [ext_resource type="PackedScene" path="res://scenes/parallax_trees/parallax_trees_outside.tscn" id="7_ubcdo"]
 [ext_resource type="Script" uid="uid://cfyorfpbnk7r0" path="res://scripts/parallax_trees/parallax_tree_layer.gd" id="8_0pajq"]
