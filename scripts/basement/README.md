@@ -11,6 +11,11 @@
 
 **Flow:** you spawn behind the door, go down about 10 steps, and walk toward the pit. Within `trigger_radius` a gust from the pit blows the candles out, eyes appear in the pit and tentacles grow out of the floor. Then the selected meeting of the shoggoth's monologue plays (see [scripts/shoggoth_monologue/README.md](../shoggoth_monologue/README.md)): its opening bubbles, the **Sacrifice the …** button (real or fake item), the reaction and the next demand, or the ending at meeting 5. Then the candles relight and the tentacles recede. Walk back to the door and press **[E]** to leave (see above for where the door leads).
 
+**Endings (meeting 5):** each one ends the game: the story resets, Filip's ending cutscene plays if there is one (`Story.ENDING_CUTSCENES`: good and neutral), then its game over screen (`good_ending_scene` / `neutral_ending_scene` / `bad_ending_scene`, see [scripts/game_over/README.md](../game_over/README.md)), then the main menu.
+- **Good:** the shoggoth retracts as usual, then `good_ending` fires.
+- **Neutral:** it stays; "RUN" appears and the room rumbles (`run_rumble`). Reaching the door fires `neutral_ending`.
+- **Bad:** it stays as it is and the player is frozen. After `bad_ending_hold` seconds `bad_ending` fires.
+
 **Controls:** WASD/arrows to move, mouse to look, Esc opens the in-game menu (Resume / Settings / Main Menu), E to interact, click or Space to advance the dialog.
 
 **Debug keys:** off by default, so players can't trigger them. **F6** switches them on and off while running (or tick `debug_keys` in the Inspector). With them on: T cycles the wood styles and Y the tentacle skins. **1–9** start or end the shoggoth's effects (emotions and actions) in list order. **F3 (debug)** wakes or hides the shoggoth without the dialog; it only works while exploring. While it's shown, walking to the pit does nothing; after hiding it, walking up runs the normal sequence.
@@ -31,9 +36,9 @@
 - **Tentacle skin** (adjustable while running; **Y** in game cycles the styles): `tentacle_style` (Slimy black, Pale flesh, Oily, Bruised, Bioluminescent) copies a preset into `skin_base_color`, `skin_tip_color`, `skin_roughness`, `skin_specular`, `skin_metallic`, `skin_wetness`, `skin_rim`, `skin_rim_tint`, `skin_backlight`, `skin_pattern_color`, `skin_pattern_strength`, `skin_pattern_scale`, `skin_pattern_veins`, `skin_bump`, `skin_glow_color` and `skin_glow`. Fine-tune from there.
 - **Atmosphere:** `ambient_lit`, `ambient_dark`, `fog_density`
 - **Player:** `walk_speed`, `eye_height`, `mouse_sensitivity`, `gaze_depth` and `gaze_turn_time` (when the shoggoth wakes, the view turns into the pit over `gaze_turn_time` and stays locked until the monologue ends)
-- **Sound:** `soundscape_scene` (the shoggoth's looping sound channels, see [scripts/shoggoth_sound/README.md](../shoggoth_sound/README.md)), `sound_wake_time`, `sound_sleep_time`. The shoggoth is silent while hidden (the "asleep" mix is all zeros) and fades in as it wakes; each emotion fades in the sound mood with the same tag.
+- **Sound:** `soundscape_scene` (the shoggoth's looping sound channels, see [scripts/shoggoth_sound/README.md](../shoggoth_sound/README.md)), `sound_wake_time`, `sound_sleep_time`, `rumble_sound`, `rumble_volume_db` (a rumble loop as loud as the room shakes: the camera jolts when it wakes, at the sacrifice and when it retreats, and the effects' `rumble`; silent otherwise). The shoggoth is silent while hidden (the "asleep" mix is all zeros) and fades in as it wakes; each emotion fades in the sound mood with the same tag.
 - **Debug:** `debug_keys` (F6 toggles it while running)
-- **Story:** `exit_scene`
+- **Story:** `exit_scene`, `bad_ending_hold`, `run_rumble`, `*_ending_scene`
 - **Monologue (playtest):** `playtest`, `monologue` (the .tres with all lines), `meeting` (1–5), `brought_real_book`, `brought_real_skeleton`, `brought_real_dog`, `brought_real_girl`, `past_actions`
 - **Shoggoth (effects):** `tentacle_reserve`, `eye_reserve`, `tentacle_appear_time`; signal `action_taken(tag)`
 
@@ -52,5 +57,5 @@
 **Eyes:** `eye_model` (default `res://content/models/cellar/eye.glb`, from Martin's `objects3d/eye.blend`) is used for the pit eyes and the tentacle eyes. It needs two objects: `Eyeball` (gets the glowing `eye_color`, which emotions can change) and `Slit` (gets unshaded black), a 1 m radius, and the slit on the −Z side (Blender's +Y), which is turned toward the player. The eyes don't blink. Leave `eye_model` empty for the old code-built sphere eye.
 
 **Placeholder visuals:** beams, posts, crates, barrels and the chandelier frame are still code-built primitives.
-**Signals:** `revealed`, `sacrificed(item: String)`, `exited`.
+**Signals:** `revealed`, `sacrificed(item: String)`, `exited`, `good_ending`, `neutral_ending`, `bad_ending`.
 **Depends on:** `SceneManager`.

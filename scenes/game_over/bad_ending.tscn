@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/game_over/game_over.tscn" id="1_base"]
+
+[node name="BadEnding" instance=ExtResource("1_base")]
+title = "BAD ENDING"
+description = "It got everything it asked for, and it was never going to stop. The town is gone, your sister is gone, and the dark under the house is all that is left of you."

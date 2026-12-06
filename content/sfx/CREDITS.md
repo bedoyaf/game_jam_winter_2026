@@ -25,3 +25,4 @@ Play with `AudioManager.play_sfx("footsteps/snow_01")` (path under `content/sfx/
 Tentacle (wet whoosh/slither), radio static, bulb buzz/flicker, doorbell (act 2), dog bark/whine + whistle (act 3), candle crackle, ambience (winter wind, indoor clock/fridge hum, basement drone).
 Good next sources: the Sonniss GDC bundles (royalty-free, no attribution; check the license at sonniss.com), Pixabay sound effects, or Freesound filtered to CC0.
 | `shoggoth/*.ogg` (drone, heart_beat, breathing, ooze, slither, whispers, whispers_slow) | Martin's WAVs in `sandbox/martin/sound_mixer/sounds/` (converted to ogg) | **TODO martin: own recordings / online sources** | martin | **TODO: check license** |
+| `shoggoth/rumble.ogg` | synthesised by `sandbox/martin/sound_mixer/make_rumble.py` | generated | martin | CC0 |
