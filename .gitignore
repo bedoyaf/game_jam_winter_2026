@@ -5,6 +5,9 @@
 .godot/
 .nomedia
 
+build
+builds
+
 # Godot-specific ignores
 .import/
 export.cfg

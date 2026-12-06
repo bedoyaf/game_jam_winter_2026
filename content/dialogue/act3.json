@@ -6,7 +6,7 @@
 		"priority": "bark",
 		"lines": [
 			["Girl", "…ninety-eight, ninety-nine, a hundred! Ready or not!"],
-			["Girl", "Mum says Buddy ran into the park. Nobody goes in there after dark."]
+			["Girl", "I hope they're not hiding in the park like Buddy..."]
 		]
 	},
 
@@ -41,7 +41,7 @@
 		"priority": "event",
 		"lines": [
 			["Buddy", "Woof!"],
-			["", "(He follows me. The lamps are dying… run.)"]
+			["", "(He follows me. The lamps are dying… RUN.)"]
 		]
 	},
 

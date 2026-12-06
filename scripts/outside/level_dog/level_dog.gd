@@ -13,7 +13,7 @@ const LINES := "res://content/dialogue/act3.json"  ## all act 3 lines
 const HATCH_X := 230.0 * S
 const GIRL_X := 530.0 * S
 const DOOR_X := 1365.0 * S
-const GARDEN_X0 := 1528.0 * S  ## the garden: between the house wall and the gate
+const GARDEN_X0 := 1458.0 * S  ## the garden: between the house wall and the gate
 const GARDEN_X1 := 1840.0 * S
 const KENNEL_X := 1755.0 * S
 const PARK_X := 2060.0 * S  ## the dark rule starts here
@@ -358,6 +358,7 @@ func _set_gate(open: bool, swing: bool) -> void:
 	var gate := _street.garden_gate as Control
 	var left := _gate_open_x if open else _gate_hinge_x - GATE_CLOSED_W
 	_gate_block.set_deferred("disabled", open)
+	_street.set_garden_gate_open(open)
 	if _gate_tween:
 		_gate_tween.kill()
 	if not swing:

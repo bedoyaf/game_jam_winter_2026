@@ -25,7 +25,8 @@ extends Node2D
 @onready var bench: Control = %Bench
 ## Gravestones to hide behind, right of the first graveyard lamp.
 @onready var lookout_graves: Control = %LookoutGraves
-## Low graveyard wall to crawl along (the second lamp above it lights over it: ignores_cover).
+## Graveyard bushes to crawl along (was a low wall; the second lamp above them lights over them:
+## ignores_cover). Act 2 draws you in front of them on the way to the last cinema.
 @onready var grave_wall: Control = %GraveWall
 ## Tall graveyard lamp, too high for the tentacle from the gravestones.
 @onready var grave_lamp_1: Lamp = %GraveLamp1
@@ -42,3 +43,45 @@ extends Node2D
 ## The bush under the trap lamp (act 3). The act 1/4 house interiors overlap the park and it draws
 ## above their walls, so those acts hide it.
 @onready var trap_bush: CanvasItem = %TrapBush
+
+
+# ---- the old man's house
+
+const _HOUSE_DARK := preload("res://content/sprites/outside/objects/house_lights_of.png")
+const _HOUSE_LIT := preload("res://content/sprites/outside/objects/house_lights_on.png")
+@onready var _house_art: RectArt = %HouseArt
+@onready var _house_window_light: LightSource = %OldManWindowLight
+
+
+## Lights in the old man's house on/off: the lit drawing plus a soft (harmless) glow from its window.
+func set_old_man_lights(on: bool) -> void:
+	_house_art.texture = _HOUSE_LIT if on else _HOUSE_DARK
+	_house_window_light.enabled = on
+
+
+# ---- the hatch (where the bogeyman takes what you bring) and the old man's garden gate
+
+const _HATCH_STATES: Array[Texture2D] = [
+	preload("res://content/sprites/outside/objects/outside/hatch_closed.png"),
+	preload("res://content/sprites/outside/objects/outside/hatch_opened_medium.png"),
+	preload("res://content/sprites/outside/objects/outside/hatch_opened_full.png"),
+]
+const _GATE_CLOSED := preload("res://content/sprites/outside/objects/outside/fence_gate_closed.png")
+const _GATE_OPEN := preload("res://content/sprites/outside/objects/outside/fence_gate_opened.png")
+@onready var _hatch_art: RectArt = %HatchArt
+@onready var _gate_art: RectArt = %GateArt
+
+
+## World x of the hatch's centre.
+func hatch_x() -> float:
+	return (_hatch_art.get_parent() as Control).get_global_rect().get_center().x
+
+
+## 0 = shut, 1 = lid lifted a little, 2 = wide open.
+func set_hatch(state: int) -> void:
+	_hatch_art.texture = _HATCH_STATES[clampi(state, 0, 2)]
+
+
+## The garden gate's drawing: open or shut (act 3 swings it; the collision is the level's job).
+func set_garden_gate_open(open: bool) -> void:
+	_gate_art.texture = _GATE_OPEN if open else _GATE_CLOSED

@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://scripts/outside/lamp/lamp.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/outside/unlit.gd" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle_target.tscn" id="3"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/street_lamp_of.png" id="4_off"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/street_lamp_on.png" id="5_on"]
 
 [node name="StreetLamp" type="Node2D"]
 script = ExtResource("1")
@@ -13,6 +15,12 @@ glow = 0.05
 glow_size = 48.0
 halo_size = 240.0
 falloff_radius = 1120.0
+art = ExtResource("4_off")
+art_on = ExtResource("5_on")
+art_bulb = Vector2(1094, 141)
+art_bulb_size = 150.0
+art_height = 2028.0
+to_floor = true
 
 [node name="Pole" type="ColorRect" parent="."]
 offset_left = -704.0

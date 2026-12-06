@@ -51,8 +51,8 @@ func _ready() -> void:
 	await _collect(2.0)
 	var walk_seen := _frames_seen.map(func(f: String) -> String: return f.get_file())
 	print("  crouch walk frames: ", walk_seen)
-	_check("crouch walk plays crouch frames 1-5", [1, 2, 3, 5].all(
-			func(i: int) -> bool: return walk_seen.has("player_right_crouch%d.png" % i)))
+	_check("crouch walk plays every frame of crouch_frames", player.crouch_frames.all(
+			func(t: Texture2D) -> bool: return walk_seen.has(t.resource_path.get_file())))
 	_check("crouch art isn't squashed", is_equal_approx(_sprite.scale.y, _sprite.scale.x))
 	Input.action_release("move_right")
 	await _collect(0.5)

@@ -16,16 +16,16 @@ const FLICKERS_NEEDED := 3
 # street
 const HATCH_X := 230.0 * S
 const GIRL_WINDOW_X := 530.0 * S
-const OLD_MAN_WINDOW_X := 1180.0 * S
+const OLD_MAN_WINDOW_X := 1261.0 * S  # centre of the window in the house drawing
 const DOOR_X := 1365.0 * S
 # house
 const FRONT_DOOR_X := HOUSE + 40.0 * S
-const RADIO_X := HOUSE + 600.0 * S
-const CHAIR_X := HOUSE + 750.0 * S
-const FLOOR_LAMP_X := HOUSE + 790.0 * S
-const SHELF_X := HOUSE + 905.0 * S
-const STUDY_ENTRY_X := HOUSE + 865.0 * S
-const WINDOW_X := HOUSE + 1170.0 * S
+const RADIO_X := HOUSE + 150.0 * S  # one room now: the dark entrance corner, radio, doctor, then the study
+const CHAIR_X := HOUSE + 300.0 * S
+const FLOOR_LAMP_X := HOUSE + 340.0 * S
+const SHELF_X := HOUSE + 455.0 * S
+const STUDY_ENTRY_X := HOUSE + 415.0 * S
+const WINDOW_X := HOUSE + 720.0 * S
 
 var _flickers := 0
 var _radio_busy := false
@@ -55,6 +55,11 @@ func _ready() -> void:
 ## Lines are ids in act1.json; NPC "say" steps pass ids too.
 func _build_level() -> void:
 	_street.trap_bush.visible = false  # act 3's park overlaps the house interior
+	# The old man's garden gate stays shut in act 1 (the street ends there, see Bounds/Right).
+	var gate := _street.garden_gate as Control
+	gate.visible = true
+	gate.position.x += gate.size.x - 120.0  # closed: a thin bar at its park end, as in act 3
+	gate.size.x = 120.0
 	for who in ["Girl", "Mother"]:
 		_dialogue.add_speaker(who, _girl_window_light, Vector2(0.0, -40.0 * S))
 	_dialogue.add_speaker("Radio", _radio_target, Vector2(0.0, -30.0 * S))
@@ -83,15 +88,19 @@ func _build_street() -> void:
 	if not State.flag("entered_house"):  # once you were inside, he stops watching the street
 		_window_man.run([
 			{"wait": 2.0},
+			{"call": _street.set_old_man_lights.bind(true)},
 			{"show": OLD_MAN_WINDOW_X},
 			{"say": "window_buddy"},
 			{"wait": 2.5},
 			{"hide": true},
+			{"call": _street.set_old_man_lights.bind(false)},
 			{"wait": 5.0},
+			{"call": _street.set_old_man_lights.bind(true)},
 			{"show": OLD_MAN_WINDOW_X},
 			{"say": "window_whistle"},
 			{"wait": 2.5},
 			{"hide": true},
+			{"call": _street.set_old_man_lights.bind(false)},
 			{"wait": 3.0},
 		], true)
 
@@ -152,7 +161,7 @@ func _deliver() -> void:
 
 func _build_house() -> void:
 	add_interact(FRONT_DOOR_X, "Leave by the front door", _teleport.bind("porch"))
-	add_trigger(HOUSE + 150.0 * S, HOUSE + 260.0 * S, _overhear)  # "once" in act1.json
+	add_trigger(HOUSE + 50.0 * S, HOUSE + 120.0 * S, _overhear)  # "once" in act1.json; in the dark corner
 	add_checkpoint("living_room")
 	_radio_target.activated.connect(_on_radio)
 	_floor_lamp.toggled.connect(_on_floor_lamp)

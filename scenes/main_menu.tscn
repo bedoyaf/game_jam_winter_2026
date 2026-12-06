@@ -2,51 +2,155 @@
 
 [ext_resource type="Script" uid="uid://ba3madlj3xcs8" path="res://scripts/ui/main_menu.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/ui/settings_panel.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://jxopqcynmyd2" path="res://scenes/outside/street/street.tscn" id="3_street"]
+[ext_resource type="Script" path="res://scripts/outside/snow.gd" id="4_snow"]
+[ext_resource type="Shader" path="res://content/shaders/outside_lighting.gdshader" id="5_shader"]
+[ext_resource type="Script" path="res://scripts/outside/outside_lighting.gd" id="6_lighting"]
+[ext_resource type="PackedScene" uid="uid://bjnbe40y7s3u3" path="res://scenes/outside/tentacle/tentacle.tscn" id="7_tentacle"]
+[ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle_target.tscn" id="8_target"]
+[ext_resource type="FontFile" path="res://content/fonts/storybook/im_fell_english_italic.ttf" id="9_title_font"]
+[ext_resource type="FontFile" path="res://content/fonts/storybook/im_fell_english_regular.ttf" id="10_font"]
 
-[node name="MainMenu" type="Control" unique_id=199140003]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lighting"]
+shader = ExtResource("5_shader")
+shader_parameter/ambient = 0.14
+shader_parameter/sky_top = 0.01
+shader_parameter/sky_horizon = 0.06
+shader_parameter/exposure = 1.4
+shader_parameter/ground_depth_falloff = 448.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBox_empty"]
+
+[sub_resource type="Theme" id="Theme_menu"]
+default_font = ExtResource("10_font")
+Button/colors/font_color = Color(0.78, 0.78, 0.82, 1)
+Button/colors/font_focus_color = Color(1, 0.92, 0.7, 1)
+Button/colors/font_hover_color = Color(1, 0.92, 0.7, 1)
+Button/colors/font_hover_pressed_color = Color(1, 0.92, 0.7, 1)
+Button/colors/font_pressed_color = Color(1, 0.92, 0.7, 1)
+Button/font_sizes/font_size = 44
+Button/styles/focus = SubResource("StyleBox_empty")
+Button/styles/hover = SubResource("StyleBox_empty")
+Button/styles/normal = SubResource("StyleBox_empty")
+Button/styles/pressed = SubResource("StyleBox_empty")
+
+[node name="MainMenu" type="Node2D"]
 script = ExtResource("1")
+game_scene = "res://scenes/outside/cutscenes/starting_cutscene.tscn"
+menu_music = "background_music"
 
-[node name="Center" type="CenterContainer" parent="." unique_id=1122429889]
-layout_mode = 1
+[node name="Sky" type="ColorRect" parent="."]
+z_index = -100
+offset_left = -30000.0
+offset_top = -40000.0
+offset_right = 45000.0
+offset_bottom = 177.0
+mouse_filter = 2
+color = Color(0, 0, 0.003921569, 1)
+
+[node name="Street" parent="." instance=ExtResource("3_street")]
+unique_name_in_owner = true
+
+[node name="Snow" type="Node2D" parent="."]
+z_index = 99
+z_as_relative = false
+script = ExtResource("4_snow")
+
+[node name="Lighting" type="Node2D" parent="."]
+z_index = 100
+material = SubResource("ShaderMaterial_lighting")
+script = ExtResource("6_lighting")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(6500, 0)
+offset = Vector2(0, -1620)
+zoom = Vector2(0.2, 0.2)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Menu" type="Control" parent="UI"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("Theme_menu")
 
-[node name="VBox" type="VBoxContainer" parent="Center" unique_id=638271031]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="Title" type="Label" parent="Center/VBox" unique_id=259448373]
-layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Game Title"
+[node name="Title" type="Label" parent="UI/Menu"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 120.0
+offset_bottom = 260.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.92, 0.9, 0.86, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 4
+theme_override_fonts/font = ExtResource("9_title_font")
+theme_override_font_sizes/font_size = 112
+text = "She will be ok..."
 horizontal_alignment = 1
 
-[node name="Play" type="Button" parent="Center/VBox" unique_id=893442501]
+[node name="Buttons" type="VBoxContainer" parent="UI/Menu"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -420.0
+offset_right = 160.0
+offset_bottom = -120.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Play" type="Button" parent="UI/Menu/Buttons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 text = "Play"
 
-[node name="Settings" type="Button" parent="Center/VBox" unique_id=1383864530]
+[node name="Target" parent="UI/Menu/Buttons/Play" instance=ExtResource("8_target")]
+hover_radius = 0.0
+show_highlight = false
+
+[node name="Settings" type="Button" parent="UI/Menu/Buttons"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Settings"
 
-[node name="Quit" type="Button" parent="Center/VBox" unique_id=1757186494]
+[node name="Target" parent="UI/Menu/Buttons/Settings" instance=ExtResource("8_target")]
+hover_radius = 0.0
+show_highlight = false
+
+[node name="Quit" type="Button" parent="UI/Menu/Buttons"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Quit"
 
-[node name="SettingsPanel" parent="." unique_id=1079324620 instance=ExtResource("2")]
+[node name="Target" parent="UI/Menu/Buttons/Quit" instance=ExtResource("8_target")]
+hover_radius = 0.0
+show_highlight = false
+
+[node name="Tentacle" parent="UI/Menu" instance=ExtResource("7_tentacle")]
+unique_name_in_owner = true
+position = Vector2(960, 1300)
+reach = 5000.0
+wave_amplitude = 30.0
+extend_time = 0.7
+
+[node name="Line" parent="UI/Menu/Tentacle" index="0"]
+width = 46.0
+
+[node name="SettingsPanel" parent="UI/Menu" instance=ExtResource("2")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
+
+[editable path="UI/Menu/Tentacle"]

@@ -23,7 +23,7 @@ Don't override properties of the street's nodes in a level: an override sticks, 
 | `clinic_lamp: Lamp` | The doctor's lamp on the clinic wall, a spot aimed right down the street (act 2) |
 | `light_switch: TentacleTarget` | Switch at the far end of the clinic lamp's light |
 | `clinic_bushes`, `lookout_graves`, `grave_wall: Control` | Covers in the west end |
-| `grave_lamp_1`, `grave_lamp_2: Lamp` | Graveyard lamps (the second has `ignores_cover`: it lights over the wall) |
+| `grave_lamp_1`, `grave_lamp_2: Lamp` | Graveyard lamps (the second has `ignores_cover`: it lights over the graveyard bushes, `grave_wall`) |
 | `garden_gate: CanvasItem` | The old man's garden gate, hidden = open (act 3) |
 | `gate_button: TentacleTarget` | Button on the old man's house wall that works the gate |
 | `park_lamps: Array[ParkLamp]` | The 7 park lamps, west to east (`scripts/outside/park_lamp/`); 0 is lit at the entrance, 5 is the trap |

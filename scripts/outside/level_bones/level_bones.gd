@@ -16,7 +16,11 @@ extends OutsideLevel
 const LINES := "res://content/dialogue/act2.json"  ## all act 2 lines
 
 const HATCH_X := 230.0 * S
-const SKULL_X := -4600.0 * S  ## dropped behind (left of) projector 2, past the wall
+const SKULL_X := -4600.0 * S  ## dropped behind (left of) projector 2, past the graveyard bushes
+## Last cinema, way there: you're drawn in front of the graveyard bushes (above their z_index 2),
+## the kids and projector behind them. Holding the skull you're back behind the bushes, in the
+## projector's layer, so its beam throws your shadow on the way back.
+const FRONT_Z := 3
 
 @export_group("People")
 ## Light radius of the doctor's candle when he walks to the switch.
@@ -24,13 +28,11 @@ const SKULL_X := -4600.0 * S  ## dropped behind (left of) projector 2, past the 
 ## How far the guard sees once the radio wakes him (asleep he sees nothing).
 @export var guard_view := 400.0 * S
 @export var guard_flashlight := 300.0 * S
-## Kids running off run away from the camera: seconds until they're gone, how small they get,
-## and how fast their run cycle plays. Their feet stay on the ground line while they shrink;
-## `vanish_rise` (world units, at the end) lifts them toward the horizon instead (0 = planted).
-@export var vanish_time := 1.4
-@export var vanish_scale := 0.3
-@export var vanish_fps := 14.0
-@export var vanish_rise := 0.0
+## Kids running off dash left, faster than you can follow, and fade out: their speed (world
+## units/s; you walk at about 3000), seconds until they're gone, and how fast their frames play.
+@export var flee_speed := 7000.0
+@export var flee_time := 1.4
+@export var flee_fps := 14.0
 
 var _doctor_busy := false
 var _guard_awake := false
@@ -125,6 +127,7 @@ func _on_light_switch() -> void:
 
 func _relight() -> void:
 	_street.clinic_lamp.set_on(true)
+	_doctor.candle_radius = 0.0  # his lamp is back: he blows the candle out for the walk back
 	AudioManager.play_sfx("objects/lamp_switch_%02d" % randi_range(1, 2), -4.0)
 	_dialogue.play("doctor_relit")
 
@@ -309,34 +312,24 @@ func _take_skull() -> void:
 	get_tree().create_timer(5.0).timeout.connect(_dialogue.play.bind("watchman_arrives"))  # after the skull line
 
 
-## Running away: they stop watching and, one after another, run off into the distance (away from
-## the camera, at 90 degrees to the street): they shrink on the spot, feet on the ground, and fade.
+## Running away: they stop watching and, one after another, dash off to the left and fade out.
 func _flee(people: Array[Node2D], delay: float) -> void:
 	for i in people.size():
 		var who := people[i]
 		who.view_range = 0.0
-		who.run([{"wait": delay + 0.3 * i}, {"call": _walk_away.bind(who)}])
+		who.run([{"wait": delay + 0.3 * i}, {"call": _run_off.bind(who)}])
 
 
-func _walk_away(who: Node2D) -> void:
-	# Their frames are a bounce/run cycle: a quick patter while they go (they don't move in x).
-	who.idle_fps = vanish_fps
-	who.move_fps = vanish_fps
+func _run_off(who: Node2D) -> void:
+	who.facing = -1
+	who.idle_fps = flee_fps
+	who.move_fps = flee_fps
 	var tw := create_tween().set_parallel()
-	# Running off at a steady pace looks like shrinking fast at first, then slower (perspective).
-	tw.tween_method(_set_distance.bind(who, who.position.y), 1.0, vanish_scale, vanish_time) \
-			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	# Gone quickly once small: fade over the second half.
-	tw.tween_property(who, "modulate:a", 0.0, vanish_time * 0.5).set_delay(vanish_time * 0.5) \
-			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	# Speeding up from a standing start; on average flee_speed, far faster than you walk.
+	tw.tween_property(who, "position:x", who.position.x - flee_speed * flee_time, flee_time) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_property(who, "modulate:a", 0.0, flee_time * 0.5).set_delay(flee_time * 0.5)
 	tw.chain().tween_callback(func() -> void: who.active = false)
-
-
-## How far off a fleeing kid is, as their scale: the node's origin is the feet, so they shrink
-## standing on the ground (plus `vanish_rise` toward the horizon, if set).
-func _set_distance(s: float, who: Node2D, ground_y: float) -> void:
-	who.scale = Vector2.ONE * s
-	who.position.y = ground_y - vanish_rise * (1.0 - s) / (1.0 - vanish_scale)
 
 
 # ---------------------------------------------------------------- end
@@ -371,6 +364,14 @@ func _doctor_can_take_skull() -> bool:
 
 
 # ---------------------------------------------------------------- OutsideLevel overrides
+
+func _process(delta: float) -> void:
+	super(delta)
+	# Switch layers just past the bushes' right end, so you never pop through a bush.
+	var front := not State.flag("skull_taken") \
+			and _player.global_position.x < _street.grave_wall.get_global_rect().end.x + 60.0 * S
+	_player.z_index = FRONT_Z if front else 0
+
 
 func _carried_item() -> String:
 	if State.flag("has_skull"):

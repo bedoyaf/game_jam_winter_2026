@@ -18,7 +18,7 @@
 | `sets_flag` | Set when the conversation has played to the end. Use it to chain triggers (one trigger's `requires_flag`) |
 | `speaker`, `speaker_name`, `bubble_height` | Optional: bubbles for `speaker_name` show over `speaker`. NPCs in the level's `npcs` already have bubbles |
 
-The INTERACT prompt hides while the conversation plays, and for good once a `"once": true` conversation has been heard. Everything else about the conversation (priority, once, key-advance, styles) is set in the JSON.
+The INTERACT prompt hides while the conversation plays, and for good once a `"once": true` conversation has been heard. Everything else about the conversation (priority, once, ends, pauses) is set in the JSON.
 
 ## How it works
 The node only holds settings (group `dialogue_trigger`). `OutsideLevel._build_dialogue_triggers()` turns each one into an `add_trigger` / `add_interact` and calls `Dialogue.play(dialogue_id)`.

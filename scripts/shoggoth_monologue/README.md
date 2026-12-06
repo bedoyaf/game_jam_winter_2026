@@ -31,6 +31,7 @@ BUT I SUPPOSE WE CAN MAKE IT WORK... [/suspicious]
 - **`[tag]`** starts the effect with that `tag` when the bubble appears; **`[/tag]`** ends an emotion. Ends are applied before starts.
 - **Repeats stack:** every `[tag]` adds one more copy, with its own fade-in. `[grow][grow][grow]` in one bubble applies it three times, and a later `[grow]` adds a fourth. `[/tag]` ends every copy of an emotion at once. Each copy of an action emits `action_taken`, and repeated entries in `past_actions` stack too.
 - **A bubble with only tags** shows no box and moves straight on.
+- **Screen events** (`SCREEN_TAGS`, handled by the basement, not effects): **`[slash]`** alone in a bubble makes the shoggoth strike the player: the box hides, the screen flashes red with a cut sound (`stings/slash` + `stings/scare_01`) and a jolt, then the next bubble shows (clicks can't skip it). Used in meeting 1 between "... A PIECE OF ME." and "NOW INSIDE YOU." (added by jakub).
 - **Safety:** emotions still running when the meeting ends fade out by themselves.
 - **Actions** (`permanent` on) can't be ended and stay for the rest of the game.
 - **Checking tags:** `validate()` reports unknown tags and `[/tag]` on an action. The cellar demo prints these as warnings at start.

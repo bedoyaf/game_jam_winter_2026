@@ -105,6 +105,21 @@ func is_busy() -> bool:
 	return _state != State.IDLE
 
 
+## Scripted use (e.g. the main menu): creeps out to `target` and tugs it, the same as a click on
+## it, but ignores the mouse and `reach`. Returns false (and does nothing) while busy or disabled.
+func reach_to(target: TentacleTarget) -> bool:
+	if not enabled or _state != State.IDLE or target == null:
+		return false
+	_set_hovered(null)
+	_goal_target = target
+	_tip_goal = target.global_position
+	_state = State.EXTENDING
+	_phase = 0.0
+	_length = 0.0
+	_line.visible = true
+	return true
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not Engine.is_editor_hint() and event.is_action_pressed(action):
 		_fire()

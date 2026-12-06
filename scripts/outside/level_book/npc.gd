@@ -22,7 +22,7 @@ enum Behaviour { STAND, PATROL }
 @export var view_range := 5000.0
 ## Seconds a lit player must stay in view before this NPC notices them (higher = more lenient).
 ## Used by levels that call notices() (act 2).
-@export var notice_time := 0.6
+@export var notice_time := 0.1
 ## The NPC only sees (and its candle only counts) inside this x range: its room.
 @export var room := Vector2(-1e7, 1e7)
 @export var speed := 1200.0  ## world units / s

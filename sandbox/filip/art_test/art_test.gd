@@ -114,20 +114,19 @@ func _unload(level: Node) -> void:
 func _kids_flee() -> void:
 	var level := await _load("res://scenes/outside/level_bones/level_bones.tscn")
 	var ben: Node2D = level.get_node("%Ben")
+	var start_x := ben.global_position.x
 	var ground_y := ben.position.y
 	level._frozen = true  # nobody catches the player meanwhile
 	level._player.global_position.x = ben.global_position.x - 1500.0
 	await _wait(0.3)
 	level._on_shadow(1)
-	await _wait(1.0 + level.vanish_time * 0.5)  # their delay, then halfway
+	await _wait(1.0 + level.flee_time * 0.6)  # their delay, then partway through the dash
 	_shot("flee_mid")
-	_check("kids flee: halfway, shrinking", ben.scale.x < 0.9 and ben.scale.x > level.vanish_scale)
+	_check("kids flee: dashing left", ben.global_position.x < start_x - 500.0)
 	_check("kids flee: feet stay on the ground", is_equal_approx(ben.position.y, ground_y))
-	_check("kids flee: quick run cycle", is_equal_approx(ben.idle_fps, level.vanish_fps))
-	await _wait(level.vanish_time * 0.4)
-	_shot("flee_late")
-	await _wait(level.vanish_time * 0.2 + 0.5)
-	_check("kids flee: gone at the end", not ben.active and not ben.visible)
+	_check("kids flee: quick run cycle", is_equal_approx(ben.move_fps, level.flee_fps))
+	await _wait(level.flee_time * 0.4 + 0.8)
+	_check("kids flee: gone at the end", not ben.active)
 	await _unload(level)
 
 

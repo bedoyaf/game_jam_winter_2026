@@ -5,13 +5,13 @@
 	"doctor_sad": {
 		"priority": "bark",
 		"lines": [
-			["Doctor", "Forty years of students… and Mr. Bones finally fell apart."],
-			["Doctor", "How do I teach anatomy with a bag of plastic?"]
+			["Doctor", "Forty years of students… and Mr. Bones' head finally fell apart."],
+			["Doctor", "How do I teach anatomy with broken plastic?"]
 		]
 	},
 	"doctor_dark": {
 		"priority": "event",
-		"lines": [["Doctor", "Again? That switch…"]]
+		"lines": [["Doctor", "What was that?!"]]
 	},
 	"doctor_relit": {
 		"priority": "event",
@@ -29,7 +29,7 @@
 	},
 	"radio_on": {
 		"priority": "event",
-		"lines": [["Radio", "KSSHH… —and now, the late news— …KSHH"]]
+		"lines": [["Radio", "*KSSHH*… a-and now, the late news...*KSHH*"]]
 	},
 	"guard_wake": {
 		"priority": "event",
@@ -46,14 +46,15 @@
 		"lines": [
 			["Pete", "Lookout. Why am I always the lookout?"],
 			["Pete", "Nobody comes to a graveyard at night. Except us."],
-			["Pete", "…And whatever lives in that tree."]
+			["Pete", "…and whatever lives in those trees."]
 		]
 	},
 	"pete_scared": {
 		"priority": "event",
 		"lines": [
 			["Pete", "W-what was that?!"],
-			["Pete", "The tree… it LOOKED at me!"]
+			["Pete", "The tree… it LOOKED at me!"],
+			["Pete", "Aaaaaaaaa"]
 		]
 	},
 
@@ -62,7 +63,7 @@
 		"once": true,
 		"lines": [
 			["Ben", "Shh, it's starting."],
-			["Lucy", "A graveyard is the best cinema in town."],
+			["Lucy", "The best location for a horror movie."],
 			["Ben", "Nothing scares me. Not even this movie."]
 		]
 	},
@@ -78,11 +79,11 @@
 		"priority": "event",
 		"lines": [
 			["Lucy", "What's that on the screen?!"],
-			["Ben", "It's MOVING! Run!"]
+			["Ben", "It's HERE! Run!"]
 		]
 	},
 
-	"_beat_5": "Second cinema: the projector points right, the kids face you. The lamp lights over the wall: switch it off, crawl along the wall, then cast the shadow.",
+	"_beat_5": "Second cinema: the projector points right, the kids face you. The lamp lights over the bushes: switch it off, crawl along the bushes, then cast the shadow.",
 	"cinema_2": {
 		"once": true,
 		"lines": [
@@ -95,7 +96,7 @@
 	"lamp_2_off": {
 		"priority": "event",
 		"lines": [
-			["Ivy", "Lamp's out."],
+			["Ivy", "*gasps* Lamp's out."],
 			["Max", "Even better. Spookier."]
 		]
 	},
@@ -132,7 +133,7 @@
 		"once": true,
 		"lines": [
 			["Guard", "Who's making a racket out there? Kids again?"],
-			["Guard", "Damn kids, messing up my graveyard every night…"]
+			["Guard", "Damn kids, messing up a sacred ground..."]
 		]
 	},
 	"watchman_grumble_1": {
@@ -145,16 +146,14 @@
 	},
 	"doctor_woken": {
 		"priority": "event",
-		"lines": [
-			["Doctor", "Hm…? Who turned the light on?"]
-		]
+		"lines": [["Doctor", "Hm…? Who turned the light on?"]]
 	},
 	"doctor_sees_skull": {
 		"once": true,
 		"lines": [
 			["Doctor", "…Is that a real skull?"],
 			["Doctor", "No. Don't tell me where it's from."],
-			["Doctor", "My students would never laugh again."]
+			["Doctor", "My students will never laugh again."]
 		]
 	},
 	"give_skull": {

@@ -12,6 +12,7 @@ Branch: filip1
 - scenes/dialogue_trigger/, scripts/dialogue_trigger/, sandbox/filip/dialogue_trigger_test/
 
 ## Prefabs I made (name → README)
+- Cutscene studio → scripts/outside/cutscenes/README.md (Cutscene root, CutsceneCamera, CutsceneShot, cutscene tentacle; example scenes/outside/cutscenes/starting_cutscene.tscn)
 - Lamp → scripts/outside/lamp/README.md (tentacle-switchable LightSource)
 - DialogueTrigger → scripts/dialogue_trigger/README.md (place a JSON conversation in a level, walk-in or E, flags)
 - RectArt → scripts/outside/rect_art/README.md (drawing over a transparent ColorRect placeholder; cover stays)
@@ -25,8 +26,14 @@ Branch: filip1
 - Camera: offset (0, -1620) in player.tscn + all 4 acts (ground at 80% of the screen, 20% underground); street parallax trees heights x0.6; radio red dot lights (`DotShine`, harmless): act 1 now matches act 2's small tuned glint (range scaled to the bigger radio)
 - Fixed outside_lighting.gdshaderinc: `return` in fragment() broke the shader (now skips the light loop for sky)
 - New art pass: snowflake particle, torches (park lamps), candle, projector, bushes/tombstones/skull/armchairs (new RectArt prefab), evil eyes, doctor walk/sit/sleep + chair
+- Art pass 3: guard (act 2 Guard+Watchman), creepy dude (act 2 Patrol), dad (act 4) animated; street lamp + act 4 hanging lamps (Lamp `art_on`, `to_ceiling`); act 4 table + doll in hand; hatch (peeks open near, wide open when carrying); act 3 garden gate drawing
 
 ## Requests to teammates
+- martin/jakub: game flow wired: main_menu.tscn `game_scene` = starting_cutscene (main_menu.gd `_on_play` resets Story first), story_state.gd `ENDING_CUTSCENES` (good/neutral; bad has none), basement.gd `_leave` plays it after meeting 5; ending cutscenes go to main_menu; project.godot main scene = main_menu.tscn
+- jakub: art pass 3 touched level_bones.tscn (Guard/Watchman/Patrol now animated_npc.gd), level_girl.tscn/.gd (Dad, hanging lamps, Table art, %Doll shown with has_doll), level_dog.gd `_set_gate` calls street `set_garden_gate_open`, outside_level.gd `_update_hatch()` (street `set_hatch`/`hatch_x`), street.tscn (HatchArt, GateArt, GatePost hidden, Fence ends 31414)
+- jakub: outside_level.gd: behind cover the tentacle drops to z 1 (TENTACLE_COVER_Z), under covers like the player; back to its scene z out of cover. Act 1: garden gate shown closed + Bounds/Right moved to it (32742.5).
+- jakub: act 1 house rebuilt as one room + study (see Done); level_book.gd RADIO/CHAIR/FLOOR_LAMP/SHELF/STUDY_ENTRY/WINDOW_X and the overhear trigger changed.
+- jakub: old man house art moved the window + garden: level_book.gd OLD_MAN_WINDOW_X 1180->1261 (WindowMan x 22292.86), level_dog.gd GARDEN_X0 1528->1458 (new house wall); street.tscn house/fence/kennel/gate button/porch.
 - jakub: dialogue.gd (yours): E now skips a timed line to the next one, with a small `(E) skip` note under it (`skip_hint` export). The press still reaches the level, so interacts work as before. Key-wait lines unchanged. README updated.
 - jakub: tentacle prefab moved to scenes/outside/tentacle + scripts/outside/tentacle (by filip); fixed the 2 preload paths in your act1_proto/proto_level.gd to match.
 - jakub: TentacleTarget highlight ring and Tentacle reach circle draw with fixed widths (2 / 1 px in world units); at level_book's camera zoom (0.07) they may be too thin to see. Width -1 (hairline) would fix it. Not verified yet.
@@ -38,7 +45,9 @@ Branch: filip1
 - jakub: player.gd: traced shadow hugs the sprite (`shadow_grow` 0; grown = bright halo, shrunk = dark rim, checked with rendered frames), outside_lighting sets the viewport SDF to 100% (`sdf_scale`); trace copies the image (it was resizing the texture's cached Image). Buddy body_height now 516. Lamps (and ParkLamps) emit dust motes (`dust`, `dust_amount`, global `Lamp.all_dust`).
 - martin: outside lighting now has an air pass (z 102, `outside_lighting_air.gdshader`, body shared in `outside_lighting.gdshaderinc`): the lights' glow over the sky is drawn after ParallaxTrees (z 101), so trees no longer cover the lamp glow. A FOREGROUND forest (z 102) would tie with it; 103 would keep it above.
 - jakub: act 2 doorbell removed (street.tscn nodes + `street.doorbell`); the sleeping doctor sits in the dark and the light switch wakes him (`doctor_woken` line in act2.json replaces `doorbell`). bones_selftest step 7 uses the doorbell.
-- act 1: living room 110 px (1945 units) narrower: armchair/doctor/floor lamp, study, end walls, occluders, study spawn, NPC rooms and CHAIR/FLOOR_LAMP/SHELF/STUDY_ENTRY/WINDOW_X moved left, so radio + doctor share a screen. street.gd `trap_bush` (new %TrapBush) hidden in acts 1+4 (park overlaps their house).
+- act 1: neighbour peeks switch the house to house_lights_on + harmless window glow (street.gd `set_old_man_lights(on)`, %HouseArt, %OldManWindowLight).
+- art: Lamp prefab got an "Art" group (lamp_inside on act 1 + act 4 interior lamps, floor lamps stretch to the floor; poles hidden; act 1 DeskLamp lowered onto the desk, y -1115). Street: old man house = house_lights_of (5233 wide, door kept at DOOR_X), fence art 25766-31680, kennel = dog_house, porch lamp x 23250, gate button moved to the new wall (25660).
+- act 1 house: hall + living room merged into one room (WallHallLiving removed, living/study content shifted 450 px left): dark entrance corner (x < HOUSE+124) is outside the floor lamp/doctor room, radio at HOUSE+150, chair 300, lamp 340 (range 4200), study from 395; constants, NPC rooms, spawns, overhear trigger (50-120) updated; KitchenBackDoor hidden. Park trap bush hidden in acts 1+4 (street.gd `trap_bush`).
 - act 2 (mine now): fleeing kids shrink with feet planted (no float), run cycle at `vanish_fps` 14, fade over the 2nd half; vanish_time 2.5 -> 1.4, new `vanish_scale`, `vanish_rise` default 0.
 - jakub: act 2 way back has the guard patrolling the graveyard gate (sleeping `Guard` hides, `Watchman` node with npc_name Guard takes over, radio off; `GateBushes` cover; act2.json lines `watchman_*`).
 - jakub: tentacle is now @tool with image art: Line texture (Stretch) + `tip_texture` placed on the end, live editor preview in tentacle.tscn (README "Art").
@@ -56,6 +65,7 @@ Branch: filip1
 - jakub + martin (asked by Filip): music: `AudioManager.play_music("background_music")` in OutsideLevel._ready (all 2D acts), `play_music("creepy_music")` in basement.gd _ready. Crossfades between them on scene change.
 - jakub (asked by Filip): level_bones.tscn: Ben and Lucy back to facing -1 (backs to the player). 416669c set them to 1 with the new art, so they saw you on the crates and cinema 1 couldn't be passed. If the kid art now looks the wrong way, it needs an art-only flip (npc.gd mirrors the texture by `facing`).
 - all: player.gd camera look-ahead: the Camera2D's position.x slides toward the facing side (`look_ahead` 0.12 of screen width). It moves the node, not `offset`, so level_dog's shake is unaffected.
+- all: new `res://default_bus_layout.tres` (Master, Music, SFX) so the buses exist at startup; fix attempt for the silent web build (web sample playback may not see buses AudioManager creates at runtime). AudioManager._ensure_bus now finds them and does nothing.
 
 ## Doc deviations / open questions
 - Street and house are one scene (level_book.tscn); the house interior sits to the right of the street and doors teleport. Same flow and spawns as the doc.

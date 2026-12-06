@@ -58,7 +58,7 @@ metadata/_custom_type_script = "uid://lxsoutuur4jb"
 [sub_resource type="Resource" id="Meeting_1"]
 script = ExtResource("2_meet")
 title = "Meeting 1: exposition"
-before = PackedStringArray("WHO DARES APPROACH? [suspicious]", "...", "YOU.", "I KNOW YOU [/suspicious]", "I KNOW WHY YOU SEEK ME", "YOUR SISTER...", "IS WITH ME.", "TO GET HER BACK...", "SERVE.", "BRING ME BOOK...", "FROM OLD MAN\'S HOUSE.", "SERVE ME WELL...", "AND SISTER LIVES.")
+before = PackedStringArray("WHO DARES APPROACH? [suspicious]", "...", "YOU.", "I WAITED FOR YOU [/suspicious]", "I KNOW WHY YOU SEEK ME", "YOUR SISTER...", "IS WITH ME.", "TO GET HER BACK...", "SERVE.", "FIRST... A GIFT.", "... A PIECE OF ME.", "[slash]", "NOW INSIDE YOU.", "SERVE ME WELL...", "BRING ME A BOOK OF FAIRY TALES...", "FROM OLD MAN\'S HOUSE.", "AND SISTER LIVESSS.")
 if_real = PackedStringArray()
 if_fake = PackedStringArray()
 after = PackedStringArray()
@@ -71,7 +71,7 @@ item_fake = "newspaper"
 before = PackedStringArray()
 if_real = PackedStringArray("YOU DID WELL [pleased]", "SO MUCH SOUL IN THIS BOOK\n[grow_tentacles]", "A FEAST FOR A GOD. [grow_tentacles] [/pleased]")
 if_fake = PackedStringArray("STRANGE... [suspicious]", "STRANGE.", "NO SOUL...", "IN THIS BOOK.\n[lose_tentacles]", "BUT FOR NOW... [/suspicious]", "IT WILL SERVE.")
-after = PackedStringArray("BUT I SEEK MORE.", "LEAVE... LEAVE AND FETCH", "FROM FIELD OF GRAVES...", "DEAD MAN\'S SKULL.", "BE QUICK...", "SISTER WITHERS...")
+after = PackedStringArray("I\'M PROTECTING HER", "BUT WE NEED MORE.", "LEAVE... LEAVE AND FETCH", "FROM FIELD OF GRAVES...", "DEAD MAN\'S SKULL.", "BE QUICK...", "SISTER WITHERS...")
 
 [sub_resource type="Resource" id="Meeting_3"]
 script = ExtResource("2_meet")
@@ -81,7 +81,7 @@ item_fake = "fake skeleton"
 before = PackedStringArray()
 if_real = PackedStringArray("A FINE SKULL... [pleased]", "JUST WHAT I NEED", "IT WILL SERVE WELL.\n[/pleased]")
 if_fake = PackedStringArray("WHAT IS THIS? [anger]", "BAD SKULL", "SO BRITTLE\n[/anger]", "FOR NOW... IT WILL DO.")
-after = PackedStringArray("RITUAL MUST CONTINUE", "SEEK OLD MAN.", "WHO LIVES NEAR", "I CRAVE BLOOD...", "OF HIS BEAST.", "BRING MAN\'S HOUND", "AND SISTER LIVES")
+after = PackedStringArray("RITUAL MUST CONTINUE", "SEEK OLD MAN.", "WHO LIVES NEAR", "I CRAVE BLOOD...", "OF HIS BEAST.", "BRING MAN\'S HOUND", "AND YOU WILL SAVE HER")
 
 [sub_resource type="Resource" id="Meeting_4"]
 script = ExtResource("2_meet")
@@ -91,7 +91,7 @@ item_fake = "fake dog"
 before = PackedStringArray()
 if_real = PackedStringArray("YES--- [pleased]", "YES! [grow_tentacles]", "ITS BLOOD RAN WILD", "NOW IT FLOWS", "THROUGH ANCIENT VEINS", "BUT BEAST\'S BLOOD...\n[/pleased]", "IS NOT ENOUGH.")
 if_fake = PackedStringArray("STRANGE... [suspicious]", "HIS BLOOD", "DOES NOT QUENCH", "ANCIENT THIRST.", "I GROW WEAK...\n\n[/suspicious]", "MERE BEAST\'S BLOOD--", "NOT ENOUGH.")
-after = PackedStringArray("ONLY HUMAN LIFE PAYS...", "FOR ANOTHER\'S LIFE.", "SEEK A GIRL...", "ALICE.", "YOUNG BLOOD...", "HUMAN BLOOD...", "INNOCENT BLOOD.", "BRING ALICE.", "BRING HER TO ME.", "OR SISTER DIES.")
+after = PackedStringArray("ONLY HUMAN LIFE PAYS...", "FOR ANOTHER\'S LIFE.", "SEEK A GIRL...", "ALICE.", "YOUNG BLOOD...", "HUMAN BLOOD...", "INNOCENT BLOOD.", "BRING ALICE.", "BRING HER TO ME.", "AND YOUR SISTER WILL BE FINE.")
 
 [sub_resource type="Resource" id="Meeting_5"]
 script = ExtResource("2_meet")

@@ -26,6 +26,9 @@ const CROUCH_POINT := -24.0 * S
 const INTERACT_RANGE := 45.0 * S
 const TENTACLE_Y := -40.0 * S
 const TENTACLE_CROUCH_Y := -24.0 * S
+const TENTACLE_COVER_Z := 1  ## behind cover the tentacle draws under it (covers are z 2), like the player
+const HATCH_PEEK_RANGE := 2600.0  ## the hatch lid lifts a little when you come this close (world units)
+const HATCH_OPEN_RANGE := 1100.0  ## ...and opens wide when you bring something this close
 
 var is_lit := false
 ## The act's dialogue lines (scripts/dialogue/README.md). Set before super._ready().
@@ -41,6 +44,7 @@ var _frozen := false
 var _ended := false
 var _dialogue: Dialogue
 var _flash_time := 0.0
+var _tentacle_z := 0  # its z_index from the scene (unlit, above the lighting), restored out of cover
 var _hud: Label
 var _prompt_label: Label
 var _big_label: Label
@@ -52,6 +56,7 @@ var _fade: ColorRect
 @onready var _snow: Snow = %Snow
 @onready var _debug: Node2D = %Debug
 @onready var _spawns: Node2D = %Spawns
+@onready var _street_node: Node = get_node_or_null("%Street")  ## the shared street (hatch art), if the level has one
 
 
 func _ready() -> void:
@@ -59,6 +64,7 @@ func _ready() -> void:
 		State.reset()
 		State.level = scene_file_path
 	AudioManager.play_music("background_music")  # ambient for every 2D act; keeps playing across reloads
+	_tentacle_z = _tentacle.z_index
 	_build_ui()
 	_debug.draw.connect(_draw_debug)
 	_build_dialogue()
@@ -271,13 +277,16 @@ func _process(delta: float) -> void:
 		_check_hints()
 		var p := player_point()
 		# Behind cover (standing or crouched): no shadow outline showing through it.
-		_player.casts_shadow = not in_cover(Vector2(p.x, CROUCH_POINT))
+		var hidden := in_cover(Vector2(p.x, CROUCH_POINT))
+		_player.casts_shadow = not hidden
+		_tentacle.z_index = TENTACLE_COVER_Z if hidden else _tentacle_z
 		is_lit = is_point_lit(p)
 		if is_lit:
 			for npc in npcs:
 				if npc_sees(npc, p):
 					_caught(npc)
 					break
+	_update_hatch()
 	_update_hud()
 	_debug.queue_redraw()
 
@@ -388,3 +397,16 @@ func _update_hud() -> void:
 				"   ✓ CHECKPOINT" if _flash_time > 0.0 else ""]
 	var it := {} if _frozen else _nearest_interact()
 	_prompt_label.text = "" if it.is_empty() else "[E] " + str(it["prompt"])
+
+
+## The hatch peeks open as you come near, and opens wide when you bring the bogeyman something.
+func _update_hatch() -> void:
+	if _street_node == null or not _street_node.has_method("set_hatch"):
+		return
+	var d := absf(_player.global_position.x - _street_node.hatch_x())
+	var state := 0
+	if d < HATCH_PEEK_RANGE:
+		state = 1
+		if d < HATCH_OPEN_RANGE and _carried_item() not in ["", "nothing"]:
+			state = 2
+	_street_node.set_hatch(state)
