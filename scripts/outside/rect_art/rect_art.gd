@@ -12,6 +12,10 @@ extends Node2D
 ## Height of the art relative to the rect's height (1 = exactly the rect).
 @export_range(0.1, 3.0, 0.05) var height_scale := 1.0:
 	set(v): height_scale = v; queue_redraw()
+## How far (world units) the art sinks below the rect's bottom edge, so it stands in the ground
+## instead of on its very edge (which looks like floating). The rect (cover) doesn't move.
+@export var sink := 60.0:
+	set(v): sink = v; queue_redraw()
 ## Off = one copy, centred, even if the rect is wider (a single armchair).
 @export var repeat := true:
 	set(v): repeat = v; queue_redraw()
@@ -41,10 +45,13 @@ func _draw() -> void:
 	var x0 := (size.x - w) * 0.5 if n == 1 else 0.0
 	for i in n:
 		var flip := flip_alternate and i % 2 == 1
-		var rect := Rect2(x0 + step * i, size.y - h, w, h)
-		if flip:  # a negative width mirrors the drawing
-			rect = Rect2(rect.position.x + w, rect.position.y, -w, h)
-		draw_texture_rect_region(texture, rect, region)
+		var x := x0 + step * i
+		if flip:  # mirrored in place (a negative rect width would draw it one width further right)
+			draw_set_transform(Vector2(x + w, 0.0), 0.0, Vector2(-1.0, 1.0))
+			draw_texture_rect_region(texture, Rect2(0.0, size.y + sink - h, w, h), region)
+			draw_set_transform(Vector2.ZERO)
+		else:
+			draw_texture_rect_region(texture, Rect2(x, size.y + sink - h, w, h), region)
 
 
 static func _drawn_rect(tex: Texture2D) -> Rect2:

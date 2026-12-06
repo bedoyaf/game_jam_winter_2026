@@ -20,6 +20,7 @@ signal went_out
 ## In the torch images (torch1-4, torch_extenguished): the flame's centre is at y 350 (the node's
 ## origin) and the stick ends at y 1430.
 const TORCH_FLAME_TO_FOOT := 1430.0 - 350.0
+const GROUND_SINK := 60.0  ## the stick's foot goes this far into the ground (on the edge it floats)
 
 ## Set by the level: the player holds a flame, so the tentacle can light this lamp.
 var can_light := false
@@ -99,6 +100,6 @@ func _process(delta: float) -> void:
 func _apply() -> void:
 	if not is_node_ready():
 		return
-	var s := Vector2.ONE * (pole_height / TORCH_FLAME_TO_FOOT)
+	var s := Vector2.ONE * ((pole_height + GROUND_SINK) / TORCH_FLAME_TO_FOOT)
 	_stick.scale = s
 	(%Bulb as Node2D).scale = s

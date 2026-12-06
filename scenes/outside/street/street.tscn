@@ -8,10 +8,10 @@
 [ext_resource type="PackedScene" path="res://scenes/outside/objects/street_lamp.tscn" id="13_streetlamp"]
 [ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle_target.tscn" id="20_target"]
 [ext_resource type="PackedScene" path="res://scenes/outside/park_lamp/park_lamp.tscn" id="21_park_lamp"]
-[ext_resource type="Script" path="res://scripts/outside/rect_art/rect_art.gd" id="29_rect_art"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/bush.png" id="30_bush"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/tombstone.png" id="31_tomb"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/chair.png" id="32_chair"]
+[ext_resource type="Script" uid="uid://bnwby63ye2cbs" path="res://scripts/outside/rect_art/rect_art.gd" id="29_rect_art"]
+[ext_resource type="Texture2D" uid="uid://jwfrj4qdwdit" path="res://content/sprites/outside/objects/outside/bush.png" id="30_bush"]
+[ext_resource type="Texture2D" uid="uid://dsk6t2oku7ilv" path="res://content/sprites/outside/objects/outside/tombstone.png" id="31_tomb"]
+[ext_resource type="Texture2D" uid="uid://cnvcp6pb7geve" path="res://content/sprites/outside/objects/outside/chair.png" id="32_chair"]
 
 [sub_resource type="Resource" id="Resource_rds30"]
 script = ExtResource("8_0pajq")
@@ -229,7 +229,7 @@ offset_right = -18739.285
 mouse_filter = 2
 color = Color(0.22, 0.2, 0.18, 0)
 
-[node name="Art" type="Node2D" parent="Bench"]
+[node name="Art" type="Node2D" parent="Bench" unique_id=9409945]
 script = ExtResource("29_rect_art")
 texture = ExtResource("32_chair")
 height_scale = 1.9
@@ -238,36 +238,38 @@ repeat = false
 [node name="ClinicBushes" type="ColorRect" parent="." unique_id=1235303524 groups=["cover"]]
 unique_name_in_owner = true
 z_index = 2
-offset_left = -18409.0
-offset_top = -707.0
-offset_right = -16641.145
-offset_bottom = 0.14300537
+offset_left = -18086.0
+offset_top = -640.0
+offset_right = -16963.1
+offset_bottom = 67.143005
 mouse_filter = 2
 color = Color(0.14, 0.18, 0.14, 0)
 
-[node name="Art" type="Node2D" parent="ClinicBushes"]
+[node name="Art" type="Node2D" parent="ClinicBushes" unique_id=2113594388]
 script = ExtResource("29_rect_art")
 texture = ExtResource("30_bush")
+sink = 0.0
 
 [node name="ClinicBushes2" type="ColorRect" parent="." unique_id=697269566 groups=["cover"]]
 unique_name_in_owner = true
 z_index = 2
-offset_left = -8553.0
-offset_top = -716.0
-offset_right = -6785.1445
-offset_bottom = -8.856995
+offset_left = -8552.5
+offset_top = -649.0
+offset_right = -6784.6445
+offset_bottom = 58.143005
 mouse_filter = 2
 color = Color(0.14, 0.18, 0.14, 0)
 
-[node name="Art" type="Node2D" parent="ClinicBushes2"]
+[node name="Art" type="Node2D" parent="ClinicBushes2" unique_id=38572250]
 script = ExtResource("29_rect_art")
 texture = ExtResource("30_bush")
+sink = 0.0
 
 [node name="SwitchPole" type="ColorRect" parent="." unique_id=2058030090]
 offset_left = -15248.0
 offset_top = -1071.0
 offset_right = -15177.286
-offset_bottom = -10.286011
+offset_bottom = 0.0
 mouse_filter = 2
 color = Color(0.2, 0.2, 0.2, 1)
 
@@ -370,7 +372,7 @@ offset_right = -52151.785
 mouse_filter = 2
 color = Color(0.24, 0.24, 0.25, 0)
 
-[node name="Art" type="Node2D" parent="Gravestone1"]
+[node name="Art" type="Node2D" parent="Gravestone1" unique_id=1794278640]
 script = ExtResource("29_rect_art")
 texture = ExtResource("31_tomb")
 height_scale = 1.4
@@ -383,7 +385,7 @@ offset_right = -53919.645
 mouse_filter = 2
 color = Color(0.24, 0.24, 0.25, 0)
 
-[node name="Art" type="Node2D" parent="Gravestone2"]
+[node name="Art" type="Node2D" parent="Gravestone2" unique_id=1128339720]
 script = ExtResource("29_rect_art")
 texture = ExtResource("31_tomb")
 height_scale = 1.4
@@ -396,7 +398,7 @@ offset_right = -62051.785
 mouse_filter = 2
 color = Color(0.24, 0.24, 0.25, 0)
 
-[node name="Art" type="Node2D" parent="Gravestone3"]
+[node name="Art" type="Node2D" parent="Gravestone3" unique_id=1132149144]
 script = ExtResource("29_rect_art")
 texture = ExtResource("31_tomb")
 height_scale = 1.4
@@ -409,7 +411,7 @@ offset_right = -62935.715
 mouse_filter = 2
 color = Color(0.24, 0.24, 0.25, 0)
 
-[node name="Art" type="Node2D" parent="Gravestone4"]
+[node name="Art" type="Node2D" parent="Gravestone4" unique_id=33080606]
 script = ExtResource("29_rect_art")
 texture = ExtResource("31_tomb")
 height_scale = 1.4
@@ -422,7 +424,7 @@ offset_right = -81498.21
 mouse_filter = 2
 color = Color(0.24, 0.24, 0.25, 0)
 
-[node name="Art" type="Node2D" parent="Gravestone5"]
+[node name="Art" type="Node2D" parent="Gravestone5" unique_id=449549863]
 script = ExtResource("29_rect_art")
 texture = ExtResource("31_tomb")
 height_scale = 1.4
@@ -435,7 +437,7 @@ offset_right = -82735.71
 mouse_filter = 2
 color = Color(0.24, 0.24, 0.25, 0)
 
-[node name="Art" type="Node2D" parent="Gravestone6"]
+[node name="Art" type="Node2D" parent="Gravestone6" unique_id=804399585]
 script = ExtResource("29_rect_art")
 texture = ExtResource("31_tomb")
 height_scale = 1.4
@@ -475,7 +477,7 @@ offset_right = -41544.645
 mouse_filter = 2
 color = Color(0.24, 0.24, 0.25, 0)
 
-[node name="Art" type="Node2D" parent="LookoutGraves"]
+[node name="Art" type="Node2D" parent="LookoutGraves" unique_id=544796642]
 script = ExtResource("29_rect_art")
 texture = ExtResource("31_tomb")
 
@@ -501,8 +503,14 @@ z_index = 2
 offset_left = -79907.14
 offset_top = -530.357
 offset_right = -68239.29
+offset_bottom = 67.0
 mouse_filter = 2
-color = Color(0.24, 0.24, 0.25, 1)
+color = Color(0.24, 0.24, 0.25, 0)
+
+[node name="Art" type="Node2D" parent="GraveWall"]
+script = ExtResource("29_rect_art")
+texture = ExtResource("30_bush")
+sink = 0.0
 
 [node name="GatePost" type="ColorRect" parent="." unique_id=1028482160]
 offset_left = 32528.57
@@ -653,7 +661,7 @@ offset_right = 71156.25
 mouse_filter = 2
 color = Color(0.13, 0.17, 0.13, 0)
 
-[node name="Art" type="Node2D" parent="Park/TrapBush"]
+[node name="Art" type="Node2D" parent="Park/TrapBush" unique_id=1275133648]
 script = ExtResource("29_rect_art")
 texture = ExtResource("30_bush")
 

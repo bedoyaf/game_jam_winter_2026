@@ -14,6 +14,7 @@ The drawn part of the texture (its opaque pixels, so a big empty canvas is fine)
 |---|---|---|
 | `texture` | none | The drawing |
 | `height_scale` | 1.0 | Art height relative to the rect (1.4 = taller than the rect) |
+| `sink` | 60 | World units the art goes below the rect's bottom, so it stands in the ground (on the very edge it looks like it floats). The rect doesn't move. 0 for rects already lowered by hand (`ClinicBushes`, `ClinicBushes2`, `GraveWall`) |
 | `repeat` | true | Off = one copy, centred (an armchair) |
 | `flip_alternate` | true | Mirror every other copy, so a row doesn't look copy-pasted |
 

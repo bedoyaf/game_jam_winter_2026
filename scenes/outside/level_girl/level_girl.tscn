@@ -295,7 +295,7 @@ mouse_filter = 2
 color = Color(0.28, 0.23, 0.31, 0)
 
 [node name="Closet" type="Sprite2D" parent="House/Coats"]
-position = Vector2(5, -1550)
+position = Vector2(5, -1490)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("17_closet")
 centered = false
@@ -368,7 +368,7 @@ mouse_filter = 2
 color = Color(0.45, 0.2, 0.2, 1)
 
 [node name="Drawer" type="Sprite2D" parent="House"]
-position = Vector2(11523, -476)
+position = Vector2(11523, -416)
 scale = Vector2(0.307, 0.307)
 texture = ExtResource("17_drawer")
 centered = false

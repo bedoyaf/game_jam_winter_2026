@@ -1,7 +1,8 @@
 extends Node
 ## Headless playthrough of act 2 (level_bones): every beat's rule, in order.
 ## Run: godot --headless --path . res://sandbox/jakub/bones_test/bones_selftest.tscn
-## "would catch" = lit and an NPC sees you; those probes pause the level so it doesn't reload.
+## "would catch" = lit and an NPC sees you (ignoring their notice_time); those probes pause the
+## level so it doesn't reload. Positions follow Filip's layout (bench = the doctor's scene x).
 
 const LEVEL := preload("res://scenes/outside/level_bones/level_bones.tscn")
 const State := preload("res://scripts/outside/level_book/level_book_state.gd")
@@ -22,21 +23,25 @@ func _ready() -> void:
 	var tentacle: Node2D = _level.get_node("%Tentacle")
 	_check("starts at the hatch", absf(_player.global_position.x - 230.0 * S) < 1.0)
 
-	# 1. Doctor under his lamp.
-	_check("the doctor's light covers the street to the switch", _level.is_point_lit(Vector2(-560.0 * S, OutsideLevel.STAND_POINT)))
-	_check("in the light he sees you", await _probe(-700, false, true) == "caught")
-	_check("past the switch it's dark", await _probe(-420, false) == "dark")
-	_check("the switch is in reach from the dark", _reaches(-420, false, street.light_switch))
-	_place(-780, true)
+	# 1. Doctor under his lamp (bench -1085, switch -861, bushes -1041..-941).
+	var bench_x := doctor.global_position.x
+	_check("his lamp lights the switch", _level.is_point_lit(Vector2(street.light_switch.global_position.x, OutsideLevel.STAND_POINT)))
+	var seen_x: float = (bench_x + doctor.view_range * 0.85) / S  # in his light, just inside his view
+	_check("in his light, %.0f px from him, he sees you" % (seen_x - bench_x / S), await _probe(seen_x, false, true) == "caught")
+	_check("he can't see as far as the switch", absf(street.light_switch.global_position.x - bench_x) > doctor.view_range)
+	_check("at the edge of his light you're lit but out of his sight", await _probe(-770, false) == "lit")
+	_check("the switch is in reach from there", _reaches(-770, false, street.light_switch))
+	_place(-770, false)
 	street.light_switch.activate()
 	_check("the switch puts his lamp out", not street.clinic_lamp.enabled)
+	_place(-990, true)  # into the bushes by his bench, in the dark
 	await _wait(6.5)
-	_check("he walks past the bushes with a candle and doesn't see you", not _level._frozen and doctor.global_position.x > -700.0 * S)
+	_check("he walks past the bushes with a candle and doesn't see you", not _level._frozen and doctor.global_position.x > -900.0 * S)
+	_place(-1300, false)  # behind his back, into the dark past the clinic
 	await _wait(3.0)
 	_check("he relights his lamp at the switch", street.clinic_lamp.enabled)
-	_place(-1300, false)
 	await _wait(7.0)
-	_check("slipped past: he sits again, you're gone", not _level._frozen and doctor.is_idle() == false and absf(doctor.global_position.x - (-1085.0 * S)) < 1.0)
+	_check("slipped past: he sits again, you're gone", not _level._frozen and doctor.is_idle() == false and absf(doctor.global_position.x - bench_x) < 1.0)
 
 	# 2. The sleeping guard.
 	var radio: TentacleTarget = _level.get_node("%RadioTarget")
@@ -72,17 +77,19 @@ func _ready() -> void:
 	await _wait(5.0)
 	_check("the first audience runs", State.flag("cinema_1_fled") and not _level.get_node("%Ben").active and not _level.get_node("%Lucy").active)
 
-	# 5. Second cinema (projector faces right, the kids face you, the lamp lights over the wall).
+	# 5. Second cinema (projector faces right, the kids face you, the lamp lights over the bushes).
 	var p2: Projector = _level.get_node("%Projector2")
 	var lamp_2: Lamp = street.grave_lamp_2
 	_check("by the screen you're lit but too far to be seen", await _probe(-3800, false) == "lit")
 	_check("the second lamp is in reach from there", _reaches(-3800, false, lamp_2.get_node("%TentacleTarget")))
-	_check("with the lamp on, the wall doesn't hide you", await _probe(-4050, true, true) == "caught")
+	_check("with the lamp on, the bushes don't hide you", await _probe(-4050, true, true) == "caught")
 	lamp_2.toggle()
-	_check("lamp off: crawling along the wall is safe", await _probe(-4050, true) != "caught")
+	_check("lamp off: crawling along the bushes is safe", await _probe(-4050, true) != "caught")
 	_check("lamp off: standing up in the beam is not", await _probe(-4050, false, true) == "caught")
 	_check("the second beam is in reach behind the kids", _reaches(-4390, true, p2.get_node("%BeamTarget")))
 	_place(-4390, true)
+	await _wait(0.1)
+	_check("on the way there you crawl in front of the bushes", _player.z_index > street.grave_wall.z_index)
 	p2.get_node("%BeamTarget").activate()
 	await _wait(6.0)
 	_check("the second audience runs and drops the skull",
@@ -95,15 +102,22 @@ func _ready() -> void:
 	_check("take-the-skull prompt", str(_level._nearest_interact().get("prompt", "")) == "Take the skull")
 	_interact()
 	_check("you carry the skull", State.flag("has_skull") and not _level.get_node("%Skull").visible)
-	_check("the doctor dozed off", doctor.view_range == 0.0)
+	await _wait(0.1)
+	_check("...and you're back behind the bushes, in the beam's layer", _player.z_index < street.grave_wall.z_index)
+	_check("the doctor dozed off in the dark", doctor.view_range == 0.0 and not street.clinic_lamp.enabled)
+	var watchman: Node2D = _level.get_node("%Watchman")
+	_check("the racket wakes the guard: he patrols the gate, his radio is dead",
+			watchman.active and not _level.get_node("%Guard").active and not radio.enabled)
 
-	# 7. Way back: doorbell, trade.
-	_check("the doorbell is in reach from the street", _reaches(-1150, false, street.doorbell))
-	_place(-1150, false)
-	street.doorbell.activate()
-	_check("the doorbell wakes him", State.flag("doctor_awake"))
+	# 7. Way back: switch the doctor's lamp on to wake him, trade.
+	_place(-770, false)
+	street.light_switch.activate()
+	_check("his lamp on wakes him", State.flag("doctor_awake") and street.clinic_lamp.enabled)
 	_place(-1060, false)
-	await _wait(12.0)
+	for i in 60:  # his talk queues behind the watchman's lines; it counts as heard once it ends
+		if _level._dialogue.has_heard("doctor_sees_skull"):
+			break
+		await _wait(0.5)
 	_check("he notices the skull", _level._dialogue.has_heard("doctor_sees_skull"))
 	_check("give-the-skull prompt", str(_level._nearest_interact().get("prompt", "")) == "Give the skull to the doctor")
 	_interact()
@@ -169,7 +183,11 @@ func _would_catch() -> Node2D:
 	if not _level.is_point_lit(p):
 		return null
 	for npc in _level.npcs:
-		if _level.npc_sees(npc, p):
+		var notice: float = npc.notice_time
+		npc.notice_time = 0.0  # the rule of sight only, not how long it takes them to react
+		var sees: bool = _level.npc_sees(npc, p)
+		npc.notice_time = notice
+		if sees:
 			return npc
 	return null
 

@@ -23,9 +23,6 @@ extends CanvasLayer
 ##   "pauses": [ids] - those wait, keeping their line, until the game calls resume(id).
 ## A line can carry a recorded voice (name under content/sfx/, played through AudioManager);
 ## the line then stays up at least as long as the recording, and the voice stops when the line is cut.
-## "advance": "key" - lines wait for `continue_action` (E) instead of a timer.
-## Pressing `continue_action` on any other line skips to the next one (`skip_hint` says so).
-## Text is BBCode ([i], [b], [color=#ff8080]...); a "_speakers" block styles each speaker.
 ## See scripts/dialogue/README.md for the JSON format.
 
 ## Emitted when a line appears.
@@ -56,13 +53,6 @@ const RESUME_KEY := "dialogue_resume"
 @export var voice_db := 0.0
 ## Extra seconds a voiced line stays up after its recording ends.
 @export var voice_tail := 0.3
-## Input action that shows the next line of an "advance": "key" conversation.
-@export var continue_action := "interact"
-## BBCode appended to a line that waits for `continue_action`.
-@export var continue_hint := "  [color=#ffffff88][font_size=22](E)[/font_size][/color]"
-## BBCode added under a timed line: pressing `continue_action` skips to the next line.
-## Empty = no note (the skip still works).
-@export var skip_hint := "\n[color=#ffffff66][font_size=16](E) skip[/font_size][/color]"
 
 ## Where "once" conversations are remembered ("dialogue:<id>" = true) and where an unfinished
 ## "once" talk stores its resume point ("dialogue_resume" = "<id>:<line>"). Point it at your
@@ -73,8 +63,7 @@ var memory: Dictionary = {}:
 		memory = value
 		_resume_from_memory.call_deferred()
 
-var _data := {}            # id -> {priority, once, ends, pauses, wait_key, lines: [[who, text, seconds, voice]]}
-var _styles := {}          # who -> {color, size} from the JSON's "_speakers"
+var _data := {}            # id -> {priority, once, lines: [[who, text, time]]}
 var _speakers := {}        # who -> [[Node2D, offset], ...]
 var _current := {}         # {id, index, priority, once}
 var _queue: Array = []     # [{id, index}]
@@ -84,8 +73,8 @@ var _gap_time := 0.0
 var _voice: AudioStreamPlayer
 var _voice_stream: AudioStream
 
-@onready var _bubble: RichTextLabel = %Bubble
-@onready var _subtitle: RichTextLabel = %Subtitle
+@onready var _bubble: Label = %Bubble
+@onready var _subtitle: Label = %Subtitle
 
 
 func _ready() -> void:
@@ -104,7 +93,6 @@ func load_file(path: String) -> void:
 		push_error("Dialogue: can't parse %s" % path)
 		return
 	_data.clear()
-	_styles = parsed.get("_speakers", {})
 	for id: String in parsed:
 		if id.begins_with("_"):
 			continue # "_comment" etc.
@@ -126,7 +114,6 @@ func load_file(path: String) -> void:
 			"once": bool(conv.get("once", false)),
 			"ends": PackedStringArray(conv.get("ends", [])),
 			"pauses": PackedStringArray(conv.get("pauses", [])),
-			"wait_key": str(conv.get("advance", "time")) == "key",
 			"lines": lines,
 		}
 
@@ -204,11 +191,6 @@ func can_play(id: String) -> bool:
 	return _data.has(id) and not (_data[id]["once"] and has_heard(id))
 
 
-## True while the current line waits for `continue_action` ("advance": "key").
-func is_waiting_for_key() -> bool:
-	return not _current.is_empty() and is_inf(_line_time)
-
-
 ## True while `id` is playing, or anything is playing if `id` is empty.
 func is_playing(id := "") -> bool:
 	if id.is_empty():
@@ -217,18 +199,6 @@ func is_playing(id := "") -> bool:
 
 
 # ---------------------------------------------------------------- internals
-
-## `continue_action` shows the next line. A key-advanced line takes the press (so the level
-## doesn't also act on it); a timed line is skipped and the press still reaches the level,
-## so E next to a door both skips the chatter and opens the door.
-func _unhandled_input(event: InputEvent) -> void:
-	if _current.is_empty() or not InputMap.has_action(continue_action) \
-			or not event.is_action_pressed(continue_action):
-		return
-	if is_waiting_for_key():
-		get_viewport().set_input_as_handled()
-	_advance()
-
 
 func _process(delta: float) -> void:
 	if _current.is_empty():
@@ -261,8 +231,7 @@ func _show_line() -> void:
 	var line: Array = _data[_current["id"]]["lines"][_current["index"]]
 	var text: String = line[1]
 	_line_time = line[2] if line[2] > 0.0 \
-			else INF if _data[_current["id"]].get("wait_key", false) \
-			else maxf(min_line_time, base_line_time + seconds_per_char * _plain(text).length())
+			else maxf(min_line_time, base_line_time + seconds_per_char * text.length())
 	_stop_voice()
 	if not str(line[3]).is_empty():
 		_voice = AudioManager.play_sfx(line[3], voice_db, 0.0)
@@ -376,19 +345,15 @@ func _update_display() -> void:
 	var line: Array = _data[_current["id"]]["lines"][_current["index"]]
 	var who: String = line[0]
 	var text: String = line[1]
-	var hint := continue_hint if is_waiting_for_key() else skip_hint
 	var anchor := _anchor(who) if not who.is_empty() else {}
 	if anchor.is_empty():
 		_bubble.hide()
-		var sub := _styled(who, text if who.is_empty() else "%s: %s" % [who, text]) + hint
-		if _subtitle.text != sub:
-			_subtitle.text = sub
+		_subtitle.text = text if who.is_empty() else "%s: %s" % [who, text]
 		_subtitle.show()
 		return
 	_subtitle.hide()
-	var bubble := _styled(who, text) + hint
-	if _bubble.text != bubble:
-		_set_bubble_text(bubble)
+	if _bubble.text != text:
+		_set_bubble_text(text)
 	var screen := get_viewport().get_visible_rect()
 	var pos: Vector2 = anchor["pos"] - Vector2(_bubble.size.x * 0.5, _bubble.size.y)
 	pos.x = clampf(pos.x, 8.0, screen.size.x - _bubble.size.x - 8.0)
@@ -397,31 +362,15 @@ func _update_display() -> void:
 	_bubble.show()
 
 
-## Wraps `text` in the speaker's "_speakers" style: "color" (e.g. "#ffb0c0") and "size" (font px).
-func _styled(who: String, text: String) -> String:
-	var style: Dictionary = _styles.get(who, {})
-	if style.has("size"):
-		text = "[font_size=%d]%s[/font_size]" % [int(style["size"]), text]
-	if style.has("color"):
-		text = "[color=%s]%s[/color]" % [str(style["color"]), text]
-	return text
-
-
-## `text` without BBCode tags (for the reading-time estimate).
-func _plain(text: String) -> String:
-	var re := RegEx.create_from_string("\\[[^\\]]*\\]")
-	return re.sub(text, "", true)
-
-
-## One line as wide as its text, or wrapped at max_bubble_width.
 func _set_bubble_text(text: String) -> void:
 	_bubble.text = text
 	_bubble.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_bubble.custom_minimum_size = Vector2.ZERO
-	_bubble.size = Vector2(max_bubble_width * 4.0, 0.0)
-	var width := ceilf(_bubble.get_content_width())
-	if width > max_bubble_width:
+	_bubble.reset_size()
+	if _bubble.size.x > max_bubble_width:
 		_bubble.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		width = max_bubble_width
-	_bubble.size = Vector2(width, 0.0)
-	_bubble.size.y = ceilf(_bubble.get_content_height())
+		_bubble.custom_minimum_size = Vector2(max_bubble_width, 0.0)
+		_bubble.reset_size()
+		# A wrapping Label doesn't grow taller by itself: size it to its wrapped line count.
+		var spacing := _bubble.label_settings.line_spacing if _bubble.label_settings else 0.0
+		_bubble.size.y = _bubble.get_line_count() * (_bubble.get_line_height() + spacing)

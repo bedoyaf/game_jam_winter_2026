@@ -117,6 +117,7 @@ unique_name_in_owner = true
 position = Vector2(35533.929, 0)
 
 [node name="Art" type="Sprite2D" parent="Candle"]
+position = Vector2(0, 60)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("21_candle")
 centered = false

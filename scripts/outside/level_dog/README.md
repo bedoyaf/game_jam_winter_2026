@@ -4,7 +4,7 @@ Owner: **jakub**. Design: Jakub's act 3 sketch (candle, lamps, bogeymen in the d
 
 ## Run
 Open `scenes/outside/level_dog/level_dog.tscn` and press **F6**. A/D walk · S crouch · E interact · left click: tentacle. You start at the hatch and walk **right**.
-Test: `godot --headless --path . res://sandbox/jakub/dog_test/dog_selftest.tscn` (a full playthrough, 46 checks; it also prints the dark time between each pair of lamps).
+Test: `godot --headless --path . res://sandbox/jakub/dog_test/dog_selftest.tscn` (a full playthrough, 54 checks; it also prints the dark time between each pair of lamps and how far the lamp shutoff wave stays behind you).
 
 ## The rule in the park: the dark
 Past the park entrance (x 2060) **darkness is the danger**, not being seen. Outside lamplight a dark meter fills: the screen darkens with a reddish heartbeat, the camera trembles harder and harder and eyes open around you. You walk at `FOREST_SPEED` (0.6×) in the park. After `DARK_TIME` (9 s; 12 s once Buddy follows you, the way back is easier) the bogeymen eat you, and you reload at the last checkpoint. Back in the light the meter drains twice as fast.

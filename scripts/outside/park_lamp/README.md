@@ -14,7 +14,7 @@ Instance `scenes/outside/park_lamp/park_lamp.tscn`; its origin is the flame, so 
 |---|---|---|
 | `burn_time` | 0 | Seconds lit before dying; 0 = holds |
 | `die_time` | 2.5 | Seconds of flicker before it goes out |
-| `pole_height` | 1900 | Torch length below the flame, world units (the sprite scales) |
+| `pole_height` | 1900 | Torch length below the flame, world units (the sprite scales); the stick reaches `GROUND_SINK` (60) further, into the ground |
 | Lamp / LightSource exports | | `color`, `light_range`, `energy`… |
 
 | Signal | When |

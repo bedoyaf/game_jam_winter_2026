@@ -25,7 +25,8 @@ extends Node2D
 @onready var bench: Control = %Bench
 ## Gravestones to hide behind, right of the first graveyard lamp.
 @onready var lookout_graves: Control = %LookoutGraves
-## Low graveyard wall to crawl along (the second lamp above it lights over it: ignores_cover).
+## Graveyard bushes to crawl along (was a low wall; the second lamp above them lights over them:
+## ignores_cover). Act 2 draws you in front of them on the way to the last cinema.
 @onready var grave_wall: Control = %GraveWall
 ## Tall graveyard lamp, too high for the tentacle from the gravestones.
 @onready var grave_lamp_1: Lamp = %GraveLamp1
