@@ -37,6 +37,9 @@ const SHUTOFF_INTERVAL := 9.0  ## seconds between lamps going out
 const SHAKE_STRENGTH := 80.0  ## screen shake when Buddy is found (world units)
 const SHAKE_TIME := 0.8
 const FOLLOW_GAP := 70.0 * S
+## From the held candle's flame (HandFlame's origin) to the bottom of its holder, where the
+## tentacle grips it (candle.png at the HandFlame/Art scale 0.2).  # martin
+const CANDLE_GRIP := Vector2(2.0, 185.0)
 const DOG_SPEED := 3300.0
 ## Spawn (checkpoint) -> park lamp lit when you respawn there, so you never start in the dark.
 const SPAWN_LAMPS := {"park": 0, "middle": 3, "dog": 6}
@@ -135,7 +138,7 @@ func _process(delta: float) -> void:
 	super(delta)
 	_follow(delta)
 	if State.flag("has_candle") and _tentacle.is_busy():
-		_hand_flame.global_position = _tentacle.tip_position()  # the tentacle carries the flame to the lamp
+		_hand_flame.global_position = _tentacle.tip_position() - CANDLE_GRIP  # the tentacle carries it to the lamp, by the holder  # martin
 	else:
 		_hand_flame.position = Vector2(170.0 * _player.facing, -330.0 if _player.is_crouching else -560.0)
 	_held_plush.position = Vector2(110.0 * _player.facing, -230.0 if _player.is_crouching else -380.0)
