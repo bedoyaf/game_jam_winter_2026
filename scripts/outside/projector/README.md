@@ -34,6 +34,7 @@ Dependencies: `LightSource`, `TentacleTarget`, `Unlit` (the shadow draws above t
 
 Art (swap freely; no code depends on it):
 - **Projector body:** `Art/Body` (`projector.png`, flipped so the lens faces right, at `LENS` = 300, -920) on grey `Legs`/`Foot` rects. `Art` is drawn **facing right** and mirrored for `facing = -1`.
+- **Beam hint:** `BeamTarget/Hint`, the spiral (`content/sprites/outside/other/spiral_projector.png`) small, at 35% opacity, on the beam's tentacle point, turning once every `HINT_SPIN_TIME` (8 s) and slowly fading in to that opacity and out again (`HINT_FADE_TIME`, 2 s each way); drawn above everything (z 103) so nothing cuts through it; shown only while the projector is on.
 - **Screen:** children of `Screen/ScreenArt` (the screen's origin is on the floor under the middle of the sheet).
 - **Shadow:** set `shadow_texture` (drawn facing right, stretched from the beam toward the screen, `shadow_height` tall). Empty = the code-drawn tentacle.
 - **Sound:** `running_sound` (default `objects/projector_running`) loops at the lens while it is on, at `running_db`, heard up to `sound_range` world units away (fading with distance). Empty = silent.

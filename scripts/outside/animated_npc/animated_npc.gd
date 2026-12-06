@@ -8,6 +8,8 @@ extends "res://scripts/outside/level_book/npc.gd"
 ## - Shaky gait (the old man): with 4 `gait_frames` [a1, a2, b1, b2], a walk step becomes
 ##   tremble in place on a1/a2, one step forward, tremble on b1/b2, step, ... `speed` stays the
 ##   average speed, so routes take as long as before.
+## - Hurry: while `hurry` is on, walk steps go at `hurry_speed`; the shaky gait then steps
+##   a1, b1, a1... without trembling (e.g. the old man rushing to his study).
 ## Frames drawn on the same canvas size share one figure rect (their union), so they line up the way
 ## the artist drew them; a frame on another canvas (e.g. a front-facing still) gets its own.
 ## - Sitting: with `sit_frames`, standing still on his seat (where the node starts) loops them
@@ -26,6 +28,10 @@ extends "res://scripts/outside/level_book/npc.gd"
 @export var tremble_fps := 8.0
 @export var tremble_time := 0.45  ## seconds trembling in place between steps
 @export var step_time := 0.22  ## seconds of one step forward
+@export var hurry_speed := 2400.0  ## world units / s of walk steps while `hurry` is on
+
+## Walk steps go at `hurry_speed` (and the gait doesn't tremble) while this is on.
+var hurry := false
 
 @export_group("Sitting")
 ## Frames while he sits on his seat (the node's start x). Empty = he never sits.
@@ -99,7 +105,7 @@ func _process(delta: float) -> void:
 	if walking and gait_frames.size() >= 4:
 		_gait(delta)
 	else:
-		speed = _avg_speed
+		speed = hurry_speed if hurry and walking else _avg_speed
 		_gait_stepping = false
 		_gait_time = 0.0
 	super(delta)
@@ -137,6 +143,13 @@ func _process(delta: float) -> void:
 ## Tremble in place on one frame pair, step forward, tremble on the other pair, step...
 func _gait(delta: float) -> void:
 	_gait_time += delta
+	if hurry:  # quick steps, no trembling
+		speed = hurry_speed
+		if _gait_time >= step_time:
+			_gait_time = 0.0
+			_gait_pair = 1 - _gait_pair
+		_show(gait_frames[_gait_pair * 2])
+		return
 	if not _gait_stepping:
 		speed = 0.0
 		_show(gait_frames[_gait_pair * 2 + int(_gait_time * tremble_fps) % 2])

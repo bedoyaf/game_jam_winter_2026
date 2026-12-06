@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://scripts/outside/unlit.gd" id="3_unlit"]
 [ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle_target.tscn" id="4_target"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/projector.png" id="5_projector"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/other/spiral_projector.png" id="6_spiral"]
 
 [node name="Projector" type="Node2D"]
 script = ExtResource("1_projector")
@@ -99,3 +100,12 @@ z_index = 101
 z_as_relative = false
 position = Vector2(-1360, -920)
 hover_radius = 350.0
+
+[node name="Hint" type="Sprite2D" parent="BeamTarget"]
+z_index = 103
+z_as_relative = false
+modulate = Color(1, 1, 1, 0.35)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("6_spiral")
+region_enabled = true
+region_rect = Rect2(543, 148, 1132, 1105)
