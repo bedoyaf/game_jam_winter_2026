@@ -7,6 +7,7 @@ extends Node
 
 const LEVEL := preload("res://scenes/outside/level_dog/level_dog.tscn")
 const State := preload("res://scripts/outside/level_book/level_book_state.gd")
+const Story := preload("res://scripts/story/story_state.gd")
 const S := 990.0 / 56.0
 const WALK := 170.0  ## proto px / s
 const TENTACLE_TIME := 1.1  ## stop, reach out, light
@@ -18,6 +19,7 @@ var _walk_speed := 0.0
 
 
 func _ready() -> void:
+	SceneManager._busy = true  # the act end goes straight to the basement; keep this test scene
 	State.reset()
 	_level = LEVEL.instantiate()
 	add_child(_level)
@@ -155,7 +157,7 @@ func _ready() -> void:
 	await _wait(0.3)
 	_check("deliver prompt", str(_level._nearest_interact().get("prompt", "")) == "Give the bogeyman what you carry")
 	_interact()
-	_check("delivered at the hatch: act over", _level._ended and "PLUSH DOG" in _level._big_label.text)
+	_check("delivered at the hatch: act over, fake noted, no end screen", _level._ended and Story.brought_real[3] == false and _level._big_label.text == "")
 	_check("the plush dog is given away", not held.visible)
 
 	# 8. Respawning at a park checkpoint lights its lamp; too long in the dark: eaten (last: it reloads).

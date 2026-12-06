@@ -6,6 +6,7 @@ extends Node
 
 const LEVEL := preload("res://scenes/outside/level_girl/level_girl.tscn")
 const State := preload("res://scripts/outside/level_book/level_book_state.gd")
+const Story := preload("res://scripts/story/story_state.gd")
 const S := 990.0 / 56.0
 const H := 3000.0  ## house, proto px
 const A := 5000.0  ## attic
@@ -17,6 +18,7 @@ var _heard: Array[String] = []
 
 
 func _ready() -> void:
+	SceneManager._busy = true  # the act end goes straight to the basement; keep this test scene
 	await _new("start", [])
 	var dad: Node2D = _level.get_node("%Dad")
 	var mom: Node2D = _level.get_node("%Mom")
@@ -121,7 +123,7 @@ func _ready() -> void:
 	_place(230)
 	await _wait(0.1)
 	_interact()
-	_check("doll delivered at the hatch: act over", _level._ended and "DOLL" in _level._big_label.text)
+	_check("doll delivered at the hatch: act over, fake noted", _level._ended and Story.brought_real[4] == false and _level._big_label.text == "")
 
 	# 7. The window route: take her out and to the hatch (no good deed).
 	await _new("attic", ["girl_found"])
@@ -137,7 +139,7 @@ func _ready() -> void:
 	await _walk(230.0)
 	await _wait(0.1)
 	_interact()
-	_check("the girl delivered at the hatch", _level._ended and "GIRL" in _level._big_label.text)
+	_check("the girl delivered at the hatch", _level._ended and Story.brought_real[4] == true)
 
 	# 8. Hiding in a spot as he checks it: found (probe, the level is freed before it reloads).
 	await _new("hall", [])

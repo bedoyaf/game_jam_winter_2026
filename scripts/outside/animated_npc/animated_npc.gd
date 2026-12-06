@@ -11,9 +11,11 @@ extends "res://scripts/outside/level_book/npc.gd"
 ## Frames drawn on the same canvas size share one figure rect (their union), so they line up the way
 ## the artist drew them; a frame on another canvas (e.g. a front-facing still) gets its own.
 ## - Sitting: with `sit_frames`, standing still on his seat (where the node starts) loops them
-##   (`sleep_frames` while `sleeping`). They're drawn whole and never mirrored (a front view with
-##   the chair in the drawing), on the same canvas as the standing frames. `seat_texture` is the
-##   empty chair, drawn on the seat while he's up.
+##   (`sleep_frames` while `sleeping`). They're drawn whole, as drawn (a front view with the chair
+##   in the drawing; `sit_mirror` flips them and the seat), on the same canvas as the standing
+##   frames. `seat_texture` is the empty chair, drawn on the seat while he's up.
+## - Snow puffs: with `snow_puffs` on, every `step_length` walked kicks a puff of snow from the
+##   feet, like the player's (cutscene actors walking in the snow).
 
 @export_group("Animation")
 @export var idle_frames: Array[Texture2D] = []
@@ -21,7 +23,7 @@ extends "res://scripts/outside/level_book/npc.gd"
 @export var move_frames: Array[Texture2D] = []
 @export var move_fps := 12.0
 @export var gait_frames: Array[Texture2D] = []
-@export var tremble_fps := 14.0
+@export var tremble_fps := 8.0
 @export var tremble_time := 0.45  ## seconds trembling in place between steps
 @export var step_time := 0.22  ## seconds of one step forward
 
@@ -36,6 +38,15 @@ extends "res://scripts/outside/level_book/npc.gd"
 @export var seat_texture: Texture2D
 ## Part of the sit/seat images to draw (canvas px), to leave out stray specks. Empty = all of it.
 @export var sit_region := Rect2()
+## Mirror the sit/sleep frames and the empty seat (e.g. the drawing looks right, he should look left).
+@export var sit_mirror := false:
+	set(v): sit_mirror = v; queue_redraw()
+
+@export_group("Snow puffs")
+## Kick a puff of snow at every footstep while moving (scaled to `body_height`).
+@export var snow_puffs := false
+## World units walked per footstep.
+@export var step_length := 420.0
 
 ## Set by the level: the sleep frames instead of the sit frames while on the seat.
 var sleeping := false
@@ -54,6 +65,9 @@ var _moving_for := 0.0  # > 0 while recently moved by a script
 var _gait_stepping := false
 var _gait_time := 0.0
 var _gait_pair := 0
+var _walked := 0.0  # since the last footstep (snow puffs)
+var _puffs: Array[CPUParticles2D] = []
+var _next_puff := 0
 
 
 func _ready() -> void:
@@ -64,6 +78,9 @@ func _ready() -> void:
 	var first: Array[Texture2D] = idle_frames if not idle_frames.is_empty() else gait_frames
 	if not first.is_empty():
 		_show(first[0])
+	if not Engine.is_editor_hint() and snow_puffs:
+		for i in 4:  # a small pool, so puffs can overlap
+			_puffs.append(_make_puff())
 	if Engine.is_editor_hint() or sit_frames.is_empty():
 		return
 	_seat_x = global_position.x
@@ -87,7 +104,13 @@ func _process(delta: float) -> void:
 		_gait_time = 0.0
 	super(delta)
 	_anim_time += delta
-	if absf(global_position.x - _last_x) > 0.5:
+	var dx := global_position.x - _last_x
+	if not _puffs.is_empty():
+		_walked += absf(dx)
+		if _walked >= step_length:
+			_walked = fmod(_walked, step_length)
+			_puff(signf(dx))
+	if absf(dx) > 0.5:
 		_moving_for = 0.15
 	else:
 		_moving_for -= delta
@@ -155,13 +178,17 @@ func _draw() -> void:
 		super()
 		return
 	var src := _sit_src(texture)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2(-1.0 if sit_mirror else 1.0, 1.0))
 	draw_texture_rect_region(texture, _canvas_to_local(src), src)
+	draw_set_transform(Vector2.ZERO)
 
 
 ## The empty seat, in the seat node's own space (it stands where he sits).
 func _draw_seat() -> void:
 	var src := _sit_src(seat_texture)
+	_seat.draw_set_transform(Vector2.ZERO, 0.0, Vector2(-1.0 if sit_mirror else 1.0, 1.0))
 	_seat.draw_texture_rect_region(seat_texture, _canvas_to_local(src), src)
+	_seat.draw_set_transform(Vector2.ZERO)
 
 
 func _place_seat() -> void:
@@ -169,6 +196,50 @@ func _place_seat() -> void:
 	_seat.global_position = Vector2(_seat_x, global_position.y)
 	_seat.z_index = z_index
 	_seat.z_as_relative = z_as_relative
+
+
+## A puff of snow from the landing foot, thrown back against the walking direction (player.gd's look).
+func _puff(dir: float) -> void:
+	var k := body_height / 990.0
+	var p := _puffs[_next_puff]
+	_next_puff = (_next_puff + 1) % _puffs.size()
+	p.position = Vector2(dir * 250.0 * k, -20.0 * k)
+	p.direction = Vector2(-dir, -1.4)
+	p.restart()
+
+
+func _make_puff() -> CPUParticles2D:
+	var k := body_height / 990.0
+	var p := CPUParticles2D.new()
+	p.emitting = false
+	p.one_shot = true
+	p.amount = 7
+	p.lifetime = 0.55
+	p.explosiveness = 0.85
+	var dot := Gradient.new()
+	dot.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+	dot.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0.85), Color(1, 1, 1, 0)])
+	var tex := GradientTexture2D.new()
+	tex.gradient = dot
+	tex.width = 32
+	tex.height = 32
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(0.5, 0.0)
+	p.texture = tex
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	p.emission_rect_extents = Vector2(70.0, 8.0) * k
+	p.spread = 35.0
+	p.gravity = Vector2(0.0, 3000.0 * k)
+	p.initial_velocity_min = 350.0 * k
+	p.initial_velocity_max = 800.0 * k
+	p.scale_amount_min = 0.6 * k
+	p.scale_amount_max = 1.4 * k
+	var ramp := Gradient.new()
+	ramp.colors = PackedColorArray([Color(0.92, 0.94, 1, 0.9), Color(0.92, 0.94, 1, 0)])
+	p.color_ramp = ramp
+	add_child(p)  # not owned, so never saved
+	return p
 
 
 func _sit_src(tex: Texture2D) -> Rect2:

@@ -14,6 +14,8 @@ On an NPC node, swap the script `npc.gd` for `animated_npc.gd` and fill the **An
 | `sleep_frames`, `sleep_fps` | Instead of the sit frames while the level sets `sleeping = true` |
 | `seat_texture` | The empty chair (same canvas as the sit frames), drawn on the seat while he is up. It is a sibling node, so it stays when he walks off or hides |
 | `sit_region` | Part of the sit and seat images to draw (canvas px), to leave out stray specks. Empty = the whole image |
+| `sit_mirror` | Mirror the sit/sleep frames and the empty seat (act 1 doctor: looks left) |
+| `snow_puffs`, `step_length` | Kick a puff of snow every `step_length` world units walked, like the player's (cutscene actors) |
 
 ## Used by
 - The old man in act 1 (`%StudyMan`) and act 3 (`%OldMan`): idle `right_walking1/2` tremble, gait `right_walking1–4`. The act 1 window man keeps the front-facing still (`npc.gd`).

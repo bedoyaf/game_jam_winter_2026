@@ -7,6 +7,7 @@ extends Node
 ##   AudioManager.play_sfx(preload("res://x.wav"))  # or pass an AudioStream directly
 ##   AudioManager.play_sfx_at("hit", global_position)  # positional 2D sound
 ##   AudioManager.play_music("menu_theme")          # res://content/music/menu_theme.*, crossfades
+##   AudioManager.play_music("menu_theme", 1.0, -6.0)  # ...quieter (volume in dB)
 ##   AudioManager.stop_music()
 ##   AudioManager.set_bus_volume("Music", 0.5)      # linear 0..1, for the settings menu
 
@@ -95,8 +96,9 @@ func play_sfx_at_3d(sound: Variant, position: Vector3, volume_db := 0.0, pitch_v
 # --- Music -------------------------------------------------------------------
 
 ## Crossfades to a new track. Does nothing if that track is already playing.
+## `volume_db` plays this track quieter (negative) or louder, on top of the Music bus.
 ## Remember to enable "Loop" in the import settings of music files.
-func play_music(sound: Variant, fade_time := 1.0) -> void:
+func play_music(sound: Variant, fade_time := 1.0, volume_db := 0.0) -> void:
 	var stream := _resolve(sound, MUSIC_DIR)
 	if stream == null:
 		return
@@ -108,11 +110,12 @@ func play_music(sound: Variant, fade_time := 1.0) -> void:
 	var next := _music_players[_active_music]
 	next.stream = stream
 	next.volume_linear = 0.0
+	var target := db_to_linear(volume_db)
 	next.play()
 
 	_kill_music_tween()
 	_music_tween = create_tween().set_parallel()
-	_music_tween.tween_property(next, "volume_linear", 1.0, fade_time)
+	_music_tween.tween_property(next, "volume_linear", target, fade_time)
 	if current.playing:
 		_music_tween.tween_property(current, "volume_linear", 0.0, fade_time)
 	_music_tween.chain().tween_callback(current.stop)

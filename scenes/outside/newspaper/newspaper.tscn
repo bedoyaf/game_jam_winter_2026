@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://ub0xb2hk6hsv"]
+
+[ext_resource type="Script" uid="uid://cxkt0en68gkma" path="res://scripts/outside/newspaper/newspaper.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://c18uekswqxary" path="res://content/fonts/storybook/im_fell_english_sc.ttf" id="2_title"]
+[ext_resource type="FontFile" uid="uid://snyglsl6urdu" path="res://content/fonts/typewriter/special_elite_regular.ttf" id="3_text"]
+[ext_resource type="Texture2D" uid="uid://cuujiryent81t" path="res://scenes/outside/newspaper/newspaper.png" id="3_vs2ww"]
+
+[node name="Newspaper" type="Node2D" unique_id=641332527]
+script = ExtResource("1_script")
+
+[node name="Lying" type="Node2D" parent="." unique_id=1136376963]
+position = Vector2(0, -20)
+rotation = -0.03
+scale = Vector2(1, 0.4)
+skew = -0.5
+
+[node name="Sheet" type="ColorRect" parent="Lying" unique_id=1671134055]
+visible = false
+offset_left = -240.0
+offset_top = -320.0
+offset_right = 240.0
+mouse_filter = 2
+color = Color(0.86, 0.8, 0.6, 1)
+
+[node name="News" type="Label" parent="Lying/Sheet" unique_id=2074528782]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 16.0
+offset_bottom = 150.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.2, 0.17, 0.12, 1)
+theme_override_fonts/font = ExtResource("2_title")
+theme_override_font_sizes/font_size = 120
+text = "NEWS"
+horizontal_alignment = 1
+
+[node name="Rule" type="ColorRect" parent="Lying/Sheet" unique_id=127490631]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 160.0
+offset_right = 450.0
+offset_bottom = 172.0
+mouse_filter = 2
+color = Color(0.45, 0.4, 0.3, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Lying" unique_id=2084830745]
+position = Vector2(115.3349, -337.6781)
+scale = Vector2(0.5504739, 0.8064842)
+texture = ExtResource("3_vs2ww")
+
+[node name="Text" type="Label" parent="." unique_id=408975878]
+unique_name_in_owner = true
+offset_left = -1200.0
+offset_top = 80.0
+offset_right = 1200.0
+offset_bottom = 400.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_text")
+theme_override_font_sizes/font_size = 150
+text = "Write the article here. It is usually about three sentences long."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=383929294]
+layer = 6
+
+[node name="Prompt" type="Label" parent="UI" unique_id=1171270257]
+unique_name_in_owner = true
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -70.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "[E] Read the newspaper"
+horizontal_alignment = 1

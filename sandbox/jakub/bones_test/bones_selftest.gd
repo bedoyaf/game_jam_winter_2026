@@ -6,6 +6,7 @@ extends Node
 
 const LEVEL := preload("res://scenes/outside/level_bones/level_bones.tscn")
 const State := preload("res://scripts/outside/level_book/level_book_state.gd")
+const Story := preload("res://scripts/story/story_state.gd")
 const S := 990.0 / 56.0
 
 var _level: OutsideLevel
@@ -14,6 +15,7 @@ var _fails := 0
 
 
 func _ready() -> void:
+	SceneManager._busy = true  # the act end goes straight to the basement; keep this test scene
 	_level = LEVEL.instantiate()
 	add_child(_level)
 	await get_tree().process_frame
@@ -23,8 +25,31 @@ func _ready() -> void:
 	var tentacle: Node2D = _level.get_node("%Tentacle")
 	_check("starts at the hatch", absf(_player.global_position.x - 230.0 * S) < 1.0)
 
+	# 0. The patrol between your house and the clinic, and the checkpoint past him.
+	var patrol: Node2D = _level.get_node("%Patrol")
+	_level.set_process(false)
+	patrol.global_position.x = -7000.0
+	_place(-7200.0 / S, true)  # crouched in ClinicBushes2 (-8552..-6784)
+	for i in 3:
+		await get_tree().physics_frame
+	_check("crouched in the bushes right next to the patrol: safe", not _level.npc_touches(patrol, _level.player_point()))
+	patrol.global_position.x = -5500.0
+	_place(-5300.0 / S, false)
+	for i in 3:
+		await get_tree().physics_frame
+	_check("right next to the patrol in the open: caught, lit or not", _level.npc_touches(patrol, _level.player_point()))
+	_place(-4500.0 / S, false)
+	_check("a few steps away he only catches you by sight", not _level.npc_touches(patrol, _level.player_point()))
+	var spawns: Node = _level.get_node("%Spawns")
+	_check("a checkpoint past the patrol, out of his sight", spawns.has_node("patrol") and (spawns.get_node("patrol") as Node2D).global_position.x < -9438.0 - patrol.view_range)
+
 	# 1. Doctor under his lamp (bench -1085, switch -861, bushes -1041..-941).
 	var bench_x := doctor.global_position.x
+	_check("the doctor is quiet until you see him", doctor.is_idle())
+	_place(bench_x / S + 240.0, true)  # ~4200 units east of him: on screen
+	_level._check_triggers()
+	_check("once he is on screen he starts talking", not doctor.is_idle())
+	_level.set_process(true)
 	_check("his lamp lights the switch", _level.is_point_lit(Vector2(street.light_switch.global_position.x, OutsideLevel.STAND_POINT)))
 	var seen_x: float = (bench_x + doctor.view_range * 0.85) / S  # in his light, just inside his view
 	_check("in his light, %.0f px from him, he sees you" % (seen_x - bench_x / S), await _probe(seen_x, false, true) == "caught")
@@ -51,8 +76,10 @@ func _ready() -> void:
 	radio.activate()
 	await _wait(1.0)
 	_check("the radio wakes him and he'd catch you", _would_catch() != null and _would_catch().npc_name == "Guard")
+	_check("the radio plays music", _level._radio_music != null and _level._radio_music.playing)
 	await _wait(4.5)
 	_check("...then he falls asleep again", _would_catch() == null)
+	_check("...and switches the radio music off", _level._radio_music == null)
 	_level.set_process(true)
 
 	# 3. The lookout and the tree's eyes.
@@ -125,7 +152,7 @@ func _ready() -> void:
 	_place(230, false)
 	await _wait(0.3)
 	_interact()
-	_check("delivered at the hatch: act over", _level._ended and "PLASTIC SKULL" in _level._big_label.text)
+	_check("delivered at the hatch: act over, fake noted, no end screen", _level._ended and Story.brought_real[2] == false and _level._big_label.text == "")
 
 	# 8. Switching a projector off gets you caught (last: it starts a reload).
 	State.reset()

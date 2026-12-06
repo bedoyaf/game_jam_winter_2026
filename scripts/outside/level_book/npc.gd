@@ -20,6 +20,9 @@ enum Behaviour { STAND, PATROL }
 	set(v): body_height = v; _update_candle(); queue_redraw()
 ## How far the NPC sees a lit player. 0 = never catches you.
 @export var view_range := 5000.0
+## Catches you this close (world units), lit or not, facing you or not, unless you're in cover
+## (the patrol bumping into you). 0 = only by sight, in the light.
+@export var touch_range := 0.0
 ## Seconds a lit player must stay in view before this NPC notices them (higher = more lenient).
 ## Used by levels that call notices() (act 2).
 @export var notice_time := 0.1

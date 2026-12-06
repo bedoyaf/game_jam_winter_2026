@@ -1,12 +1,15 @@
 extends CanvasLayer
 ## Drop pause_menu.tscn into any level. Esc toggles it.
+## Shows the mouse while open and puts back the mouse mode the game had (e.g. captured in 3D).
+
+var _mouse_before := Input.MOUSE_MODE_VISIBLE
 
 
 func _ready() -> void:
 	hide()
 	%Resume.pressed.connect(toggle)
 	%Settings.pressed.connect(%SettingsPanel.show)
-	%MainMenu.pressed.connect(func(): SceneManager.change_scene("main_menu"))
+	%MainMenu.pressed.connect(func(): Input.mouse_mode = Input.MOUSE_MODE_VISIBLE; SceneManager.change_scene("main_menu"))
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -22,4 +25,8 @@ func toggle() -> void:
 	visible = not visible
 	get_tree().paused = visible
 	if visible:
+		_mouse_before = Input.mouse_mode
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		%Resume.grab_focus()
+	else:
+		Input.mouse_mode = _mouse_before

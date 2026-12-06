@@ -41,6 +41,9 @@
 [ext_resource type="Texture2D" uid="uid://cbjrg5mq3txl" path="res://content/sprites/outside/npcs/doctor/doctor_sitting_sleeping.png" id="41_sleep1"]
 [ext_resource type="Texture2D" uid="uid://o2p5wpbxi377" path="res://content/sprites/outside/npcs/doctor/doctor_sitting_sleeping2.png" id="41_sleep2"]
 [ext_resource type="Texture2D" uid="uid://cnvcp6pb7geve" path="res://content/sprites/outside/objects/outside/chair.png" id="42_seat"]
+[ext_resource type="Script" uid="uid://bqn5xecg7mwul" path="res://scripts/outside/parallax_prop/parallax_prop.gd" id="50_parallax"]
+[ext_resource type="Script" uid="uid://bnwby63ye2cbs" path="res://scripts/outside/rect_art/rect_art.gd" id="51_rect_art"]
+[ext_resource type="Texture2D" uid="uid://dxk6ojaetp3rn" path="res://content/sprites/outside/objects/inside_house/table.png" id="52_table"]
 [ext_resource type="Texture2D" uid="uid://c2udhh446qf35" path="res://content/sprites/outside/objects/inside_house/lamp_inside.png" id="lamp_inside_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sta6x"]
@@ -77,14 +80,14 @@ shader_parameter/sky_top = 0.01
 shader_parameter/sky_horizon = 0.06
 shader_parameter/exposure = 1.4
 shader_parameter/ground_depth_falloff = 448.0
-shader_parameter/light_count = 4
-shader_parameter/light_a = PackedVector4Array(0.36044776, 0.6105058, 0, 1, 0.43631837, 0.5639527, 0, 1, 0.55730104, 0.6073522, 0, 1, 0.46885213, 0.6074176, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_b = PackedVector4Array(2.30095, 90, 18, 0, 1.5, 4200, 2475, 7, 1.5, 4596.4287, 1608.75, 7, 1.1832289, 2121.4285, 742.5, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_c = PackedVector4Array(-2, -3, 1, 0.045, -2, -3, 1, 0.05, -2, -3, 1, 0.05, -2, -3, 1, 0.04, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_d = PackedVector4Array(0, 80, 0, 36, 0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0.5, 50, 0.1, 318.2143, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_e = PackedVector4Array(1, 0.08, 0.05, 0, 1, 0.93, 0.8, 0, 1, 0.93, 0.8, 0, 1, 0.75, 0.45, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/ground_uv_y = 0.6656790236143677
-shader_parameter/px_per_unit = 0.040436447
+shader_parameter/light_count = 3
+shader_parameter/light_a = PackedVector4Array(-0.06451178, 0.35015684, 0, 1, 0.74181414, 0.46451226, 0, 1, -0.12601273, 0.33529386, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_b = PackedVector4Array(1.5, 2298.2144, 804.375, 7, 1.4, 2475, 1060.714, 7, 1.0982159, 2828.5715, 990, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_c = PackedVector4Array(-2, -3, 1, 0.05, -2, -3, 1, 0.06, -2, -3, 1, 0.04, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_d = PackedVector4Array(0.3, 60, 0.08, 300, 0.5, 70, 0.1, 400, 0.5, 50, 0.1, 424.2857, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_e = PackedVector4Array(1, 0.95, 0.85, 0, 1, 0.92, 0.6, 0, 1, 0.75, 0.45, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/ground_uv_y = 0.5674322327571129
+shader_parameter/px_per_unit = 0.13868661
 
 [node name="LevelBook" type="Node2D" unique_id=326504557]
 script = ExtResource("1_qv1r4")
@@ -123,13 +126,14 @@ candle_radius = 2828.5714285714284
 light_position = Vector2(47.175, -1113.75)
 
 [node name="Bounds" type="StaticBody2D" parent="." unique_id=649378361]
+position = Vector2(-470, 91)
 
 [node name="Left" type="CollisionShape2D" parent="Bounds" unique_id=1524995738]
 position = Vector2(498.75003, -5303.5713)
 shape = SubResource("RectangleShape2D_161hu")
 
 [node name="Right" type="CollisionShape2D" parent="Bounds" unique_id=68778262]
-position = Vector2(32742.5, -5331)
+position = Vector2(32277.5, -5331)
 shape = SubResource("RectangleShape2D_nceow")
 
 [node name="House" type="Node2D" parent="." unique_id=1070871802]
@@ -240,32 +244,34 @@ mouse_filter = 2
 color = Color(0.2, 0.2, 0.21, 1)
 
 [node name="KitchenDoorway" type="ColorRect" parent="House" unique_id=1837671342]
+clip_contents = true
 offset_left = 2209.822
 offset_top = -1944.643
 offset_right = 3093.75
 mouse_filter = 2
 color = Color(0.12, 0.12, 0.13, 1)
 
-[node name="Radio" type="Node2D" parent="House" unique_id=1532963349]
-position = Vector2(2651.786, -1060.7144)
+[node name="Radio" type="Node2D" parent="House/KitchenDoorway" unique_id=1532963349]
+position = Vector2(441.964, 883.929)
+script = ExtResource("50_parallax")
 
-[node name="Art" type="Sprite2D" parent="House/Radio" unique_id=332751573]
+[node name="Art" type="Sprite2D" parent="House/KitchenDoorway/Radio" unique_id=332751573]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("17_radio")
 
-[node name="DotUnlit" type="Node2D" parent="House/Radio" unique_id=514882856]
+[node name="DotUnlit" type="Node2D" parent="House/KitchenDoorway/Radio" unique_id=514882856]
 z_index = 101
 z_as_relative = false
 script = ExtResource("19_unlit")
 
-[node name="Dot" type="Polygon2D" parent="House/Radio/DotUnlit" unique_id=1107612265]
+[node name="Dot" type="Polygon2D" parent="House/KitchenDoorway/Radio/DotUnlit" unique_id=1107612265]
 position = Vector2(-255.25, -257)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("17_radio")
 polygon = PackedVector2Array(933, 526, 931.2, 535.2, 926, 543, 918.2, 548.2, 909, 550, 899.8, 548.2, 892, 543, 886.78125, 535.4287, 885, 526, 886.8, 516.8, 892, 509, 899.8, 503.8, 909, 502, 918.2, 503.8, 926, 509, 931.2, 516.8)
 uv = PackedVector2Array(933, 526, 931.2, 535.2, 926, 543, 918.2, 548.2, 909, 550, 899.8, 548.2, 892, 543, 886.8, 535.2, 885, 526, 886.8, 516.8, 892, 509, 899.8, 503.8, 909, 502, 918.2, 503.8, 926, 509, 931.2, 516.8)
 
-[node name="DotShine" type="Node2D" parent="House/Radio" unique_id=1642692154]
+[node name="DotShine" type="Node2D" parent="House/KitchenDoorway/Radio" unique_id=1642692154]
 position = Vector2(199.25, 6)
 script = ExtResource("20_light")
 color = Color(1, 0.08, 0.05, 1)
@@ -282,7 +288,7 @@ flicker = 0.1
 flicker_speed = 3.0
 metadata/harmless = true
 
-[node name="RadioTarget" parent="House/Radio" unique_id=999472263 instance=ExtResource("6_kpfwo")]
+[node name="RadioTarget" parent="House/KitchenDoorway/Radio" unique_id=999472263 instance=ExtResource("6_kpfwo")]
 unique_name_in_owner = true
 z_index = 101
 z_as_relative = false
@@ -328,8 +334,9 @@ sit_frames = Array[Texture2D]([ExtResource("41_sit0"), ExtResource("41_sit1"), E
 sleep_frames = Array[Texture2D]([ExtResource("41_sleep1"), ExtResource("41_sleep2")])
 seat_texture = ExtResource("42_seat")
 sit_region = Rect2(150, 450, 1100, 1650)
+sit_mirror = true
 npc_name = "Doctor"
-body_height = 883.9285714285713
+body_height = 972.3214285714286
 view_range = 9192.85714285714
 room = Vector2(55235.7, 60107.14)
 speed = 1414.2857142857142
@@ -355,15 +362,20 @@ color = Color(0.9, 0.88, 0.8, 1)
 [node name="Desk" type="ColorRect" parent="House" unique_id=1699664701]
 unique_name_in_owner = true
 z_index = 2
-offset_left = 9723.215
+offset_left = 9980.0
 offset_top = -795.5357
-offset_right = 11491.073
+offset_right = 11235.0
 mouse_filter = 2
-color = Color(0.28, 0.22, 0.17, 1)
+color = Color(0.28, 0.22, 0.17, 0)
+
+[node name="Art" type="Node2D" parent="House/Desk" unique_id=1637262767]
+script = ExtResource("51_rect_art")
+texture = ExtResource("52_table")
+repeat = false
 
 [node name="DeskLamp" parent="House" unique_id=1122355081 instance=ExtResource("2_tj1cq")]
 unique_name_in_owner = true
-position = Vector2(11049.108, -1115)
+position = Vector2(11049.108, -915)
 scale = Vector2(0.7, 0.7)
 art = ExtResource("lamp_inside_tex")
 color = Color(1, 0.93, 0.8, 1)
@@ -384,7 +396,7 @@ facing = 1
 body_height = 1237.5
 view_range = 5303.571428571428
 room = Vector2(60107.14, 66117.86)
-speed = 1060.7142857142856
+speed = 848.5714285714286
 texture = ExtResource("16_om1")
 candle_radius = 2121.428571428571
 light_position = Vector2(28.995, -1113.75)
@@ -434,7 +446,7 @@ width = 141.42857
 unique_name_in_owner = true
 z_index = 99
 z_as_relative = false
-position = Vector2(61698.484, -13045.398)
+position = Vector2(31602.488, -4706.057)
 script = ExtResource("9_i3l5y")
 
 [node name="Lighting" type="Node2D" parent="." unique_id=543153445]

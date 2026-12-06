@@ -34,10 +34,13 @@ const FRONT_Z := 3
 @export var flee_time := 1.4
 @export var flee_fps := 14.0
 
+## World units from the doctor at which he's on screen: from there on he talks (way there).
+const DOCTOR_SEEN := 4400.0
+
 var _doctor_busy := false
+var _doctor_seen := false  # the player has seen him (he only starts talking then)
 var _guard_awake := false
 var _next_caught_line := ""
-var _radio_static: AudioStreamPlayer  # AudioManager's player while the radio plays
 
 @onready var _street: Street = %Street
 @onready var _doctor: Node2D = %Doctor
@@ -64,12 +67,11 @@ func _ready() -> void:
 
 
 func _build_level() -> void:
-	_dialogue.add_speaker("Radio", _radio, Vector2(0.0, -20.0 * S))
 	add_interact(HATCH_X, "Give the bogeyman what you carry", _deliver, _carrying_something)
 	_build_clinic()
 	_build_graveyard()
 	_build_cinemas()
-	for id in ["clinic", "gate", "cinema", "wall"]:
+	for id in ["patrol", "clinic", "gate", "cinema", "wall"]:  # jakub: "patrol" = past the patrol
 		add_checkpoint(id)
 
 
@@ -85,6 +87,7 @@ func _build_clinic() -> void:
 		_doctor_sleeps()
 	else:
 		_doctor_sits()
+	add_trigger(_bench_x - DOCTOR_SEEN, _bench_x + DOCTOR_SEEN, _on_doctor_seen)
 	add_trigger(_bench_x - 60.0 * S, _bench_x + 250.0 * S, _dialogue.play.bind("doctor_sees_skull"), _doctor_can_talk)
 	add_interact(_bench_x + 40.0 * S, "Give the skull to the doctor", _give_skull, _doctor_can_take_skull)
 
@@ -96,7 +99,21 @@ func _doctor_sits() -> void:
 	_doctor.candle_radius = 0.0
 	_doctor.view_range = _doctor_view
 	_doctor.facing = 1
-	_doctor.run([{"wait": 3.0}, {"say": "doctor_sad"}, {"wait": 9.0}], true)
+	if _doctor_seen:
+		_doctor_talks()
+	else:
+		_doctor.run([])  # quiet until the player sees him (_on_doctor_seen)
+
+
+## He comes into view: on the way there he starts his sad talk at once.
+func _on_doctor_seen() -> void:
+	_doctor_seen = true
+	if not _doctor_busy and not State.flag("skull_taken") and not State.flag("doctor_awake"):
+		_doctor_talks()
+
+
+func _doctor_talks() -> void:
+	_doctor.run([{"say": "doctor_sad"}, {"wait": 9.0}], true)
 
 
 ## The light switch: he gets up with a candle, walks to the switch and relights his lamp.
@@ -188,7 +205,7 @@ func _build_graveyard() -> void:
 
 func _guard_sleeps() -> void:
 	_guard_awake = false
-	_stop_static()
+	stop_radio_music()  # he switches it off before he dozes off again
 	_guard.view_range = 0.0
 	_guard.candle_radius = 0.0
 	_guard.facing = -1
@@ -201,8 +218,7 @@ func _on_radio() -> void:
 		return
 	_guard_awake = true
 	AudioManager.play_sfx("objects/switch_radio")
-	_radio_static = AudioManager.play_sfx("objects/radio_static", -6.0, 0.0)  # until he dozes off again
-	_dialogue.play("radio_on")
+	play_radio_music(_radio.global_position)  # music, until he switches it off
 	_guard.run([
 		{"wait": 0.7},
 		{"call": _guard_wakes},
@@ -240,26 +256,9 @@ func _watchman_patrols() -> void:
 	], true)
 
 
-## Fades the radio static out (the guard dozed off again, or the level is left).
-func _stop_static() -> void:
-	var p := _radio_static
-	_radio_static = null
-	if p == null or not is_instance_valid(p) or not p.playing:
-		return
-	var stream := p.stream
-	var tw := p.create_tween()  # the player belongs to AudioManager, so this outlives the level
-	tw.tween_property(p, "volume_db", -60.0, 0.5)
-	tw.tween_callback(func() -> void:
-		if p.stream == stream:  # not reused by another sound meanwhile
-			p.stop())
-
-
-func _exit_tree() -> void:
-	_stop_static()  # caught or level left while the radio plays
-
-
 ## The radio's red light goes dark and the tentacle can't use it any more.
 func _radio_off() -> void:
+	stop_radio_music()
 	(%RadioTarget as TentacleTarget).enabled = false
 	(%DotShine as LightSource).enabled = false
 	%DotUnlit.visible = false

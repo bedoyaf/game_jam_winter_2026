@@ -27,10 +27,6 @@
 		"priority": "bark",
 		"lines": [["Guard", "(snores)", "characters/snoring"]]
 	},
-	"radio_on": {
-		"priority": "event",
-		"lines": [["Radio", "*KSSHH*… a-and now, the late news...*KSHH*"]]
-	},
 	"guard_wake": {
 		"priority": "event",
 		"lines": [["Guard", "Huh?! Who's there?!"]]

@@ -21,6 +21,7 @@ func _ready() -> void:
 	var panel: Control = menu.get_node("%SettingsPanel")
 	_check("title", (menu.get_node("%Title") as Label).text == "She will be ok...")
 	settings.pressed.emit()
+	var slither: AudioStreamPlayer = menu._slither
 	var size := menu.get_viewport().get_visible_rect().size
 	var start := tentacle.position
 	_check("the tentacle starts off-screen", start.x < 0.0 or start.x > size.x or start.y > size.y)
@@ -33,6 +34,7 @@ func _ready() -> void:
 	_check("the tug opens the settings", panel.visible)
 	await get_tree().create_timer(0.6).timeout
 	_check("the tentacle went back", not tentacle.is_busy())
+	_check("the slither sound played and faded out with it", slither != null and not slither.playing)
 	print("MENU SELFTEST DONE (%d failed)" % _fails)
 	get_tree().quit()
 

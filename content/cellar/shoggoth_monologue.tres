@@ -100,7 +100,7 @@ item_real = "girl"
 item_fake = "doll"
 before = PackedStringArray("YES\n[pleased]\n[grow_tentacles]", "GIVE HER HERE")
 if_real = PackedStringArray("THE RITUAL...\n[grow_tentacles]", "AT AN END.", "AND NOW...", "I GROW.")
-if_fake = PackedStringArray("NEUGGHHH----\n[anger]", "I SMELL DECEPTION", "THIS IS NOT...\n[lose_tentacles]", "HUMAN CHILD")
+if_fake = PackedStringArray("NEUGGHHH----\n[anger]", "THIS IS NO...\n[lose_tentacles]", "HUMAN CHILD", "YOU FAILED ME!!!", "(*&$^&*#")
 after = PackedStringArray()
 
 [resource]
@@ -108,5 +108,5 @@ script = ExtResource("1_mono")
 meetings = Array[ExtResource("2_meet")]([SubResource("Meeting_1"), SubResource("Meeting_2"), SubResource("Meeting_3"), SubResource("Meeting_4"), SubResource("Meeting_5")])
 effects = Array[ExtResource("3_fx")]([SubResource("Effect_suspicious"), SubResource("Effect_pleased"), SubResource("Effect_anger"), SubResource("Effect_grow_tentacles"), SubResource("Resource_eu33e")])
 good_ending = PackedStringArray("WHAT HAVE YOU DONE?\n[lose_tentacles]", "WHAT HAVE YOU DONE???", "NO!!!\n\n[lose_tentacles]\n", "FOR THIS--\n[lose_tentacles]", "YOU SHALL DIE", "DIE", "(&%&*^%*(&")
-neutral_ending = PackedStringArray("YOU...", "SERVED YOUR PURPOSE.", "BUT YOU MEANT", "TO DECEIVE.", "SUCH INSOLENCE...", "WARRANTS DEATH.", "LEAVE.", "OR JOIN YOUR SISTER...", "IN DEATH.")
+neutral_ending = PackedStringArray("YOU MEANT...\n", "TO DECEIVE ME.\n", "SUCH INSOLENCE...", "WARRANTS DEATH.", "LEAVE.", "OR JOIN YOUR SISTER...", "IN DEATH.")
 bad_ending = PackedStringArray("NAIVE HUMAN\n[grow_tentacles]", "NO FORCE...\n[grow_tentacles]", "CAN STOP ME NOW", "NO FORCE.\n[grow_tentacles]")

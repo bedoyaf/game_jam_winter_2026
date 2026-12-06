@@ -31,6 +31,7 @@ Branch: filip1
 - Cutscene sounds: tentacle_squatch (from Downloads) on the intro grab; extra sfx tracks in intro, neutral and bad endings
 - Forest pass: 2 bush layers in the street parallax (Resource_bush_far/mid), all torches 795.5 high (flame now drawn under the lighting), forest eyes sky-only + fainter (outside_sky_only.gdshader), bush/tree eyes dimmer
 ## Requests to teammates
+- martin: basement.gd `_end_game(scene, ending)` now takes the ending explicitly (each branch passes GOOD/NEUTRAL/BAD), so each ending always plays its own cutscene; sandbox/filip/ending_test checks all three
 - martin: street.tscn parallax got 2 bush layers (bush.png) between your tree layers; remove `Resource_bush_far/mid` from `layers` if unwanted
 - martin/jakub: game flow wired: main_menu.tscn `game_scene` = starting_cutscene (main_menu.gd `_on_play` resets Story first), story_state.gd `ENDING_CUTSCENES` (good/neutral/bad), basement.gd `_leave` plays it after meeting 5; ending cutscenes go to main_menu; project.godot main scene = main_menu.tscn
 - jakub: art pass 3 touched level_bones.tscn (Guard/Watchman/Patrol now animated_npc.gd), level_girl.tscn/.gd (Dad, hanging lamps, Table art, %Doll shown with has_doll), level_dog.gd `_set_gate` calls street `set_garden_gate_open`, outside_level.gd `_update_hatch()` (street `set_hatch`/`hatch_x`), street.tscn (HatchArt, GateArt, GatePost hidden, Fence ends 31414)

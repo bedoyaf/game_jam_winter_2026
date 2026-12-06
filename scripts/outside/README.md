@@ -16,7 +16,7 @@ Owner: **filip** (player, lighting, snow, lamps, NPCs). `outside_level.gd` added
 
 ## OutsideLevel (`outside_level.gd`)
 
-The base script of every act level. **Caught** = the player is lit **and** an active NPC sees them (within `view_range`, facing them, inside its `room`). **Lit** = inside an enabled `LightSource`'s range (and spot cone) and its `room` metadata, and not crouched in cover, unless the light has `ignores_cover` metadata. Lights with `harmless` metadata (the act 3 candle) only look lit. Getting caught reloads the scene at the last checkpoint with the flags from that moment.
+The base script of every act level. **Caught** = the player is lit **and** an active NPC sees them (within `view_range`, facing them, inside its `room`). **Lit** = inside an enabled `LightSource`'s range (and spot cone) and its `room` metadata, and not crouched in cover, unless the light has `ignores_cover` metadata. Lights with `harmless` metadata (the act 3 candle) only look lit. An NPC with a `touch_range` also catches you that close, lit or not, unless you're in cover. Getting caught reloads the scene at the last checkpoint with the flags from that moment.
 
 A level script `extends OutsideLevel`. In `_ready()` it sets `lines_file`, `npcs` and `covers`, then calls `super()`. It overrides `_build_level()` to set up its beats with:
 
@@ -26,7 +26,8 @@ A level script `extends OutsideLevel`. In `_ready()` it sets `lines_file`, `npcs
 | `add_interact(x, prompt, action, enabled)` | An `[E]` prompt near x |
 | `add_checkpoint(id)` | Saves when the player passes the spawn marker `id` |
 | `_teleport(id, sound)` | Door: fade, move to spawn `id` |
-| `_caught(npc)`, `_end(text)` | Catch the player / end the act |
+| `_caught(npc)`, `_end(text)` | Catch the player / end the act (it goes straight to the basement) |
+| `play_radio_music(at)`, `stop_radio_music()` | A radio switched on: `radio_music.wav` loops at `at` until switched off |
 | `State.flag(name)`, `State.set_flag(name)` | Story flags; they survive the reload after being caught |
 
 Optional overrides: `_check_hints()`, `_carried_item()`, `_is_indoors(x)`, `_before_teleport(id)`, `_caught_line(npc)`.

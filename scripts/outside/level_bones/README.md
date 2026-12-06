@@ -19,7 +19,10 @@ Test: `godot --headless --path . res://sandbox/jakub/bones_test/bones_selftest.t
 
 **Way back:** the kids are gone, the guard still sleeps, and the doctor dozed off on his bench in the dark (his lamp is off). The racket wakes the **guard** for good: the sleeping `Guard` hides, his radio goes dark and stops working, and he patrols the graveyard gate as the `Watchman` node (its `PointA`/`PointB` markers) with a flashlight, grumbling about kids; slip past behind him or crouch in the new `GateBushes`. **Good deed:** switch his lamp on with the tentacle (the light switch), walk up to him, and when he has asked about the skull, `[E] Give the skull to the doctor`. You get his plastic skull. Deliver at the hatch.
 
-Checkpoints (spawns): `start`, `clinic`, `gate`, `cinema`, `wall`.
+Checkpoints (spawns): `start`, `patrol` (past the patrol), `clinic`, `gate`, `cinema`, `wall`.
+The patrol has `touch_range`: right next to him and not in a cover = caught, even in the dark.
+The doctor (way there) starts talking once he's on screen (`DOCTOR_SEEN`). The guard's radio plays
+`radio_music.wav` (`OutsideLevel.play_radio_music`) until he switches it off.
 
 ## Where things are
 - **Town (shared by all acts), `scenes/outside/street/street.tscn`:** clinic, its lamp, switch, bushes; booth and booth lamp; gate, fence, gravestones, tree; graveyard lamps; gravestone and graveyard-bush covers (`GraveWall`, drawn as bushes).

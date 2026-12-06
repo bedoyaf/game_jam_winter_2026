@@ -304,7 +304,7 @@ shader_parameter/px_per_unit = 0.43811727
 script = ExtResource("1_gjfnr")
 timeline = NodePath("Timeline")
 animation = &"siblings running"
-next_scene = "res://scenes/main_menu.tscn"
+next_scene = "res://scenes/game_over/bad_ending.tscn"
 music_track = "creepy_music"
 lighting = NodePath("Lighting")
 

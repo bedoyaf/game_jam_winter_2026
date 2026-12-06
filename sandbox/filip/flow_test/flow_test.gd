@@ -29,7 +29,7 @@ func _ready() -> void:
 	await _wait(1.0)
 	get_tree().current_scene.end()
 	await _wait(1.5)
-	_check("good ending -> menu", get_tree().current_scene.scene_file_path == "res://scenes/main_menu.tscn")
+	_check("good ending -> its game over screen", get_tree().current_scene.scene_file_path == "res://scenes/game_over/good_ending.tscn")
 	print("FLOW TEST DONE (%d failed)" % _fails)
 	get_tree().quit()
 

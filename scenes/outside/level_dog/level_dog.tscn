@@ -25,6 +25,7 @@
 [ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle_target.tscn" id="20_target"]
 [ext_resource type="Texture2D" uid="uid://bqcykt84xtgkl" path="res://content/sprites/outside/objects/outside/candle.png" id="21_candle"]
 [ext_resource type="Texture2D" uid="uid://dspehvhr1lelv" path="res://content/sprites/outside/other/evil_eyes.png" id="22_eyes"]
+[ext_resource type="PackedScene" uid="uid://ub0xb2hk6hsv" path="res://scenes/outside/newspaper/newspaper.tscn" id="26_doikx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(99000, 7071.4287)
@@ -273,8 +274,23 @@ unique_name_in_owner = true
 z_index = 101
 z_as_relative = false
 
-[node name="PauseMenu" parent="." unique_id=1090441905 instance=ExtResource("12_pause")]
+[node name="PauseMenu" parent="." unique_id=964313137 instance=ExtResource("12_pause")]
 visible = false
+
+[node name="NewspaperSkullGivenDoctor" parent="." unique_id=641332527 instance=ExtResource("26_doikx")]
+position = Vector2(8964, 9)
+text = "NEWS: Doctor receives real-life skull as donation:
+
+\"It's crucial to teach anatomy on the real thing\""
+after_act = 2
+item_was = 1
+
+[node name="NewspaperSkullStolen" parent="." unique_id=232005543 instance=ExtResource("26_doikx")]
+position = Vector2(8835, 17)
+text = "NEWS: GRAVE ROBBED
+Skull vanishes from old cemetery.
+Theft or a sign of the supernatural?"
+after_act = 2
 
 [editable path="Player"]
 [editable path="Player/Tentacle"]

@@ -68,6 +68,7 @@ func _ready() -> void:
 	_build_screen()
 	if not music_track.is_empty():
 		music(music_track)
+	add_child(preload("res://scenes/ui/pause_menu.tscn").instantiate())  # Esc: Resume / Settings / Main Menu  # jakub
 	if timeline:
 		timeline.animation_finished.connect(func(_n: StringName) -> void: end())
 		if autoplay and timeline.has_animation(animation):

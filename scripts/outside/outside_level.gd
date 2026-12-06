@@ -30,6 +30,10 @@ const TENTACLE_COVER_Z := 1  ## behind cover the tentacle draws under it (covers
 const HATCH_PEEK_RANGE := 2600.0  ## the hatch lid lifts a little when you come this close (world units)
 const HATCH_OPEN_RANGE := 1100.0  ## ...and opens wide when you bring something this close
 
+## Draws NPC sight lines and the player's lit/hidden box, and shows lit/dark + checkpoint in the HUD.
+## Off for playing; set it to true here while tuning a level.
+static var show_debug := false
+
 var is_lit := false
 ## The act's dialogue lines (scripts/dialogue/README.md). Set before super._ready().
 var lines_file := ""
@@ -212,11 +216,13 @@ func _reach_checkpoint(id: String) -> void:
 	_flash_time = 1.5
 
 
-## End of the act: freeze and show `text` (the real game hands this to Martin's basement).
-func _end(text: String) -> void:
+## End of the act: freeze and go straight down to Martin's basement. `_text` (what was handed
+## over) is no longer shown.  # jakub: no end screen
+func _end(_text: String) -> void:
 	_freeze()
 	_ended = true
-	_big_label.text = text + "\n\nPress interact to go down to the basement"  # martin: was "play again"
+	State.reset()
+	Story.go_to_basement()
 
 
 # ---------------------------------------------------------------- light & detection
@@ -266,6 +272,52 @@ func npc_sees(npc: Node2D, p: Vector2) -> bool:
 	return true
 
 
+## Right next to an NPC with a `touch_range` and not in cover: caught, even in the dark.  # jakub
+func npc_touches(npc: Node2D, p: Vector2) -> bool:
+	var reach: float = npc.get("touch_range") if "touch_range" in npc else 0.0
+	if reach <= 0.0 or not npc.active or in_cover(p):
+		return false
+	if p.x < npc.room.x or p.x > npc.room.y:
+		return false
+	return absf(p.x - npc.global_position.x) <= reach
+
+
+# ---------------------------------------------------------------- radio  # jakub
+
+const RADIO_MUSIC := preload("res://content/music/radio_music.wav")
+var _radio_music: AudioStreamPlayer2D
+
+
+## A radio switched on: radio_music.wav loops from `at` (heard across the room) until
+## stop_radio_music(). On the Music bus, so the music volume slider covers it.
+func play_radio_music(at: Vector2) -> void:
+	stop_radio_music(0.0)
+	var song := RADIO_MUSIC.duplicate() as AudioStreamWAV
+	song.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	song.loop_end = int(song.get_length() * song.mix_rate)
+	_radio_music = AudioStreamPlayer2D.new()
+	_radio_music.stream = song
+	_radio_music.bus = "Music"
+	_radio_music.max_distance = 12000.0
+	add_child(_radio_music)
+	_radio_music.global_position = at
+	_radio_music.play()
+
+
+## Someone switches the radio off: the music fades out over `fade` seconds.
+func stop_radio_music(fade := 0.4) -> void:
+	if _radio_music == null:
+		return
+	var p := _radio_music
+	_radio_music = null
+	if fade <= 0.0:
+		p.queue_free()
+		return
+	var tw := create_tween()
+	tw.tween_property(p, "volume_db", -60.0, fade)
+	tw.tween_callback(p.queue_free)
+
+
 # ---------------------------------------------------------------- loop
 
 func _process(delta: float) -> void:
@@ -281,22 +333,21 @@ func _process(delta: float) -> void:
 		_player.casts_shadow = not hidden
 		_tentacle.z_index = TENTACLE_COVER_Z if hidden else _tentacle_z
 		is_lit = is_point_lit(p)
-		if is_lit:
-			for npc in npcs:
-				if npc_sees(npc, p):
-					_caught(npc)
-					break
+		for npc in npcs:
+			if (is_lit and npc_sees(npc, p)) or npc_touches(npc, p):  # jakub: touch_range
+				_caught(npc)
+				break
 	_update_hatch()
 	_update_hud()
-	_debug.queue_redraw()
+	if show_debug:
+		_debug.queue_redraw()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_pressed("interact"):
 		return
-	if _ended:
-		State.reset()
-		Story.go_to_basement()  # martin: the delivered item goes to the basement (was: replay the act)
+	if _ended:  # already on the way down to the basement (see _end)
+		return
 	elif not _frozen:
 		var it := _nearest_interact()
 		if not it.is_empty():
@@ -342,6 +393,8 @@ func _caught(npc: Node2D) -> void:
 # ---------------------------------------------------------------- debug drawing (above the lighting)
 
 func _draw_debug() -> void:
+	if not show_debug:
+		return
 	for npc in npcs:
 		if not npc.active or npc.view_range <= 0.0:
 			continue
@@ -391,10 +444,14 @@ func _make_label(parent: Node, font_size: int) -> Label:
 
 
 func _update_hud() -> void:
-	_hud.text = "A/D move · S crouch · E interact · Left click: tentacle\n" \
-			+ "%s · carrying: %s · checkpoint: %s%s" % [
-				"LIT" if is_lit else "in the dark", _carried_item(), State.checkpoint,
-				"   ✓ CHECKPOINT" if _flash_time > 0.0 else ""]
+	var status := ""
+	if show_debug:
+		status = "%s · carrying: %s · checkpoint: %s" % ["LIT" if is_lit else "in the dark", _carried_item(), State.checkpoint]
+	elif _carried_item() != "nothing":
+		status = "carrying: %s" % _carried_item()
+	if _flash_time > 0.0:
+		status += "   ✓ CHECKPOINT"
+	_hud.text = "A/D move · S crouch · E interact · Left click: tentacle\n" + status
 	var it := {} if _frozen else _nearest_interact()
 	_prompt_label.text = "" if it.is_empty() else "[E] " + str(it["prompt"])
 

@@ -69,6 +69,8 @@ func _ready() -> void:
 		if not call.is_empty():
 			level.call(call)
 	await get_tree().create_timer(wait).timeout
+	if scene.is_empty():
+		print("player x ", level.get_node("%Player").global_position.x)
 	await RenderingServer.frame_post_draw
 	if not out.is_empty():
 		get_viewport().get_texture().get_image().save_png(out)

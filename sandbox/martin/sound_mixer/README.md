@@ -27,3 +27,5 @@ Every looping sound ("channel") plays at once, in sync. Each one has an on/off b
 The sound is an instance of the game prefab `scenes/shoggoth_sound/shoggoth_soundscape.tscn`: edit the mixes there, and the basement uses the same ones. See [scripts/shoggoth_sound/README.md](../../../scripts/shoggoth_sound/README.md) for the mixes, blending and trims.
 
 `sounds/` keeps Martin's WAV originals; the game uses Ogg copies in `content/sfx/shoggoth/`. `whisper.wav`, `deep_breathing.wav` (quiet original) and `drone.mkv` aren't used.
+
+`make_rumble.py` synthesises the basement's rumble loop (`content/sfx/shoggoth/rumble.ogg`); see the shoggoth sound README.

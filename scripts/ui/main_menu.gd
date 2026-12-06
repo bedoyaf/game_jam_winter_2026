@@ -23,6 +23,7 @@ var _actions := {}  # TentacleTarget -> Callable
 var _lamp: LightSource
 var _flicker_wait := 1.5
 var _whisper_wait := 6.0
+var _slither: AudioStreamPlayer  # the tentacle's sound while it reaches
 
 @onready var _tentacle: Tentacle = %Tentacle
 
@@ -63,7 +64,7 @@ func _reach(button: Button, target: TentacleTarget) -> void:
 	target.position = Vector2(button.size.x * randf_range(0.3, 0.7), button.size.y * 0.5)
 	_tentacle.position = _offscreen_start(target.global_position)
 	if _tentacle.reach_to(target):
-		AudioManager.play_sfx("shoggoth/slither", -6.0)
+		_slither = AudioManager.play_sfx("shoggoth/slither", -6.0)
 
 
 ## A point just outside the screen: below, left or right of the button, so it creeps in from there.
@@ -80,11 +81,24 @@ func _offscreen_start(goal: Vector2) -> Vector2:
 
 func _on_tugged(button: Button, target: TentacleTarget) -> void:
 	AudioManager.play_sfx("ui/click")
+	_fade_slither()
 	var tween := create_tween()
 	button.pivot_offset = button.size * 0.5
 	tween.tween_property(button, "scale", Vector2(0.92, 0.92), 0.06)
 	tween.tween_property(button, "scale", Vector2.ONE, 0.12)
 	(_actions[target] as Callable).call()
+
+
+## The slither fades out while the tentacle whips back (and the screen fades on Play), so it doesn't
+## run on into the next scene. The tween lives on AudioManager, which outlives this menu.
+func _fade_slither() -> void:
+	if _slither == null or not _slither.playing:
+		return
+	var p := _slither
+	_slither = null
+	var fade := AudioManager.create_tween()
+	fade.tween_property(p, "volume_db", -60.0, 0.3)  # SceneManager's fade to black
+	fade.tween_callback(p.stop)
 
 
 ## A short burst of the lamp cutting out and back in.
