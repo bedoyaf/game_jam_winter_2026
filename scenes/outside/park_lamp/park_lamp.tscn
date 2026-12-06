@@ -1,7 +1,6 @@
 [gd_scene format=4]
 
 [ext_resource type="Script" path="res://scripts/outside/park_lamp/park_lamp.gd" id="1_park_lamp"]
-[ext_resource type="Script" path="res://scripts/outside/unlit.gd" id="2_unlit"]
 [ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle_target.tscn" id="3_target"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/torch1.png" id="4_torch1"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/torch2.png" id="5_torch2"]
@@ -66,10 +65,9 @@ offset = Vector2(-85, -270)
 region_enabled = true
 region_rect = Rect2(940, 80, 330, 1360)
 
-[node name="Unlit" type="Node2D" parent="."]
-script = ExtResource("2_unlit")
+[node name="Flame" type="Node2D" parent="."]
 
-[node name="Bulb" type="AnimatedSprite2D" parent="Unlit"]
+[node name="Bulb" type="AnimatedSprite2D" parent="Flame"]
 unique_name_in_owner = true
 sprite_frames = SubResource("SpriteFrames_torch")
 animation = &"burn"

@@ -27,6 +27,9 @@ const DARK_SHAKE := 90.0  ## screen shake at a full dark meter (world units); gr
 const HAUNT_SHAKE := 10.0  ## constant tiny tremble on the way out of the park with Buddy
 const HAUNT_EYES := 4  ## eyes always watching on the way out of the park with Buddy
 const EYES_TEX := preload("res://content/sprites/outside/other/evil_eyes.png")
+const EYES_SHADER := preload("res://content/shaders/outside_sky_only.gdshader")
+const EYES_ALPHA := 0.6  ## the forest eyes are faint: far away in the dark
+const EYES_SIZE := Vector2(190, 88)
 const EYES_REGION := Rect2(731, 449, 987, 457)  ## the drawn pair of eyes in that image
 const GATE_CLOSED_W := 120.0  ## the closed gate is a thin bar at its park end; open, it swings wide
 const GATE_SWING := 0.5  ## seconds to swing open or shut
@@ -43,6 +46,9 @@ const SPAWN_LAMPS := {"park": 0, "middle": 3, "dog": 6}
 var _dark := 0.0
 var _whispered := false
 var _dark_overlay: ColorRect
+## The dark meter's heartbeat: louder and faster as it fills. Its own player (on the SFX bus),
+## because AudioManager's one-shots can't follow the meter's volume and speed every frame.
+var _heart: AudioStreamPlayer
 var _eyes: Node2D
 var _trap_lit_at := -10.0
 var _kick := 0.0  # one-off shake left (world units), see _shake()
@@ -101,9 +107,30 @@ func _build_dark() -> void:
 	_fade.get_parent().move_child(_dark_overlay, 0)  # under the HUD labels
 	_eyes = Node2D.new()
 	_eyes.z_as_relative = false
-	_eyes.z_index = 101  # above the lighting, like Unlit
+	_eyes.z_index = 101  # above the lighting, like Unlit, but only over the sky: far behind everything
+	var sky_only := ShaderMaterial.new()
+	sky_only.shader = EYES_SHADER
+	_eyes.material = sky_only
 	add_child(_eyes)
 	_eyes.draw.connect(_draw_eyes)
+	_heart = AudioStreamPlayer.new()
+	_heart.stream = load("res://content/sfx/shoggoth/heart_beat.ogg")
+	_heart.bus = &"SFX"
+	add_child(_heart)
+	_heart.finished.connect(func() -> void:
+		if _dark > 0.01 and not _frozen:
+			_heart.play())  # keep beating even if the file isn't set to loop
+
+
+func _update_heart() -> void:
+	if _dark <= 0.01 or _frozen and _dark < 1.0:
+		if _heart.playing:
+			_heart.stop()
+		return
+	if not _heart.playing:
+		_heart.play()
+	_heart.volume_db = linear_to_db(clampf(_dark * 1.6, 0.0, 1.0))  # full volume from ~60 %
+	_heart.pitch_scale = 1.0 + 0.5 * _dark  # and faster
 
 
 func _process(delta: float) -> void:
@@ -116,6 +143,7 @@ func _process(delta: float) -> void:
 	_held_plush.position = Vector2(110.0 * _player.facing, -230.0 if _player.is_crouching else -380.0)
 	_held_plush.flip_h = _player.facing < 0
 	_update_shake(delta)
+	_update_heart()
 	if _frozen:
 		return
 	var in_park := _player.global_position.x > PARK_X
@@ -158,7 +186,7 @@ func _draw_eyes() -> void:
 		a = maxf(a, 0.45)
 	if a <= 0.0 or _frozen and _dark < 1.0:
 		return
-	var c := Color(1, 1, 1, a)
+	var c := Color(1, 1, 1, a * EYES_ALPHA)
 	var center := _player.global_position
 	var offsets := [Vector2(-1500, -1100), Vector2(1700, -700), Vector2(-2300, -400), Vector2(2400, -1500),
 			Vector2(-900, -1900), Vector2(1100, -2100)]
@@ -170,7 +198,7 @@ func _draw_eyes() -> void:
 		if _dark < start + 0.05 + i * step and not (haunted and i < HAUNT_EYES):
 			break
 		var p: Vector2 = center + offsets[i] + Vector2(0.0, sin(Time.get_ticks_msec() / 400.0 + i) * 40.0)
-		_eyes.draw_texture_rect_region(EYES_TEX, Rect2(p + Vector2(-125, -58), Vector2(250, 116)), EYES_REGION, c)
+		_eyes.draw_texture_rect_region(EYES_TEX, Rect2(p - EYES_SIZE * 0.5, EYES_SIZE), EYES_REGION, c)
 
 
 # ---------------------------------------------------------------- park: candle, lamps, Buddy
@@ -251,7 +279,7 @@ func _leave_candle() -> void:
 
 func _find_dog() -> void:
 	State.set_flag("dog_found")
-	AudioManager.play_sfx("objects/creak_03", -6.0)
+	AudioManager.play_sfx("dog/dog_bark%d" % randi_range(1, 5))  # one of the 5 barks, with the "Woof!"
 	_dialogue.play("buddy_found")
 	_shake(SHAKE_STRENGTH, SHAKE_TIME)
 	_start_shutoff()

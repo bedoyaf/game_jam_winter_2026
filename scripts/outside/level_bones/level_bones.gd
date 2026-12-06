@@ -217,6 +217,7 @@ func _on_radio() -> void:
 	if _guard_awake or State.flag("skull_taken"):
 		return
 	_guard_awake = true
+	AudioManager.play_sfx("objects/switch_radio")
 	play_radio_music(_radio.global_position)  # music, until he switches it off
 	_guard.run([
 		{"wait": 0.7},

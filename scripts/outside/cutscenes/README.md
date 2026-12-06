@@ -26,13 +26,14 @@ Everything is keyframed in one **AnimationPlayer** (the timeline). Pick the `Tim
 |---|---|
 | `timeline`, `animation`, `autoplay` | Which AnimationPlayer and animation play on start |
 | `next_scene` | Where to go when the animation ends: a SceneManager name, e.g. `outside/level_book/level_book`. Empty = stay |
+| `music_track` | Music (name under `content/music/`) started with the cutscene; empty = keep what plays. Endings: good = `good_ending`, neutral + bad = `creepy_music` |
 | `skippable`, `skip_action` | Press E (`interact`) to skip to the end |
 | Darkness: `lighting`, `ambient`, `exposure`, `sky_top`, `sky_horizon` | Darkness of the scene, written to the Lighting node, so it also shows in the editor. Key `ambient` to dim or brighten (0 = pitch black) |
 | Screen: `fade`, `fade_color` | 0 = clear, 1 = covered. Key it to fade in or out |
 | Screen: `letterbox`, `letterbox_size` | Cinema bars: 0 = none, 1 = in |
 | `subtitle_size`, `subtitle_color` | Subtitle look |
 
-Methods for method tracks on the root: `say(text, speaker = "", seconds = 0)` (0 = timed by length), `clear_text()`, `sfx(name)`, `music(name)`, `shake(strength, seconds)`, `end()`. Signal: `finished`.
+Methods for method tracks on the root: `say(text, speaker = "", seconds = 0)` (0 = timed by length), `clear_text()`, `sfx(name)` (sounds still playing when the cutscene ends or is skipped fade out over 0.6 s), `music(name)`, `shake(strength, seconds)`, `end()`. Signal: `finished`.
 
 ## Tentacle prop (`cutscene_tentacle.gd`)
 `length` (0 = in, 1 = at the goal), `goal_node` (aim at a Marker2D, e.g. `Sister/Grab`) or `goal` (an offset), `wiggle`, `thickness`. Key `carrying` on to drag `carry` (an actor) along with the tip. `editor_preview` shows it in the editor. It has the same look as the player's tentacle.

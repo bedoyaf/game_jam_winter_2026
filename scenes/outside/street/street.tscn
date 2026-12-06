@@ -36,6 +36,17 @@ spacing_jitter = 1.0
 height_min = 1800.0
 height_max = 3500.0
 
+[sub_resource type="Resource" id="Resource_bush_far"]
+script = ExtResource("8_0pajq")
+textures = Array[Texture2D]([ExtResource("30_bush")])
+color = Color(0.12, 0.125, 0.15, 1)
+scroll_scale = 0.42
+blur = 40.0
+tree_count = 40
+spacing_jitter = 0.8
+height_min = 500.0
+height_max = 1000.0
+
 [sub_resource type="Resource" id="Resource_t068a"]
 script = ExtResource("8_0pajq")
 color = Color(0.045610547, 0.045610413, 0.06423175, 1)
@@ -43,6 +54,15 @@ scroll_scale = 0.35
 tree_count = 27
 height_min = 1600.0
 height_max = 3300.0
+
+[sub_resource type="Resource" id="Resource_bush_mid"]
+script = ExtResource("8_0pajq")
+textures = Array[Texture2D]([ExtResource("30_bush")])
+color = Color(0.03, 0.03, 0.045, 1)
+tree_count = 30
+spacing_jitter = 0.7
+height_min = 450.0
+height_max = 850.0
 
 [sub_resource type="Resource" id="Resource_nnr1g"]
 script = ExtResource("8_0pajq")
@@ -93,7 +113,7 @@ script = ExtResource("1_street")
 
 [node name="ParallaxTreesOutside" parent="." unique_id=781223445 instance=ExtResource("7_ubcdo")]
 position = Vector2(-17, -5)
-layers = Array[ExtResource("8_0pajq")]([SubResource("Resource_rds30"), SubResource("Resource_t068a"), SubResource("Resource_nnr1g")])
+layers = Array[ExtResource("8_0pajq")]([SubResource("Resource_rds30"), SubResource("Resource_bush_far"), SubResource("Resource_t068a"), SubResource("Resource_bush_mid"), SubResource("Resource_nnr1g")])
 
 [node name="ForegroundBushes" parent="." instance=ExtResource("46_fg_trees")]
 layers = Array[ExtResource("8_0pajq")]([SubResource("Resource_fg_bush_far"), SubResource("Resource_fg_bush_near")])
@@ -149,7 +169,7 @@ offset_right = 4684.8213
 mouse_filter = 2
 color = Color(0.25, 0.25, 0.25, 0)
 
-[node name="HatchArt" type="Node2D" parent="Hatch"]
+[node name="HatchArt" type="Node2D" parent="Hatch" unique_id=2060327131]
 unique_name_in_owner = true
 script = ExtResource("29_rect_art")
 texture = ExtResource("36_hatch")
@@ -227,6 +247,12 @@ offset_right = 25808.8
 mouse_filter = 2
 color = Color(0.46, 0.42, 0.37, 0)
 
+[node name="HouseArt" type="Node2D" parent="OldManHouse" unique_id=873412582]
+unique_name_in_owner = true
+script = ExtResource("29_rect_art")
+texture = ExtResource("33_house")
+repeat = false
+
 [node name="OldManWindow" type="ColorRect" parent="." unique_id=1210391750]
 visible = false
 offset_left = 20241.965
@@ -235,12 +261,6 @@ offset_right = 21479.465
 offset_bottom = -1237.5
 mouse_filter = 2
 color = Color(0.28, 0.27, 0.25, 1)
-
-[node name="HouseArt" type="Node2D" parent="OldManHouse"]
-unique_name_in_owner = true
-script = ExtResource("29_rect_art")
-texture = ExtResource("33_house")
-repeat = false
 
 [node name="OldManWindowFront" type="ColorRect" parent="."]
 unique_name_in_owner = true
@@ -267,9 +287,9 @@ offset_right = 24520.18
 mouse_filter = 2
 color = Color(0.25, 0.21, 0.17, 1)
 
-[node name="OldManWindowLight" type="Node2D" parent="."]
+[node name="OldManWindowLight" type="Node2D" parent="." unique_id=1276556276]
 unique_name_in_owner = true
-position = Vector2(22296.6, -1690.0)
+position = Vector2(22296.6, -1690)
 script = ExtResource("3_ju0i2")
 enabled = false
 color = Color(1, 0.88, 0.7, 1)
@@ -298,7 +318,7 @@ texture = ExtResource("30_bush")
 
 [node name="Porch" parent="." unique_id=1172599521 instance=ExtResource("2_tj1cq")]
 unique_name_in_owner = true
-position = Vector2(23250.0, -1679.4644)
+position = Vector2(23250, -1679.4644)
 color = Color(1, 0.95, 0.85, 1)
 light_range = 2298.2142857142853
 falloff_radius = 804.3749999999998
@@ -310,6 +330,11 @@ offset_right = 31414.0
 mouse_filter = 2
 color = Color(0.2, 0.2, 0.2, 0)
 
+[node name="Art" type="Node2D" parent="Fence" unique_id=801953057]
+script = ExtResource("29_rect_art")
+texture = ExtResource("34_fence")
+flip_alternate = false
+
 [node name="LostDogPoster" type="ColorRect" parent="." unique_id=861023112]
 offset_left = 29876.787
 offset_top = -1025.3572
@@ -317,11 +342,6 @@ offset_right = 30513.215
 offset_bottom = -318.2143
 mouse_filter = 2
 color = Color(0.85, 0.85, 0.82, 1)
-
-[node name="Art" type="Node2D" parent="Fence"]
-script = ExtResource("29_rect_art")
-texture = ExtResource("34_fence")
-flip_alternate = false
 
 [node name="Clinic" type="ColorRect" parent="." unique_id=301321046]
 offset_left = -29169.643
@@ -425,7 +445,6 @@ sink = 0.0
 offset_left = -15248.0
 offset_top = -1071.0
 offset_right = -15177.286
-offset_bottom = 0.0
 mouse_filter = 2
 color = Color(0.2, 0.2, 0.2, 1)
 
@@ -715,7 +734,7 @@ offset_bottom = 67.0
 mouse_filter = 2
 color = Color(0.24, 0.24, 0.25, 0)
 
-[node name="Art" type="Node2D" parent="GraveWall"]
+[node name="Art" type="Node2D" parent="GraveWall" unique_id=950341681]
 script = ExtResource("29_rect_art")
 texture = ExtResource("30_bush")
 sink = 0.0
@@ -731,14 +750,16 @@ color = Color(0.2, 0.2, 0.2, 1)
 [node name="GardenGate" type="ColorRect" parent="." unique_id=1017503885]
 unique_name_in_owner = true
 z_index = -1
-offset_left = 31680.0
-offset_top = -1115.0
-offset_right = 32528.57
+offset_left = 31275.0
+offset_top = -1102.0
+offset_right = 32123.57
+offset_bottom = 13.0
 mouse_filter = 2
 color = Color(0.17, 0.17, 0.17, 0)
 
-[node name="GateArt" type="Node2D" parent="GardenGate"]
+[node name="GateArt" type="Node2D" parent="GardenGate" unique_id=1830028491]
 unique_name_in_owner = true
+position = Vector2(379, 13)
 script = ExtResource("29_rect_art")
 texture = ExtResource("37_gate")
 repeat = false
@@ -753,6 +774,12 @@ offset_right = 31379.465
 mouse_filter = 2
 color = Color(0.3, 0.25, 0.2, 0)
 
+[node name="Art" type="Node2D" parent="Kennel" unique_id=1646094140]
+script = ExtResource("29_rect_art")
+texture = ExtResource("35_kennel")
+height_scale = 1.15
+repeat = false
+
 [node name="KennelDoor" type="ColorRect" parent="." unique_id=514934458]
 visible = false
 z_index = -1
@@ -761,12 +788,6 @@ offset_top = -282.857
 offset_right = 31149.643
 mouse_filter = 2
 color = Color(0.08, 0.08, 0.08, 1)
-
-[node name="Art" type="Node2D" parent="Kennel"]
-script = ExtResource("29_rect_art")
-texture = ExtResource("35_kennel")
-height_scale = 1.15
-repeat = false
 
 [node name="GateButton" type="ColorRect" parent="." unique_id=2001318482]
 unique_name_in_owner = true
@@ -890,7 +911,7 @@ texture = ExtResource("30_bush")
 
 [node name="ParkLamp0" parent="Park" unique_id=1178805653 instance=ExtResource("21_park_lamp")]
 unique_name_in_owner = true
-position = Vector2(35180.355, -795.536)
+position = Vector2(34335, -795.536)
 pole_height = 795.536
 enabled = true
 color = Color(1, 0.92, 0.6, 1)
@@ -899,18 +920,18 @@ falloff_radius = 1060.714
 
 [node name="ParkLamp1" parent="Park" unique_id=578024633 instance=ExtResource("21_park_lamp")]
 unique_name_in_owner = true
-position = Vector2(44196.43, -1944.643)
+position = Vector2(44196.43, -795.536)
 burn_time = 7.0
-pole_height = 1944.643
+pole_height = 795.536
 color = Color(1, 0.6, 0.25, 1)
 light_range = 3535.714
 falloff_radius = 1502.679
 
 [node name="ParkLamp2" parent="Park" unique_id=1671244731 instance=ExtResource("21_park_lamp")]
 unique_name_in_owner = true
-position = Vector2(52151.785, -1944.643)
+position = Vector2(52151.785, -795.536)
 burn_time = 7.0
-pole_height = 1944.643
+pole_height = 795.536
 color = Color(1, 0.6, 0.25, 1)
 light_range = 3535.714
 falloff_radius = 1502.679
@@ -925,19 +946,19 @@ falloff_radius = 1060.714
 
 [node name="ParkLamp4" parent="Park" unique_id=1829584221 instance=ExtResource("21_park_lamp")]
 unique_name_in_owner = true
-position = Vector2(65410.715, -1944.643)
+position = Vector2(65410.715, -795.536)
 burn_time = 7.0
-pole_height = 1944.643
+pole_height = 795.536
 color = Color(1, 0.6, 0.25, 1)
 light_range = 3535.714
 falloff_radius = 1502.679
 
 [node name="ParkLamp5" parent="Park" unique_id=267637655 instance=ExtResource("21_park_lamp")]
 unique_name_in_owner = true
-position = Vector2(70360.71, -1944.643)
+position = Vector2(70360.71, -795.536)
 burn_time = 0.4
 die_time = 0.3
-pole_height = 1944.643
+pole_height = 795.536
 color = Color(1, 0.6, 0.25, 1)
 light_range = 3535.714
 falloff_radius = 1502.679

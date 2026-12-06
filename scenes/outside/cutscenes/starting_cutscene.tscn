@@ -6,8 +6,8 @@
 [ext_resource type="Script" uid="uid://datjhr7fiig5x" path="res://scripts/outside/animated_npc/animated_npc.gd" id="3_bp6b4"]
 [ext_resource type="Script" uid="uid://cptmdb8xkl6xx" path="res://scripts/outside/cutscenes/cutscene_shot.gd" id="3_shot"]
 [ext_resource type="Script" uid="uid://dcdq6mnyba85n" path="res://scripts/outside/cutscenes/cutscene_tentacle.gd" id="4_cut_tentacle"]
-[ext_resource type="Script" path="res://scripts/outside/rect_art/rect_art.gd" id="5_rect_art"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/hatch_closed.png" id="6_hatch"]
+[ext_resource type="Script" uid="uid://bnwby63ye2cbs" path="res://scripts/outside/rect_art/rect_art.gd" id="5_rect_art"]
+[ext_resource type="Texture2D" uid="uid://cch4b1wi0d770" path="res://content/sprites/outside/objects/outside/hatch_closed.png" id="6_hatch"]
 [ext_resource type="Texture2D" uid="uid://cnqipi1qc1m7a" path="res://content/sprites/outside/player/player_right_facing1.png" id="14_t50al"]
 [ext_resource type="Texture2D" uid="uid://rrq82y53ir7t" path="res://content/sprites/outside/player/player_right_facing2.png" id="15_3kbsp"]
 [ext_resource type="Texture2D" uid="uid://uhmlpxuxdkgb" path="res://content/sprites/outside/player/player_right_running1.png" id="16_g83lc"]
@@ -231,6 +231,163 @@ tracks/7/keys = {
 "method": &"say"
 }]
 }
+tracks/8/type = "method"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath(".")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.1, 0.26, 0.42, 0.54, 0.74, 0.82, 1.06, 1.1, 1.38, 1.4, 1.66, 1.7, 1.94, 2.02, 2.22, 2.34, 2.5, 2.66, 2.78, 2.98, 3.06, 3.3, 3.34, 3.62, 3.64, 3.9, 3.94, 4.18, 4.26, 4.58, 4.9, 5.22, 5.54, 5.86, 6.18, 6.5, 6.82, 7.14, 7.46, 7.5, 7.56, 7.633333, 7.78),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"values": [{
+"args": ["footsteps/snow_01", -8.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_04", -11.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_02", -8.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_05", -11.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_03", -8.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_06", -11.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_04", -8.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_01", -11.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_05", -8.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_02", -11.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_03", -11.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_06", -8.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_04", -11.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_01", -8.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_05", -11.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_02", -8.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_06", -11.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_03", -8.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_01", -11.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_04", -8.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_02", -11.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_05", -8.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_03", -11.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_06", -8.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_04", -11.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_05", -11.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_01", -8.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_06", -11.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_02", -8.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_03", -8.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_04", -8.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_05", -8.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_06", -8.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_01", -8.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_02", -8.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_03", -8.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_04", -8.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_05", -8.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_06", -8.0],
+"method": &"sfx"
+}, {
+"args": ["objects/window_latch", 0.0],
+"method": &"sfx"
+}, {
+"args": ["objects/creak_02", -3.0],
+"method": &"sfx"
+}, {
+"args": ["shoggoth/tentacle_squatch", 0.0],
+"method": &"sfx"
+}, {
+"args": ["footsteps/snow_01", -8.0],
+"method": &"sfx"
+}]
+}
+tracks/9/type = "method"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath(".")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(5.2, 7.6),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": ["shoggoth/whispers_slow", -12.0],
+"method": &"sfx"
+}, {
+"args": ["stings/scare_01", -4.0],
+"method": &"sfx"
+}]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_film"]
 _data = {
@@ -296,7 +453,7 @@ offset_right = -2.0
 offset_bottom = -4.0
 color = Color(0.6814234, 0.6814234, 0.6814234, 0)
 
-[node name="HatchArt" type="Node2D" parent="Control/latch"]
+[node name="HatchArt" type="Node2D" parent="Control/latch" unique_id=1792076865]
 script = ExtResource("5_rect_art")
 texture = ExtResource("6_hatch")
 repeat = false

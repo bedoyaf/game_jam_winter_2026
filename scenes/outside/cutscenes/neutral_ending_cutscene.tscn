@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://co534g7tb7imv"]
+[gd_scene format=4 uid="uid://52nlipb84kbh"]
 
 [ext_resource type="Script" uid="uid://dyjegillq2lw8" path="res://scripts/outside/cutscenes/cutscene.gd" id="1_7dwde"]
 [ext_resource type="PackedScene" uid="uid://jxopqcynmyd2" path="res://scenes/outside/street/street.tscn" id="2_bge6x"]
@@ -17,8 +17,6 @@
 [ext_resource type="Texture2D" uid="uid://cjvf0yqoatvy0" path="res://content/sprites/outside/npcs/child1/child_girl2.png" id="15_0fxuq"]
 [ext_resource type="Texture2D" uid="uid://bn1x48aka6etk" path="res://content/sprites/outside/npcs/child1/child_girl3.png" id="16_wtxlh"]
 [ext_resource type="Texture2D" uid="uid://cruhqvuj2n4po" path="res://content/sprites/outside/npcs/child1/child_girl4.png" id="17_uwu16"]
-[ext_resource type="PackedScene" uid="uid://bjnbe40y7s3u3" path="res://scenes/outside/tentacle/tentacle.tscn" id="18_w4bqi"]
-[ext_resource type="Script" uid="uid://dcdq6mnyba85n" path="res://scripts/outside/cutscenes/cutscene_tentacle.gd" id="19_h7rma"]
 [ext_resource type="Script" uid="uid://cptmdb8xkl6xx" path="res://scripts/outside/cutscenes/cutscene_shot.gd" id="59_setqa"]
 [ext_resource type="Script" uid="uid://cqnavo2oeeunh" path="res://scripts/outside/cutscenes/cutscene_camera.gd" id="60_8u4yc"]
 [ext_resource type="Script" uid="uid://cx41adyk00prn" path="res://scripts/outside/snow.gd" id="61_cia34"]
@@ -61,66 +59,6 @@ tracks/2/path = NodePath(".:fade")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("LatchTentacle2:length")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("LatchTentacle3:length")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("LatchTentacle4:length")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("LatchTentacle:length")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/7/type = "value"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath("LatchTentacle5:length")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -177,75 +115,35 @@ tracks/3/path = NodePath(".")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.19999999, 5.4666667),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0.19999999, 3.1, 7.266667),
+"transitions": PackedFloat32Array(1, 1, 1),
 "values": [{
-"args": ["Noooo", "", 5.0],
+"args": ["Bastard!", "", 5.0],
 "method": &"say"
 }, {
-"args": ["Master release me please", "", 10.0],
+"args": ["Give her back!", "", 0.0],
+"method": &"say"
+}, {
+"args": ["You said everything will be fine!", "", 10.0],
 "method": &"say"
 }]
 }
-tracks/4/type = "value"
+tracks/4/type = "method"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("LatchTentacle2:length")
+tracks/4/path = NodePath(".")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 9.866667, 13),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [0.0, 1.0, 0.0]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("LatchTentacle3:length")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0, 9.133333, 13),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [0.0, 1.0, 0.0]
-}
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("LatchTentacle4:length")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(0, 9.066667, 13),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [0.0, 1.0, 0.0]
-}
-tracks/7/type = "value"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath("LatchTentacle:length")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
-"times": PackedFloat32Array(0, 10.3, 13),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [0.0, 1.0, 0.0]
-}
-tracks/8/type = "value"
-tracks/8/imported = false
-tracks/8/enabled = true
-tracks/8/path = NodePath("LatchTentacle5:length")
-tracks/8/interp = 1
-tracks/8/loop_wrap = true
-tracks/8/keys = {
-"times": PackedFloat32Array(0, 8.766666, 13),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [0.0, 1.0, 0.0]
+"times": PackedFloat32Array(0.1, 7.2),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": ["shoggoth/drone", -8.0],
+"method": &"sfx"
+}, {
+"args": ["shoggoth/heart_beat", -6.0],
+"method": &"sfx"
+}]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_film"]
@@ -262,14 +160,14 @@ shader_parameter/sky_top = 0.01
 shader_parameter/sky_horizon = 0.06
 shader_parameter/exposure = 1.4
 shader_parameter/ground_depth_falloff = 448.0
-shader_parameter/light_count = 3
-shader_parameter/light_a = PackedVector4Array(0.48728496, 0.60358137, 0, 1, -0.05017572, 0.6041711, 0, 1, 0.62087536, 0.497249, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_b = PackedVector4Array(0.40780768, 4800, 1120, 7, 1, 4800, 1120, 7, 1.5, 495, 173.25, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_c = PackedVector4Array(0.9659258, 0.70710677, 0.04, 0.1, 0.9659258, 0.70710677, 0.04, 0.1, -2, -3, 1, 0.05, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_d = PackedVector4Array(0.05, 48, 0.1, 240, 0.05, 48, 0.1, 240, 0.3, 60, 0.08, 300, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_e = PackedVector4Array(1, 1, 1, 0, 1, 1, 1, 0, 1, 0.8, 0.55, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/ground_uv_y = 0.7653365634854059
-shader_parameter/px_per_unit = 0.06512331
+shader_parameter/light_count = 16
+shader_parameter/light_a = PackedVector4Array(0.5572271, 0.43583858, 0, 1, 0.19013418, 0.4362414, 0, 1, 0.64847106, 0.36321217, 0, 1, 0.6554753, 0.3428669, 0, 1, 1.0221021, 0.44967955, 0, 1, -0.13367094, 0.42933425, 0.7995686, 0.6005748, 0.5572271, 0.43583858, 0, 1, 0.19013418, 0.4362414, 0, 1, 0.64847106, 0.36321217, 0, 1, 0.6554753, 0.3428669, 0, 1, 1.0221021, 0.44967955, 0, 1, -0.13367094, 0.42933425, 0.7995686, 0.6005748, 0.5572271, 0.43583858, 0, 1, 0.19013418, 0.4362414, 0, 1, 0.64847106, 0.36321217, 0, 1, 0.6554753, 0.3428669, 0, 1)
+shader_parameter/light_b = PackedVector4Array(1, 4800, 1120, 7, 1, 4800, 1120, 7, 1.5, 495, 173.25, 7, 1.2, 4596.4287, 1608.75, 7, 1.5, 2298.2144, 804.375, 7, 1.4, 8700, 7425, 7, 1, 4800, 1120, 7, 1, 4800, 1120, 7, 1.5, 495, 173.25, 7, 1.2, 4596.4287, 1608.75, 7, 1.5, 2298.2144, 804.375, 7, 1.4, 8700, 7425, 7, 1, 4800, 1120, 7, 1, 4800, 1120, 7, 1.5, 495, 173.25, 7, 1.2, 4596.4287, 1608.75, 7)
+shader_parameter/light_c = PackedVector4Array(0.9659258, 0.70710677, 0.04, 0.1, 0.9659258, 0.70710677, 0.04, 0.1, -2, -3, 1, 0.05, -2, -3, 1, 0.04, -2, -3, 1, 0.05, 0.9909504, 0.8622574, 0.04, 0.05, 0.9659258, 0.70710677, 0.04, 0.1, 0.9659258, 0.70710677, 0.04, 0.1, -2, -3, 1, 0.05, -2, -3, 1, 0.04, -2, -3, 1, 0.05, 0.9909504, 0.8622574, 0.04, 0.05, 0.9659258, 0.70710677, 0.04, 0.1, 0.9659258, 0.70710677, 0.04, 0.1, -2, -3, 1, 0.05, -2, -3, 1, 0.04)
+shader_parameter/light_d = PackedVector4Array(0.05, 48, 0.1, 240, 0.05, 48, 0.1, 240, 0.3, 60, 0.08, 300, 0, 128, 0.05, 400, 0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0.05, 48, 0.1, 240, 0.05, 48, 0.1, 240, 0.3, 60, 0.08, 300, 0, 128, 0.05, 400, 0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0.05, 48, 0.1, 240, 0.05, 48, 0.1, 240, 0.3, 60, 0.08, 300, 0, 128, 0.05, 400)
+shader_parameter/light_e = PackedVector4Array(1, 1, 1, 0, 1, 1, 1, 0, 1, 0.8, 0.55, 0, 1, 0.9, 0.75, 0, 1, 0.95, 0.85, 0, 1, 0.85, 0.6, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0.8, 0.55, 0, 1, 0.9, 0.75, 0, 1, 0.95, 0.85, 0, 1, 0.85, 0.6, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0.8, 0.55, 0, 1, 0.9, 0.75, 0)
+shader_parameter/ground_uv_y = 0.546319564286364
+shader_parameter/px_per_unit = 0.044480097
 
 [node name="NeutralEndingCutscene" type="Node2D" unique_id=355389814 node_paths=PackedStringArray("timeline", "lighting")]
 script = ExtResource("1_7dwde")
@@ -295,9 +193,6 @@ shape = SubResource("RectangleShape2D_floor")
 
 [node name="Street" parent="." unique_id=2076866749 instance=ExtResource("2_bge6x")]
 unique_name_in_owner = true
-
-[node name="StreetLamp" parent="Street" index="4" unique_id=2144991834]
-flicker = 0.928
 
 [node name="GirlWindowLight" parent="Street" index="10" unique_id=1571615166]
 visible = false
@@ -350,25 +245,6 @@ position = Vector2(0, -380)
 position = Vector2(638, -325)
 rotation = -0.00011398845
 
-[node name="LatchTentacle2" parent="." unique_id=11048028 node_paths=PackedStringArray("goal_node", "carry") instance=ExtResource("18_w4bqi")]
-z_index = 101
-z_as_relative = false
-position = Vector2(3262.0005, -585.0001)
-rotation = -0.0002279769
-script = ExtResource("19_h7rma")
-goal_node = NodePath("../Node2D")
-goal = Vector2(600, -400)
-length = 0.0
-wiggle = 0.4
-thickness = 1.0
-carrying = false
-carry = NodePath("../Sister")
-wave_amplitude = 106.07142857142856
-editor_preview = true
-
-[node name="Line" parent="LatchTentacle2" index="0" unique_id=1580584867]
-width = 141.42857
-
 [node name="Node2D2" type="Node2D" parent="." unique_id=14491670]
 position = Vector2(500, -1449)
 rotation = -0.00011398845
@@ -384,80 +260,6 @@ rotation = -0.00011398845
 [node name="Node2D5" type="Node2D" parent="." unique_id=1995239712]
 position = Vector2(2686.0002, -2374)
 rotation = -0.00011398845
-
-[node name="LatchTentacle3" parent="." unique_id=389581832 node_paths=PackedStringArray("goal_node", "carry") instance=ExtResource("18_w4bqi")]
-z_index = 101
-z_as_relative = false
-position = Vector2(3257.0005, -493.00012)
-rotation = -0.0002279769
-script = ExtResource("19_h7rma")
-goal_node = NodePath("../Node2D2")
-goal = Vector2(600, -400)
-length = 0.0
-wiggle = 0.55
-thickness = 1.0
-carrying = false
-carry = NodePath("../Sister")
-wave_amplitude = 106.07142857142856
-editor_preview = true
-
-[node name="Line" parent="LatchTentacle3" index="0" unique_id=1580584867]
-width = 141.42857
-
-[node name="LatchTentacle4" parent="." unique_id=1968122804 node_paths=PackedStringArray("goal_node", "carry") instance=ExtResource("18_w4bqi")]
-z_index = 101
-z_as_relative = false
-position = Vector2(3266.0005, -704.0001)
-rotation = -0.0002279769
-script = ExtResource("19_h7rma")
-goal_node = NodePath("../Node2D3")
-goal = Vector2(600, -400)
-length = 0.0
-wiggle = 0.45
-thickness = 1.0
-carrying = false
-carry = NodePath("../Sister")
-wave_amplitude = 106.07142857142856
-editor_preview = true
-
-[node name="Line" parent="LatchTentacle4" index="0" unique_id=1580584867]
-width = 141.42857
-
-[node name="LatchTentacle" parent="." unique_id=2042022363 node_paths=PackedStringArray("goal_node", "carry") instance=ExtResource("18_w4bqi")]
-z_index = 101
-z_as_relative = false
-position = Vector2(3255, -821)
-script = ExtResource("19_h7rma")
-goal_node = NodePath("../Node2D4")
-goal = Vector2(600, -400)
-length = 0.0
-wiggle = 0.45
-thickness = 1.0
-carrying = false
-carry = NodePath("../Sister")
-wave_amplitude = 106.07142857142856
-editor_preview = true
-
-[node name="Line" parent="LatchTentacle" index="0" unique_id=1580584867]
-width = 141.42857
-
-[node name="LatchTentacle5" parent="." unique_id=1368542611 node_paths=PackedStringArray("goal_node", "carry") instance=ExtResource("18_w4bqi")]
-z_index = 101
-z_as_relative = false
-position = Vector2(3265, -606)
-script = ExtResource("19_h7rma")
-goal_node = NodePath("../Node2D5")
-goal = Vector2(600, -400)
-length = 0.0
-wiggle = 0.45
-thickness = 1.0
-carrying = false
-carry = NodePath("../Sister")
-wave_amplitude = 106.07142857142856
-editor_preview = true
-
-[node name="Line" parent="LatchTentacle5" index="0" unique_id=1580584867]
-width = 141.42857
 
 [node name="Brother" type="Node2D" parent="." unique_id=2079084791]
 unique_name_in_owner = true
@@ -508,7 +310,7 @@ speed_scale = 0.66
 unique_name_in_owner = true
 z_index = 99
 z_as_relative = false
-position = Vector2(5978.7935, -9404.384)
+position = Vector2(3483.4053, -9814.246)
 script = ExtResource("61_cia34")
 
 [node name="Lighting" type="Node2D" parent="." unique_id=1353288105]
@@ -517,8 +319,3 @@ material = SubResource("ShaderMaterial_nygq4")
 script = ExtResource("63_06hn4")
 
 [editable path="Street"]
-[editable path="LatchTentacle2"]
-[editable path="LatchTentacle3"]
-[editable path="LatchTentacle4"]
-[editable path="LatchTentacle"]
-[editable path="LatchTentacle5"]

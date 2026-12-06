@@ -25,7 +25,7 @@
 	"_beat_2": "The graveyard guard sleeps in his booth. His radio wakes him: not everything should be touched.",
 	"guard_snore": {
 		"priority": "bark",
-		"lines": [["Guard", "(snores)"]]
+		"lines": [["Guard", "(snores)", "characters/snoring"]]
 	},
 	"guard_wake": {
 		"priority": "event",
@@ -122,7 +122,7 @@
 	"_beat_7": "Way back: the doctor dozed off in the dark. Switching his lamp on wakes him; he trades his plastic skull for the real one.",
 	"doctor_snore": {
 		"priority": "bark",
-		"lines": [["Doctor", "(snores)"]]
+		"lines": [["Doctor", "(snores)", "characters/snoring"]]
 	},
 	"watchman_arrives": {
 		"priority": "event",

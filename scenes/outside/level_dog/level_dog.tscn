@@ -40,19 +40,19 @@ shader_parameter/sky_top = 0.01
 shader_parameter/sky_horizon = 0.06
 shader_parameter/exposure = 1.4
 shader_parameter/ground_depth_falloff = 448.0
-shader_parameter/light_count = 4
-shader_parameter/light_a = PackedVector4Array(0.42143354, 0.17551461, 0, 1, 0.88257664, 0.020293137, 0, 1, 0.9009659, -0.031155465, 0, 1, 0.23915128, 0.4659676, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_b = PackedVector4Array(1, 4800, 1120, 7, 1.5, 495, 173.25, 7, 1.2, 4596.4287, 1608.75, 7, 0.9, 700, 250, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_c = PackedVector4Array(0.9659258, 0.70710677, 0.04, 0.1, -2, -3, 1, 0.05, -2, -3, 1, 0.04, -2, -3, 1, 0.02, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_d = PackedVector4Array(0.05, 48, 0.1, 240, 0.3, 60, 0.08, 300, 0, 128, 0.05, 400, 0.6, 50, 0.05, 150, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_e = PackedVector4Array(1, 1, 1, 0, 1, 0.8, 0.55, 0, 1, 0.9, 0.75, 0, 1, 0.75, 0.4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/ground_uv_y = 0.5855658520227192
-shader_parameter/px_per_unit = 0.14864357
+shader_parameter/light_count = 1
+shader_parameter/light_a = PackedVector4Array(0.41065612, 0.6158916, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_b = PackedVector4Array(1.4, 2475, 1060.714, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_c = PackedVector4Array(-2, -3, 1, 0.06, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_d = PackedVector4Array(0.5, 70, 0.1, 400, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_e = PackedVector4Array(1, 0.92, 0.6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/ground_uv_y = 0.7897291491904511
+shader_parameter/px_per_unit = 0.16891314
 
-[node name="LevelDog" type="Node2D" unique_id=1806876260]
+[node name="LevelDog" type="Node2D" unique_id=2392833]
 script = ExtResource("1_level")
 
-[node name="Sky" type="ColorRect" parent="." unique_id=1287210791]
+[node name="Sky" type="ColorRect" parent="." unique_id=946168662]
 z_index = -100
 offset_left = -26517.857
 offset_top = -35357.145
@@ -61,27 +61,28 @@ offset_bottom = 176.78516
 mouse_filter = 2
 color = Color(0, 0, 0.003921569, 1)
 
-[node name="Floor" type="StaticBody2D" parent="." unique_id=1534531204]
+[node name="Floor" type="StaticBody2D" parent="." unique_id=72767810]
 
-[node name="Shape" type="CollisionShape2D" parent="Floor" unique_id=1545125053]
+[node name="Shape" type="CollisionShape2D" parent="Floor" unique_id=1406868948]
 position = Vector2(42428.57, 3535.7144)
 shape = SubResource("RectangleShape2D_floor")
 
-[node name="Street" parent="." unique_id=1294347465 instance=ExtResource("2_street")]
+[node name="Street" parent="." unique_id=1665945971 instance=ExtResource("2_street")]
 unique_name_in_owner = true
 
-[node name="Bounds" type="StaticBody2D" parent="." unique_id=495764847]
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=1306222079]
 
-[node name="Left" type="CollisionShape2D" parent="Bounds" unique_id=1348155273]
+[node name="Left" type="CollisionShape2D" parent="Bounds" unique_id=382154596]
 position = Vector2(498.75003, -5303.5713)
 shape = SubResource("RectangleShape2D_bound")
 
-[node name="Right" type="CollisionShape2D" parent="Bounds" unique_id=1399080173]
+[node name="Right" type="CollisionShape2D" parent="Bounds" unique_id=1671898722]
 position = Vector2(80614.29, -5303.5713)
 shape = SubResource("RectangleShape2D_bound")
 
-[node name="OldMan" type="Node2D" parent="." unique_id=460960837]
+[node name="OldMan" type="Node2D" parent="." unique_id=32022280]
 unique_name_in_owner = true
+visible = false
 texture_filter = 4
 position = Vector2(24131.25, 0)
 script = ExtResource("15_anim")
@@ -96,7 +97,7 @@ active = false
 texture = ExtResource("16_om1")
 light_position = Vector2(24131.25, 0)
 
-[node name="Buddy" type="Node2D" parent="." unique_id=1123618072]
+[node name="Buddy" type="Node2D" parent="." unique_id=779965431]
 unique_name_in_owner = true
 texture_filter = 4
 position = Vector2(77785.71, 0)
@@ -110,11 +111,11 @@ view_range = 0.0
 speed = 2500.0
 texture = ExtResource("17_sit1")
 
-[node name="Candle" type="Node2D" parent="." unique_id=1806280024]
+[node name="Candle" type="Node2D" parent="." unique_id=1478438323]
 unique_name_in_owner = true
 position = Vector2(35533.93, 0)
 
-[node name="Art" type="Sprite2D" parent="Candle" unique_id=277846959]
+[node name="Art" type="Sprite2D" parent="Candle" unique_id=1820769397]
 position = Vector2(0, 60)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("21_candle")
@@ -123,12 +124,12 @@ offset = Vector2(-313, -1037)
 region_enabled = true
 region_rect = Rect2(940, 230, 900, 1050)
 
-[node name="Unlit" type="Node2D" parent="Candle" unique_id=961797433]
+[node name="Unlit" type="Node2D" parent="Candle" unique_id=896917504]
 z_index = 101
 z_as_relative = false
 script = ExtResource("6_unlit")
 
-[node name="Flame" type="Sprite2D" parent="Candle/Unlit" unique_id=1340586347]
+[node name="Flame" type="Sprite2D" parent="Candle/Unlit" unique_id=1715884363]
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("21_candle")
 centered = false
@@ -136,14 +137,14 @@ offset = Vector2(-73, -1017)
 region_enabled = true
 region_rect = Rect2(1180, 250, 150, 170)
 
-[node name="Torch" parent="." unique_id=568332321 instance=ExtResource("19_torch")]
+[node name="Torch" parent="." unique_id=1498203557 instance=ExtResource("19_torch")]
 unique_name_in_owner = true
-position = Vector2(35950, -950)
-pole_height = 950.0
+position = Vector2(37240, -795.536)
+pole_height = 795.536
 color = Color(1, 0.7, 0.35, 1)
 light_range = 2200.0
 
-[node name="Plush" type="Sprite2D" parent="." unique_id=1923167476]
+[node name="Plush" type="Sprite2D" parent="." unique_id=453695165]
 unique_name_in_owner = true
 visible = false
 z_index = 4
@@ -152,43 +153,44 @@ texture = ExtResource("18_plush")
 region_enabled = true
 region_rect = Rect2(362, 310, 1162, 1632)
 
-[node name="TrapEyes" type="Node2D" parent="." unique_id=797403656]
+[node name="TrapEyes" type="Node2D" parent="." unique_id=522903833]
 unique_name_in_owner = true
 position = Vector2(70272.32, -424.286)
 
-[node name="Unlit" type="Node2D" parent="TrapEyes" unique_id=1548299663]
+[node name="Unlit" type="Node2D" parent="TrapEyes" unique_id=92779052]
 z_index = 101
 z_as_relative = false
 script = ExtResource("6_unlit")
 
-[node name="Eyes" type="Sprite2D" parent="TrapEyes/Unlit" unique_id=2107143691]
-scale = Vector2(0.25, 0.25)
+[node name="Eyes" type="Sprite2D" parent="TrapEyes/Unlit" unique_id=1790174136]
+modulate = Color(0.8, 0.8, 0.8, 0.55)
+scale = Vector2(0.18, 0.18)
 texture = ExtResource("22_eyes")
 region_enabled = true
 region_rect = Rect2(731, 449, 987, 457)
 
-[node name="TrapEyesTarget" parent="TrapEyes" unique_id=1509254673 instance=ExtResource("20_target")]
+[node name="TrapEyesTarget" parent="TrapEyes" unique_id=100001192 instance=ExtResource("20_target")]
 unique_name_in_owner = true
 z_index = 101
 z_as_relative = false
 hover_radius = 400.0
 
-[node name="Spawns" type="Node2D" parent="." unique_id=1959214696]
+[node name="Spawns" type="Node2D" parent="." unique_id=1618352685]
 unique_name_in_owner = true
 
-[node name="start" type="Marker2D" parent="Spawns" unique_id=1927189090]
+[node name="start" type="Marker2D" parent="Spawns" unique_id=1625043238]
 position = Vector2(4066.071, 0)
 
-[node name="park" type="Marker2D" parent="Spawns" unique_id=1685162048]
+[node name="park" type="Marker2D" parent="Spawns" unique_id=526693819]
 position = Vector2(35003.57, 0)
 
-[node name="middle" type="Marker2D" parent="Spawns" unique_id=1396866223]
+[node name="middle" type="Marker2D" parent="Spawns" unique_id=1203698249]
 position = Vector2(58692.855, 0)
 
-[node name="dog" type="Marker2D" parent="Spawns" unique_id=829208062]
+[node name="dog" type="Marker2D" parent="Spawns" unique_id=774656087]
 position = Vector2(76017.86, 0)
 
-[node name="Player" parent="." unique_id=1647941465 instance=ExtResource("7_player")]
+[node name="Player" parent="." unique_id=841869527 instance=ExtResource("7_player")]
 unique_name_in_owner = true
 position = Vector2(4066.0715, 0)
 walk_speed = 3005.3571428571427
@@ -197,7 +199,7 @@ acceleration = 30000.0
 friction = 40000.0
 crouch_height = 565.7142857142857
 
-[node name="Tentacle" parent="Player" unique_id=19050463 instance=ExtResource("8_tentacle")]
+[node name="Tentacle" parent="Player" unique_id=1582314748 instance=ExtResource("8_tentacle")]
 unique_name_in_owner = true
 z_index = 101
 z_as_relative = false
@@ -208,11 +210,11 @@ wave_amplitude = 106.07142857142856
 [node name="Line" parent="Player/Tentacle" index="0" unique_id=1580584867]
 width = 141.42857
 
-[node name="HandFlame" type="Node2D" parent="Player" unique_id=2125050279]
+[node name="HandFlame" type="Node2D" parent="Player" unique_id=1680308722]
 unique_name_in_owner = true
 position = Vector2(170, -560)
 
-[node name="Light" type="Node2D" parent="Player/HandFlame" unique_id=1627732275]
+[node name="Light" type="Node2D" parent="Player/HandFlame" unique_id=1069243246]
 script = ExtResource("4_light")
 color = Color(1, 0.75, 0.4, 1)
 energy = 0.9
@@ -225,7 +227,7 @@ halo = 0.05
 halo_size = 150.0
 metadata/harmless = true
 
-[node name="Art" type="Sprite2D" parent="Player/HandFlame" unique_id=1867440135]
+[node name="Art" type="Sprite2D" parent="Player/HandFlame" unique_id=1570655915]
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("21_candle")
 centered = false
@@ -233,12 +235,12 @@ offset = Vector2(-313, -110)
 region_enabled = true
 region_rect = Rect2(940, 230, 900, 1050)
 
-[node name="Unlit" type="Node2D" parent="Player/HandFlame" unique_id=663602673]
+[node name="Unlit" type="Node2D" parent="Player/HandFlame" unique_id=715573640]
 z_index = 101
 z_as_relative = false
 script = ExtResource("6_unlit")
 
-[node name="Flame" type="Sprite2D" parent="Player/HandFlame/Unlit" unique_id=1149774138]
+[node name="Flame" type="Sprite2D" parent="Player/HandFlame/Unlit" unique_id=1777758920]
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("21_candle")
 centered = false
@@ -246,7 +248,7 @@ offset = Vector2(-73, -90)
 region_enabled = true
 region_rect = Rect2(1180, 250, 150, 170)
 
-[node name="HeldPlush" type="Sprite2D" parent="Player" unique_id=354857535]
+[node name="HeldPlush" type="Sprite2D" parent="Player" unique_id=1862781204]
 unique_name_in_owner = true
 visible = false
 position = Vector2(-90, -420)
@@ -255,19 +257,19 @@ texture = ExtResource("18_plush")
 region_enabled = true
 region_rect = Rect2(362, 310, 1162, 1632)
 
-[node name="Snow" type="Node2D" parent="." unique_id=1019346035]
+[node name="Snow" type="Node2D" parent="." unique_id=862542003]
 unique_name_in_owner = true
 z_index = 99
 z_as_relative = false
-position = Vector2(6259.425, -3061.8196)
+position = Vector2(35225.727, -3934.0503)
 script = ExtResource("9_snow")
 
-[node name="Lighting" type="Node2D" parent="." unique_id=1630951809]
+[node name="Lighting" type="Node2D" parent="." unique_id=1467545854]
 z_index = 100
 material = SubResource("ShaderMaterial_nygq4")
 script = ExtResource("11_lighting")
 
-[node name="Debug" type="Node2D" parent="." unique_id=683901273]
+[node name="Debug" type="Node2D" parent="." unique_id=179831315]
 unique_name_in_owner = true
 z_index = 101
 z_as_relative = false

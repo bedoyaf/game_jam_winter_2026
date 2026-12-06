@@ -584,7 +584,7 @@ func _process(delta: float) -> void:
 			if _at_door():
 				_state = State.ENDED
 				neutral_ending.emit()
-				_end_game(neutral_ending_scene)
+				_end_game(neutral_ending_scene, ShoggothMonologue.Ending.NEUTRAL)
 
 
 func _physics_process(delta: float) -> void:
@@ -869,7 +869,7 @@ func _finish_meeting() -> void:
 	if _sequence.ending == ShoggothMonologue.Ending.GOOD:
 		_state = State.ENDED
 		good_ending.emit()
-		_end_game(good_ending_scene)
+		_end_game(good_ending_scene, ShoggothMonologue.Ending.GOOD)
 		return
 	_state = State.CALM
 	_show_prompt("Climb back up the stairs.", 4.0)
@@ -883,7 +883,7 @@ func _bad_ending() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	await _wait(bad_ending_hold)
 	bad_ending.emit()
-	_end_game(bad_ending_scene)
+	_end_game(bad_ending_scene, ShoggothMonologue.Ending.BAD)
 
 
 ## The shoggoth stays, the room shakes and the player has to reach the door.
@@ -896,14 +896,14 @@ func _neutral_ending() -> void:
 	create_tween().tween_property(self, "_ending_rumble", run_rumble, 1.0)
 
 
-## Ends the game: the ending's cutscene (Story.ENDING_CUTSCENES, which leads on
+## Ends the game: the cutscene of `ending` (Story.ENDING_CUTSCENES, which leads on
 ## to `scene`) if it has one, otherwise straight to `scene`, its game over screen.
-func _end_game(scene: String) -> void:
+func _end_game(scene: String, ending: ShoggothMonologue.Ending) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	Story.reset()
 	if scene == "":
 		scene = Story.AFTER_ENDING
-	SceneManager.change_scene(Story.ENDING_CUTSCENES.get(int(_sequence.get("ending", 0)), scene))
+	SceneManager.change_scene(Story.ENDING_CUTSCENES.get(ending, scene))  # filip: the cutscene of the ending that ran
 
 
 func _leave() -> void:
