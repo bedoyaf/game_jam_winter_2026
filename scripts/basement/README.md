@@ -6,7 +6,7 @@
 - Shaders: `content/shaders/basement/` (wood, candle flame, tentacle skin, handwriting) and `content/shaders/basement/post/` (screen passes).
 - **In the game:** the acts load it through `scripts/story/story_state.gd` ([README](../story/README.md)). The story decides the meeting, the delivered items (real or fake) and the actions from earlier meetings. The door leads to the next act, or to the main menu after the ending. Actions it triggers are written back to the story.
 - **Game start:** it's the project's main scene. Started directly (F5, F6, exported build) or from the main menu's Play, the story starts at meeting 1.
-- **Playtest:** tick `playtest` (group **Monologue (playtest)**) and the playtest exports (`meeting`, `brought_real_*`, `past_actions`) decide instead; this only works when run from the editor, so exported builds always play the story. The door follows the same rule for the exported meeting. `exit_scene` overrides the door's destination.
+- **Story only:** the basement always follows the story state; there are no playtest settings any more (removed for the final build).
 - **Test house:** `sandbox/martin/cellar_demo/door_2d.tscn` is a placeholder 2D house; walk with ←/→ and click **Enter** at the cellar door.
 
 **Flow:** you spawn behind the door, go down about 10 steps, and walk toward the pit. Within `trigger_radius` a gust from the pit blows the candles out, eyes appear in the pit and tentacles grow out of the floor. Then the selected meeting of the shoggoth's monologue plays (see [scripts/shoggoth_monologue/README.md](../shoggoth_monologue/README.md)): its opening bubbles, the **Sacrifice the …** button (real or fake item), the reaction and the next demand, or the ending at meeting 5. Then the candles relight and the tentacles recede. Walk back to the door and press **[E]** to leave (see above for where the door leads).
@@ -18,7 +18,7 @@
 
 **Controls:** WASD/arrows to move, mouse to look, Esc opens the in-game menu (Resume / Settings / Main Menu), E to interact, click or Space to advance the dialog.
 
-**Debug keys:** off by default, so players can't trigger them. **F6** switches them on and off while running (or tick `debug_keys` in the Inspector). With them on: T cycles the wood styles and Y the tentacle skins. **1–9** start or end the shoggoth's effects (emotions and actions) in list order. **F3 (debug)** wakes or hides the shoggoth without the dialog; it only works while exploring. While it's shown, walking to the pit does nothing; after hiding it, walking up runs the normal sequence.
+**Debug keys:** off by default. They only work when the game runs **from the Godot editor** with `debug_keys` ticked in the Inspector; exported builds never have them (F6 no longer toggles them). With them on: T cycles the wood styles and Y the tentacle skins. **1–9** start or end the shoggoth's effects (emotions and actions) in list order. **F3 (debug)** wakes or hides the shoggoth without the dialog; it only works while exploring. While it's shown, walking to the pit does nothing; after hiding it, walking up runs the normal sequence.
 
 **Running it fullscreen:** a game embedded in the editor's Game tab can't go fullscreen. Run it from a terminal instead:
 `/home/m/Desktop/Godot_v4.7.2-stable_linux.x86_64 --path /home/m/Desktop/game_jam_winter_2026 --scene res://sandbox/martin/cellar_demo/door_2d.tscn --fullscreen` (use `res://scenes/basement/basement.tscn` to skip the 2D door). The other option is to turn off embedding in the editor's Game tab. The input actions are added at runtime when they're missing, so `project.godot` is not changed.
@@ -37,9 +37,9 @@
 - **Atmosphere:** `ambient_lit`, `ambient_dark`, `fog_density`
 - **Player:** `walk_speed`, `eye_height`, `mouse_sensitivity`, `gaze_depth` and `gaze_turn_time` (when the shoggoth wakes, the view turns into the pit over `gaze_turn_time` and stays locked until the monologue ends)
 - **Sound:** `soundscape_scene` (the shoggoth's looping sound channels, see [scripts/shoggoth_sound/README.md](../shoggoth_sound/README.md)), `sound_wake_time`, `sound_sleep_time`, `rumble_sound`, `rumble_volume_db` (a rumble loop as loud as the room shakes: the camera jolts when it wakes, at the sacrifice and when it retreats, and the effects' `rumble`; silent otherwise). The shoggoth is silent while hidden (the "asleep" mix is all zeros) and fades in as it wakes; each emotion fades in the sound mood with the same tag.
-- **Debug:** `debug_keys` (F6 toggles it while running)
+- **Debug:** `debug_keys` (editor runs only)
 - **Story:** `exit_scene`, `bad_ending_hold`, `run_rumble`, `*_ending_scene`
-- **Monologue (playtest):** `playtest`, `monologue` (the .tres with all lines), `meeting` (1–5), `brought_real_book`, `brought_real_skeleton`, `brought_real_dog`, `brought_real_girl`, `past_actions`
+- **Monologue:** `monologue` (the .tres with all lines)
 - **Shoggoth (effects):** `tentacle_reserve`, `eye_reserve`, `tentacle_appear_time`; signal `action_taken(tag)`
 
 - **Handwriting** (all adjustable while running; **H** in game shows or hides it, independent of the dialog; **J** switches between versions): `handwriting_styles` (one texture per version), `handwriting_style`, `handwriting_fade_time`, `handwriting_wipe`, `handwriting_width`, `handwriting_position`, `handwriting_brightness`, `handwriting_ink_color`, `handwriting_ink_tint`, `handwriting_edge_soften`, `handwriting_glow_color`, `handwriting_glow`, `handwriting_glow_radius`, `handwriting_halo`, `handwriting_pulse`. The versions are in `content/sprites/cellar/handwriting/`: `shoggoth_line_01.png` (joined script) and `shoggoth_line_01_caps.png` (capitals). Each is the red ink taken from Martin's scans (`objects3d/handwriting/*_scan.png`), upscaled 2×, with the page removed. `handwriting.gdshader` softens the edges and adds the glow, a dark halo and the fade/write-in transition. It sits on a layer above the post-processing, so grain and grading don't touch it.

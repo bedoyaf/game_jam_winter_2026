@@ -30,6 +30,7 @@ Branch: martin
 - level_dog: the tentacle grips the candle by its holder (`CANDLE_GRIP`); in hand unchanged.
 - level_girl: parents only see within their own room (`npc_sees` override); fixed Dad staying blind when a lamp/TV was used during his count (`_counting`).
 - player: `size` export (player.gd) scales drawing, shadow, collision; outside_level light/cover/tentacle points and held candle/plush/doll follow it (tell Filip + Jakub).
+- Final build: removed basement F6 debug toggle + playtest settings; debug keys editor-only (`_debug_on()`).
 
 ## Prefabs I made (name → README)
 - Basement (the 3D cellar + shoggoth) → scripts/basement/README.md
