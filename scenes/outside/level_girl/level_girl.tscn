@@ -37,7 +37,7 @@
 [ext_resource type="Texture2D" uid="uid://egyw18fxp3ea" path="res://content/sprites/outside/objects/inside_house/hanging_lamp_of.png" id="hang_off_tex"]
 [ext_resource type="Texture2D" uid="uid://2k2u8gd7gmr8" path="res://content/sprites/outside/objects/inside_house/hanging_lamp_on.png" id="hang_on_tex"]
 [ext_resource type="Texture2D" uid="uid://c2udhh446qf35" path="res://content/sprites/outside/objects/inside_house/lamp_inside.png" id="lamp_inside_tex"]
-[ext_resource type="Texture2D" uid="uid://dxk6ojaetp3rn" path="res://content/sprites/outside/objects/inside_house/table.png" id="table_tex"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/table_with_cloth.png" id="table_tex"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/mom/mom_idle1.png" id="mom_mom_idle1"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/mom/mom_idle2.png" id="mom_mom_idle2"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/mom/mom_right_walking1.png" id="mom_mom_right_walking1"]
@@ -51,6 +51,7 @@
 [ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/fridge.png" id="kit_fridge"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/lower_cabinet.png" id="kit_lower_cabinet"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/upper_cabinet.png" id="kit_upper_cabinet"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/ladder.png" id="ladder_tex"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_oven"]
 animations = [{
@@ -917,12 +918,11 @@ region_enabled = true
 region_rect = Rect2(11, 37, 1956, 2784)
 
 [node name="JunkTable" type="Sprite2D" parent="Attic"]
-position = Vector2(4100.0, -237.4)
-rotation = 3.141593
+position = Vector2(4100.0, -239.6)
 scale = Vector2(0.850, 0.850)
 texture = ExtResource("table_tex")
 region_enabled = true
-region_rect = Rect2(775, 1006, 938, 594)
+region_rect = Rect2(710, 1001, 1043, 599)
 
 [node name="JunkDrawer" type="Sprite2D" parent="Attic"]
 position = Vector2(8200.0, -360.5)
@@ -962,6 +962,14 @@ offset_right = 11491.071
 offset_bottom = -1591.071
 mouse_filter = 2
 color = Color(0.15, 0.17, 0.22, 1)
+
+[node name="Ladder" type="Sprite2D" parent="Attic"]
+position = Vector2(10699.3, -795.0)
+rotation = 0.244346
+scale = Vector2(1.0548, 0.6592)
+texture = ExtResource("ladder_tex")
+region_enabled = true
+region_rect = Rect2(646, 7, 310, 2517)
 
 [node name="WindowUnlit" type="Node2D" parent="Attic" unique_id=1541040372]
 z_index = 101

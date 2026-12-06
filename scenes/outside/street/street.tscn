@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://jxopqcynmyd2"]
 
 [ext_resource type="Script" uid="uid://cabbktek3qfwo" path="res://scripts/outside/street/street.gd" id="1_street"]
-[ext_resource type="PackedScene" path="res://scenes/outside/lamp/lamp.tscn" id="2_tj1cq"]
+[ext_resource type="PackedScene" uid="uid://bvu6rigjxxk8e" path="res://scenes/outside/lamp/lamp.tscn" id="2_tj1cq"]
 [ext_resource type="Script" uid="uid://bp4lde1ocqimy" path="res://scripts/outside/light_source.gd" id="3_ju0i2"]
 [ext_resource type="PackedScene" path="res://scenes/parallax_trees/parallax_trees_outside.tscn" id="7_ubcdo"]
 [ext_resource type="Script" uid="uid://cfyorfpbnk7r0" path="res://scripts/parallax_trees/parallax_tree_layer.gd" id="8_0pajq"]
@@ -28,13 +28,64 @@
 [ext_resource type="PackedScene" path="res://scenes/parallax_trees/parallax_trees.tscn" id="46_fg_trees"]
 [ext_resource type="Texture2D" uid="uid://b4da6l1xwq3fh" path="res://content/sprites/outside/other/ground.png" id="47_ground"]
 [ext_resource type="Texture2D" uid="uid://b0wfubch0qeyh" path="res://content/sprites/outside/objects/outside/outside_sign.png" id="48_sign"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/tree1.png" id="49_tree1"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/tree2.png" id="49_tree2"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/tree3.png" id="49_tree3"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/tree_foreground1.png" id="50_fg_tree1"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/tree_foreground2.png" id="50_fg_tree2"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/tree_foreground3.png" id="50_fg_tree3"]
-[ext_resource type="Script" path="res://scripts/outside/street/park_only.gd" id="51_park_only"]
+[ext_resource type="Texture2D" uid="uid://d37e2f0cswayl" path="res://content/sprites/outside/objects/outside/tree1.png" id="49_tree1"]
+[ext_resource type="Texture2D" uid="uid://6s5rekfmqgkh" path="res://content/sprites/outside/objects/outside/tree2.png" id="49_tree2"]
+[ext_resource type="Texture2D" uid="uid://cnjh6813rtwvl" path="res://content/sprites/outside/objects/outside/tree3.png" id="49_tree3"]
+[ext_resource type="Texture2D" uid="uid://b08yg5ksmlqsy" path="res://content/sprites/outside/objects/outside/tree_foreground1.png" id="50_fg_tree1"]
+[ext_resource type="Texture2D" uid="uid://ksdx0ykef6xv" path="res://content/sprites/outside/objects/outside/tree_foreground2.png" id="50_fg_tree2"]
+[ext_resource type="Texture2D" uid="uid://d3rnwxn20iy0k" path="res://content/sprites/outside/objects/outside/tree_foreground3.png" id="50_fg_tree3"]
+[ext_resource type="Script" uid="uid://dpptbn8evbjkd" path="res://scripts/outside/street/park_only.gd" id="51_park_only"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/bush2.png" id="52_bush2"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/bush3.png" id="53_bush3"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/lantern_off.png" id="54_lantern_off"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/lantern_on.png" id="55_lantern_on"]
+
+[sub_resource type="Resource" id="Resource_rds30"]
+script = ExtResource("8_0pajq")
+color = Color(0.2, 0.21, 0.25, 1)
+tree_count = 55
+spacing_jitter = 1.0
+height_min = 1800.0
+height_max = 3500.0
+
+[sub_resource type="Resource" id="Resource_bush_far"]
+script = ExtResource("8_0pajq")
+textures = Array[Texture2D]([ExtResource("52_bush2"), ExtResource("53_bush3")])
+color = Color(0.12, 0.125, 0.15, 1)
+scroll_scale = 0.42
+blur = 40.0
+base_y = 160.0
+tree_count = 40
+spacing_jitter = 0.8
+height_min = 500.0
+height_max = 1000.0
+
+[sub_resource type="Resource" id="Resource_t068a"]
+script = ExtResource("8_0pajq")
+color = Color(0.045610547, 0.045610413, 0.06423175, 1)
+scroll_scale = 0.35
+tree_count = 27
+height_min = 1600.0
+height_max = 3300.0
+
+[sub_resource type="Resource" id="Resource_bush_mid"]
+script = ExtResource("8_0pajq")
+textures = Array[Texture2D]([ExtResource("52_bush2"), ExtResource("53_bush3")])
+color = Color(0.03, 0.03, 0.045, 1)
+base_y = 110.0
+tree_count = 30
+spacing_jitter = 0.7
+height_min = 450.0
+height_max = 850.0
+
+[sub_resource type="Resource" id="Resource_nnr1g"]
+script = ExtResource("8_0pajq")
+color = Color(0, 0, 0, 1)
+scroll_scale = 0.6
+tree_count = 10
+spacing_jitter = 0.83
+height_min = 2000.0
+height_max = 3900.0
 
 [sub_resource type="Resource" id="Resource_forest_trees"]
 script = ExtResource("8_0pajq")
@@ -44,7 +95,6 @@ scroll_scale = 0.45
 blur = 60.0
 tree_count = 40
 spacing_jitter = 0.8
-height_min = 3500.0
 height_max = 6000.0
 
 [sub_resource type="Resource" id="Resource_forest_bushes"]
@@ -69,51 +119,6 @@ tree_count = 7
 spacing_jitter = 0.9
 height_min = 6800.0
 height_max = 8000.0
-
-[sub_resource type="Resource" id="Resource_rds30"]
-script = ExtResource("8_0pajq")
-color = Color(0.2, 0.21, 0.25, 1)
-tree_count = 55
-spacing_jitter = 1.0
-height_min = 1800.0
-height_max = 3500.0
-
-[sub_resource type="Resource" id="Resource_bush_far"]
-script = ExtResource("8_0pajq")
-textures = Array[Texture2D]([ExtResource("30_bush")])
-color = Color(0.12, 0.125, 0.15, 1)
-scroll_scale = 0.42
-blur = 40.0
-tree_count = 40
-spacing_jitter = 0.8
-height_min = 500.0
-height_max = 1000.0
-
-[sub_resource type="Resource" id="Resource_t068a"]
-script = ExtResource("8_0pajq")
-color = Color(0.045610547, 0.045610413, 0.06423175, 1)
-scroll_scale = 0.35
-tree_count = 27
-height_min = 1600.0
-height_max = 3300.0
-
-[sub_resource type="Resource" id="Resource_bush_mid"]
-script = ExtResource("8_0pajq")
-textures = Array[Texture2D]([ExtResource("30_bush")])
-color = Color(0.03, 0.03, 0.045, 1)
-tree_count = 30
-spacing_jitter = 0.7
-height_min = 450.0
-height_max = 850.0
-
-[sub_resource type="Resource" id="Resource_nnr1g"]
-script = ExtResource("8_0pajq")
-color = Color(0, 0, 0, 1)
-scroll_scale = 0.6
-tree_count = 10
-spacing_jitter = 0.83
-height_min = 2000.0
-height_max = 3900.0
 
 [sub_resource type="Resource" id="Resource_fg_bush_far"]
 script = ExtResource("8_0pajq")
@@ -156,20 +161,20 @@ script = ExtResource("1_street")
 position = Vector2(-17, -5)
 layers = Array[ExtResource("8_0pajq")]([SubResource("Resource_rds30"), SubResource("Resource_bush_far"), SubResource("Resource_t068a"), SubResource("Resource_bush_mid"), SubResource("Resource_nnr1g")])
 
-[node name="ForestBack" parent="." instance=ExtResource("46_fg_trees")]
+[node name="ForestBack" parent="." unique_id=1196195533 instance=ExtResource("46_fg_trees")]
 layers = Array[ExtResource("8_0pajq")]([SubResource("Resource_forest_trees"), SubResource("Resource_forest_bushes")])
 tint = Color(0.03, 0.03, 0.045, 0)
 tint_amount = 1.0
 forest_seed = 11
 
-[node name="ForestFront" parent="." groups=["outdoor_foreground"] instance=ExtResource("46_fg_trees")]
+[node name="ForestFront" parent="." unique_id=85436624 groups=["outdoor_foreground"] instance=ExtResource("46_fg_trees")]
 layers = Array[ExtResource("8_0pajq")]([SubResource("Resource_forest_fg")])
 placement = 1
 tint = Color(0, 0, 0, 0)
 tint_amount = 1.0
 forest_seed = 5
 
-[node name="ParkOnly" type="Node" parent="." node_paths=PackedStringArray("trees")]
+[node name="ParkOnly" type="Node" parent="." unique_id=769934939 node_paths=PackedStringArray("trees")]
 script = ExtResource("51_park_only")
 trees = [NodePath("../ForestBack"), NodePath("../ForestFront")]
 
@@ -270,6 +275,11 @@ mouse_filter = 2
 color = Color(0.3, 0.3, 0.3, 1)
 
 [node name="Bedside" parent="." unique_id=1481585565 instance=ExtResource("2_tj1cq")]
+art = ExtResource("54_lantern_off")
+art_on = ExtResource("55_lantern_on")
+art_bulb = Vector2(1222, 850)
+art_bulb_size = 560.0
+art_height = 800.0
 unique_name_in_owner = true
 position = Vector2(9227, -2646.8)
 scale = Vector2(0.6, 0.6)
@@ -375,6 +385,11 @@ script = ExtResource("29_rect_art")
 texture = ExtResource("30_bush")
 
 [node name="Porch" parent="." unique_id=1172599521 instance=ExtResource("2_tj1cq")]
+art = ExtResource("54_lantern_off")
+art_on = ExtResource("55_lantern_on")
+art_bulb = Vector2(1222, 850)
+art_bulb_size = 560.0
+art_height = 450.0
 unique_name_in_owner = true
 position = Vector2(23250, -1679.4644)
 color = Color(1, 0.95, 0.85, 1)
@@ -403,9 +418,11 @@ mouse_filter = 2
 color = Color(0.85, 0.85, 0.82, 1)
 
 [node name="Clinic" type="ColorRect" parent="." unique_id=301321046]
-offset_left = -28953.0
-offset_top = -3005.357
-offset_right = -20467.287
+offset_left = -26514.0
+offset_top = -2101.0
+offset_right = -18028.287
+offset_bottom = 904.35693
+scale = Vector2(0.70816875, 0.70816875)
 mouse_filter = 2
 color = Color(0.4, 0.39, 0.4, 0)
 
@@ -554,6 +571,11 @@ mouse_filter = 2
 color = Color(0.2, 0.2, 0.2, 1)
 
 [node name="BoothLamp" parent="." unique_id=1813935779 instance=ExtResource("2_tj1cq")]
+art = ExtResource("54_lantern_off")
+art_on = ExtResource("55_lantern_on")
+art_bulb = Vector2(1222, 850)
+art_bulb_size = 560.0
+art_height = 750.0
 unique_name_in_owner = true
 position = Vector2(-35533.93, -2086.071)
 scale = Vector2(0.4, 0.4)
@@ -581,13 +603,13 @@ offset_right = -39865.18
 mouse_filter = 2
 color = Color(0.2, 0.2, 0.2, 1)
 
-[node name="EyesTree" type="Sprite2D" parent="."]
-modulate = Color(0.50, 0.50, 0.55, 1)
-position = Vector2(-44461.0, 40.0)
+[node name="EyesTree" type="Sprite2D" parent="." unique_id=1565231090]
+modulate = Color(0.5, 0.5, 0.55, 1)
+position = Vector2(-44461, 40)
 scale = Vector2(1.8966, 1.8966)
 texture = ExtResource("49_tree3")
 centered = false
-offset = Vector2(-544.0, -2320.0)
+offset = Vector2(-544, -2320)
 region_enabled = true
 region_rect = Rect2(221, 147, 1088, 2320)
 
@@ -627,6 +649,15 @@ color = Color(0.2, 0.2, 0.2, 0)
 script = ExtResource("29_rect_art")
 texture = ExtResource("34_fence")
 flip_alternate = false
+
+[node name="GraveEndTree" type="Sprite2D" parent="."]
+position = Vector2(-84100.0, 40.0)
+scale = Vector2(2.3444, 2.3444)
+texture = ExtResource("49_tree1")
+centered = false
+offset = Vector2(-565.0, -2474.0)
+region_enabled = true
+region_rect = Rect2(235, 16, 1130, 2474)
 
 [node name="FenceTop" type="ColorRect" parent="." unique_id=2030991138]
 visible = false
@@ -866,205 +897,205 @@ hover_radius = 250.0
 [node name="Park" type="Node2D" parent="." unique_id=363438015]
 unique_name_in_owner = true
 
-[node name="Trees" type="Node2D" parent="Park"]
+[node name="Trees" type="Node2D" parent="Park" unique_id=348021124]
 
-[node name="Back1" type="Sprite2D" parent="Park/Trees"]
-modulate = Color(0.55, 0.55, 0.60, 1)
-position = Vector2(38900.0, 40.0)
+[node name="Back1" type="Sprite2D" parent="Park/Trees" unique_id=403891180]
+modulate = Color(0.55, 0.55, 0.6, 1)
+position = Vector2(38900, 40)
 scale = Vector2(1.6101, 1.6101)
 texture = ExtResource("49_tree1")
 centered = false
-offset = Vector2(-565.0, -2474.0)
+offset = Vector2(-565, -2474)
 region_enabled = true
 region_rect = Rect2(235, 16, 1130, 2474)
 
-[node name="Back2" type="Sprite2D" parent="Park/Trees"]
-modulate = Color(0.55, 0.55, 0.60, 1)
-position = Vector2(42535.5, 40.0)
-scale = Vector2(1.8840, 1.8840)
+[node name="Back2" type="Sprite2D" parent="Park/Trees" unique_id=1825005737]
+modulate = Color(0.55, 0.55, 0.6, 1)
+position = Vector2(42535.5, 40)
+scale = Vector2(1.884, 1.884)
 texture = ExtResource("49_tree1")
 centered = false
-offset = Vector2(-565.0, -2474.0)
+offset = Vector2(-565, -2474)
 region_enabled = true
 region_rect = Rect2(235, 16, 1130, 2474)
 
-[node name="Back3" type="Sprite2D" parent="Park/Trees"]
-modulate = Color(0.55, 0.55, 0.60, 1)
-position = Vector2(46129.9, 40.0)
+[node name="Back3" type="Sprite2D" parent="Park/Trees" unique_id=1285574106]
+modulate = Color(0.55, 0.55, 0.6, 1)
+position = Vector2(46129.9, 40)
 scale = Vector2(1.9671, 1.9671)
 texture = ExtResource("49_tree2")
 centered = false
-offset = Vector2(-605.0, -2308.0)
+offset = Vector2(-605, -2308)
 region_enabled = true
 region_rect = Rect2(237, 195, 1210, 2308)
 
-[node name="Back4" type="Sprite2D" parent="Park/Trees"]
-modulate = Color(0.55, 0.55, 0.60, 1)
-position = Vector2(49898.8, 40.0)
+[node name="Back4" type="Sprite2D" parent="Park/Trees" unique_id=651448618]
+modulate = Color(0.55, 0.55, 0.6, 1)
+position = Vector2(49898.8, 40)
 scale = Vector2(1.9503, 1.9503)
 texture = ExtResource("49_tree2")
 centered = false
-offset = Vector2(-605.0, -2308.0)
+offset = Vector2(-605, -2308)
 region_enabled = true
 region_rect = Rect2(237, 195, 1210, 2308)
 
-[node name="Back5" type="Sprite2D" parent="Park/Trees"]
-modulate = Color(0.55, 0.55, 0.60, 1)
-position = Vector2(52882.6, 40.0)
+[node name="Back5" type="Sprite2D" parent="Park/Trees" unique_id=1907049794]
+modulate = Color(0.55, 0.55, 0.6, 1)
+position = Vector2(52882.6, 40)
 scale = Vector2(1.5935, 1.5935)
 texture = ExtResource("49_tree3")
 centered = false
-offset = Vector2(-544.0, -2320.0)
+offset = Vector2(-544, -2320)
 flip_h = true
 region_enabled = true
 region_rect = Rect2(221, 147, 1088, 2320)
 
-[node name="Back6" type="Sprite2D" parent="Park/Trees"]
-modulate = Color(0.55, 0.55, 0.60, 1)
-position = Vector2(55639.5, 40.0)
+[node name="Back6" type="Sprite2D" parent="Park/Trees" unique_id=2011330585]
+modulate = Color(0.55, 0.55, 0.6, 1)
+position = Vector2(55639.5, 40)
 scale = Vector2(1.8503, 1.8503)
 texture = ExtResource("49_tree1")
 centered = false
-offset = Vector2(-565.0, -2474.0)
+offset = Vector2(-565, -2474)
 region_enabled = true
 region_rect = Rect2(235, 16, 1130, 2474)
 
-[node name="Back7" type="Sprite2D" parent="Park/Trees"]
-modulate = Color(0.55, 0.55, 0.60, 1)
-position = Vector2(59326.6, 40.0)
+[node name="Back7" type="Sprite2D" parent="Park/Trees" unique_id=636500193]
+modulate = Color(0.55, 0.55, 0.6, 1)
+position = Vector2(59326.6, 40)
 scale = Vector2(1.6478, 1.6478)
 texture = ExtResource("49_tree1")
 centered = false
-offset = Vector2(-565.0, -2474.0)
+offset = Vector2(-565, -2474)
 flip_h = true
 region_enabled = true
 region_rect = Rect2(235, 16, 1130, 2474)
 
-[node name="Back8" type="Sprite2D" parent="Park/Trees"]
-modulate = Color(0.55, 0.55, 0.60, 1)
-position = Vector2(63524.8, 40.0)
+[node name="Back8" type="Sprite2D" parent="Park/Trees" unique_id=1027667378]
+modulate = Color(0.55, 0.55, 0.6, 1)
+position = Vector2(63524.8, 40)
 scale = Vector2(1.9784, 1.9784)
 texture = ExtResource("49_tree2")
 centered = false
-offset = Vector2(-605.0, -2308.0)
+offset = Vector2(-605, -2308)
 region_enabled = true
 region_rect = Rect2(237, 195, 1210, 2308)
 
-[node name="Back9" type="Sprite2D" parent="Park/Trees"]
-modulate = Color(0.55, 0.55, 0.60, 1)
-position = Vector2(66946.5, 40.0)
+[node name="Back9" type="Sprite2D" parent="Park/Trees" unique_id=1299128768]
+modulate = Color(0.55, 0.55, 0.6, 1)
+position = Vector2(66946.5, 40)
 scale = Vector2(1.8059, 1.8059)
 texture = ExtResource("49_tree1")
 centered = false
-offset = Vector2(-565.0, -2474.0)
+offset = Vector2(-565, -2474)
 flip_h = true
 region_enabled = true
 region_rect = Rect2(235, 16, 1130, 2474)
 
-[node name="Back10" type="Sprite2D" parent="Park/Trees"]
-modulate = Color(0.55, 0.55, 0.60, 1)
-position = Vector2(70407.5, 40.0)
+[node name="Back10" type="Sprite2D" parent="Park/Trees" unique_id=1324848910]
+modulate = Color(0.55, 0.55, 0.6, 1)
+position = Vector2(70407.5, 40)
 scale = Vector2(1.7976, 1.7976)
 texture = ExtResource("49_tree2")
 centered = false
-offset = Vector2(-605.0, -2308.0)
+offset = Vector2(-605, -2308)
 region_enabled = true
 region_rect = Rect2(237, 195, 1210, 2308)
 
-[node name="Back11" type="Sprite2D" parent="Park/Trees"]
-modulate = Color(0.55, 0.55, 0.60, 1)
-position = Vector2(74133.8, 40.0)
+[node name="Back11" type="Sprite2D" parent="Park/Trees" unique_id=1100102867]
+modulate = Color(0.55, 0.55, 0.6, 1)
+position = Vector2(74133.8, 40)
 scale = Vector2(1.7116, 1.7116)
 texture = ExtResource("49_tree3")
 centered = false
-offset = Vector2(-544.0, -2320.0)
+offset = Vector2(-544, -2320)
 region_enabled = true
 region_rect = Rect2(221, 147, 1088, 2320)
 
-[node name="Back12" type="Sprite2D" parent="Park/Trees"]
-modulate = Color(0.55, 0.55, 0.60, 1)
-position = Vector2(77324.0, 40.0)
+[node name="Back12" type="Sprite2D" parent="Park/Trees" unique_id=399708510]
+modulate = Color(0.55, 0.55, 0.6, 1)
+position = Vector2(77324, 40)
 scale = Vector2(1.7793, 1.7793)
 texture = ExtResource("49_tree2")
 centered = false
-offset = Vector2(-605.0, -2308.0)
+offset = Vector2(-605, -2308)
 flip_h = true
 region_enabled = true
 region_rect = Rect2(237, 195, 1210, 2308)
 
-[node name="Front1" type="Sprite2D" parent="Park/Trees"]
-position = Vector2(39900.0, 40.0)
+[node name="Front1" type="Sprite2D" parent="Park/Trees" unique_id=1162075331]
+position = Vector2(39900, 40)
 scale = Vector2(2.6433, 2.6433)
 texture = ExtResource("49_tree2")
 centered = false
-offset = Vector2(-605.0, -2308.0)
+offset = Vector2(-605, -2308)
 flip_h = true
 region_enabled = true
 region_rect = Rect2(237, 195, 1210, 2308)
 
-[node name="Front2" type="Sprite2D" parent="Park/Trees"]
-position = Vector2(45465.6, 40.0)
-scale = Vector2(2.6350, 2.6350)
+[node name="Front2" type="Sprite2D" parent="Park/Trees" unique_id=935720081]
+position = Vector2(45465.6, 40)
+scale = Vector2(2.635, 2.635)
 texture = ExtResource("49_tree3")
 centered = false
-offset = Vector2(-544.0, -2320.0)
+offset = Vector2(-544, -2320)
 flip_h = true
 region_enabled = true
 region_rect = Rect2(221, 147, 1088, 2320)
 
-[node name="Front3" type="Sprite2D" parent="Park/Trees"]
-position = Vector2(50419.8, 40.0)
+[node name="Front3" type="Sprite2D" parent="Park/Trees" unique_id=1396994169]
+position = Vector2(50419.8, 40)
 scale = Vector2(2.4463, 2.4463)
 texture = ExtResource("49_tree2")
 centered = false
-offset = Vector2(-605.0, -2308.0)
+offset = Vector2(-605, -2308)
 region_enabled = true
 region_rect = Rect2(237, 195, 1210, 2308)
 
-[node name="Front4" type="Sprite2D" parent="Park/Trees"]
-position = Vector2(55348.3, 40.0)
+[node name="Front4" type="Sprite2D" parent="Park/Trees" unique_id=1492854698]
+position = Vector2(55348.3, 40)
 scale = Vector2(2.2891, 2.2891)
 texture = ExtResource("49_tree1")
 centered = false
-offset = Vector2(-565.0, -2474.0)
+offset = Vector2(-565, -2474)
 region_enabled = true
 region_rect = Rect2(235, 16, 1130, 2474)
 
-[node name="Front5" type="Sprite2D" parent="Park/Trees"]
-position = Vector2(60948.2, 40.0)
+[node name="Front5" type="Sprite2D" parent="Park/Trees" unique_id=1607204863]
+position = Vector2(60948.2, 40)
 scale = Vector2(2.4073, 2.4073)
 texture = ExtResource("49_tree3")
 centered = false
-offset = Vector2(-544.0, -2320.0)
+offset = Vector2(-544, -2320)
 region_enabled = true
 region_rect = Rect2(221, 147, 1088, 2320)
 
-[node name="Front6" type="Sprite2D" parent="Park/Trees"]
-position = Vector2(66326.3, 40.0)
+[node name="Front6" type="Sprite2D" parent="Park/Trees" unique_id=879042941]
+position = Vector2(66326.3, 40)
 scale = Vector2(2.3852, 2.3852)
 texture = ExtResource("49_tree2")
 centered = false
-offset = Vector2(-605.0, -2308.0)
+offset = Vector2(-605, -2308)
 flip_h = true
 region_enabled = true
 region_rect = Rect2(237, 195, 1210, 2308)
 
-[node name="Front7" type="Sprite2D" parent="Park/Trees"]
-position = Vector2(70629.9, 40.0)
+[node name="Front7" type="Sprite2D" parent="Park/Trees" unique_id=505793173]
+position = Vector2(70629.9, 40)
 scale = Vector2(2.3201, 2.3201)
 texture = ExtResource("49_tree1")
 centered = false
-offset = Vector2(-565.0, -2474.0)
+offset = Vector2(-565, -2474)
 flip_h = true
 region_enabled = true
 region_rect = Rect2(235, 16, 1130, 2474)
 
-[node name="Front8" type="Sprite2D" parent="Park/Trees"]
-position = Vector2(75462.6, 40.0)
+[node name="Front8" type="Sprite2D" parent="Park/Trees" unique_id=190778139]
+position = Vector2(75462.6, 40)
 scale = Vector2(2.2313, 2.2313)
 texture = ExtResource("49_tree3")
 centered = false
-offset = Vector2(-544.0, -2320.0)
+offset = Vector2(-544, -2320)
 flip_h = true
 region_enabled = true
 region_rect = Rect2(221, 147, 1088, 2320)

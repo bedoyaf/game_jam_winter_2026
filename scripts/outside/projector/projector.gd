@@ -5,6 +5,9 @@ extends Node2D
 ## The tentacle can switch it off and on (the box), or reach into the beam just in front of the
 ## lens: that throws a writhing tentacle shadow toward the screen. See scripts/outside/projector/README.md.
 
+const HINT_SPIN_TIME := 8.0  ## seconds per turn of the beam hint (the spiral)
+const HINT_FADE_TIME := 2.0  ## seconds for the hint to fade in (and again to fade out)
+
 ## Switched by the tentacle (or toggle()).
 signal toggled(on: bool)
 ## The tentacle reached into the beam while the projector was on.
@@ -45,6 +48,7 @@ var _hum: AudioStreamPlayer2D  # the running loop, in game only
 @onready var _screen: Node2D = %Screen
 @onready var _switch: TentacleTarget = %Switch
 @onready var _beam_target: TentacleTarget = %BeamTarget
+@onready var _beam_hint: CanvasItem = $BeamTarget/Hint  ## the spiral: "the tentacle can do something here"
 @onready var _shadow: Node2D = %Shadow
 
 
@@ -57,6 +61,12 @@ func _ready() -> void:
 	_shadow.draw.connect(_draw_shadow)
 	_build_hum()
 	set_on(on)
+	var spin := create_tween().set_loops()  # the hint turns slowly
+	spin.tween_property(_beam_hint, "rotation", TAU, HINT_SPIN_TIME).from(0.0)
+	var peak := _beam_hint.modulate.a  # its opacity in the scene is the brightest it gets
+	var pulse := create_tween().set_loops()  # ...and it slowly fades in and out while turning
+	pulse.tween_property(_beam_hint, "modulate:a", peak, HINT_FADE_TIME).from(0.0).set_trans(Tween.TRANS_SINE)
+	pulse.tween_property(_beam_hint, "modulate:a", 0.0, HINT_FADE_TIME).set_trans(Tween.TRANS_SINE)
 
 
 ## Switch quietly (no `toggled`), e.g. from a level script.
@@ -64,6 +74,7 @@ func set_on(value: bool) -> void:
 	on = value
 	_beam.enabled = on
 	_beam_target.enabled = on
+	_beam_hint.visible = on  # the beam can only be touched while it shines
 	if _hum:
 		if on and not _hum.playing:
 			_hum.play()
