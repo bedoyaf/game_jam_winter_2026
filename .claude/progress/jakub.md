@@ -38,6 +38,7 @@ Role: puzzle and sequence design + dialogue (see team table in `doc/design_jakub
 - Tentacle + TentacleTarget, range-only prototype → [scripts/outside/tentacle/README.md](../../scripts/outside/tentacle/README.md) (Filip took over)
 
 ## Done
+- Fix: forest trees no longer show indoors (park_only.gd follows the street's foreground bushes via `outdoors_hint`; interiors sit inside the park's x range)
 - Monster voice in the game: 101 clips (strong FX) in content/sfx/characters/monster/ + voices.json; basement `_speak()` hook, act 3 park lines voiced
 - Voice recording sheet (full dub, 2 voices): sandbox/jakub/voice/ (recording_script.md, lines.csv, make_sheet.py)
 - Background trees: ParallaxTrees default = tree1-3 (no more sprites/tree1.png); graves = tombstone_lighter x1.8; bush4 behind LookoutGraves (hiding spot)

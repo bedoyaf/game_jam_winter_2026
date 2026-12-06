@@ -175,9 +175,10 @@ tint = Color(0, 0, 0, 0)
 tint_amount = 1.0
 forest_seed = 5
 
-[node name="ParkOnly" type="Node" parent="." unique_id=769934939 node_paths=PackedStringArray("trees")]
+[node name="ParkOnly" type="Node" parent="." unique_id=769934939 node_paths=PackedStringArray("trees", "outdoors_hint")]
 script = ExtResource("51_park_only")
 trees = [NodePath("../ForestBack"), NodePath("../ForestFront")]
+outdoors_hint = NodePath("../ForegroundBushes")
 
 [node name="ForegroundBushes" parent="." unique_id=211480704 groups=["outdoor_foreground"] instance=ExtResource("46_fg_trees")]
 layers = Array[ExtResource("8_0pajq")]([SubResource("Resource_fg_bush_far"), SubResource("Resource_fg_bush_near")])
