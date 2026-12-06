@@ -1,0 +1,178 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" uid="uid://dyjegillq2lw8" path="res://scripts/outside/cutscenes/cutscene.gd" id="1_cutscene"]
+[ext_resource type="Script" uid="uid://cqnavo2oeeunh" path="res://scripts/outside/cutscenes/cutscene_camera.gd" id="2_camera"]
+[ext_resource type="PackedScene" uid="uid://jxopqcynmyd2" path="res://scenes/outside/street/street.tscn" id="2_r8rvi"]
+[ext_resource type="Script" uid="uid://datjhr7fiig5x" path="res://scripts/outside/animated_npc/animated_npc.gd" id="3_bp6b4"]
+[ext_resource type="Script" uid="uid://cptmdb8xkl6xx" path="res://scripts/outside/cutscenes/cutscene_shot.gd" id="3_shot"]
+[ext_resource type="Script" uid="uid://dcdq6mnyba85n" path="res://scripts/outside/cutscenes/cutscene_tentacle.gd" id="4_cut_tentacle"]
+[ext_resource type="Script" uid="uid://bnwby63ye2cbs" path="res://scripts/outside/rect_art/rect_art.gd" id="5_rect_art"]
+[ext_resource type="Texture2D" uid="uid://cch4b1wi0d770" path="res://content/sprites/outside/objects/outside/hatch_closed.png" id="6_hatch"]
+[ext_resource type="Texture2D" uid="uid://cnqipi1qc1m7a" path="res://content/sprites/outside/player/player_right_facing1.png" id="14_t50al"]
+[ext_resource type="Texture2D" uid="uid://rrq82y53ir7t" path="res://content/sprites/outside/player/player_right_facing2.png" id="15_3kbsp"]
+[ext_resource type="Texture2D" uid="uid://uhmlpxuxdkgb" path="res://content/sprites/outside/player/player_right_running1.png" id="16_g83lc"]
+[ext_resource type="Texture2D" uid="uid://dc26tbnpg3b03" path="res://content/sprites/outside/player/player_right_running2.png" id="17_b7oc3"]
+[ext_resource type="Texture2D" uid="uid://c5yaunmhx0pr7" path="res://content/sprites/outside/player/player_right_running3.png" id="18_clnpv"]
+[ext_resource type="Texture2D" uid="uid://who33tmtwyd3" path="res://content/sprites/outside/player/player_right_running4.png" id="19_f7hqq"]
+[ext_resource type="Texture2D" uid="uid://bpi33x8fs4v6g" path="res://content/sprites/outside/player/player_right_running5.png" id="20_oi5y7"]
+[ext_resource type="Texture2D" uid="uid://leqalgnlotkr" path="res://content/sprites/outside/player/player_right_running6.png" id="21_cjn86"]
+[ext_resource type="Texture2D" uid="uid://cuso7x717wke6" path="res://content/sprites/outside/player/player_right_running7.png" id="22_mybkw"]
+[ext_resource type="Texture2D" uid="uid://cy2kgk2b2bss5" path="res://content/sprites/outside/player/player_right_running8.png" id="23_wjvx3"]
+[ext_resource type="Texture2D" uid="uid://bajxatuolb35w" path="res://content/sprites/outside/npcs/child1/child_girl1.png" id="34_rtrv0"]
+[ext_resource type="Texture2D" uid="uid://cjvf0yqoatvy0" path="res://content/sprites/outside/npcs/child1/child_girl2.png" id="35_58vtx"]
+[ext_resource type="Texture2D" uid="uid://bn1x48aka6etk" path="res://content/sprites/outside/npcs/child1/child_girl3.png" id="36_mqptb"]
+[ext_resource type="Texture2D" uid="uid://cruhqvuj2n4po" path="res://content/sprites/outside/npcs/child1/child_girl4.png" id="37_k4df8"]
+[ext_resource type="PackedScene" uid="uid://bjnbe40y7s3u3" path="res://scenes/outside/tentacle/tentacle.tscn" id="48_wveht"]
+[ext_resource type="Script" uid="uid://cx41adyk00prn" path="res://scripts/outside/snow.gd" id="49_48t6r"]
+[ext_resource type="Shader" uid="uid://go62g1g0n18j" path="res://content/shaders/outside_lighting.gdshader" id="50_6p8t5"]
+[ext_resource type="Script" uid="uid://e4bkgprr5e5b" path="res://scripts/outside/outside_lighting.gd" id="51_ikgbs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(99000, 7071.4287)
+
+[sub_resource type="Animation" id="Animation_reset"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_main"]
+resource_name = "main"
+length = 15.0
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_film"]
+_data = {
+&"RESET": SubResource("Animation_reset"),
+&"main": SubResource("Animation_main")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nygq4"]
+shader = ExtResource("50_6p8t5")
+shader_parameter/ambient = 0.14
+shader_parameter/sky_top = 0.01
+shader_parameter/sky_horizon = 0.06
+shader_parameter/exposure = 1.4
+shader_parameter/ground_depth_falloff = 448.0
+shader_parameter/light_count = 7
+shader_parameter/light_a = PackedVector4Array(0.47107095, 0.6682629, 0, 1, 0.28269425, 0.6684695, 0, 1, 0.5178935, 0.630994, 0, 1, 0.5214878, 0.6205537, 0, 1, 0.7096253, 0.67536545, 0, 1, 0.116531044, 0.66492504, 0.7995686, 0.6005748, 0.8713321, 0.70146626, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_b = PackedVector4Array(1, 4800, 1120, 7, 1, 4800, 1120, 7, 1.5, 495, 173.25, 7, 1.2, 4596.4287, 1608.75, 7, 1.5, 2298.2144, 804.375, 7, 1.4, 8700, 7425, 7, 1.4, 2475, 1060.714, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_c = PackedVector4Array(0.9659258, 0.70710677, 0.04, 0.1, 0.9659258, 0.70710677, 0.04, 0.1, -2, -3, 1, 0.05, -2, -3, 1, 0.04, -2, -3, 1, 0.05, 0.9909504, 0.8622574, 0.04, 0.05, -2, -3, 1, 0.06, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_d = PackedVector4Array(0.05, 48, 0.1, 240, 0.05, 48, 0.1, 240, 0.3, 60, 0.08, 300, 0, 128, 0.05, 400, 0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0.5, 70, 0.1, 400, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_e = PackedVector4Array(1, 1, 1, 0, 1, 1, 1, 0, 1, 0.8, 0.55, 0, 1, 0.9, 0.75, 0, 1, 0.95, 0.85, 0, 1, 0.85, 0.6, 0, 1, 0.92, 0.6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/ground_uv_y = 0.7249570306183296
+shader_parameter/px_per_unit = 0.02282532
+
+[node name="BasementExitCutscene" type="Node2D" unique_id=355389814 node_paths=PackedStringArray("timeline", "lighting")]
+script = ExtResource("1_cutscene")
+timeline = NodePath("Timeline")
+animation = &"main"
+next_scene = "res://scenes/outside/level_book/level_book.tscn"
+lighting = NodePath("Lighting")
+
+[node name="Sky" type="ColorRect" parent="." unique_id=458341390]
+z_index = -100
+offset_left = -95464.29
+offset_top = -35357.145
+offset_right = 21214.285
+offset_bottom = 176.78516
+mouse_filter = 2
+color = Color(0, 0, 0.003921569, 1)
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=130274642]
+
+[node name="Shape" type="CollisionShape2D" parent="Floor" unique_id=1134015284]
+position = Vector2(-35357.145, 3535.7144)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Street" parent="." unique_id=2076866749 instance=ExtResource("2_r8rvi")]
+show_hatch = false
+unique_name_in_owner = true
+
+[node name="Control" type="Control" parent="." unique_id=559898857]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 2991.0
+offset_top = 2.0
+offset_right = 3031.0
+offset_bottom = 42.0
+
+[node name="latch" type="ColorRect" parent="Control" unique_id=2007452637]
+layout_mode = 0
+offset_left = -945.0
+offset_top = -518.4
+offset_right = -2.0
+offset_bottom = -4.0
+color = Color(0.6814234, 0.6814234, 0.6814234, 0)
+
+[node name="HatchArt" type="Node2D" parent="Control/latch" unique_id=1792076865]
+script = ExtResource("5_rect_art")
+texture = ExtResource("6_hatch")
+repeat = false
+region = Rect2(676, 1000, 1100, 600)
+
+[node name="latchground" type="ColorRect" parent="." unique_id=1682290382]
+offset_left = 2006.0
+offset_top = -61.0
+offset_right = 3021.0
+offset_bottom = -2.0
+color = Color(0.46618116, 0.46618068, 0.4661808, 1)
+
+[node name="Brother" type="Node2D" parent="." unique_id=2079084791]
+unique_name_in_owner = true
+texture_filter = 4
+position = Vector2(2517, 0)
+script = ExtResource("3_bp6b4")
+idle_frames = Array[Texture2D]([ExtResource("14_t50al"), ExtResource("15_3kbsp")])
+idle_fps = 2.0
+move_frames = Array[Texture2D]([ExtResource("16_g83lc"), ExtResource("17_b7oc3"), ExtResource("18_clnpv"), ExtResource("19_f7hqq"), ExtResource("20_oi5y7"), ExtResource("21_cjn86"), ExtResource("22_mybkw"), ExtResource("23_wjvx3")])
+move_fps = 10.0
+npc_name = "Brother"
+snow_puffs = true
+facing = 1
+view_range = 0.0
+texture = ExtResource("14_t50al")
+figure_rect = Rect2(133, 233, 1221, 1804)
+
+[node name="Shots" type="Node2D" parent="." unique_id=596650143]
+
+[node name="Walk" type="Node2D" parent="Shots" unique_id=2389872]
+position = Vector2(2000, -1620)
+script = ExtResource("3_shot")
+priority = 10
+follow_offset = Vector2(1400, -1620)
+follow_damping = 4.0
+
+[node name="LatchClose" type="Node2D" parent="Shots" unique_id=1976127120]
+position = Vector2(2600, -900)
+script = ExtResource("3_shot")
+zoom = 0.32
+blend_time = 0.6
+frame_color = Color(1, 0.6, 0.3, 0.8)
+
+[node name="Reaction" type="Node2D" parent="Shots" unique_id=825220146 node_paths=PackedStringArray("follow")]
+position = Vector2(1300, -700)
+script = ExtResource("3_shot")
+zoom = 0.5
+blend_time = 0.0
+follow = NodePath("../../Brother")
+follow_offset = Vector2(0, -650)
+frame_color = Color(1, 0.35, 0.35, 0.8)
+
+[node name="Camera" type="Camera2D" parent="." unique_id=2138587486]
+position = Vector2(2000, -1620)
+zoom = Vector2(0.2, 0.2)
+position_smoothing_enabled = true
+script = ExtResource("2_camera")
+
+[node name="Timeline" type="AnimationPlayer" parent="." unique_id=1823109127]
+libraries/ = SubResource("AnimationLibrary_film")
+
+[node name="Snow" type="Node2D" parent="." unique_id=438387011]
+unique_name_in_owner = true
+z_index = 99
+z_as_relative = false
+position = Vector2(7784.3223, -24871.324)
+script = ExtResource("49_48t6r")
+
+[node name="Lighting" type="Node2D" parent="." unique_id=1353288105]
+z_index = 100
+material = SubResource("ShaderMaterial_nygq4")
+script = ExtResource("51_ikgbs")
+

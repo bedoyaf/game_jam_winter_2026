@@ -37,6 +37,8 @@ var _tentacle_hint_done := false
 @onready var _girl_window_light: LightSource = _street.girl_window_light
 @onready var _porch: Lamp = _street.porch
 @onready var _window_man: Node2D = %WindowMan
+@onready var _study_sash: Node2D = %StudySash  ## the study window's lower sash  # jakub
+@onready var _study_moon: LightSource = %StudyMoon  ## moonlight through the open window  # jakub
 @onready var _floor_lamp: Lamp = %FloorLamp
 @onready var _desk_lamp: Lamp = %DeskLamp
 @onready var _radio_target: TentacleTarget = %RadioTarget
@@ -168,6 +170,8 @@ func _build_house() -> void:
 	add_checkpoint("study")
 	_book.visible = not State.flag("book_taken")
 	add_interact(SHELF_X, "Take the fairy-tale book", _take_book, _not_flag.bind("book_taken"))
+	_sash_shut_y = _study_sash.position.y  # jakub
+	_set_window_open(State.flag("window_open"), false)  # jakub
 	add_interact(WINDOW_X, "Climb out of the window", _teleport.bind("side_yard", "objects/creak_01"), _has_flag.bind("window_open"))
 	_study_man.active = false
 
@@ -247,7 +251,27 @@ func _open_window() -> void:
 	State.set_flag("window_open")
 	AudioManager.play_sfx("objects/window_latch")
 	AudioManager.play_sfx("objects/creak_02", -4.0)
+	_set_window_open(true, true)  # jakub
 	_dialogue.play("window_open")
+
+
+# jakub: the lower sash slides up in front of the upper one, then the moonlight comes in.
+const SASH_LIFT := 250.0  ## world units the lower sash rises when open
+const MOON_ENERGY := 1.6
+var _sash_shut_y := 0.0
+
+
+func _set_window_open(open: bool, animate: bool) -> void:
+	var y := _sash_shut_y - SASH_LIFT if open else _sash_shut_y
+	_study_moon.enabled = open
+	if not animate:
+		_study_sash.position.y = y
+		_study_moon.energy = MOON_ENERGY
+		return
+	_study_moon.energy = 0.0
+	var tw := create_tween()
+	tw.tween_property(_study_sash, "position:y", y, 1.2).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(_study_moon, "energy", MOON_ENERGY, 1.5)
 
 
 # ---------------------------------------------------------------- conditions

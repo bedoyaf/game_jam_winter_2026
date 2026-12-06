@@ -35,4 +35,4 @@ Checkpoints (spawns): `start`, `park`, `middle` (3320), `dog` (4300). Respawning
 `DARK_TIME`, `DARK_TIME_BACK`, `FOREST_SPEED`, `DARK_SHAKE`, `HAUNT_SHAKE`, `HAUNT_EYES`, `GATE_CLOSED_W`, `GATE_SWING`, `SHUTOFF_DELAY`, `SHUTOFF_INTERVAL`, `SHAKE_STRENGTH`, `SHAKE_TIME`, `FOLLOW_GAP`, `DOG_SPEED`. Lamp burn times and positions are on the `ParkLamp` instances in `street.tscn`.
 
 ## Placeholders
-The candle and flames are boxes. Buddy barks (a random one of `dog/dog_bark1–5`) when you find him. Art: `sandbox/jakub/art_list.md`.
+The candle and flames are boxes. Buddy barks (a random one of `dog/dog_bark1–5`) when you find him. Finding him also plays `shoggoth/rumble` (faded after 2 s); the old man comes out with `objects/door_open`. Art: `sandbox/jakub/art_list.md`.

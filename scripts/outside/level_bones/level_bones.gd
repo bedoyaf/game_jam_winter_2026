@@ -36,6 +36,9 @@ const FRONT_Z := 3
 
 ## World units from the doctor at which he's on screen: from there on he talks (way there).
 const DOCTOR_SEEN := 4400.0
+## The booth guard leans on his booth: dozing, or awake (the radio woke him).  # jakub
+const GUARD_LEAN_SLEEPING: Array[Texture2D] = [preload("res://content/sprites/outside/npcs/guard/guard_leaning_sleeping.png")]
+const GUARD_LEAN_AWAKE: Array[Texture2D] = [preload("res://content/sprites/outside/npcs/guard/guard_leaning_awake.png")]
 
 var _doctor_busy := false
 var _doctor_seen := false  # the player has seen him (he only starts talking then)
@@ -209,6 +212,7 @@ func _guard_sleeps() -> void:
 	_guard.view_range = 0.0
 	_guard.candle_radius = 0.0
 	_guard.facing = -1
+	_guard.idle_frames = GUARD_LEAN_SLEEPING  # jakub
 	_guard.run([{"wait": 2.0}, {"say": "guard_snore"}, {"wait": 5.0}], true)
 
 
@@ -232,6 +236,7 @@ func _guard_wakes() -> void:
 	_guard.view_range = guard_view
 	_guard.candle_radius = guard_flashlight
 	_guard.facing = 0  # both ways
+	_guard.idle_frames = GUARD_LEAN_AWAKE  # jakub
 
 
 ## Way back: the racket woke the guard for good. He leaves his booth (the sleeping Guard node hides,

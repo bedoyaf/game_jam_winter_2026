@@ -281,6 +281,7 @@ func _find_dog() -> void:
 	AudioManager.play_sfx("dog/dog_bark%d" % randi_range(1, 5))  # one of the 5 barks, with the "Woof!"
 	_dialogue.play("buddy_found")
 	_shake(SHAKE_STRENGTH, SHAKE_TIME)
+	_rumble()
 	_start_shutoff()
 
 
@@ -348,7 +349,7 @@ func _build_garden() -> void:
 	_gate_block.shape = shape
 	body.add_child(_gate_block)
 	add_child(body)
-	_gate_block.global_position = Vector2(gate.get_global_rect().end.x - shape.size.x * 0.5, -1500.0)
+	_gate_block.global_position = Vector2(_street.garden_gate_bar_x(), -1500.0)  # jakub: on the shut gate's bar
 	_set_gate(State.flag("gate_open"), false)  # the courtyard starts shut
 	# Back in the garden with Buddy, gate still open: the boy weighs the two choices.  # martin
 	add_trigger(GARDEN_X0, GARDEN_X1, _dialogue.play.bind("garden_choice"),
@@ -417,6 +418,7 @@ func _old_man_thanks() -> void:
 	if State.flag("gave_dog"):
 		return
 	_old_man.global_position.x = DOOR_X
+	AudioManager.play_sfx("objects/door_open")  # he comes out of his door
 	_old_man.facing = 1 if _player.global_position.x >= DOOR_X else -1  # he looks at the boy
 	State.set_flag("gave_dog")
 	State.set_flag("has_plushie")
@@ -467,3 +469,17 @@ func _carried_item() -> String:
 
 func _caught_line(npc: Node2D) -> String:
 	return "eaten" if npc == null else super(npc)
+
+
+## Something big moves in the park when you find Buddy: the 16 s shoggoth/rumble, faded out after a few seconds.
+func _rumble() -> void:
+	var p := AudioManager.play_sfx("shoggoth/rumble", -2.0, 0.0)
+	if not p:
+		return
+	var stream := p.stream
+	var t := p.create_tween()
+	t.tween_interval(2.0)
+	t.tween_property(p, "volume_db", -60.0, 2.0)
+	t.tween_callback(func() -> void:
+		if p.stream == stream:
+			p.stop())

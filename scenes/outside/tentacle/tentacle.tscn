@@ -1,15 +1,21 @@
 [gd_scene format=3 uid="uid://bjnbe40y7s3u3"]
 
 [ext_resource type="Script" uid="uid://2201oj0lekrv" path="res://scripts/outside/tentacle/tentacle.gd" id="1_tentacle"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/player/tentacle_body.png" id="2_body"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/player/tentacle_end.png" id="3_tip"]
 
 [sub_resource type="Curve" id="Curve_taper"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.25), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.65), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [node name="Tentacle" type="Node2D" unique_id=11048028]
 rotation = -0.00011398845
 script = ExtResource("1_tentacle")
 segments = 20
+body_texture = ExtResource("2_body")
+tip_texture = ExtResource("3_tip")
+tip_size = 1.5
+tip_overlap = 6.0
 
 [node name="Line" type="Line2D" parent="." unique_id=1580584867]
 unique_name_in_owner = true

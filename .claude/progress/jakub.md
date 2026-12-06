@@ -38,6 +38,7 @@ Role: puzzle and sequence design + dialogue (see team table in `doc/design_jakub
 - Tentacle + TentacleTarget, range-only prototype → [scripts/outside/tentacle/README.md](../../scripts/outside/tentacle/README.md) (Filip took over)
 
 ## Done
+- Swapped the mislabelled `npcs/dad/*.png` ↔ `npcs/guard/*.png` (same names/uids, so no scene refs changed)
 - Fixed `level_bones.tscn` NPCs (editor saved their exports shifted one field over: patrol stood still, watchman visible) — restored from HEAD
 - Wrote `doc/design_jakub.md` (acts, puzzles, endings, team, build tasks)
 - Act 1 beat-by-beat design `doc/act1_jakub.md` + layout drawings + implementation guide `doc/act1_impl_jakub.md`

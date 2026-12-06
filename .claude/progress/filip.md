@@ -30,7 +30,9 @@ Branch: filip1
 
 - Cutscene sounds: tentacle_squatch (from Downloads) on the intro grab; extra sfx tracks in intro, neutral and bad endings
 - Forest pass: 2 bush layers in the street parallax (Resource_bush_far/mid), all torches 795.5 high (flame now drawn under the lighting), forest eyes sky-only + fainter (outside_sky_only.gdshader), bush/tree eyes dimmer
+- Fix list: act 4 wardrobe is a standing cover (Coats rect full height, spot check no longer needs crouch); act 2 Watchman+Patrol z 3 (in front of bushes); act 3 gate collider on the drawn gate; newspaper text above the paper; street `show_hatch` (off in the intro); brother in the good ending crowd; basement_exit_cutscene.tscn (empty timeline) after meeting 1 (Story.FIRST_EXIT_CUTSCENE); shared scenes/ui/menu_theme.tres (main menu, settings, pause); pause menu Quit
 ## Requests to teammates
+- jakub/martin: menus now share scenes/ui/menu_theme.tres (main_menu.tscn uses it instead of its embedded theme); pause menu got Quit; story_state.next_scene() returns the exit cutscene for meeting 1; newspaper Text moved above the paper (martin); level_dog gate collider uses GATE_DRAWN_FROM/TO; level_girl _check_spot catches you behind the wardrobe standing too
 - martin: basement.gd `_end_game(scene, ending)` now takes the ending explicitly (each branch passes GOOD/NEUTRAL/BAD), so each ending always plays its own cutscene; sandbox/filip/ending_test checks all three
 - martin: street.tscn parallax got 2 bush layers (bush.png) between your tree layers; remove `Resource_bush_far/mid` from `layers` if unwanted
 - martin/jakub: game flow wired: main_menu.tscn `game_scene` = starting_cutscene (main_menu.gd `_on_play` resets Story first), story_state.gd `ENDING_CUTSCENES` (good/neutral/bad), basement.gd `_leave` plays it after meeting 5; ending cutscenes go to main_menu; project.godot main scene = main_menu.tscn
@@ -73,6 +75,9 @@ Branch: filip1
 - jakub (asked by Filip): tentacle.gd plays `shoggoth/tentacle_squatch` on each reach (new exports `sound`, `sound_db`; fades out when back in). level_dog.gd: dark-meter heartbeat sound (`shoggoth/heart_beat`, own AudioStreamPlayer, volume + pitch follow `_dark`). Both READMEs updated.
 - jakub (asked by Filip): level_bones.gd radio: `objects/switch_radio` + `objects/radio_static` on the tentacle (static fades out in `_guard_sleeps`/`_exit_tree`). level_dog.gd: `_find_dog` plays a random `dog/dog_bark1–5` instead of the creak. READMEs updated.
 - jakub (asked by Filip): act2.json: `guard_snore` and `doctor_snore` lines carry the voice `characters/snoring` (bark: only heard when that NPC is on screen).
+- martin (asked by Filip): basement.gd: wooden footsteps while walking (`_footsteps`, export `step_length`) and `objects/door_open` in `_leave()`.
+- jakub (asked by Filip): level_dog.gd: `shoggoth/rumble` (faded after 2 s) when Buddy is found; `objects/door_open` when the old man comes out.
+- jakub (asked by Filip): projector.gd: `objects/projector_running` loops at the lens while on (AudioStreamPlayer2D, exports `running_sound`, `running_db`, `sound_range`); README updated.
 
 ## Doc deviations / open questions
 - Street and house are one scene (level_book.tscn); the house interior sits to the right of the street and doors teleport. Same flow and spawns as the doc.

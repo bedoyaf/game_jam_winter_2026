@@ -1,5 +1,5 @@
 extends CanvasLayer
-## Drop pause_menu.tscn into any level. Esc toggles it.
+## Drop pause_menu.tscn into any level. Esc toggles it: Resume / Settings / Main Menu / Quit (not on web).
 ## Shows the mouse while open and puts back the mouse mode the game had (e.g. captured in 3D).
 
 var _mouse_before := Input.MOUSE_MODE_VISIBLE
@@ -10,6 +10,8 @@ func _ready() -> void:
 	%Resume.pressed.connect(toggle)
 	%Settings.pressed.connect(%SettingsPanel.show)
 	%MainMenu.pressed.connect(func(): Input.mouse_mode = Input.MOUSE_MODE_VISIBLE; SceneManager.change_scene("main_menu"))
+	%Quit.pressed.connect(get_tree().quit)  # filip
+	%Quit.visible = not OS.has_feature("web")  # a web page can't close itself
 
 
 func _unhandled_input(event: InputEvent) -> void:
