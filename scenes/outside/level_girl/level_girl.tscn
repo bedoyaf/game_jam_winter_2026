@@ -981,13 +981,16 @@ unique_name_in_owner = true
 position = Vector2(4066.071, 0)
 
 [node name="porch" type="Marker2D" parent="Spawns" unique_id=1496811264]
-position = Vector2(7425, 0)
+position = Vector2(10643, 0)
 
 [node name="window_out" type="Marker2D" parent="Spawns" unique_id=1796486022]
 position = Vector2(9369.643, 0)
 
 [node name="hall" type="Marker2D" parent="Spawns" unique_id=1796055795]
 position = Vector2(53566.07, 0)
+
+[node name="living" type="Marker2D" parent="Spawns"]
+position = Vector2(61900, 0)
 
 [node name="nook" type="Marker2D" parent="Spawns" unique_id=550789473]
 position = Vector2(75133.93, 0)

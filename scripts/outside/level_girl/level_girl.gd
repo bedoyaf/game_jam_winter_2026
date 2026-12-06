@@ -13,7 +13,6 @@ const LINES := "res://content/dialogue/act4.json"  ## all act 4 lines
 const HOUSE := 3000.0 * S
 const ATTIC := 5000.0 * S
 const HATCH_X := 230.0 * S
-const STREET_DOOR_X := 420.0 * S
 const STREET_WINDOW_X := 530.0 * S
 # house (x from the house's left wall)
 const FRONT_DOOR_X := HOUSE + 25.0 * S
@@ -67,10 +66,12 @@ func _build_level() -> void:
 	# street
 	add_trigger(HATCH_X + 40.0 * S, HATCH_X + 120.0 * S, _dialogue.play.bind("street_intro"))
 	add_interact(HATCH_X, "Give the bogeyman what you carry", _deliver, _carrying_something)
-	add_interact(STREET_DOOR_X, "Go in the front door", _enter_front_door)
+	add_interact(_street.girl_door_x(), "Go in the front door", _enter_front_door)  # martin: follows the house drawing
+	(_spawns.get_node("porch") as Node2D).global_position.x = _street.girl_door_x()  # martin: leaving by the door puts you there
 	add_interact(STREET_WINDOW_X, "Climb in her window", _teleport.bind("attic_window", "objects/creak_01"), _has_flag.bind("window_open"))
 	# house
 	add_interact(FRONT_DOOR_X, "Leave by the front door", _teleport.bind("porch"), _may_leave_by_door)
+	add_checkpoint("living")  # martin: halfway, in the dark doorway of the middle room
 	add_checkpoint("nook")
 	add_interact(LADDER_X, "Climb up to the attic", _teleport.bind("attic", "objects/creak_02"))
 	# attic

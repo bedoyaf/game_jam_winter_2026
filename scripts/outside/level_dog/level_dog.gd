@@ -13,8 +13,7 @@ const LINES := "res://content/dialogue/act3.json"  ## all act 3 lines
 const HATCH_X := 230.0 * S
 const GIRL_X := 530.0 * S
 const DOOR_X := 1365.0 * S
-const GARDEN_X0 := 1458.0 * S  ## the garden: between the house wall and the gate
-const GARDEN_X1 := 1840.0 * S
+const GARDEN_X0 := 1458.0 * S  ## the garden: between the house wall and the gate (_garden_x1())
 const PARK_X := 2060.0 * S  ## the dark rule starts here
 const CANDLE_X := 2010.0 * S
 const DOG_X := 4400.0 * S
@@ -352,7 +351,7 @@ func _build_garden() -> void:
 	_gate_block.global_position = Vector2(_street.garden_gate_bar_x(), -1500.0)  # jakub: on the shut gate's bar
 	_set_gate(State.flag("gate_open"), false)  # the courtyard starts shut
 	# Back in the garden with Buddy, gate still open: the boy weighs the two choices.  # martin
-	add_trigger(GARDEN_X0, GARDEN_X1, _dialogue.play.bind("garden_choice"),
+	add_trigger(GARDEN_X0, _garden_x1(), _dialogue.play.bind("garden_choice"),
 			func() -> bool: return _dog_following() and State.flag("gate_open"))
 	_old_man.active = false
 	if State.flag("dog_locked") and not State.flag("gave_dog"):
@@ -408,8 +407,13 @@ func _kennel_x() -> float:
 	return art.global_position.x + (art.get_parent() as Control).size.x * 0.5
 
 
+## The garden's park end: the shut gate's post, so the garden follows the gate when it's moved.  # martin
+func _garden_x1() -> float:
+	return _street.garden_gate_bar_x()
+
+
 func _in_garden(x: float) -> bool:
-	return x >= GARDEN_X0 and x <= GARDEN_X1
+	return x >= GARDEN_X0 and x <= _garden_x1()
 
 
 
