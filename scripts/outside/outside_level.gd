@@ -27,6 +27,8 @@ const INTERACT_RANGE := 45.0 * S
 const TENTACLE_Y := -40.0 * S
 const TENTACLE_CROUCH_Y := -24.0 * S
 const TENTACLE_COVER_Z := 1  ## behind cover the tentacle draws under it (covers are z 2), like the player
+## Loudness of the scare sting when you are caught (dB; 0 = as recorded, +6 = about twice as loud).
+const CAUGHT_STING_DB := 10.0
 const HATCH_PEEK_RANGE := 2600.0  ## the hatch lid lifts a little when you come this close (world units)
 const HATCH_OPEN_RANGE := 1100.0  ## ...and opens wide when you bring something this close
 
@@ -383,7 +385,7 @@ func _nearest_interact() -> Dictionary:
 
 func _caught(npc: Node2D) -> void:
 	_freeze()
-	AudioManager.play_sfx("stings/caught_%02d" % randi_range(1, 3), 0.0, 0.0)
+	AudioManager.play_sfx("stings/scare_01", CAUGHT_STING_DB, 0.0)  # filip: the scare sting when you are caught
 	_dialogue.play(_caught_line(npc))
 	_big_label.text = "CAUGHT"
 	await get_tree().create_timer(1.4).timeout
