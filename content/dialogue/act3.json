@@ -21,7 +21,7 @@
 	},
 	"whisper": {
 		"priority": "talk",
-		"lines": [["???", "…closer… closer…"]]
+		"lines": [["???", "…closer… closer…", "characters/monster/park_01"]]
 	},
 	"eaten": {
 		"priority": "event",

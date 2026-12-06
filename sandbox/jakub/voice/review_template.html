@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Voice review</title>
+<style>
+  :root { --bg:#16161a; --panel:#1f1f25; --line:#2c2c35; --text:#e6e6ea; --dim:#8a8a96; --ok:#3fb27f; --bad:#e0605e; --warn:#e2a740; --accent:#7c8cff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.4 system-ui, sans-serif; background:var(--bg); color:var(--text); }
+  header { position:sticky; top:0; z-index:2; background:var(--bg); border-bottom:1px solid var(--line); padding:10px 16px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0 12px 0 0; }
+  .tab { background:var(--panel); border:1px solid var(--line); color:var(--text); padding:6px 12px; border-radius:6px; cursor:pointer; }
+  .tab.on { border-color:var(--accent); background:#262a45; }
+  .tab small { color:var(--dim); margin-left:4px; }
+  .spacer { flex:1; }
+  button.act { background:var(--accent); color:#fff; border:0; padding:7px 12px; border-radius:6px; cursor:pointer; }
+  main { display:grid; grid-template-columns: minmax(0,1fr) 380px; gap:16px; padding:16px; }
+  .help { color:var(--dim); font-size:13px; margin:0 0 10px; }
+  .piece { display:grid; grid-template-columns: 44px 56px 1fr auto; gap:10px; align-items:center; background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:6px; }
+  .piece.cur { outline:2px solid var(--accent); }
+  .piece.ok { border-left-color:var(--ok); } .piece.junk { border-left-color:var(--dim); opacity:.6; } .piece.retake { border-left-color:var(--bad); }
+  .num { color:var(--dim); font-variant-numeric:tabular-nums; }
+  .play { width:48px; height:36px; border-radius:6px; border:1px solid var(--line); background:#2a2a33; color:var(--text); font-size:16px; cursor:pointer; }
+  .play.playing { background:var(--accent); }
+  .dur { display:block; color:var(--dim); font-size:12px; text-align:center; }
+  .txt { min-width:0; }
+  .txt .line { font-weight:600; }
+  .txt .sel { display:flex; flex-wrap:wrap; gap:4px 6px; margin-top:4px; align-items:center; color:var(--dim); font-size:12px; }
+  select { background:#2a2a33; color:var(--text); border:1px solid var(--line); border-radius:4px; padding:2px 4px; flex:1 1 140px; min-width:0; max-width:240px; }
+  @media (max-width: 1100px) { main { grid-template-columns: 1fr; } aside { position:static; max-height:none; }
+    .piece { grid-template-columns: 30px 56px 1fr; } .st { grid-column: 3; } }
+  .st { display:flex; gap:4px; }
+  .st button { border:1px solid var(--line); background:#2a2a33; color:var(--text); border-radius:5px; padding:5px 8px; cursor:pointer; font-size:13px; }
+  .st button.on.ok { background:var(--ok); border-color:var(--ok); } .st button.on.junk { background:#555; } .st button.on.retake { background:var(--bad); border-color:var(--bad); }
+  .realign { color:var(--accent); cursor:pointer; text-decoration:underline; }
+  aside { position:sticky; top:64px; align-self:start; max-height:calc(100vh - 80px); overflow:auto; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  aside h2 { font-size:14px; margin:4px 0 8px; }
+  .stat { font-size:13px; color:var(--dim); margin-bottom:8px; }
+  .exp { font-size:13px; padding:3px 0; border-bottom:1px solid var(--line); display:flex; gap:6px; }
+  .exp .k { color:var(--dim); width:56px; flex:none; }
+  .exp.missing .t { color:var(--bad); } .exp.multi .t { color:var(--warn); }
+  .exp .p { margin-left:auto; color:var(--dim); flex:none; }
+  textarea { width:100%; height:120px; background:#111; color:var(--text); border:1px solid var(--line); border-radius:6px; font:12px monospace; }
+  kbd { background:#2a2a33; border:1px solid var(--line); border-radius:3px; padding:0 4px; font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Voice review</h1>
+  <div id="tabs"></div>
+  <div class="spacer"></div>
+  <button class="act" id="copy">Copy result for Claude</button>
+</header>
+<main>
+  <section>
+    <p class="help">Play each piece and check it against the text. If a piece is a different line, pick the right one in <b>line</b>
+      (and <b>to</b> if it contains several lines). <span class="realign">re-number</span> fixes all the pieces after it.
+      Keys: <kbd>Space</kbd> play, <kbd>Enter</kbd> OK + next, <kbd>J</kbd> junk (not a line), <kbd>R</kbd> bad take, <kbd>↑</kbd><kbd>↓</kbd> move.
+      Your answers are saved in this browser.</p>
+    <div id="pieces"></div>
+  </section>
+  <aside>
+    <h2 id="side-title"></h2>
+    <div class="stat" id="stat"></div>
+    <div id="expected"></div>
+    <h2>Result</h2>
+    <p class="help">"Copy result for Claude", then paste it in the chat.</p>
+    <textarea id="out" readonly></textarea>
+  </aside>
+</main>
+<script>
+const DATA = /*DATA*/null;
+const KEY = "voice-review-v1";
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (_) {}
+let tab = 0, cur = 0;
+const audio = new Audio();
+let playingBtn = null;
+
+function state(f) {  // per file: [{from, to, status}]
+  const rec = DATA[f];
+  const sig = rec.lines.map(l => l.memo + "." + l.n).join(",");  // the script changed: start this file over
+  if (!saved[rec.file] || saved[rec.file].length !== rec.pieces.length || saved["sig:" + rec.file] !== sig) {
+    saved["sig:" + rec.file] = sig;
+    saved[rec.file] = null;
+  }
+  if (!saved[rec.file])
+    saved[rec.file] = rec.pieces.map((_, i) => ({ from: Math.min(i, rec.lines.length - 1), to: Math.min(i, rec.lines.length - 1), status: "" }));
+  return saved[rec.file];
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (_) {} renderSide(); renderTabs(); }
+const fmt = s => s.toFixed(1) + " s";
+const lineLabel = (rec, i) => `#${i + 1} ${rec.lines[i].memo}.${rec.lines[i].n}: ${rec.lines[i].text}`;
+
+function renderTabs() {
+  const el = document.getElementById("tabs");
+  el.innerHTML = "";
+  DATA.forEach((rec, f) => {
+    const st = state(f), done = st.filter(s => s.status).length;
+    const b = document.createElement("button");
+    b.className = "tab" + (f === tab ? " on" : "");
+    b.innerHTML = `${rec.file}<small>${done}/${rec.pieces.length}</small>`;
+    b.onclick = () => { tab = f; cur = 0; render(); };
+    el.appendChild(b);
+  });
+}
+
+function options(rec, sel) {
+  return rec.lines.map((l, i) => `<option value="${i}"${i === sel ? " selected" : ""}>${lineLabel(rec, i).slice(0, 70)}</option>`).join("");
+}
+
+function render() {
+  renderTabs();
+  const rec = DATA[tab], st = state(tab), box = document.getElementById("pieces");
+  box.innerHTML = "";
+  rec.pieces.forEach((p, i) => {
+    const s = st[i];
+    const row = document.createElement("div");
+    row.className = "piece " + s.status + (i === cur ? " cur" : "");
+    row.id = "p" + i;
+    const texts = s.status === "junk" ? "<i>not a line</i>" :
+      rec.lines.slice(s.from, s.to + 1).map(l => `“${l.text}”`).join(" + ");
+    row.innerHTML = `
+      <div class="num">${i + 1}</div>
+      <div><button class="play">▶</button><span class="dur">${fmt(p.end - p.start)}</span></div>
+      <div class="txt"><div class="line">${texts}</div>
+        <div class="sel">line <select class="from">${options(rec, s.from)}</select>
+          to <select class="to">${options(rec, s.to)}</select>
+          <span class="realign" title="Number the following pieces from here on">re-number after</span></div></div>
+      <div class="st"><button class="ok${s.status === "ok" ? " on" : ""}">✓ OK</button>
+        <button class="junk${s.status === "junk" ? " on" : ""}">junk</button>
+        <button class="retake${s.status === "retake" ? " on" : ""}">bad take</button></div>`;
+    row.querySelector(".play").onclick = e => { cur = i; mark(); play(i); };
+    row.querySelector(".from").onchange = e => { s.from = +e.target.value; if (s.to < s.from) s.to = s.from; save(); render(); };
+    row.querySelector(".to").onchange = e => { s.to = Math.max(s.from, +e.target.value); save(); render(); };
+    row.querySelector(".realign").onclick = () => { realign(i); };
+    for (const k of ["ok", "junk", "retake"])
+      row.querySelector("button." + k).onclick = () => { s.status = s.status === k ? "" : k; cur = i; save(); render(); };
+    box.appendChild(row);
+  });
+  renderSide();
+}
+
+function realign(i) {
+  const rec = DATA[tab], st = state(tab);
+  let next = st[i].status === "junk" ? st[i].from : st[i].to + 1;
+  for (let j = i + 1; j < st.length; j++) {
+    if (st[j].status === "junk") continue;
+    const span = st[j].to - st[j].from;
+    st[j].from = Math.min(next, rec.lines.length - 1);
+    st[j].to = Math.min(st[j].from + span, rec.lines.length - 1);
+    next = st[j].to + 1;
+  }
+  save(); render();
+}
+
+function renderSide() {
+  const rec = DATA[tab], st = state(tab);
+  document.getElementById("side-title").textContent = rec.file + " — the script";
+  const cover = rec.lines.map(() => []);
+  st.forEach((s, i) => { if (s.status !== "junk") for (let k = s.from; k <= s.to; k++) cover[k].push(i + 1); });
+  const missing = cover.filter(c => !c.length).length;
+  const done = st.filter(s => s.status).length;
+  document.getElementById("stat").innerHTML =
+    `${rec.pieces.length} pieces for ${rec.lines.length} lines · checked ${done}/${rec.pieces.length} · ` +
+    `<span style="color:${missing ? "var(--bad)" : "var(--ok)"}">${missing} lines missing</span>`;
+  document.getElementById("expected").innerHTML = rec.lines.map((l, k) =>
+    `<div class="exp${cover[k].length ? (cover[k].length > 1 ? " multi" : "") : " missing"}">
+      <span class="k">${l.memo}.${l.n}</span><span class="t">${l.text}</span>
+      <span class="p">${cover[k].length ? "▶" + cover[k].join(",") : "missing"}</span></div>`).join("");
+  const out = {};
+  DATA.forEach((r, f) => {
+    out[r.file] = state(f).map((s, i) => ({ piece: i + 1, status: s.status || "unchecked",
+      lines: s.status === "junk" ? [] : r.lines.slice(s.from, s.to + 1).map(l => `${l.memo}.${l.n}`) }));
+  });
+  document.getElementById("out").value = JSON.stringify(out);
+}
+
+function play(i) {
+  const rec = DATA[tab], btn = document.querySelector(`#p${i} .play`);
+  if (playingBtn === btn && !audio.paused) { audio.pause(); return; }
+  audio.src = rec.pieces[i].src; audio.play();
+  document.querySelectorAll(".play").forEach(b => b.classList.remove("playing"));
+  playingBtn = btn; btn.classList.add("playing");
+}
+audio.onended = audio.onpause = () => { if (playingBtn) playingBtn.classList.remove("playing"); };
+
+function mark() {
+  document.querySelectorAll(".piece").forEach((r, i) => r.classList.toggle("cur", i === cur));
+  const el = document.getElementById("p" + cur);
+  if (el) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA") return;
+  const st = state(tab), n = st.length;
+  if (e.key === " ") { e.preventDefault(); play(cur); }
+  else if (e.key === "ArrowDown") { e.preventDefault(); cur = Math.min(n - 1, cur + 1); mark(); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); cur = Math.max(0, cur - 1); mark(); }
+  else if (e.key === "Enter") { st[cur].status = "ok"; save(); cur = Math.min(n - 1, cur + 1); render(); mark(); play(cur); }
+  else if (e.key.toLowerCase() === "j") { st[cur].status = "junk"; save(); render(); }
+  else if (e.key.toLowerCase() === "r") { st[cur].status = "retake"; save(); render(); }
+});
+
+document.getElementById("copy").onclick = async () => {
+  const t = document.getElementById("out").value;
+  try { await navigator.clipboard.writeText(t); } catch (_) { const o = document.getElementById("out"); o.select(); document.execCommand("copy"); }
+  document.getElementById("copy").textContent = "Copied ✓";
+  setTimeout(() => document.getElementById("copy").textContent = "Copy result for Claude", 1500);
+};
+render();
+</script>
+</body>
+</html>
