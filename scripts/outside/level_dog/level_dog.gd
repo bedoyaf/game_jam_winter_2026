@@ -368,7 +368,8 @@ func _on_gate_button() -> void:
 	State.set_flag("gate_open", not closing)
 	_set_gate(not closing, true)
 	AudioManager.play_sfx("objects/creak_02", -4.0)
-	if closing and _dog_following() and _in_garden(_dog.global_position.x):
+	# jakub: you or Fido in the garden is enough (coming from the park he trails behind you, past the gate)
+	if closing and _dog_following() and (_in_garden(_dog.global_position.x) or _in_garden(_player.global_position.x)):
 		State.set_flag("dog_locked")
 		_dog.run([{"walk": _kennel_x()}, {"face": 1}])
 		_dialogue.play("gate_fido_home")
