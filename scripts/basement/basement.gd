@@ -834,6 +834,7 @@ func _leave() -> void:
 	var next := Story.next_scene()
 	if next == Story.AFTER_ENDING:
 		Story.reset()
+		next = Story.ENDING_CUTSCENES.get(int(_sequence.get("ending", 0)), next)  # filip: ending cutscene, then the menu
 	SceneManager.change_scene(next)
 
 

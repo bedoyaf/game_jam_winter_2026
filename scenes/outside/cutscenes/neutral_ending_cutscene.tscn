@@ -271,11 +271,11 @@ shader_parameter/light_e = PackedVector4Array(1, 1, 1, 0, 1, 1, 1, 0, 1, 0.8, 0.
 shader_parameter/ground_uv_y = 0.7653365634854059
 shader_parameter/px_per_unit = 0.06512331
 
-[node name="GoodEndingCutscene" type="Node2D" unique_id=355389814 node_paths=PackedStringArray("timeline", "lighting")]
+[node name="NeutralEndingCutscene" type="Node2D" unique_id=355389814 node_paths=PackedStringArray("timeline", "lighting")]
 script = ExtResource("1_7dwde")
 timeline = NodePath("Timeline")
 animation = &"siblings running"
-next_scene = "res://scenes/game.tscn"
+next_scene = "res://scenes/main_menu.tscn"
 lighting = NodePath("Lighting")
 
 [node name="Sky" type="ColorRect" parent="." unique_id=458341390]

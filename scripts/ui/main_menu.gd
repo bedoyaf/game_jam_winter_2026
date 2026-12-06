@@ -101,8 +101,8 @@ func _sputter() -> void:
 
 
 func _on_play() -> void:  # martin
-	if game_scene != "":
+	Story.reset()  # a new game: meeting 1, nothing brought yet
+	if game_scene != "":  # e.g. the intro cutscene, which then goes to the basement
 		SceneManager.change_scene(game_scene)
 		return
-	Story.reset()
 	Story.go_to_basement()

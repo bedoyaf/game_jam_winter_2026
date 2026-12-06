@@ -29,6 +29,7 @@ Branch: filip1
 - Art pass 3: guard (act 2 Guard+Watchman), creepy dude (act 2 Patrol), dad (act 4) animated; street lamp + act 4 hanging lamps (Lamp `art_on`, `to_ceiling`); act 4 table + doll in hand; hatch (peeks open near, wide open when carrying); act 3 garden gate drawing
 
 ## Requests to teammates
+- martin/jakub: game flow wired: main_menu.tscn `game_scene` = starting_cutscene (main_menu.gd `_on_play` resets Story first), story_state.gd `ENDING_CUTSCENES` (good/neutral; bad has none), basement.gd `_leave` plays it after meeting 5; ending cutscenes go to main_menu; project.godot main scene = main_menu.tscn
 - jakub: art pass 3 touched level_bones.tscn (Guard/Watchman/Patrol now animated_npc.gd), level_girl.tscn/.gd (Dad, hanging lamps, Table art, %Doll shown with has_doll), level_dog.gd `_set_gate` calls street `set_garden_gate_open`, outside_level.gd `_update_hatch()` (street `set_hatch`/`hatch_x`), street.tscn (HatchArt, GateArt, GatePost hidden, Fence ends 31414)
 - jakub: outside_level.gd: behind cover the tentacle drops to z 1 (TENTACLE_COVER_Z), under covers like the player; back to its scene z out of cover. Act 1: garden gate shown closed + Bounds/Right moved to it (32742.5).
 - jakub: act 1 house rebuilt as one room + study (see Done); level_book.gd RADIO/CHAIR/FLOOR_LAMP/SHELF/STUDY_ENTRY/WINDOW_X and the overhear trigger changed.

@@ -36,6 +36,7 @@ Button/styles/pressed = SubResource("StyleBox_empty")
 
 [node name="MainMenu" type="Node2D"]
 script = ExtResource("1")
+game_scene = "res://scenes/outside/cutscenes/starting_cutscene.tscn"
 menu_music = "background_music"
 
 [node name="Sky" type="ColorRect" parent="."]
