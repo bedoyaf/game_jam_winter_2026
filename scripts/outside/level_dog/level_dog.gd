@@ -140,8 +140,8 @@ func _process(delta: float) -> void:
 	if State.flag("has_candle") and _tentacle.is_busy():
 		_hand_flame.global_position = _tentacle.tip_position() - CANDLE_GRIP  # the tentacle carries it to the lamp, by the holder  # martin
 	else:
-		_hand_flame.position = Vector2(170.0 * _player.facing, -330.0 if _player.is_crouching else -560.0)
-	_held_plush.position = Vector2(110.0 * _player.facing, -230.0 if _player.is_crouching else -380.0)
+		_hand_flame.position = Vector2(170.0 * _player.facing, -330.0 if _player.is_crouching else -560.0) * _player.size  # martin: size
+	_held_plush.position = Vector2(110.0 * _player.facing, -230.0 if _player.is_crouching else -380.0) * _player.size  # martin: size
 	_held_plush.flip_h = _player.facing < 0
 	_update_shake(delta)
 	_update_heart()

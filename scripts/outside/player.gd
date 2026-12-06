@@ -9,6 +9,10 @@ extends CharacterBody2D
 @export var gravity := 15680.0
 @export var stand_height := 990.0
 @export var crouch_height := 660.0
+## The player's overall size (1 = as drawn, 0.85 = 15 % shorter). Scales the drawing, its shadow
+## and the collision heights; the levels scale the hand, tentacle and light-test points by it too.
+## Speeds and step lengths stay as they are.  # martin
+@export_range(0.5, 1.5, 0.01) var size := 1.0
 
 @export_group("Look")
 ## Idle breathing: loops through these while standing still (exhale, inhale).
@@ -103,6 +107,9 @@ var _puff_speed := Vector2.ZERO
 
 
 func _ready() -> void:
+	stand_height *= size  # martin: `size` scales the body; before tracing, so the shadow follows
+	crouch_height *= size
+	sprite_scale *= size
 	_shape.shape = _shape.shape.duplicate()  # own copy, so resizing doesn't affect other instances
 	_trace_frames()
 	_set_height(stand_height)
