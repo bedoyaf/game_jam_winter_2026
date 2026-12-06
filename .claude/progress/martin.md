@@ -21,6 +21,7 @@ Branch: martin
 - scenes/parallax_trees/, scripts/parallax_trees/ (ParallaxTrees prefab), sandbox/martin/parallax_test/
 - The 3D cellar / shoggoth phase of the game
 - Story-dependent props: poster/newspaper `after_act` + `item_was` exports; wired the 4 nodes in level_dog/level_girl (small .tscn edits).
+- Perf: outside levels ran ~8 fps (GTX 1050); cause = lighting SDF at 100%. Set `sdf_scale` default to 50% in Filip's scripts/outside/outside_lighting.gd (tell Filip).
 
 ## Prefabs I made (name → README)
 - Basement (the 3D cellar + shoggoth) → scripts/basement/README.md

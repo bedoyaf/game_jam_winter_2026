@@ -13,7 +13,7 @@ const MAX_LIGHTS := 16  ## must match MAX_LIGHTS in outside_lighting.gdshader
 ## Resolution of the shadow SDF (game only). The default 50% is ~20 world units per texel at the
 ## outside zoom: coarse enough that thin, moving shapes (the running player) get rough edges.
 ## Lower it if the web build is slow.
-@export var sdf_scale: Viewport.SDFScale = Viewport.SDF_SCALE_100_PERCENT
+@export var sdf_scale: Viewport.SDFScale = Viewport.SDF_SCALE_50_PERCENT
 
 
 const AIR_SHADER := preload("res://content/shaders/outside_lighting_air.gdshader")
