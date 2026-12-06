@@ -104,6 +104,15 @@ func set_gate_button_shown(on: bool) -> void:
 	gate_button.enabled = on
 
 
+## Centre of the shut garden gate (seen edge-on its drawing is just one bar), in world x, for the
+## levels' collision: the player stops right in front of it. The drawing is right-aligned in GardenGate.
+func garden_gate_bar_x() -> float:
+	const BAR_X := 1358.0  # the bar's centre on fence_gate_closed.png's canvas
+	var r := (garden_gate as Control).get_global_rect()
+	var k := r.size.y * _gate_art.height_scale / _gate_art.region.size.y
+	return r.end.x - _gate_art.region.size.x * k + (BAR_X - _gate_art.region.position.x) * k
+
+
 ## The garden gate's drawing: open or shut (act 3 swings it; the collision is the level's job).
 func set_garden_gate_open(open: bool) -> void:
 	_gate_art.texture = _GATE_OPEN if open else _GATE_CLOSED

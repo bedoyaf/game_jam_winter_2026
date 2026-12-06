@@ -455,7 +455,8 @@ acceleration = 30000.0
 friction = 40000.0
 crouch_height = 565.7142857142857
 
-[node name="Tentacle" parent="Player" unique_id=2016038928 instance=ExtResource("8_tentacle")]
+[node name="Tentacle" parent="Player" unique_id=2016038928 node_paths=PackedStringArray("body") instance=ExtResource("8_tentacle")]
+body = NodePath("../Sprite2D")
 unique_name_in_owner = true
 z_index = 101
 z_as_relative = false

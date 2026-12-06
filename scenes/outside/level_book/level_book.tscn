@@ -45,6 +45,9 @@
 [ext_resource type="Script" uid="uid://bnwby63ye2cbs" path="res://scripts/outside/rect_art/rect_art.gd" id="51_rect_art"]
 [ext_resource type="Texture2D" uid="uid://dxk6ojaetp3rn" path="res://content/sprites/outside/objects/inside_house/table.png" id="52_table"]
 [ext_resource type="Texture2D" uid="uid://c2udhh446qf35" path="res://content/sprites/outside/objects/inside_house/lamp_inside.png" id="lamp_inside_tex"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/bookcase_full.png" id="53_bookcase_full"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/bookcase_missing.png" id="54_bookcase_missing"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/inside_house/window.png" id="55_window"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sta6x"]
 size = Vector2(116678.57, 7071.4287)
@@ -133,7 +136,7 @@ position = Vector2(498.75003, -5303.5713)
 shape = SubResource("RectangleShape2D_161hu")
 
 [node name="Right" type="CollisionShape2D" parent="Bounds" unique_id=68778262]
-position = Vector2(32277.5, -5331)
+position = Vector2(32199.5, -5331)
 shape = SubResource("RectangleShape2D_nceow")
 
 [node name="House" type="Node2D" parent="." unique_id=1070871802]
@@ -213,12 +216,48 @@ color = Color(0.18, 0.18, 0.18, 1)
 occluder = SubResource("OccluderPolygon2D_2y7fi")
 
 [node name="StudyWindow" type="ColorRect" parent="House" unique_id=1536408118]
-offset_left = 13117.5
-offset_top = -2651.7856
-offset_right = 13753.928
-offset_bottom = -1237.4999
+offset_left = 13115.0
+offset_top = -2334.0
+offset_right = 13755.0
+offset_bottom = -1543.6
 mouse_filter = 2
-color = Color(0.3, 0.32, 0.34, 1)
+color = Color(0.1, 0.12, 0.17, 1)
+
+[node name="UpperSash" type="Sprite2D" parent="House/StudyWindow"]
+position = Vector2(0.0, 0.0)
+scale = Vector2(2.3881, 2.3881)
+texture = ExtResource("55_window")
+centered = false
+region_enabled = true
+region_rect = Rect2(18, 19, 268, 212)
+
+[node name="StudySash" type="Sprite2D" parent="House/StudyWindow"]
+unique_name_in_owner = true
+position = Vector2(0.0, 506.3)
+scale = Vector2(2.3881, 2.3881)
+texture = ExtResource("55_window")
+centered = false
+region_enabled = true
+region_rect = Rect2(18, 231, 268, 119)
+
+[node name="StudyMoon" type="Node2D" parent="House"]
+unique_name_in_owner = true
+position = Vector2(13040, -1940)
+rotation = 0.9
+script = ExtResource("20_light")
+type = 1
+enabled = false
+color = Color(0.6, 0.7, 1, 1)
+energy = 1.6
+light_range = 6000.0
+falloff_radius = 2500.0
+inner_angle = 10.0
+outer_angle = 24.0
+leak = 0.08
+fog = 0.3
+glow = 0.0
+halo = 0.05
+metadata/harmless = true
 
 [node name="FrontDoor" type="ColorRect" parent="House" unique_id=1926305753]
 offset_left = 353.57144
@@ -228,12 +267,20 @@ mouse_filter = 2
 color = Color(0.25, 0.21, 0.17, 1)
 
 [node name="HallWindow" type="ColorRect" parent="House" unique_id=1708054722]
-offset_left = 1060.7144
+offset_left = 1090.3
 offset_top = -2651.7856
-offset_right = 2121.4287
+offset_right = 2091.8
 offset_bottom = -1414.2856
 mouse_filter = 2
-color = Color(0.3, 0.32, 0.34, 1)
+color = Color(0.1, 0.12, 0.17, 1)
+
+[node name="Art" type="Sprite2D" parent="House/HallWindow"]
+position = Vector2(0.0, 0.0)
+scale = Vector2(3.7372, 3.7372)
+texture = ExtResource("55_window")
+centered = false
+region_enabled = true
+region_rect = Rect2(18, 19, 268, 331)
 
 [node name="KitchenBackDoor" type="ColorRect" parent="House" unique_id=519844504]
 visible = false
@@ -348,16 +395,31 @@ offset_left = 7601.785
 offset_top = -3005.3572
 offset_right = 8485.713
 mouse_filter = 2
-color = Color(0.32, 0.26, 0.2, 1)
+color = Color(0.32, 0.26, 0.2, 0)
+
+[node name="Art" type="Node2D" parent="House/Bookshelf"]
+script = ExtResource("51_rect_art")
+texture = ExtResource("54_bookcase_missing")
+height_scale = 0.63
+sink = 0.0
+repeat = false
+region = Rect2(696, 237, 720, 1363)
 
 [node name="Book" type="ColorRect" parent="House" unique_id=1118794541]
 unique_name_in_owner = true
-offset_left = 7955.357
-offset_top = -1944.643
-offset_right = 8132.143
-offset_bottom = -1555.7144
+offset_left = 7601.785
+offset_top = -3005.3572
+offset_right = 8485.713
 mouse_filter = 2
-color = Color(0.9, 0.88, 0.8, 1)
+color = Color(0.9, 0.88, 0.8, 0)
+
+[node name="Art" type="Node2D" parent="House/Book"]
+script = ExtResource("51_rect_art")
+texture = ExtResource("53_bookcase_full")
+height_scale = 0.63
+sink = 0.0
+repeat = false
+region = Rect2(696, 237, 720, 1363)
 
 [node name="Desk" type="ColorRect" parent="House" unique_id=1699664701]
 unique_name_in_owner = true
@@ -431,7 +493,8 @@ acceleration = 30000.0
 friction = 40000.0
 crouch_height = 565.7142857142857
 
-[node name="Tentacle" parent="Player" unique_id=618115600 instance=ExtResource("8_fafag")]
+[node name="Tentacle" parent="Player" unique_id=618115600 node_paths=PackedStringArray("body") instance=ExtResource("8_fafag")]
+body = NodePath("../Sprite2D")
 unique_name_in_owner = true
 z_index = 101
 z_as_relative = false

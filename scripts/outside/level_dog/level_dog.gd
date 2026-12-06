@@ -32,9 +32,6 @@ const EYES_ALPHA := 0.6  ## the forest eyes are faint: far away in the dark
 const EYES_SIZE := Vector2(190, 88)
 const EYES_REGION := Rect2(731, 449, 987, 457)  ## the drawn pair of eyes in that image
 const GATE_CLOSED_W := 120.0  ## the closed gate is a thin bar at its park end; open, it swings wide
-## The drawn closed gate (fence_gate_closed in GateArt) spans this far left of the rect's park end; the collider covers it.  # filip
-const GATE_DRAWN_FROM := 710.0
-const GATE_DRAWN_TO := 205.0
 const GATE_SWING := 0.5  ## seconds to swing open or shut
 ## The way back: after finding Buddy the park lamps go out one by one, far end first (toward town).
 const SHUTOFF_DELAY := 8.0  ## seconds after finding Buddy before the first lamp goes
@@ -349,11 +346,11 @@ func _build_garden() -> void:
 	var body := StaticBody2D.new()
 	_gate_block = CollisionShape2D.new()
 	var shape := RectangleShape2D.new()
-	shape.size = Vector2(GATE_DRAWN_FROM - GATE_DRAWN_TO, 3000.0)
+	shape.size = Vector2(maxf(GATE_CLOSED_W, 200.0), 3000.0)
 	_gate_block.shape = shape
 	body.add_child(_gate_block)
 	add_child(body)
-	_gate_block.global_position = Vector2(gate.get_global_rect().end.x - (GATE_DRAWN_FROM + GATE_DRAWN_TO) * 0.5, -1500.0)
+	_gate_block.global_position = Vector2(_street.garden_gate_bar_x(), -1500.0)  # jakub: on the shut gate's bar
 	_set_gate(State.flag("gate_open"), false)  # the courtyard starts shut
 	_old_man.active = false
 	if State.flag("dog_locked") and not State.flag("gave_dog"):
