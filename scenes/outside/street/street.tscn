@@ -324,6 +324,7 @@ light_range = 2298.2142857142853
 falloff_radius = 804.3749999999998
 
 [node name="Fence" type="ColorRect" parent="." unique_id=1823874973]
+z_index = 1
 offset_left = 25765.6
 offset_top = -1115.0
 offset_right = 31414.0
@@ -749,7 +750,7 @@ color = Color(0.2, 0.2, 0.2, 1)
 
 [node name="GardenGate" type="ColorRect" parent="." unique_id=1017503885]
 unique_name_in_owner = true
-z_index = -1
+z_index = 1
 offset_left = 31275.0
 offset_top = -1102.0
 offset_right = 32123.57

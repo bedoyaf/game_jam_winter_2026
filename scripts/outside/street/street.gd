@@ -44,6 +44,8 @@ extends Node2D
 ## The bush under the trap lamp (act 3). The act 1/4 house interiors overlap the park and it draws
 ## above their walls, so those acts hide it.
 @onready var trap_bush: CanvasItem = %TrapBush
+## The kennel's drawing in the old man's garden (act 3: Buddy sits by it).  # martin
+@onready var kennel_art: Node2D = $Kennel/Art
 
 
 # ---- the old man's house
@@ -99,3 +101,6 @@ func set_gate_button_shown(on: bool) -> void:
 ## The garden gate's drawing: open or shut (act 3 swings it; the collision is the level's job).
 func set_garden_gate_open(open: bool) -> void:
 	_gate_art.texture = _GATE_OPEN if open else _GATE_CLOSED
+	# Closed it's in front of the player and Buddy (like the fence, z 1); open it swings back
+	# behind them, so you walk through in front of it.  # martin
+	garden_gate.z_index = -1 if open else 1
