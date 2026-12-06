@@ -30,6 +30,8 @@ Trims: drone −2, heart_beat −12, ooze +3, slither +3, whispers_slow +6 dB.
 ## In the basement
 `scripts/basement/basement.gd` (group **Sound**: `soundscape_scene`, `sound_wake_time`, `sound_sleep_time`) instances it. **asleep** is silent: while the shoggoth is hidden (before it wakes, and after it has calmed down) it makes no sound at all, as if it didn't exist. Its sound fades in while it wakes and out again while it retreats. Every other mood follows the monologue effect with the **same tag**, at the effect's strength and fade times. To give a new emotion its own sound, add a mood with the emotion's tag.
 
+**Rumble:** `content/sfx/shoggoth/rumble.ogg` isn't a mood channel. The basement plays it on its own player (`rumble_sound`, `rumble_volume_db`), as loud as the room shakes. It's synthesised by `sandbox/martin/sound_mixer/make_rumble.py` (brown-noise rumble, a saturated 41 Hz body, sparse rattling ticks; a seamless 16 s loop). Change the numbers there and run `python3 make_rumble.py rumble.wav`, then convert with `ffmpeg -i rumble.wav -c:a libvorbis -q:a 5 rumble.ogg`.
+
 ## Sounds
 `content/sfx/shoggoth/` holds Ogg Vorbis copies (quality 5) of Martin's WAVs in `sandbox/martin/sound_mixer/sounds/`: `deep_breathing_loud.wav` → `breathing`, `whispers_better.wav` → `whispers`, `whisper_slowed.wav` → `whispers_slow`, the rest by the same name. `deep_breathing_loud.wav` is `deep_breathing.wav` raised 34 dB (the original peaks at −45 dB). Sources: `content/sfx/CREDITS.md`.
 

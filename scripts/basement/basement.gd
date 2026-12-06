@@ -20,8 +20,16 @@ signal sacrificed(item: String)
 signal exited
 ## An action (permanent effect) happened; the game should remember it for later meetings.
 signal action_taken(tag: String)
+## The endings (last meeting only). For now the game ends right after each;
+## later a cutscene will play first.
+## Good: the shoggoth retracts as usual, then this fires.
+signal good_ending
+## Neutral: it stays, "RUN" appears and the room rumbles; fires once you reach the door.
+signal neutral_ending
+## Bad: it stays enlarged and the player is frozen; fires after `bad_ending_hold`.
+signal bad_ending
 
-enum State { EXPLORE, REVEAL, DIALOG, CHOICE, CALMING, CALM, LEAVING }
+enum State { EXPLORE, REVEAL, DIALOG, CHOICE, CALMING, CALM, LEAVING, RUN, ENDED }
 enum WoodStyle { OLD_OAK, FRESH_PINE, DARK_WALNUT, WEATHERED_GREY, DAMP_ROT }
 enum CandleState { LIT, BLOWING, OUT, LIGHTING }
 enum TentacleStyle { SLIMY_BLACK, PALE_FLESH, OILY, BRUISED, BIOLUMINESCENT }
@@ -349,6 +357,12 @@ const WOOD_STYLES := {
 @export_range(0.1, 10.0, 0.1, "suffix:s") var sound_wake_time := 3.0
 ## Seconds for the sound to settle back to asleep when it calms down.
 @export_range(0.1, 10.0, 0.1, "suffix:s") var sound_sleep_time := 5.0
+## Loop that plays while the room shakes: as loud as the strongest of the
+## camera jolts (waking, sacrifice, retreat) and the effects' `rumble`.
+## Silent when nothing shakes. Empty = no rumble sound.
+@export var rumble_sound: AudioStream = preload("res://content/sfx/shoggoth/rumble.ogg")
+## Volume of the rumble at full shaking.
+@export_range(-40.0, 12.0, 0.5, "suffix:dB") var rumble_volume_db := 0.0
 
 @export_group("Debug")
 ## Enables the debug keys (F3 H J T Y P 1-9). F6 toggles it while running.
@@ -358,6 +372,14 @@ const WOOD_STYLES := {
 ## Where the door leads. Empty = follow the story: the act this meeting demanded
 ## the item for, or the main menu after the ending (scripts/story/story_state.gd).
 @export_file("*.tscn") var exit_scene := ""
+## Bad ending: seconds the frozen player watches the shoggoth before `bad_ending` fires.
+@export_range(0.0, 15.0, 0.5, "suffix:s") var bad_ending_hold := 4.0
+## Neutral ending: how hard the room shakes while you run (like an effect's `rumble`).
+@export_range(0.0, 1.0, 0.05) var run_rumble := 0.7
+## The game over screen each ending leads to (scripts/game_over/README.md).
+@export_file("*.tscn") var good_ending_scene := "res://scenes/game_over/good_ending.tscn"
+@export_file("*.tscn") var neutral_ending_scene := "res://scenes/game_over/neutral_ending.tscn"
+@export_file("*.tscn") var bad_ending_scene := "res://scenes/game_over/bad_ending.tscn"
 
 @export_group("Monologue (playtest)")
 ## The settings below marked "playtest" are used only while `playtest` is on and
@@ -383,6 +405,7 @@ const WOOD_STYLES := {
 @export var past_actions := PackedStringArray()
 
 var _state := State.EXPLORE
+var _ending_rumble := 0.0  # neutral ending's shaking, tweened in; joins the effects' rumble
 var _rng := RandomNumberGenerator.new()
 var _time := 0.0
 var _light := 1.0  # average candle brightness, 0..1
@@ -397,6 +420,8 @@ var _handwriting_mat: ShaderMaterial
 var _handwriting_shown := false  # H toggles this; the reveal follows it over handwriting_fade_time
 var _handwriting_reveal := 0.0
 var _sound: Node  # the soundscape (shoggoth_soundscape.gd), or null
+var _rumble_player: AudioStreamPlayer
+var _rumble_level := 0.0  # smoothed 0..1
 var _effects: Array[Dictionary] = []  # one per started copy: {effect: ShoggothEffect, w: 0..1 strength, target: 0 or 1}
 var _fx := {}  # the combined effect values this frame, see _update_effects()
 var _base_tentacles := 0  # tentacles shown with no effects; the rest are the reserve
@@ -482,6 +507,15 @@ func _ready() -> void:
 		_sound = soundscape_scene.instantiate()
 		add_child(_sound)
 		_sound.set_mood_weight("asleep", 1.0)
+	if rumble_sound:
+		_rumble_player = AudioStreamPlayer.new()
+		_rumble_player.stream = rumble_sound.duplicate()  # loop on a copy, the file stays as imported
+		if "loop" in _rumble_player.stream:
+			_rumble_player.stream.set("loop", true)
+		_rumble_player.bus = &"SFX" if AudioServer.get_bus_index(&"SFX") >= 0 else &"Master"
+		_rumble_player.volume_db = -80.0
+		add_child(_rumble_player)
+		_rumble_player.play()
 	_build_environment()
 	_build_room()
 	_build_floor()
@@ -518,6 +552,8 @@ func _process(delta: float) -> void:
 	if _warmup_frames > 0:
 		_warm_up()
 	_shake = move_toward(_shake, 0.0, delta * 0.5)
+	if _rumble_player:
+		_update_rumble_sound(delta)
 	# Camera shake: one-off jolts (_shake) plus the effects' continuous rumble,
 	# which also has a slow heave so it feels like the room, not the camera.
 	var rumble: float = _fx.rumble
@@ -541,11 +577,17 @@ func _process(delta: float) -> void:
 		State.CALM:
 			if _at_door():
 				_show_prompt("[E] Leave the cellar", 0.1)
+		State.RUN:
+			_show_prompt("RUN", 0.1)
+			if _at_door():
+				_state = State.ENDED
+				neutral_ending.emit()
+				_end_game(neutral_ending_scene)
 
 
 func _physics_process(delta: float) -> void:
 	var dir := Vector3.ZERO
-	if _state == State.EXPLORE or _state == State.CALM:
+	if _state == State.EXPLORE or _state == State.CALM or _state == State.RUN:
 		var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 		dir = _player.transform.basis * Vector3(input.x, 0.0, input.y)
 	_player.velocity.x = dir.x * walk_speed
@@ -785,13 +827,54 @@ func _on_sacrifice() -> void:
 
 
 func _finish_meeting() -> void:
+	match _sequence.ending:
+		ShoggothMonologue.Ending.BAD:
+			_bad_ending()
+			return
+		ShoggothMonologue.Ending.NEUTRAL:
+			_neutral_ending()
+			return
 	_state = State.CALMING
 	_panel.hide()
 	_end_all_emotions()  # anything without a [/tag] fades out now; actions stay
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	await _calm_down()
+	if _sequence.ending == ShoggothMonologue.Ending.GOOD:
+		_state = State.ENDED
+		good_ending.emit()
+		_end_game(good_ending_scene)
+		return
 	_state = State.CALM
 	_show_prompt("Climb back up the stairs.", 4.0)
+
+
+## The shoggoth stays as it is (emotions keep going) and the player can only watch.
+func _bad_ending() -> void:
+	_state = State.ENDED
+	_panel.hide()
+	_hint.hide()
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	await _wait(bad_ending_hold)
+	bad_ending.emit()
+	_end_game(bad_ending_scene)
+
+
+## The shoggoth stays, the room shakes and the player has to reach the door.
+func _neutral_ending() -> void:
+	_state = State.RUN
+	_panel.hide()
+	_hint.hide()
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	_shake = 1.0
+	create_tween().tween_property(self, "_ending_rumble", run_rumble, 1.0)
+
+
+## For now every ending goes straight to its game over screen (cutscenes later),
+## which leads on to the main menu.
+func _end_game(scene: String) -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	Story.reset()
+	SceneManager.change_scene(scene if scene != "" else Story.AFTER_ENDING)
 
 
 func _leave() -> void:
@@ -925,6 +1008,7 @@ func _update_effects(delta: float) -> void:
 		fx.thickness += e.tentacle_thickness * w
 		fx.speed += e.tentacle_speed * w
 		fx.rumble = maxf(fx.rumble, e.rumble * w)
+	fx.rumble = maxf(fx.rumble, _ending_rumble)
 	_effects = _effects.filter(func(entry: Dictionary) -> bool: return entry.w > 0.0 or entry.target > 0.0)
 	if _sound:
 		_update_sound_moods()
@@ -934,6 +1018,13 @@ func _update_effects(delta: float) -> void:
 	_eye_mat.albedo_color = fx.eye_color
 	_eye_mat.emission = fx.eye_color
 	_eye_mat.emission_energy_multiplier = _eye_energy(fx.eye_color)
+
+
+## The rumble loop follows how hard the room shakes (jolts and effect rumble).
+func _update_rumble_sound(delta: float) -> void:
+	var want := clampf(maxf(_shake, _fx.rumble), 0.0, 1.0)
+	_rumble_level = move_toward(_rumble_level, want, delta * 4.0)  # quick swell, no clicks
+	_rumble_player.volume_db = linear_to_db(_rumble_level) + rumble_volume_db if _rumble_level > 0.001 else -80.0
 
 
 ## Sound moods follow the effects with the same tag, at the same strength

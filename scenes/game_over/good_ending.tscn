@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/game_over/game_over.tscn" id="1_base"]
+
+[node name="GoodEnding" instance=ExtResource("1_base")]
+title = "GOOD ENDING"
+description = "It swallowed every fake you brought and choked on the lie. The thing under the house sinks back into the dark, starved, and the town wakes up to an ordinary morning. Your sister is safe. No one will ever know how close it came."

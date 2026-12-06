@@ -3,13 +3,15 @@
 Branch: martin
 
 ## Now
-- Basement sound: Martin is making looping "channels"; test bench sandbox/martin/sound_mixer/ (sliders per channel) + mood_demo.tscn; hooked into the basement (moods follow emotion tags). TODO: fill in sound sources in content/sfx/CREDITS.md.
+- Basement endings: good = retract + `good_ending`; neutral = stays, RUN + rumble, door → `neutral_ending`; bad = stays, frozen → `bad_ending`. Each goes to its game over screen (scenes/game_over/, any key → main menu); cutscenes later.
+- Basement sound: Martin is making looping "channels"; test bench sandbox/martin/sound_mixer/ (sliders per channel) + mood_demo.tscn; hooked into the basement (moods follow emotion tags). Rumble loop (synthesised) plays while the room shakes. TODO: fill in sound sources in content/sfx/CREDITS.md.
 - 2D↔3D connected: acts deliver real/fake to the story state, the basement plays the matching meeting and leads to the next act.
 - ParallaxTrees prefab done; needs adding to the outside scenes by their owners.
 
 ## Claimed (files & scenes I'm editing — teammates don't touch)
 - sandbox/martin/**
 - scenes/basement/, scripts/basement/, content/shaders/basement/ (the basement, promoted from the sandbox cellar demo)
+- scenes/game_over/, scripts/game_over/ (game over screens)
 - scripts/story/ (story state across acts + basement)
 - content/models/cellar/**, content/sprites/cellar/**, content/cellar/**
 - scripts/shoggoth_sound/, scenes/shoggoth_sound/, content/sfx/shoggoth/ (shoggoth sound moods)
@@ -23,6 +25,8 @@ Branch: martin
 - Shoggoth monologue: 5 meetings, real/fake branches, 3 endings by fake count; emotions/actions via [tag] in bubbles (Resources, edit in Inspector) → scripts/shoggoth_monologue/README.md
 - ParallaxTrees: parallax forest of Martin's hand-drawn tree sprites (random size/flip), background behind everything / foreground, per-layer blur + colour, never lit by outside lights → scripts/parallax_trees/README.md (procedural generator removed: not allowed in the jam)
 - Shoggoth sound: looping channels mixed by mood (asleep/awake/suspicious/pleased/anger), follows the monologue emotions → scripts/shoggoth_sound/README.md
+
+- Game over screens: header + description exports, any key → main menu → scripts/game_over/README.md
 
 ## Done
 - Branch `martin` from dev + main merged in; merged origin/dev (Jakub's docs + Filip's outside level) on 2026-12-05
