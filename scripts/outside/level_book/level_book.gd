@@ -16,7 +16,7 @@ const FLICKERS_NEEDED := 3
 # street
 const HATCH_X := 230.0 * S
 const GIRL_WINDOW_X := 530.0 * S
-const OLD_MAN_WINDOW_X := 1261.0 * S  # centre of the window in the house drawing
+const OLD_MAN_WINDOW_X := 1272.0 * S  # just right of the window's middle bar, so the bar doesn't hide him  # jakub
 const DOOR_X := 1365.0 * S
 # house
 const FRONT_DOOR_X := HOUSE + 40.0 * S
@@ -60,9 +60,9 @@ func _build_level() -> void:
 	gate.visible = true
 	gate.position.x += gate.size.x - 120.0  # closed: a thin bar at its park end, as in act 3
 	gate.size.x = 120.0
+	_street.set_gate_button_shown(false)  # locked for good in act 1: no button yet (act 3 has it)  # jakub
 	for who in ["Girl", "Mother"]:
 		_dialogue.add_speaker(who, _girl_window_light, Vector2(0.0, -40.0 * S))
-	_dialogue.add_speaker("Radio", _radio_target, Vector2(0.0, -30.0 * S))
 	_build_street()
 	_build_house()
 
@@ -180,7 +180,8 @@ func _on_radio() -> void:
 	if _radio_busy or not _doctor.active or not _doctor.is_idle():
 		return
 	_radio_busy = true
-	_dialogue.play("radio")  # the radio crackle, then the doctor's line
+	play_radio_music(_radio_target.global_position)  # music until the doctor switches it off  # jakub
+	_dialogue.play("radio")  # the doctor's line (pauses the overhear talk)
 	_doctor.run([
 		{"wait": 0.8},
 		{"walk": RADIO_X},
@@ -195,6 +196,7 @@ func _on_radio() -> void:
 
 func _radio_off() -> void:
 	_radio_busy = false
+	stop_radio_music()
 	_dialogue.play("radio_off")
 	_dialogue.resume("overhear")  # paused by "radio" (act1.json); continues after "There. Quiet."
 

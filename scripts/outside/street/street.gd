@@ -38,6 +38,7 @@ extends Node2D
 @onready var garden_gate: CanvasItem = %GardenGate
 ## The gate's button on the old man's house wall (tentacle target).
 @onready var gate_button: TentacleTarget = %GateButtonTarget
+@onready var _gate_button_art: CanvasItem = %GateButton
 ## The park's lamps, west to east (ParkLamp0 is the lit one by the entrance).
 @onready var park_lamps: Array[ParkLamp] = [%ParkLamp0, %ParkLamp1, %ParkLamp2, %ParkLamp3, %ParkLamp4, %ParkLamp5, %ParkLamp6]
 ## The bush under the trap lamp (act 3). The act 1/4 house interiors overlap the park and it draws
@@ -49,13 +50,19 @@ extends Node2D
 
 const _HOUSE_DARK := preload("res://content/sprites/outside/objects/house_lights_of.png")
 const _HOUSE_LIT := preload("res://content/sprites/outside/objects/house_lights_on.png")
+## The window again, with see-through glass, drawn in front of whoever stands at it (z 1, the
+## window region only): the old man is behind the window bars, the full drawing is behind him.
+const _WINDOW_DARK := preload("res://content/sprites/outside/objects/house_transparent_window.png")
+const _WINDOW_LIT := preload("res://content/sprites/outside/objects/house_lights_on_transparent_window.png")
 @onready var _house_art: RectArt = %HouseArt
+@onready var _window_front: RectArt = %OldManWindowFront.get_node("Art")
 @onready var _house_window_light: LightSource = %OldManWindowLight
 
 
 ## Lights in the old man's house on/off: the lit drawing plus a soft (harmless) glow from its window.
 func set_old_man_lights(on: bool) -> void:
 	_house_art.texture = _HOUSE_LIT if on else _HOUSE_DARK
+	_window_front.texture = _WINDOW_LIT if on else _WINDOW_DARK
 	_house_window_light.enabled = on
 
 
@@ -80,6 +87,13 @@ func hatch_x() -> float:
 ## 0 = shut, 1 = lid lifted a little, 2 = wide open.
 func set_hatch(state: int) -> void:
 	_hatch_art.texture = _HATCH_STATES[clampi(state, 0, 2)]
+
+
+## The gate's button: hidden and out of the tentacle's reach where the gate stays locked (act 1).
+func set_gate_button_shown(on: bool) -> void:
+	_gate_button_art.visible = on
+	gate_button.visible = on
+	gate_button.enabled = on
 
 
 ## The garden gate's drawing: open or shut (act 3 swings it; the collision is the level's job).

@@ -29,3 +29,9 @@ To add a button: add a Button under `UI/Menu/Buttons` with a `Target` child (ins
 `_bind(%YourButton, callable)` in `_ready()`.
 
 Test: `sandbox/jakub/menu_test/menu_selftest.tscn` (headless; windowed with `-- --shot=x.png`).
+
+## In-game menu — `scenes/ui/pause_menu.tscn` + `pause_menu.gd`
+Esc toggles it (pauses the tree): **Resume**, **Settings**, **Main Menu**. It shows the mouse while open
+and restores the game's mouse mode on Resume (captured in the basement). In every act level, the
+basement (added in `_build_ui()`) and every cutscene (added by `cutscene.gd`). Test:
+`sandbox/jakub/pause_test/pause_selftest.tscn`.

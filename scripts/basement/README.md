@@ -11,7 +11,7 @@
 
 **Flow:** you spawn behind the door, go down about 10 steps, and walk toward the pit. Within `trigger_radius` a gust from the pit blows the candles out, eyes appear in the pit and tentacles grow out of the floor. Then the selected meeting of the shoggoth's monologue plays (see [scripts/shoggoth_monologue/README.md](../shoggoth_monologue/README.md)): its opening bubbles, the **Sacrifice the …** button (real or fake item), the reaction and the next demand, or the ending at meeting 5. Then the candles relight and the tentacles recede. Walk back to the door and press **[E]** to leave (see above for where the door leads).
 
-**Controls:** WASD/arrows to move, mouse to look, Esc to free the mouse (click to capture it again), E to interact, click or Space to advance the dialog.
+**Controls:** WASD/arrows to move, mouse to look, Esc opens the in-game menu (Resume / Settings / Main Menu), E to interact, click or Space to advance the dialog.
 
 **Debug keys:** off by default, so players can't trigger them. **F6** switches them on and off while running (or tick `debug_keys` in the Inspector). With them on: T cycles the wood styles and Y the tentacle skins. **1–9** start or end the shoggoth's effects (emotions and actions) in list order. **F3 (debug)** wakes or hides the shoggoth without the dialog; it only works while exploring. While it's shown, walking to the pit does nothing; after hiding it, walking up runs the normal sequence.
 

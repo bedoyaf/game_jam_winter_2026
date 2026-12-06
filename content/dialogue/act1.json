@@ -61,7 +61,6 @@
 		"_pauses": "The doctor goes to switch it off; level_book resumes the talk after radio_off.",
 		"pauses": ["overhear"],
 		"lines": [
-			["Radio", "*KSSHH* …e-evening news…*KSHH*"],
 			["Doctor", "Walter! The radio again!"]
 		]
 	},

@@ -17,22 +17,32 @@
 [ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/dog_house.png" id="35_kennel"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/hatch_closed.png" id="36_hatch"]
 [ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/fence_gate_closed.png" id="37_gate"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/house_transparent_window.png" id="38_house_window"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/family_house_dark_window.png" id="39_family_house"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/big_house_dark_window.png" id="40_big_house"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/clinic_dark_window.png" id="41_clinic"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/guard_dark_window.png" id="42_guard"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/street_lamp_of.png" id="43_lamp_off"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/street_lamp_on.png" id="44_lamp_on"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/fence_gate_opened.png" id="45_gate_open"]
+[ext_resource type="PackedScene" path="res://scenes/parallax_trees/parallax_trees.tscn" id="46_fg_trees"]
+[ext_resource type="Texture2D" path="res://content/sprites/outside/other/ground.png" id="47_ground"]
 
 [sub_resource type="Resource" id="Resource_rds30"]
 script = ExtResource("8_0pajq")
 color = Color(0.2, 0.21, 0.25, 1)
 tree_count = 55
 spacing_jitter = 1.0
-height_min = 2300.0
-height_max = 2900.0
+height_min = 1800.0
+height_max = 3500.0
 
 [sub_resource type="Resource" id="Resource_t068a"]
 script = ExtResource("8_0pajq")
 color = Color(0.045610547, 0.045610413, 0.06423175, 1)
 scroll_scale = 0.35
 tree_count = 27
-height_min = 2200.0
-height_max = 2900.0
+height_min = 1600.0
+height_max = 3300.0
 
 [sub_resource type="Resource" id="Resource_nnr1g"]
 script = ExtResource("8_0pajq")
@@ -40,8 +50,43 @@ color = Color(0, 0, 0, 1)
 scroll_scale = 0.6
 tree_count = 10
 spacing_jitter = 0.83
-height_min = 2600.0
-height_max = 3200.0
+height_min = 2000.0
+height_max = 3900.0
+
+[sub_resource type="Resource" id="Resource_fg_bush_far"]
+script = ExtResource("8_0pajq")
+textures = Array[Texture2D]([ExtResource("30_bush")])
+color = Color(0.02, 0.02, 0.03, 1)
+scroll_scale = 1.2
+blur = 40.0
+base_y = 1150.0
+tree_count = 22
+spacing_jitter = 0.9
+height_min = 700.0
+height_max = 1300.0
+
+[sub_resource type="Resource" id="Resource_fg_bush_near"]
+script = ExtResource("8_0pajq")
+textures = Array[Texture2D]([ExtResource("30_bush")])
+color = Color(0, 0, 0, 1)
+scroll_scale = 1.5
+blur = 110.0
+base_y = 1450.0
+tree_count = 12
+spacing_jitter = 0.9
+height_min = 1000.0
+height_max = 1700.0
+
+[sub_resource type="Resource" id="Resource_fg_branches"]
+script = ExtResource("8_0pajq")
+textures = Array[Texture2D]([ExtResource("30_bush")])
+color = Color(0, 0, 0, 1)
+scroll_scale = 1.4
+blur = 110.0
+tree_count = 10
+spacing_jitter = 0.9
+height_min = 700.0
+height_max = 1150.0
 
 [node name="Street" type="Node2D" unique_id=852088313]
 script = ExtResource("1_street")
@@ -50,19 +95,52 @@ script = ExtResource("1_street")
 position = Vector2(-17, -5)
 layers = Array[ExtResource("8_0pajq")]([SubResource("Resource_rds30"), SubResource("Resource_t068a"), SubResource("Resource_nnr1g")])
 
+[node name="ForegroundBushes" parent="." instance=ExtResource("46_fg_trees")]
+layers = Array[ExtResource("8_0pajq")]([SubResource("Resource_fg_bush_far"), SubResource("Resource_fg_bush_near")])
+placement = 1
+forest_seed = 7
+
+[node name="ForegroundLeaves" parent="." instance=ExtResource("46_fg_trees")]
+position = Vector2(0, -4700)
+scale = Vector2(1, -1)
+layers = Array[ExtResource("8_0pajq")]([SubResource("Resource_fg_branches")])
+placement = 1
+forest_seed = 3
+
 [node name="Ground" type="ColorRect" parent="." unique_id=2089144347]
-offset_left = -91928.57
-offset_right = 93696.43
+offset_left = -98000.0
+offset_top = 300.0
+offset_right = 98000.0
 offset_bottom = 7071.4287
 mouse_filter = 2
 color = Color(0.32, 0.33, 0.35, 1)
+
+[node name="GroundArt" type="ColorRect" parent="."]
+offset_left = -100000.0
+offset_top = -45.0
+offset_right = 100000.0
+offset_bottom = 3435.0
+mouse_filter = 2
+color = Color(0.32, 0.33, 0.35, 0)
+
+[node name="Art" type="Node2D" parent="GroundArt"]
+script = ExtResource("29_rect_art")
+texture = ExtResource("47_ground")
+sink = 0.0
 
 [node name="YourHouse" type="ColorRect" parent="." unique_id=1712605151]
 offset_left = -3535.7144
 offset_top = -4596.4287
 offset_right = 4596.4287
 mouse_filter = 2
-color = Color(0.42, 0.4, 0.38, 1)
+color = Color(0.42, 0.4, 0.38, 0)
+
+[node name="Art" type="Node2D" parent="YourHouse"]
+script = ExtResource("29_rect_art")
+texture = ExtResource("40_big_house")
+height_scale = 1.155
+align = 0.65
+repeat = false
 
 [node name="Hatch" type="ColorRect" parent="." unique_id=502768435]
 offset_left = 3447.3215
@@ -85,13 +163,19 @@ position = Vector2(5650, -1920)
 position = Vector2(-8248, -1913)
 
 [node name="GirlHouse" type="ColorRect" parent="." unique_id=1163802855]
-offset_left = 6717.8574
+offset_left = 8255.2
 offset_top = -5303.5713
-offset_right = 12021.429
+offset_right = 11696.1
 mouse_filter = 2
-color = Color(0.48, 0.44, 0.4, 1)
+color = Color(0.48, 0.44, 0.4, 0)
+
+[node name="Art" type="Node2D" parent="GirlHouse"]
+script = ExtResource("29_rect_art")
+texture = ExtResource("39_family_house")
+repeat = false
 
 [node name="GirlDoor" type="ColorRect" parent="." unique_id=2110649160]
+visible = false
 offset_left = 7071.429
 offset_top = -1414.286
 offset_right = 7778.571
@@ -99,25 +183,26 @@ mouse_filter = 2
 color = Color(0.25, 0.21, 0.17, 1)
 
 [node name="GirlWindow" type="ColorRect" parent="." unique_id=1128978179]
-offset_left = 8839.286
-offset_top = -4066.0715
-offset_right = 9900.0
-offset_bottom = -3005.3572
+visible = false
+offset_left = 9084.3
+offset_top = -3252.8
+offset_right = 9655.7
+offset_bottom = -2522.7
 mouse_filter = 2
 color = Color(0.3, 0.3, 0.3, 1)
 
 [node name="Bedside" parent="." unique_id=1481585565 instance=ExtResource("2_tj1cq")]
 unique_name_in_owner = true
-position = Vector2(9104.465, -3182.1428)
+position = Vector2(9227.0, -2646.8)
 scale = Vector2(0.6, 0.6)
 color = Color(1, 0.8, 0.55, 1)
 light_range = 494.99999999999994
 falloff_radius = 173.24999999999997
-metadata/room = Vector2(8839.286, 9900)
+metadata/room = Vector2(9084.3, 9655.7)
 
 [node name="GirlWindowLight" type="Node2D" parent="." unique_id=1571615166]
 unique_name_in_owner = true
-position = Vector2(9369.643, -3535.7144)
+position = Vector2(9369.643, -2887.7)
 script = ExtResource("3_ju0i2")
 color = Color(1, 0.9, 0.75, 1)
 energy = 1.2
@@ -157,6 +242,23 @@ script = ExtResource("29_rect_art")
 texture = ExtResource("33_house")
 repeat = false
 
+[node name="OldManWindowFront" type="ColorRect" parent="."]
+unique_name_in_owner = true
+z_index = 1
+offset_left = 21817.33
+offset_top = -2230.357
+offset_right = 22764.114
+offset_bottom = -1047.857
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Art" type="Node2D" parent="OldManWindowFront"]
+script = ExtResource("29_rect_art")
+texture = ExtResource("38_house_window")
+sink = 0.0
+repeat = false
+region = Rect2(935, 865, 242, 302)
+
 [node name="Door" type="ColorRect" parent="." unique_id=1412357084]
 visible = false
 offset_left = 23742.322
@@ -188,7 +290,11 @@ offset_left = 16794.643
 offset_top = -707.1429
 offset_right = 22275.0
 mouse_filter = 2
-color = Color(0.16, 0.2, 0.16, 1)
+color = Color(0.16, 0.2, 0.16, 0)
+
+[node name="Art" type="Node2D" parent="Hedge"]
+script = ExtResource("29_rect_art")
+texture = ExtResource("30_bush")
 
 [node name="Porch" parent="." unique_id=1172599521 instance=ExtResource("2_tj1cq")]
 unique_name_in_owner = true
@@ -222,9 +328,17 @@ offset_left = -29169.643
 offset_top = -3005.357
 offset_right = -20683.93
 mouse_filter = 2
-color = Color(0.4, 0.39, 0.4, 1)
+color = Color(0.4, 0.39, 0.4, 0)
+
+[node name="Art" type="Node2D" parent="Clinic"]
+script = ExtResource("29_rect_art")
+texture = ExtResource("41_clinic")
+height_scale = 1.05
+align = 1.0
+repeat = false
 
 [node name="ClinicRoof" type="ColorRect" parent="." unique_id=730298092]
+visible = false
 offset_left = -29434.82
 offset_top = -3182.143
 offset_right = -20418.75
@@ -233,6 +347,7 @@ mouse_filter = 2
 color = Color(0.3, 0.3, 0.31, 1)
 
 [node name="ClinicWindow" type="ColorRect" parent="." unique_id=324749103]
+visible = false
 offset_left = -27578.57
 offset_top = -2121.429
 offset_right = -26164.285
@@ -241,6 +356,7 @@ mouse_filter = 2
 color = Color(0.28, 0.28, 0.27, 1)
 
 [node name="ClinicDoor" type="ColorRect" parent="." unique_id=2008856345]
+visible = false
 offset_left = -21833.035
 offset_top = -1555.714
 offset_right = -21072.857
@@ -333,9 +449,16 @@ offset_left = -36771.43
 offset_top = -2298.214
 offset_right = -34296.43
 mouse_filter = 2
-color = Color(0.36, 0.35, 0.33, 1)
+color = Color(0.36, 0.35, 0.33, 0)
+
+[node name="Art" type="Node2D" parent="Booth"]
+script = ExtResource("29_rect_art")
+texture = ExtResource("42_guard")
+height_scale = 1.08
+repeat = false
 
 [node name="BoothRoof" type="ColorRect" parent="." unique_id=561786398]
+visible = false
 offset_left = -36948.215
 offset_top = -2475.0
 offset_right = -34119.645
@@ -344,6 +467,7 @@ mouse_filter = 2
 color = Color(0.28, 0.27, 0.26, 1)
 
 [node name="BoothWindow" type="ColorRect" parent="." unique_id=1678961054]
+visible = false
 offset_left = -36506.25
 offset_top = -1856.25
 offset_right = -34561.605
@@ -362,6 +486,7 @@ light_range = 1000.0
 falloff_radius = 200.0
 
 [node name="GatePostRight" type="ColorRect" parent="." unique_id=1710222033]
+visible = false
 z_index = -1
 offset_left = -39069.645
 offset_top = -1591.071
@@ -370,6 +495,7 @@ mouse_filter = 2
 color = Color(0.2, 0.2, 0.2, 1)
 
 [node name="GatePostLeft" type="ColorRect" parent="." unique_id=2093666133]
+visible = false
 z_index = -1
 offset_left = -40041.965
 offset_top = -1591.071
@@ -377,7 +503,22 @@ offset_right = -39865.18
 mouse_filter = 2
 color = Color(0.2, 0.2, 0.2, 1)
 
+[node name="GraveGate" type="ColorRect" parent="."]
+z_index = -1
+offset_left = -40041.965
+offset_top = -1115.0
+offset_right = -38892.855
+mouse_filter = 2
+color = Color(0.2, 0.2, 0.2, 0)
+
+[node name="Art" type="Node2D" parent="GraveGate"]
+script = ExtResource("29_rect_art")
+texture = ExtResource("45_gate_open")
+repeat = false
+region = Rect2(1272, 153, 1182, 1183)
+
 [node name="GateDoor" type="ColorRect" parent="." unique_id=1225302107]
+visible = false
 z_index = -1
 offset_left = -39865.18
 offset_top = -1378.929
@@ -386,7 +527,21 @@ offset_bottom = -141.429
 mouse_filter = 2
 color = Color(0.17, 0.17, 0.17, 1)
 
+[node name="GraveFence" type="ColorRect" parent="."]
+z_index = -1
+offset_left = -83973.21
+offset_top = -1115.0
+offset_right = -40041.965
+mouse_filter = 2
+color = Color(0.2, 0.2, 0.2, 0)
+
+[node name="Art" type="Node2D" parent="GraveFence"]
+script = ExtResource("29_rect_art")
+texture = ExtResource("34_fence")
+flip_alternate = false
+
 [node name="FenceTop" type="ColorRect" parent="." unique_id=2030991138]
+visible = false
 z_index = -1
 offset_left = -83973.21
 offset_top = -1096.071
@@ -396,6 +551,7 @@ mouse_filter = 2
 color = Color(0.17, 0.17, 0.17, 1)
 
 [node name="FenceBottom" type="ColorRect" parent="." unique_id=319254675]
+visible = false
 z_index = -1
 offset_left = -83973.21
 offset_top = -353.571
@@ -494,6 +650,7 @@ color = Color(0.12, 0.13, 0.12, 1)
 polygon = PackedVector2Array(-46353.21, -2121.43, -46141.07, -2916.96, -45699.11, -3447.32, -45257.14, -3677.14, -44691.43, -3500.36, -44196.43, -3040.71, -43984.29, -2386.61, -44161.07, -1803.21, -44726.79, -1626.43, -45257.14, -1767.86, -45875.89, -1697.14)
 
 [node name="GraveLamp1Pole" type="ColorRect" parent="." unique_id=170538000]
+visible = false
 offset_left = -46918.93
 offset_top = -3535.714
 offset_right = -46777.5
@@ -503,7 +660,12 @@ color = Color(0.2, 0.2, 0.2, 1)
 [node name="GraveLamp1" parent="." unique_id=1788855563 instance=ExtResource("2_tj1cq")]
 unique_name_in_owner = true
 position = Vector2(-46848.215, -3535.714)
-scale = Vector2(0.6, 0.6)
+art = ExtResource("43_lamp_off")
+art_on = ExtResource("44_lamp_on")
+art_bulb = Vector2(1094, 141)
+art_bulb_size = 150.0
+art_height = 2028.0
+to_floor = true
 color = Color(1, 0.92, 0.75, 1)
 light_range = 5303.571
 falloff_radius = 1944.643
@@ -522,6 +684,7 @@ script = ExtResource("29_rect_art")
 texture = ExtResource("31_tomb")
 
 [node name="GraveLamp2Pole" type="ColorRect" parent="." unique_id=1787630906]
+visible = false
 offset_left = -69547.5
 offset_top = -2298.214
 offset_right = -69406.07
@@ -531,7 +694,12 @@ color = Color(0.2, 0.2, 0.2, 1)
 [node name="GraveLamp2" parent="." unique_id=806815222 instance=ExtResource("2_tj1cq")]
 unique_name_in_owner = true
 position = Vector2(-69476.79, -2298.214)
-scale = Vector2(0.6, 0.6)
+art = ExtResource("43_lamp_off")
+art_on = ExtResource("44_lamp_on")
+art_bulb = Vector2(1094, 141)
+art_bulb_size = 150.0
+art_height = 2028.0
+to_floor = true
 color = Color(1, 0.92, 0.75, 1)
 light_range = 4596.429
 falloff_radius = 1679.464
@@ -597,9 +765,11 @@ color = Color(0.08, 0.08, 0.08, 1)
 [node name="Art" type="Node2D" parent="Kennel"]
 script = ExtResource("29_rect_art")
 texture = ExtResource("35_kennel")
+height_scale = 1.15
 repeat = false
 
 [node name="GateButton" type="ColorRect" parent="." unique_id=2001318482]
+unique_name_in_owner = true
 offset_left = 25590.0
 offset_top = -671.786
 offset_right = 25731.43

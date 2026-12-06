@@ -472,7 +472,7 @@ func _ready() -> void:
 		past_actions = Story.actions
 	else:
 		Settings.set_fullscreen(true)  # standalone playtest only; in the game Settings decides
-	AudioManager.play_music("creepy_music")
+	AudioManager.play_music("creepy_music_jakub_remix", 1.0, -6.0)  # jakub: the remix, a bit quieter
 	_rng.seed = 2026  # same layout every run
 	_hw = room_width / 2.0
 	_hd = room_depth / 2.0
@@ -2177,6 +2177,7 @@ func _build_ui() -> void:
 	_prompt.add_theme_font_size_override("font_size", 22)
 	_prompt.add_theme_color_override("font_color", Color(0.9, 0.85, 0.7))
 	ui.add_child(_prompt)
+	add_child(preload("res://scenes/ui/pause_menu.tscn").instantiate())  # Esc: Resume / Settings / Main Menu  # jakub
 
 	var top := CanvasLayer.new()  # above the post-processing and the handwriting
 	top.layer = 10
