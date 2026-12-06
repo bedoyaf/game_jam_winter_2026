@@ -200,7 +200,7 @@ shader_parameter/px_per_unit = 0.12690693
 script = ExtResource("1_3ar7o")
 timeline = NodePath("Timeline")
 animation = &"siblings running"
-next_scene = "res://scenes/main_menu.tscn"
+next_scene = "res://scenes/game_over/good_ending.tscn"
 lighting = NodePath("Lighting")
 
 [node name="Sky" type="ColorRect" parent="." unique_id=458341390]

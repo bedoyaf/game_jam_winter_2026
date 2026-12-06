@@ -11,7 +11,7 @@
 
 **Flow:** you spawn behind the door, go down about 10 steps, and walk toward the pit. Within `trigger_radius` a gust from the pit blows the candles out, eyes appear in the pit and tentacles grow out of the floor. Then the selected meeting of the shoggoth's monologue plays (see [scripts/shoggoth_monologue/README.md](../shoggoth_monologue/README.md)): its opening bubbles, the **Sacrifice the …** button (real or fake item), the reaction and the next demand, or the ending at meeting 5. Then the candles relight and the tentacles recede. Walk back to the door and press **[E]** to leave (see above for where the door leads).
 
-**Endings (meeting 5):** for now each one ends the game: the story resets and it goes to its game over screen (`good_ending_scene` / `neutral_ending_scene` / `bad_ending_scene`, see [scripts/game_over/README.md](../game_over/README.md)), then the main menu. Cutscenes will hook onto the signals later.
+**Endings (meeting 5):** each one ends the game: the story resets, Filip's ending cutscene plays if there is one (`Story.ENDING_CUTSCENES`: good and neutral), then its game over screen (`good_ending_scene` / `neutral_ending_scene` / `bad_ending_scene`, see [scripts/game_over/README.md](../game_over/README.md)), then the main menu.
 - **Good:** the shoggoth retracts as usual, then `good_ending` fires.
 - **Neutral:** it stays; "RUN" appears and the room rumbles (`run_rumble`). Reaching the door fires `neutral_ending`.
 - **Bad:** it stays as it is and the player is frozen. After `bad_ending_hold` seconds `bad_ending` fires.

@@ -1,34 +1,34 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://b1dl0yhp7jwry"]
 
-[ext_resource type="Script" path="res://scripts/outside/level_dog/level_dog.gd" id="1_level"]
-[ext_resource type="PackedScene" path="res://scenes/outside/street/street.tscn" id="2_street"]
-[ext_resource type="Script" path="res://scripts/outside/level_book/npc.gd" id="3_npc"]
-[ext_resource type="Script" path="res://scripts/outside/light_source.gd" id="4_light"]
-[ext_resource type="Script" path="res://scripts/outside/unlit.gd" id="6_unlit"]
-[ext_resource type="PackedScene" path="res://scenes/outside/player.tscn" id="7_player"]
-[ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle.tscn" id="8_tentacle"]
-[ext_resource type="Script" path="res://scripts/outside/snow.gd" id="9_snow"]
-[ext_resource type="Shader" path="res://content/shaders/outside_lighting.gdshader" id="10_shader"]
-[ext_resource type="Script" path="res://scripts/outside/outside_lighting.gd" id="11_lighting"]
+[ext_resource type="Script" uid="uid://ct87ujrovrpgt" path="res://scripts/outside/level_dog/level_dog.gd" id="1_level"]
+[ext_resource type="PackedScene" uid="uid://jxopqcynmyd2" path="res://scenes/outside/street/street.tscn" id="2_street"]
+[ext_resource type="Script" uid="uid://bp4lde1ocqimy" path="res://scripts/outside/light_source.gd" id="4_light"]
+[ext_resource type="Script" uid="uid://bonrw8omy46wj" path="res://scripts/outside/unlit.gd" id="6_unlit"]
+[ext_resource type="PackedScene" uid="uid://maxfp3guegwf" path="res://scenes/outside/player.tscn" id="7_player"]
+[ext_resource type="PackedScene" uid="uid://bjnbe40y7s3u3" path="res://scenes/outside/tentacle/tentacle.tscn" id="8_tentacle"]
+[ext_resource type="Script" uid="uid://cx41adyk00prn" path="res://scripts/outside/snow.gd" id="9_snow"]
+[ext_resource type="Shader" uid="uid://go62g1g0n18j" path="res://content/shaders/outside_lighting.gdshader" id="10_shader"]
+[ext_resource type="Script" uid="uid://e4bkgprr5e5b" path="res://scripts/outside/outside_lighting.gd" id="11_lighting"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="12_pause"]
-[ext_resource type="Script" path="res://scripts/outside/animated_npc/animated_npc.gd" id="15_anim"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/old_man/right_walking1.png" id="16_om1"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/old_man/right_walking2.png" id="16_om2"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/old_man/right_walking3.png" id="16_om3"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/old_man/right_walking4.png" id="16_om4"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/dog/dog_right_sitting1.png" id="17_sit1"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/dog/dog_right_sitting2.png" id="17_sit2"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/dog/dog_right_running1.png" id="17_run1"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/dog/dog_right_running2.png" id="17_run2"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/npcs/dog/dog_right_running3.png" id="17_run3"]
-[ext_resource type="Texture2D" path="res://content/sprites/inside/items/plushie_dog.png" id="18_plush"]
+[ext_resource type="Script" uid="uid://datjhr7fiig5x" path="res://scripts/outside/animated_npc/animated_npc.gd" id="15_anim"]
+[ext_resource type="Texture2D" uid="uid://dmvnvew0gfkc" path="res://content/sprites/outside/npcs/old_man/right_walking1.png" id="16_om1"]
+[ext_resource type="Texture2D" uid="uid://duuihxk6g8ib7" path="res://content/sprites/outside/npcs/old_man/right_walking2.png" id="16_om2"]
+[ext_resource type="Texture2D" uid="uid://cgq2w01fl8mfb" path="res://content/sprites/outside/npcs/old_man/right_walking3.png" id="16_om3"]
+[ext_resource type="Texture2D" uid="uid://c6gwno2lyebj7" path="res://content/sprites/outside/npcs/old_man/right_walking4.png" id="16_om4"]
+[ext_resource type="Texture2D" uid="uid://58h5bgcu5w7o" path="res://content/sprites/outside/npcs/dog/dog_right_running1.png" id="17_run1"]
+[ext_resource type="Texture2D" uid="uid://cn8sd2bsn0wqx" path="res://content/sprites/outside/npcs/dog/dog_right_running2.png" id="17_run2"]
+[ext_resource type="Texture2D" uid="uid://cwc2g5ga3qtsx" path="res://content/sprites/outside/npcs/dog/dog_right_running3.png" id="17_run3"]
+[ext_resource type="Texture2D" uid="uid://ddc7awpp03s1s" path="res://content/sprites/outside/npcs/dog/dog_right_sitting1.png" id="17_sit1"]
+[ext_resource type="Texture2D" uid="uid://d4i1dppbuwi7q" path="res://content/sprites/outside/npcs/dog/dog_right_sitting2.png" id="17_sit2"]
+[ext_resource type="Texture2D" uid="uid://5x6l4l7o2hm4" path="res://content/sprites/inside/items/plushie_dog.png" id="18_plush"]
 [ext_resource type="PackedScene" path="res://scenes/outside/park_lamp/park_lamp.tscn" id="19_torch"]
 [ext_resource type="PackedScene" path="res://scenes/outside/tentacle/tentacle_target.tscn" id="20_target"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/objects/outside/candle.png" id="21_candle"]
-[ext_resource type="Texture2D" path="res://content/sprites/outside/other/evil_eyes.png" id="22_eyes"]
+[ext_resource type="Texture2D" uid="uid://bqcykt84xtgkl" path="res://content/sprites/outside/objects/outside/candle.png" id="21_candle"]
+[ext_resource type="Texture2D" uid="uid://dspehvhr1lelv" path="res://content/sprites/outside/other/evil_eyes.png" id="22_eyes"]
+[ext_resource type="PackedScene" uid="uid://ub0xb2hk6hsv" path="res://scenes/outside/newspaper/newspaper.tscn" id="26_doikx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
-size = Vector2(99000.0, 7071.4287)
+size = Vector2(99000, 7071.4287)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bound"]
 size = Vector2(883.9286, 10607.143)
@@ -40,19 +40,19 @@ shader_parameter/sky_top = 0.01
 shader_parameter/sky_horizon = 0.06
 shader_parameter/exposure = 1.4
 shader_parameter/ground_depth_falloff = 448.0
-shader_parameter/light_count = 3
-shader_parameter/light_a = PackedVector4Array(0.77526796, 0.37715474, 0, 1, 0.9341255, 0.41449812, 0, 1, 0.8179866, 0.42730156, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_b = PackedVector4Array(1.5, 7071.4287, 2475, 7, 1.5, 4596.4287, 1608.75, 7, 1.1523656, 2121.4285, 742.5, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_c = PackedVector4Array(-2, -3, 1, 0.05, -2, -3, 1, 0.05, -2, -3, 1, 0.04, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_d = PackedVector4Array(0.3, 60, 0.08, 300, 0.3, 60, 0.08, 300, 0.5, 50, 0.1, 318.2143, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/light_e = PackedVector4Array(1, 0.93, 0.8, 0, 1, 0.93, 0.8, 0, 1, 0.75, 0.45, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/ground_uv_y = 0.4945195895522388
-shader_parameter/px_per_unit = 0.064698316
+shader_parameter/light_count = 5
+shader_parameter/light_a = PackedVector4Array(0.66092116, 0.48578492, 0, 1, -0.09894109, 0.4864189, 0, 1, 0.8497913, 0.3714678, 0, 1, 0.8642897, 0.3394435, 0, 1, 0.5836157, 0.6089653, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_b = PackedVector4Array(1, 4800, 1120, 7, 1, 4800, 1120, 7, 1.5, 495, 173.25, 7, 1.2, 4596.4287, 1608.75, 7, 0.9, 700, 250, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_c = PackedVector4Array(0.9659258, 0.70710677, 0.04, 0.1, 0.9659258, 0.70710677, 0.04, 0.1, -2, -3, 1, 0.05, -2, -3, 1, 0.04, -2, -3, 1, 0.02, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_d = PackedVector4Array(0.05, 48, 0.1, 240, 0.05, 48, 0.1, 240, 0.3, 60, 0.08, 300, 0, 128, 0.05, 400, 0.6, 50, 0.05, 150, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_e = PackedVector4Array(1, 1, 1, 0, 1, 1, 1, 0, 1, 0.8, 0.55, 0, 1, 0.9, 0.75, 0, 1, 0.75, 0.4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/ground_uv_y = 0.659686603765378
+shader_parameter/px_per_unit = 0.06303937
 
-[node name="LevelDog" type="Node2D"]
+[node name="LevelDog" type="Node2D" unique_id=1806876260]
 script = ExtResource("1_level")
 
-[node name="Sky" type="ColorRect" parent="."]
+[node name="Sky" type="ColorRect" parent="." unique_id=1287210791]
 z_index = -100
 offset_left = -26517.857
 offset_top = -35357.145
@@ -61,62 +61,60 @@ offset_bottom = 176.78516
 mouse_filter = 2
 color = Color(0, 0, 0.003921569, 1)
 
-[node name="Floor" type="StaticBody2D" parent="."]
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1534531204]
 
-[node name="Shape" type="CollisionShape2D" parent="Floor"]
-position = Vector2(42428.571, 3535.7144)
+[node name="Shape" type="CollisionShape2D" parent="Floor" unique_id=1545125053]
+position = Vector2(42428.57, 3535.7144)
 shape = SubResource("RectangleShape2D_floor")
 
-[node name="Street" parent="." instance=ExtResource("2_street")]
+[node name="Street" parent="." unique_id=1294347465 instance=ExtResource("2_street")]
 unique_name_in_owner = true
 
-[node name="Bounds" type="StaticBody2D" parent="."]
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=495764847]
 
-[node name="Left" type="CollisionShape2D" parent="Bounds"]
+[node name="Left" type="CollisionShape2D" parent="Bounds" unique_id=1348155273]
 position = Vector2(498.75003, -5303.5713)
 shape = SubResource("RectangleShape2D_bound")
 
-[node name="Right" type="CollisionShape2D" parent="Bounds"]
-position = Vector2(80614.286, -5303.5713)
+[node name="Right" type="CollisionShape2D" parent="Bounds" unique_id=1399080173]
+position = Vector2(80614.29, -5303.5713)
 shape = SubResource("RectangleShape2D_bound")
 
-[node name="OldMan" type="Node2D" parent="."]
+[node name="OldMan" type="Node2D" parent="." unique_id=460960837]
 unique_name_in_owner = true
 texture_filter = 4
 position = Vector2(24131.25, 0)
 script = ExtResource("15_anim")
+idle_frames = Array[Texture2D]([ExtResource("16_om1"), ExtResource("16_om2")])
+gait_frames = Array[Texture2D]([ExtResource("16_om1"), ExtResource("16_om2"), ExtResource("16_om3"), ExtResource("16_om4")])
 npc_name = "Old man"
 facing = 1
 body_height = 1237.5
 view_range = 0.0
 speed = 17.678571428571427
+active = false
 texture = ExtResource("16_om1")
 light_position = Vector2(24131.25, 0)
-active = false
-idle_frames = Array[Texture2D]([ExtResource("16_om1"), ExtResource("16_om2")])
-gait_frames = Array[Texture2D]([ExtResource("16_om1"), ExtResource("16_om2"), ExtResource("16_om3"), ExtResource("16_om4")])
 
-[node name="Buddy" type="Node2D" parent="."]
+[node name="Buddy" type="Node2D" parent="." unique_id=1123618072]
 unique_name_in_owner = true
 texture_filter = 4
-position = Vector2(77785.714, 0)
+position = Vector2(77785.71, 0)
 script = ExtResource("15_anim")
+idle_frames = Array[Texture2D]([ExtResource("17_sit1"), ExtResource("17_sit2")])
+idle_fps = 3.0
+move_frames = Array[Texture2D]([ExtResource("17_run1"), ExtResource("17_run2"), ExtResource("17_run3")])
 npc_name = "Buddy"
-facing = -1
 body_height = 516.0
 view_range = 0.0
 speed = 2500.0
 texture = ExtResource("17_sit1")
-idle_frames = Array[Texture2D]([ExtResource("17_sit1"), ExtResource("17_sit2")])
-idle_fps = 3.0
-move_frames = Array[Texture2D]([ExtResource("17_run1"), ExtResource("17_run2"), ExtResource("17_run3")])
-move_fps = 12.0
 
-[node name="Candle" type="Node2D" parent="."]
+[node name="Candle" type="Node2D" parent="." unique_id=1806280024]
 unique_name_in_owner = true
-position = Vector2(35533.929, 0)
+position = Vector2(35533.93, 0)
 
-[node name="Art" type="Sprite2D" parent="Candle"]
+[node name="Art" type="Sprite2D" parent="Candle" unique_id=277846959]
 position = Vector2(0, 60)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("21_candle")
@@ -125,10 +123,12 @@ offset = Vector2(-313, -1037)
 region_enabled = true
 region_rect = Rect2(940, 230, 900, 1050)
 
-[node name="Unlit" type="Node2D" parent="Candle"]
+[node name="Unlit" type="Node2D" parent="Candle" unique_id=961797433]
+z_index = 101
+z_as_relative = false
 script = ExtResource("6_unlit")
 
-[node name="Flame" type="Sprite2D" parent="Candle/Unlit"]
+[node name="Flame" type="Sprite2D" parent="Candle/Unlit" unique_id=1340586347]
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("21_candle")
 centered = false
@@ -136,14 +136,14 @@ offset = Vector2(-73, -1017)
 region_enabled = true
 region_rect = Rect2(1180, 250, 150, 170)
 
-[node name="Torch" parent="." instance=ExtResource("19_torch")]
+[node name="Torch" parent="." unique_id=568332321 instance=ExtResource("19_torch")]
 unique_name_in_owner = true
 position = Vector2(35950, -950)
 pole_height = 950.0
 color = Color(1, 0.7, 0.35, 1)
 light_range = 2200.0
 
-[node name="Plush" type="Sprite2D" parent="."]
+[node name="Plush" type="Sprite2D" parent="." unique_id=1923167476]
 unique_name_in_owner = true
 visible = false
 z_index = 4
@@ -152,41 +152,43 @@ texture = ExtResource("18_plush")
 region_enabled = true
 region_rect = Rect2(362, 310, 1162, 1632)
 
-[node name="TrapEyes" type="Node2D" parent="."]
+[node name="TrapEyes" type="Node2D" parent="." unique_id=797403656]
 unique_name_in_owner = true
-position = Vector2(70272.321, -424.286)
+position = Vector2(70272.32, -424.286)
 
-[node name="Unlit" type="Node2D" parent="TrapEyes"]
+[node name="Unlit" type="Node2D" parent="TrapEyes" unique_id=1548299663]
+z_index = 101
+z_as_relative = false
 script = ExtResource("6_unlit")
 
-[node name="Eyes" type="Sprite2D" parent="TrapEyes/Unlit"]
+[node name="Eyes" type="Sprite2D" parent="TrapEyes/Unlit" unique_id=2107143691]
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("22_eyes")
 region_enabled = true
 region_rect = Rect2(731, 449, 987, 457)
 
-[node name="TrapEyesTarget" parent="TrapEyes" instance=ExtResource("20_target")]
+[node name="TrapEyesTarget" parent="TrapEyes" unique_id=1509254673 instance=ExtResource("20_target")]
 unique_name_in_owner = true
 z_index = 101
 z_as_relative = false
 hover_radius = 400.0
 
-[node name="Spawns" type="Node2D" parent="."]
+[node name="Spawns" type="Node2D" parent="." unique_id=1959214696]
 unique_name_in_owner = true
 
-[node name="start" type="Marker2D" parent="Spawns"]
+[node name="start" type="Marker2D" parent="Spawns" unique_id=1927189090]
 position = Vector2(4066.071, 0)
 
-[node name="park" type="Marker2D" parent="Spawns"]
-position = Vector2(35003.571, 0)
+[node name="park" type="Marker2D" parent="Spawns" unique_id=1685162048]
+position = Vector2(35003.57, 0)
 
-[node name="middle" type="Marker2D" parent="Spawns"]
-position = Vector2(58692.857, 0)
+[node name="middle" type="Marker2D" parent="Spawns" unique_id=1396866223]
+position = Vector2(58692.855, 0)
 
-[node name="dog" type="Marker2D" parent="Spawns"]
-position = Vector2(76017.857, 0)
+[node name="dog" type="Marker2D" parent="Spawns" unique_id=829208062]
+position = Vector2(76017.86, 0)
 
-[node name="Player" parent="." instance=ExtResource("7_player")]
+[node name="Player" parent="." unique_id=1647941465 instance=ExtResource("7_player")]
 unique_name_in_owner = true
 position = Vector2(4066.0715, 0)
 walk_speed = 3005.3571428571427
@@ -195,10 +197,7 @@ acceleration = 30000.0
 friction = 40000.0
 crouch_height = 565.7142857142857
 
-[node name="Camera2D" parent="Player" index="1"]
-offset = Vector2(0, -1620)
-
-[node name="Tentacle" parent="Player" instance=ExtResource("8_tentacle")]
+[node name="Tentacle" parent="Player" unique_id=19050463 instance=ExtResource("8_tentacle")]
 unique_name_in_owner = true
 z_index = 101
 z_as_relative = false
@@ -206,34 +205,14 @@ position = Vector2(0, -707.1429)
 reach = 2828.5714285714284
 wave_amplitude = 106.07142857142856
 
-[node name="Line" parent="Player/Tentacle" index="0"]
+[node name="Line" parent="Player/Tentacle" index="0" unique_id=1580584867]
 width = 141.42857
 
-[node name="Snow" type="Node2D" parent="."]
-unique_name_in_owner = true
-z_index = 99
-z_as_relative = false
-position = Vector2(4066.071, -8513.799)
-script = ExtResource("9_snow")
-
-[node name="Lighting" type="Node2D" parent="."]
-z_index = 100
-material = SubResource("ShaderMaterial_nygq4")
-script = ExtResource("11_lighting")
-
-[node name="Debug" type="Node2D" parent="."]
-unique_name_in_owner = true
-z_index = 101
-z_as_relative = false
-
-[node name="PauseMenu" parent="." instance=ExtResource("12_pause")]
-visible = false
-
-[node name="HandFlame" type="Node2D" parent="Player"]
+[node name="HandFlame" type="Node2D" parent="Player" unique_id=2125050279]
 unique_name_in_owner = true
 position = Vector2(170, -560)
 
-[node name="Light" type="Node2D" parent="Player/HandFlame"]
+[node name="Light" type="Node2D" parent="Player/HandFlame" unique_id=1627732275]
 script = ExtResource("4_light")
 color = Color(1, 0.75, 0.4, 1)
 energy = 0.9
@@ -246,7 +225,28 @@ halo = 0.05
 halo_size = 150.0
 metadata/harmless = true
 
-[node name="HeldPlush" type="Sprite2D" parent="Player"]
+[node name="Art" type="Sprite2D" parent="Player/HandFlame" unique_id=1867440135]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("21_candle")
+centered = false
+offset = Vector2(-313, -110)
+region_enabled = true
+region_rect = Rect2(940, 230, 900, 1050)
+
+[node name="Unlit" type="Node2D" parent="Player/HandFlame" unique_id=663602673]
+z_index = 101
+z_as_relative = false
+script = ExtResource("6_unlit")
+
+[node name="Flame" type="Sprite2D" parent="Player/HandFlame/Unlit" unique_id=1149774138]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("21_candle")
+centered = false
+offset = Vector2(-73, -90)
+region_enabled = true
+region_rect = Rect2(1180, 250, 150, 170)
+
+[node name="HeldPlush" type="Sprite2D" parent="Player" unique_id=354857535]
 unique_name_in_owner = true
 visible = false
 position = Vector2(-90, -420)
@@ -255,24 +255,40 @@ texture = ExtResource("18_plush")
 region_enabled = true
 region_rect = Rect2(362, 310, 1162, 1632)
 
-[node name="Art" type="Sprite2D" parent="Player/HandFlame"]
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("21_candle")
-centered = false
-offset = Vector2(-313, -110)
-region_enabled = true
-region_rect = Rect2(940, 230, 900, 1050)
+[node name="Snow" type="Node2D" parent="." unique_id=1019346035]
+unique_name_in_owner = true
+z_index = 99
+z_as_relative = false
+position = Vector2(2706.7266, -7603.4146)
+script = ExtResource("9_snow")
 
-[node name="Unlit" type="Node2D" parent="Player/HandFlame"]
-script = ExtResource("6_unlit")
+[node name="Lighting" type="Node2D" parent="." unique_id=1630951809]
+z_index = 100
+material = SubResource("ShaderMaterial_nygq4")
+script = ExtResource("11_lighting")
 
-[node name="Flame" type="Sprite2D" parent="Player/HandFlame/Unlit"]
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("21_candle")
-centered = false
-offset = Vector2(-73, -90)
-region_enabled = true
-region_rect = Rect2(1180, 250, 150, 170)
+[node name="Debug" type="Node2D" parent="." unique_id=683901273]
+unique_name_in_owner = true
+z_index = 101
+z_as_relative = false
+
+[node name="PauseMenu" parent="." unique_id=964313137 instance=ExtResource("12_pause")]
+visible = false
+
+[node name="NewspaperSkullGivenDoctor" parent="." unique_id=641332527 instance=ExtResource("26_doikx")]
+position = Vector2(8964, 9)
+text = "NEWS: Doctor receives real-life skull as donation:
+
+\"It's crucial to teach anatomy on the real thing\""
+after_act = 2
+item_was = 1
+
+[node name="NewspaperSkullStolen" parent="." unique_id=232005543 instance=ExtResource("26_doikx")]
+position = Vector2(8835, 17)
+text = "NEWS: GRAVE ROBBED
+Skull vanishes from old cemetery.
+Theft or a sign of the supernatural?"
+after_act = 2
 
 [editable path="Player"]
 [editable path="Player/Tentacle"]

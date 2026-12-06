@@ -8,7 +8,7 @@ A black screen with a big header (e.g. **GOOD ENDING**), a short description und
 - `game_over.tscn`: the template (script `game_over.gd`).
 - `good_ending.tscn`, `neutral_ending.tscn`, `bad_ending.tscn`: the template with each ending's texts. Edit the texts in their Inspector. They are placeholder suggestions.
 
-**Used by:** the basement sends each ending here (`good_ending_scene` / `neutral_ending_scene` / `bad_ending_scene` in its **Story** group). Cutscenes can go in between later.
+**Used by:** the basement sends each ending here (`good_ending_scene` / `neutral_ending_scene` / `bad_ending_scene` in its **Story** group). The good and neutral endings play Filip's cutscene first; its `next_scene` points here.
 
 **Exports:**
 - `title`: the header, always shown in capitals.

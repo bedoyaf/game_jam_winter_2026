@@ -896,12 +896,14 @@ func _neutral_ending() -> void:
 	create_tween().tween_property(self, "_ending_rumble", run_rumble, 1.0)
 
 
-## For now every ending goes straight to its game over screen (cutscenes later),
-## which leads on to the main menu.
+## Ends the game: the ending's cutscene (Story.ENDING_CUTSCENES, which leads on
+## to `scene`) if it has one, otherwise straight to `scene`, its game over screen.
 func _end_game(scene: String) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	Story.reset()
-	SceneManager.change_scene(scene if scene != "" else Story.AFTER_ENDING)
+	if scene == "":
+		scene = Story.AFTER_ENDING
+	SceneManager.change_scene(Story.ENDING_CUTSCENES.get(int(_sequence.get("ending", 0)), scene))
 
 
 func _leave() -> void:
